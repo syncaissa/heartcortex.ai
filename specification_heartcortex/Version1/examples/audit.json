@@ -1,0 +1,20 @@
+{
+  "specversion": "1.0",
+  "id": "00000013-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.audit",
+  "time": "2026-11-07T20:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/audit.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "sequence": 5521,
+    "time": "2026-11-07T19:30:00Z",
+    "category": "change",
+    "outcome": "allowed",
+    "operation": "PUT /heart/v1/tending/autonomy",
+    "target": "control",
+    "previousHash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  }
+}

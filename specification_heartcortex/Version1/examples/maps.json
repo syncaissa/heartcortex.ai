@@ -1,0 +1,25 @@
+{
+  "specversion": "1.0",
+  "id": "00000034-0000-4000-8000-849918616198",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.maps",
+  "time": "2026-11-19T09:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/maps.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "active": "map-hall-b",
+    "maps": [
+      {
+        "id": "map-hall-b",
+        "version": "2026-11-18",
+        "updatedAt": "2026-11-18T06:00:00Z"
+      }
+    ],
+    "localization": {
+      "state": "good",
+      "quality": 0.94
+    }
+  }
+}

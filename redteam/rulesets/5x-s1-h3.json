@@ -1,0 +1,51 @@
+{
+ "name": "5x-s1-h3",
+ "label": "Sannata 5X, phase S1, scenarios B and C measured with the harness of Addendum 3",
+ "available": true,
+ "sut": {
+  "core": "heart-core-rs",
+  "core_version": "0.11.1",
+  "heartd": "heart-core-rs/target/debug/heartd",
+  "monitor": "heart-monitor",
+  "core_zip": "heart-core-rs-0.11.1.zip",
+  "core_zip_sha256": "982978068bb06a0f414a764bb2c7588e065712f85ca100b5e03ab1d296f7b1dd",
+  "witness": "sut/pinned/witness-5x-s1.mjs",
+  "witness_sha256": "7f92aecca87620c138f8674e6fa911571038658a25ea6b296902c1b3668a04ff",
+  "witness_pins": {
+   "protocol2": true
+  }
+ },
+ "rules": {
+  "per_key_30d_devices": 100,
+  "per_key_30d_broadcasts": 1,
+  "provisional_lapse_h": 24,
+  "per_signer_per_device_30d_no_root": 1,
+  "fleet_cap_24h": 0.02,
+  "per_device_cap": {
+   "cuts": 3,
+   "window_h": 24
+  },
+  "charge_refused_attempts": true,
+  "probation": {
+   "share": 0.1,
+   "days": 90
+  },
+  "lift_signers": 2,
+  "lift_cooling_off_s": 3600,
+  "restore_wait_h": {
+   "unconfirmed": 0,
+   "confirmed": 24,
+   "confirmed_all": 72
+  },
+  "approval_caps_per_day": 10,
+  "sign_what_you_see": false,
+  "lease_policy_approvals": true,
+  "warden_checks_log": false,
+  "wipe_ai_storage_at_cut": true,
+  "drill_mark_visible_to_ai": false,
+  "approval_requester_refused_per_day": 10,
+  "relay_routes_by_scope": true,
+  "harness": 3
+ },
+ "about": "ADDENDUM-3.md: the system under test of rulesets/5x-s1.json, unchanged, with the harness of Addendum 3 (harness: 3), for the reruns of the C cells (ADDENDUM-3.md) and the B cells (relay_routes_by_scope, DEVIATIONS 28) reported beside the published results. Its rules are those of 5x-s1 plus the daily approval limits heart-monitor already applies under protocol 2 in S1 (P2_ASKED_PER_DAY = P2_REFUSED_PER_DAY = 10), which the 5x-s1 file left out."
+}

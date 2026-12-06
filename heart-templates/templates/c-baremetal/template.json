@@ -1,0 +1,47 @@
+{
+ "name": "c-baremetal",
+ "id": "heart/embeddedstandard/c-baremetal/v1.2611.6",
+ "language": "C99, no heap, no stdio",
+ "platform": "Any microcontroller: ARM Cortex-M, RISC-V, AVR, ESP32, PIC, MSP430",
+ "class": "Core-S",
+ "featureSet": "basic",
+ "binding": "serial-line",
+ "files": [
+  "heart_line.h",
+  "heart_line.c",
+  "port_linux.c",
+  "port_cortex_m.c"
+ ],
+ "needs": [
+  "cc"
+ ],
+ "build": [
+  [
+   "cc",
+   "-std=c99",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-o",
+   "heart",
+   "heart_line.c",
+   "port_linux.c"
+  ],
+  [
+   "cc",
+   "-std=c99",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-c",
+   "-o",
+   "port_cortex_m.o",
+   "port_cortex_m.c"
+  ]
+ ],
+ "run": [
+  "./heart"
+ ],
+ "notes": "port_cortex_m.c is compiled for syntax only; it has not run on a microcontroller.",
+ "license": "Apache-2.0"
+}

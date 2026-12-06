@@ -1,0 +1,16 @@
+WRONG kani switch: expected pass, got fail: aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs line 888 column 11 function alloc::raw_vec::handle_error thread 0 (348 s)
+Solving with CaDiCaL 3.0.0
+1299594 variables, 2238824 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0414465s
+Runtime decision procedure: 0.0495742s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+1299595 variables, 2238825 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.19419s
+Runtime decision procedure: 0.196891s
+
+thread 'main' (17114) panicked at /home/ubuntu/heart-proof-tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/kani-verifier-0.68.0/src/lib.rs:159:38:
+No exit code?
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

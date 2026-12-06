@@ -1,0 +1,33 @@
+{
+  "specversion": "1.0",
+  "id": "00000033-0000-4000-8000-000000000001",
+  "source": "/heart/com.example.rover/rover-1",
+  "type": "heart.mission",
+  "time": "2026-11-21T09:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/mission.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "id": "00000033-0000-4000-8000-0000000000aa",
+    "title": "Sol 212: switch to radio B, then drive to the outcrop",
+    "status": "approved",
+    "steps": [
+      {"id": "radio-b", "operation": "POST /heart/v1/redundancy/radio-b/switch-to", "body": {"reason": "Radio A loses frames"},
+       "at": "2026-11-21T11:00:00Z", "validForSec": 600, "preapproved": true, "onFailure": "safe-mode",
+       "preconditions": [{"signal": "com.example.rover.radio_b_snr_db", "op": ">=", "value": 6}],
+       "status": "waiting", "actionId": "00000033-0000-4000-8000-0000000000cc",
+       "wouldSend": {"operation": "POST /heart/v1/redundancy/radio-b/switch-to", "body": {"reason": "Radio A loses frames"}},
+       "expected": {"ok": true, "prime": "radio-b"}},
+      {"id": "drive", "capability": "rover.drive", "arguments": {"to": "outcrop"}, "at": "2026-11-21T11:20:00Z", "validForSec": 1800, "status": "waiting",
+       "expected": {"ok": true, "arrives": "2026-11-21T11:48:00Z"}}
+    ],
+    "endsBy": "2026-11-21T14:00:00Z",
+    "resumeWithinSec": 300,
+    "simulateFirst": true,
+    "simulatedAt": "2026-11-21T09:00:00Z",
+    "actionId": "00000033-0000-4000-8000-0000000000bb",
+    "risk": "hazardous",
+    "current": null
+  }
+}

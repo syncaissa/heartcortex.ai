@@ -1,0 +1,151 @@
+{
+ "passed": 23,
+ "total": 23,
+ "measures": {
+  "mode": "sidecar",
+  "heart_binary_bytes": 6664354,
+  "stock_binary_bytes": 102985168,
+  "storage_driver": "overlay2",
+  "heart_ready_sec": 0.5,
+  "sidecar_ready_sec": 0.5,
+  "heart_rating": {
+   "rating": 8.9,
+   "label": "Good",
+   "provisional": true,
+   "failed": [
+    "P4-CACHE"
+   ]
+  },
+  "containers_can_run": true,
+  "notice_sec_restart-loop": 2.9,
+  "notice_sec_oom-killed": 0.4,
+  "notice_sec_container-unhealthy": 1.4,
+  "real_disk_alert_open": true,
+  "pulse_ms_p50": 0.68,
+  "pulse_ms_p95": 2.19,
+  "sidecar_rss_kb_idle": 11312,
+  "stock_rss_kb_idle": 86060,
+  "notice_sec_engine-down": 6.0
+ },
+ "tests": [
+  {
+   "name": "Docker's unchanged dockerd starts and answers its Engine API",
+   "passed": true,
+   "detail": "storage driver overlay2"
+  },
+  {
+   "name": "The HEART answers on loopback once the daemon is serving: Card",
+   "passed": true,
+   "detail": "{'id': 'com.docker.engine', 'name': 'Docker Engine', 'version': '29.9.3+heart'}"
+  },
+  {
+   "name": "Pulse: public view shows only the status",
+   "passed": true,
+   "detail": "{'intervalSec': 30, 'sequence': 1, 'status': 'degraded', 'system': {'id': 'com.docker.engine', 'instance': 'engine-1', 'name': 'Docker Engine', 'version': '29.9.3+heart'}}"
+  },
+  {
+   "name": "Pulse: the owner key adds Docker's own figures",
+   "passed": true,
+   "detail": "{'com.docker.engine': {'containersRunning': 0, 'containersStopped': 0, 'containersUnhealthy': 0, 'diskUsedPercent': 94.1, 'images': 0}}"
+  },
+  {
+   "name": "Every reply matches the published HEART schemas",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Unknown paths: 501 for a known module, 404 otherwise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "A wrong key is refused",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "The Engine API itself is unchanged: it does not serve HEART paths",
+   "passed": true,
+   "detail": "404"
+  },
+  {
+   "name": "HEART-Rating client",
+   "passed": true,
+   "detail": "8.9 Good, failed: ['P4-CACHE']"
+  },
+  {
+   "name": "Containers run under Docker's unchanged daemon",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Fault noticed: restart-loop -> system.main-function-degraded",
+   "passed": true,
+   "detail": "after 2.9 s",
+   "seconds": 2.9
+  },
+  {
+   "name": "Privacy: the public view of the restart-loop names no container; the owner's does",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Fault noticed: out of memory -> performance.memory-exhausted",
+   "passed": true,
+   "detail": "after 0.4 s",
+   "seconds": 0.4
+  },
+  {
+   "name": "Privacy: the public view of the out of memory names no container; the owner's does",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Fault noticed: failing health check -> system.main-function-degraded",
+   "passed": true,
+   "detail": "after 1.4 s",
+   "seconds": 1.4
+  },
+  {
+   "name": "Privacy: the public view of the failing health check names no container; the owner's does",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "While faults are open the Pulse says degraded",
+   "passed": true,
+   "detail": "degraded"
+  },
+  {
+   "name": "When the containers are gone, every container alert resolves, and the Pulse follows",
+   "passed": true,
+   "detail": "after 2.1 s (the real disk alert stays open: the disk is nearly full)"
+  },
+  {
+   "name": "Docker stops: the sidecar reports system.main-function-lost, and the Pulse says failing",
+   "passed": true,
+   "detail": "after 6.0 s"
+  },
+  {
+   "name": "Docker comes back: the alert resolves",
+   "passed": true,
+   "detail": "after 2.0 s"
+  },
+  {
+   "name": "After the restart the sidecar follows Docker's events again: a new restart loop is noticed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Disk: storage.nearly-full when the disk under the data root passes the threshold (lowered to 1% to trip it)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "The sidecar stops: its port closes, and Docker and its containers carry on",
+   "passed": true,
+   "detail": "running"
+  }
+ ],
+ "when": "2026-11-12T19:45:30Z"
+}

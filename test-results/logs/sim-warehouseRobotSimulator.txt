@@ -1,0 +1,116 @@
+PASS  the Card offers modules authority and control, holder kinds local, remote, fleet and autonomy, link-loss policies remote hold, fleet stop, autonomy return-home, and leases of 0.5 to 1 s
+PASS  the Card claims the profile mobile-robot (profiles: ["mobile-robot"], public too) and lists every module it requires: authority, safety, motion, zones, permits; no brain module
+PASS  the Card's limits are within the profile's: maxLeaseSec 1 <= 1, maxValidSec 2 <= 2, armWindowSec 30 <= 30
+PASS  robot.drive and robot.goto are physical and need authority; the public Card shows no capabilities and no authority section
+PASS  GET /heart/v1/authority is valid against authority.schema.json (full and public); nobody holds control at first; the public view holds only state
+PASS  nobody holds control: drive and goto are refused with 409 not-control-holder, before any approval (no Action is created)
+PASS  the order runner's autonomy claim is destructive: it waits for a person, and the owner key alone cannot approve it (403 presence-required, 403 presence-invalid)
+PASS  after a person's press the order runner holds control: autonomy, leased, policy return-home; the public view says only that it is held, by kind autonomy, by lease
+PASS  while autonomy holds: a remote claim answers 409 conflict, and drive or goto from the owner or the operator 409 not-control-holder, all before any approval
+PASS  the order runner keeps control on its 1 s lease (renewed every 0.25 s) while it drives its orders: the same lease, no lease-expired event
+PASS  Stop (POST /heart/v1/tending/stop) ends the autonomy lease at once and applies its policy: return-home
+PASS  Stop raises connectivity.control-lost and records system.authority.lease-expired (return-home)
+PASS  while stopped the order runner may not claim again (409 autonomy-stopped), so nothing waits
+PASS  claims are checked before anyone is asked: local, autonomy or fleet from a person over the network 403; leases outside 0.5 to 1 s 422 (1.5 s and 30 s: above the profile's maxLeaseSec); no lease, an unknown field or kind 400; a reclaim over the network 403
+PASS  a remote claim with a 0.5 s lease is destructive: 202, awaiting a person
+PASS  the operator holds control (remote, 0.5 s): its control-lost alert is resolved by the claim
+PASS  the holder's drive at 0.8 m/s runs at once (inside the owner's human envelope): the robot is under teleoperation
+PASS  one holder: the owner's drive is refused 409 not-control-holder and its claim 409 conflict
+PASS  the holder's drive at 1.2 m/s (outside the envelope) waits for a person; the key cannot approve it
+PASS  renewals every 0.2 s kept the lease (9 of them, none refused)
+PASS  renewals stop: within one lease the robot holds (control ended 0.51 s after the last renewal arrived; at most 0.5 s + 0.2 s)
+PASS  connectivity.control-lost is raised, and system.authority.lease-expired recorded (hold)
+PASS  a late drive command is refused (409 not-control-holder), and a late renewal does not bring control back (409 conflict)
+PASS  a drive approved after its lease ended is refused just before it runs: failed, not-control-holder, and the robot has not moved
+PASS  a reclaim over the network is refused (403 capability-not-allowed), from the operator and the owner
+PASS  the pendant reclaims at once: local holder, not leased, no link-loss policy applied
+PASS  after the reclaim the remote operator cannot renew (409 not-control-holder), drive (409 not-control-holder) or claim (409 conflict)
+PASS  the person at the robot drives and sends it to the dock through the local interface, at once, and releases control
+PASS  a handover offers control to exactly the person named; their claim (approved by a person) takes it, without a link-loss policy; only the holder may offer
+PASS  the holder releases: nobody holds control
+PASS  every authority message is valid against the official schemas (201 messages: heart.action, heart.arrhythmia, heart.authority, heart.card, heart.control, heart.property, heart.pulse, heart.rhythm)
+PASS  the Card offers module safety and an arm window of 5 s; robot.lift is hazardous, physical, needs authority, two approvals and the forklift qualification, with preconditions nobody in the zone and speed 0; robot.drive becomes hazardous while person_nearby_m < 3; the public Card shows none of it
+PASS  GET /heart/v1/safety: the public view holds only stopped; the full view has the e-stop, the protective stop with its source (the safety scanner), limits, category, and the note that HEART's stop request is not a safety function
+PASS  the holder's robot.lift waits for people: 202, awaiting-approval, risk hazardous, physical; nothing is sent (the lift stays at 0 m)
+PASS  approvals over the network: the one who asked 403 capability-not-allowed; a person without the forklift qualification 403 not-qualified; the shift lead's key alone 403 presence-required, an unverifiable proof 403 presence-invalid
+PASS  two different people: the shift lead's proof is the first approval and the Action still waits; the same person again, and a person without the qualification, are refused
+PASS  the second person (the owner) arms it: status armed with armedUntil and wouldSend, approvals by lead and owner, tending.action.armed recorded, and still nothing is sent
+PASS  only the second approver fires: the first approver, a picker and the one who asked get 403 capability-not-allowed; the owner's key alone 403 presence-required, an unverifiable proof 403 presence-invalid
+PASS  a fire after the 5 s window: 409 arm-expired; the Action ended expired, tending.action.arm-expired is recorded, and the lift never moved
+PASS  a lift fired in time by the second approver, with fresh proof: succeeded, and the lift rises to 1.2 m
+PASS  preconditions are read at arming and again at firing: a person 2 m away refuses the arming (refused, precondition-failed people_in_zone == 0), and a person who walks in after arming fails the fire (failed, precondition-failed); the lift stays up
+PASS  a drive approved as write while nobody was near is refused just before it is sent when a person walks in: failed, precondition-failed, and the robot has not moved
+PASS  riskWhen raises the risk: with a person 2.5 m away, a 0.5 m/s drive (inside the human envelope) is hazardous and waits for a person; an unreadable scanner reading counts as holding; with nobody near it runs at once as write
+PASS  an allowlist entry or human envelope naming robot.lift or the release of a stop is refused: 400 invalid-request; robot.drive (hazardous only with a person near) is not refused as hazardous, and this robot's allowlist is fixed at commissioning (403)
+PASS  a stop request (category 2) from the shift lead, who holds no control, while HEART is degraded and automatic action is stopped: 200 heart.safety, the controller stopped the robot, no Action, system.safety.stop-requested recorded; a bad category or field 400, no key 401
+PASS  the person at the robot can ask too (category 0, on the local interface)
+PASS  with the e-stop pressed at the robot, a release is refused (409 conflict), and a release armed before it fails when fired; with the scanner's protective stop in force (a person 0.5 m away), 409 conflict; HEART's own stop stays in force
+PASS  a release is hazardous: it waits (202, operation POST /heart/v1/safety/release, physical), the owner's proof arms it (wouldSend), only the owner fires it, and then HEART's stop is released (system.safety.released); with nothing to release, 409 conflict
+PASS  every hazard and safety message is valid against the official schemas (232 messages: heart.action, heart.card, heart.property, heart.pulse, heart.rhythm, heart.safety)
+PASS  the Card offers module mission (shares: public), limits.maxValidSec 2, and robot.goto for a rule caller too (the order runner's missions)
+PASS  a command that needs control must carry Heart-Valid-Until: none 400, more than maxValidSec (2 s) ahead 400 (3 s and 30 s), not a time 400; one that arrives after it 409 expired (a renewal too); before Heart-Not-Before 409 conflict with Retry-After; control is checked first (a non-holder without the header: 409 not-control-holder); none of them creates an Action
+PASS  a command inside its time runs: the Action carries validUntil and its stages accepted, started, completed, each with its time
+PASS  a fast drive valid for 2 s waits for a person; approved after its time it ends expired (stage failed, code expired) and nothing is sent: the robot has not moved
+PASS  a mission is checked whole before anyone is asked: an unknown capability, bad arguments, no or a past endsBy, two triggers, a branch to no step, a repeated id or an unknown field 400 (a lift too high 422), no key 401, and no Action is created
+PASS  POST /heart/v1/missions: one destructive Action whose arguments hold every step waits for a person (the key alone: 403 presence-required); a person's press creates the mission: approved, risk hazardous (its lift), every step waiting; the public view holds only status
+PASS  simulateFirst: start before a simulation 409 conflict; the twin predicts each step (to aisle-2, the lift waits for two people, back to the dock), touching nothing
+PASS  start while someone else holds control: 409 conflict. Started, the mission holds autonomy control with a lease that ends at its endsBy (public: held, autonomy, leased)
+PASS  each step passes its own checks without asking again: the goto to aisle-2 is done when the robot is there (stages accepted, started, completed); the hazardous lift step waits for its own people, and nothing is sent
+PASS  the lift step: two people approve and arm it, only the second fires it; then the robot drives back to the dock and the mission completes: every step done, every step's Action with stages accepted, started, completed; control given up; tending.mission.step and tending.mission.completed recorded
+PASS  onFailure branch:dock: a picker 2 m away fails the lift's precondition when it is armed (refused, stage failed, code precondition-failed); the mission branches to the dock step and completes; no system.mission-failed
+PASS  onFailure hold: the mission pauses for a person (tending.mission.paused); aborting it needs no approval (the picker's key); it ends aborted and raises system.mission-failed (tending.mission.aborted)
+PASS  pause needs no approval (the picker's key): paused, the robot stops, control is given up; resume within resumeWithinSec (3 s) is a write (200 running); after it, destructive: a new Action waits for a person (POST /heart/v1/missions/{id}/resume), and runs when approved
+PASS  Stop pauses a running mission (tending.mission.paused, Stop paused the mission) without a link-loss policy (no return-home); while automatic action is stopped, resume answers 409 autonomy-stopped; started again, it resumes
+PASS  a reclaim at the robot (the pendant) pauses the mission at once; resume while the person holds control 409 conflict; after their release it resumes; skip (a write) skips the step it is on, and the mission completes with the next one
+PASS  a mission that reaches its endsBy before its last step ends failed (system.mission-failed)
+PASS  missions are saved: DELETE of a running mission 409 conflict, of an ended one 204; after a restart of the HEART the running mission goes on from its step, takes control again, and completes
+PASS  every mission and expiry message is valid against the official schemas (heart.mission, heart.action with stages and validUntil; heart.action, heart.card, heart.mission, heart.rhythm)
+PASS  the Card offers the machine modules motion, zones, maps, tools, power, recorder, operator, permits and environment (shares: public) and custom (shares: private)
+PASS  each module answers its GET with heart.<module>; the public view holds only its public fields (motion: state and mode; zones: breached; maps: localization; power: mode; recorder: recording; operator: present; permits: lockedOut; tools and environment: nothing)
+PASS  the full views hold the robot's own values: pose, speed, limits and named places; the fire-exit no-go zone and the scanner's people zone (source machine); the map and localisation; the forks; the battery, budget and draw; the black box; the readings (temperature, humidity, floor)
+PASS  the front camera is a stream that may show people and is not blurred on the robot, so private: the owner sees its property and its definition (stream, mayShowPeople, redaction none, privacy private); an internal key and the public see neither (403)
+PASS  a goal needs control (409 not-control-holder), Heart-Valid-Until (none or more than 2 s ahead 400), one place, pose or waypoints (400); a goal in the fire-exit no-go zone is refused by the controller (409 guard-failed); this robot has no teach mode (jog 403); none creates an Action
+PASS  the holder's goal (a place) is physical and waits for a person (202, write, POST /heart/v1/motion/goal); approved, the controller plans the path and moves: goal {place: aisle-3}, stages accepted, started, completed
+PASS  hold needs no approval and no control (the picker's key): 200 heart.motion, the robot holds, speed 0, no Action
+PASS  motion limits: lowering maxSpeed to 1.0 is a write (202, a person confirms, then the limit is 1.0); raising it to 1.4 is destructive (202); above what the drive can do 422; an unknown field 400
+PASS  zones: adding a speed zone, lowering its maxSpeed and adding a no-go zone are writes and run at once (200 heart.zones, system.zone.changed); raising its maxSpeed, making it inactive and DELETE are destructive (202, a person approves the DELETE, and the zone is gone); the scanner's people zone 409 conflict (PUT and DELETE); a bad zone 400
+PASS  power: eco mode is a physical write (202, a person confirms; the lights are shed); an unknown mode 400; dock needs control (409 not-control-holder for the shift lead) and, approved for the holder, sends the robot to the dock
+PASS  POST /heart/v1/permits places a lockout with no approval (200 heart.permits, system.permit.placed); the public view is only lockedOut; an internal key does not see who placed it, the owner does
+PASS  while the lockout is in place every physical request answers 409 locked-out before anyone is asked: drive, goto, lift, goal, home, dock, power mode, limits, localisation reset, from the holder, a non-holder and the pendant; no Action, nothing moves; hold still passes (200), and a zone (not physical) is still added
+PASS  a mission's step is refused too: it fails with locked-out (stage failed, code locked-out), and the mission ends failed
+PASS  only the person who placed it removes it: the owner and the shift lead 403 capability-not-allowed; the technician's DELETE is hazardous (202, physical) and waits for their own proof (their key alone 403 presence-required; another person's approval 403; the button does not approve it)
+PASS  the technician's proof arms it (armed, wouldSend; another person's proof does nothing); only they fire it (the owner 403); fired, the lockout is gone: lockedOut false, system.permit.removed, stages accepted, started, completed
+PASS  at the pendant a person places a lockout and removes it: their request carries its proof, so it is armed at once and fired on the local interface; a tag (tagout) does not lock out
+PASS  the key switch on the robot (keyswitch.lock) is a physical permit: lockedOut true, every physical request 409 locked-out; DELETE answers 409 conflict, over the network and at the pendant; turned back at the robot, it is gone
+PASS  a localisation reset is hazardous (profile mobile-robot): it waits (202, physical); the one who asked 403, a key alone 403 presence-required, the button does not approve it; another person's proof arms it (armed, wouldSend), only they fire it, and then it runs; no allowlist entry may name it (400)
+PASS  at the pendant a localisation reset is armed at once (being there is the proof) and fired on the local interface: never one step
+PASS  operator: a person signs in at the pendant (over the network 403); public: present only; internal: no person; the owner's view (private) has the badge and qualifications; sign-out
+PASS  the black box: a person freezes it with no approval (the picker's key: 200 heart.recorder), and a stop request freezes it by itself (system.recorder.frozen, twice); export passes the Valve: public 403, an internal key gets it without the scanner's sightings (redacted), the owner with them; no erase (403)
+PASS  every machine module message is valid against the official schemas (419 messages: heart.action, heart.authority, heart.card, heart.custom, heart.environment, heart.maps, heart.mission, heart.motion, heart.operator, heart.permits, heart.power, heart.property, heart.recorder, heart.rhythm, heart.tools, heart.zones)
+PASS  the owner registers the device with its claim code
+PASS  every served message is valid against the official schemas (card, pulse, authority, control, safety, missions, alerts, properties, rhythm, actions, the nine machine modules, custom)
+PASS  public views carry only public data: the authority view says only whether control is held, by which kind, and whether by lease; the safety view only whether the robot is stopped; a mission only its status; each machine module only its public fields (the camera never)
+PASS  Events and the Actions need a key
+PASS  the staged teleoperation: the order runner hands over to the remote operator, whose 0.5 s lease ends within one lease when the Wi-Fi fails, and the robot holds
+PASS  the operator's delayed drive command (valid for 2 s) arrives after the Wi-Fi is back and is refused as 409 expired; a fresh command 409 not-control-holder, and its late renewal 409 conflict
+PASS  the shift lead's pendant reclaims and releases; Stop sends the robot home (return-home); the order runner takes control again only after a person approves
+PASS  the order runner keeps control across the day on its 1 s lease (the profile's maxLeaseSec), renewed every 0.25 s: its lease never runs out (only Stop ends it), and the staged operator's 1 s lease neither
+PASS  the safety scanner stays outside HEART: a person near the robot is a private event (slowed, protective stop), never an alert
+PASS  the staged pallet lift: the order runner's request is refused (403, never automatic); two people approve and arm it; the first approver may not fire it (403); fired too late it lapses (409 arm-expired); asked again, it is fired in time by the second approver and succeeds
+PASS  the staged walk-in: a drive approved as write while nobody was near is refused before it is sent when a picker walks in (409 precondition-failed); while the picker is near, even a slow drive is hazardous
+PASS  the staged stop request: the shift lead, holding no control, asks for a category 1 stop while the robot is failing (sensors.no-reading, system.main-function-lost); it passes with no approval and no Action; the release is hazardous: armed and fired by the warehouse manager
+PASS  the staged e-stop: pressed at the robot, HEART cannot release it (409 conflict); it is reset only at the robot
+PASS  every Action records its stages (49 Actions): succeeded ones accepted, started, completed; failed, expired and refused ones end with failed (and its code); waiting ones have none yet
+PASS  the staged pallet order is a mission: the order runner uploads it (one destructive Action, approved by a person's press), the twin predicts each step first (simulateFirst), it holds autonomy control, the lift step is approved by two people, armed and fired, and every step is done
+PASS  the staged walk-in at a mission's lift: a picker 2 m away fails its precondition when it is armed (refused, precondition-failed); the mission follows onFailure branch:dock, goes back and completes, and raises no system.mission-failed
+PASS  the staged mission pauses: Stop pauses it, and resuming within resumeWithinSec is a write (200); a reclaim at the pendant pauses it, and resuming after resumeWithinSec needs a person (202, approved); a picker fails the lift and the mission holds (onFailure hold); the shift lead aborts it: system.mission-failed
+PASS  the staged cold store: the battery heater takes the robot over its 700 W budget: power.budget-exceeded; eco mode (a physical write, a person confirms) brings it back under and the alert resolves; back on the warm floor, balanced again
+PASS  the staged busy aisle: a speed zone (0.5 m/s) is added at once (a write, system.zone.changed); raising it to 1.2 m/s waits for a person (destructive) and is denied; removing it is destructive and approved
+PASS  the staged lockout: the technician holds the robot and places a lockout (no approval); the shift lead's goal home 409 locked-out; their DELETE 403; the key switch 409 conflict; the order runner 409 locked-out; hold still passes; the technician removes it: hazardous, armed by their proof and fired
+PASS  pushed by hand during the lockout, the robot loses its localisation (sensors.localization-lost) and stands in the fire-exit lane, a no-go zone (system.zone-breach); both resolve
+PASS  the black box freezes itself on the critical alert (system.main-function-lost) and on the stop request, and the shift lead freezes it after a near miss, with no approval
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  nothing private or internal reaches the site: no holder, lease, position, order, scanner sighting
+PASS  the device page is private until shared
+
+114/114 passed  (simulator log: /tmp/heart-warehouse-robot-vrsirqx1/day/simulator.log)

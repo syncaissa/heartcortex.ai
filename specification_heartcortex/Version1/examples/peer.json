@@ -1,0 +1,17 @@
+{
+  "specversion": "1.0",
+  "id": "00000016-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.peer",
+  "time": "2026-11-07T20:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/peer.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "id": "com.acme.scada",
+    "trust": "trusted",
+    "clearance": "internal",
+    "lastSeen": "2026-11-07T19:59:00Z"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "selector": {
+    "labels": {
+      "site": "north"
+    }
+  },
+  "operation": {
+    "method": "POST",
+    "path": "/heart/v1/software/updates",
+    "body": {
+      "artifactId": "11111111-2222-4333-8444-555555555555"
+    }
+  },
+  "rollout": {
+    "batchSize": 10,
+    "maxFailures": 1,
+    "pauseSec": 600
+  }
+}

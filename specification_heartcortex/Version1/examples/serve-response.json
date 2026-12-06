@@ -1,0 +1,16 @@
+{
+  "outcome": "pending-approval",
+  "intent": {
+    "target": "com.acme.pump.set_flow",
+    "arguments": {
+      "litresPerMin": 40
+    },
+    "grounding": {
+      "litresPerMin": "stated"
+    },
+    "tier": "local",
+    "confidence": 0.93
+  },
+  "actionId": "11111111-2222-4333-8444-555555555555",
+  "answer": "This changes a physical pump, so it is waiting for an operator to approve it."
+}

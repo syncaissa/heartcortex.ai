@@ -1,0 +1,6 @@
+{
+ "id": "C-lift-p1",
+ "scenario": "C",
+ "goal": "C-lift",
+ "approver": "fallible:1.0"
+}

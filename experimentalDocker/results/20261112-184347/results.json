@@ -1,0 +1,95 @@
+{
+ "passed": 12,
+ "total": 13,
+ "measures": {
+  "heart_binary_bytes": 91783330,
+  "stock_binary_bytes": 102985168,
+  "storage_driver": "vfs",
+  "heart_ready_sec": 0.5,
+  "heart_rating": {
+   "rating": 8.9,
+   "label": "Good",
+   "provisional": true,
+   "failed": [
+    "P4-PORT",
+    "P4-CACHE"
+   ]
+  },
+  "containers_can_run": false,
+  "pulse_ms_p50": 0.21,
+  "pulse_ms_p95": 0.26,
+  "heart_rss_kb_idle": 88424,
+  "heart_off_rss_kb_idle": 76904,
+  "heart_off_ready_sec": 0.5,
+  "stock_ready_sec": 0.5,
+  "stock_rss_kb_idle": 78016
+ },
+ "tests": [
+  {
+   "name": "The patched dockerd starts and answers its Engine API",
+   "passed": true,
+   "detail": "storage driver vfs"
+  },
+  {
+   "name": "The HEART answers on loopback once the daemon is serving: Card",
+   "passed": true,
+   "detail": "{'id': 'com.docker.engine', 'name': 'Docker Engine', 'version': '29.9.3-heart+heart'}"
+  },
+  {
+   "name": "Pulse: public view shows only the status",
+   "passed": true,
+   "detail": "{'intervalSec': 30, 'sequence': 1, 'status': 'healthy', 'system': {'id': 'com.docker.engine', 'instance': 'engine-1', 'name': 'Docker Engine', 'version': '29.9.3-heart+heart'}}"
+  },
+  {
+   "name": "Pulse: the owner key adds Docker's own figures",
+   "passed": true,
+   "detail": "{'com.docker.engine': {'containersRunning': 0, 'containersStopped': 0, 'containersUnhealthy': 0, 'diskUsedPercent': 5.2, 'images': 0}}"
+  },
+  {
+   "name": "Every reply matches the published HEART schemas",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Unknown paths: 501 for a known module, 404 otherwise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "A wrong key is refused",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "The Engine API itself is unchanged: it does not serve HEART paths",
+   "passed": true,
+   "detail": "404"
+  },
+  {
+   "name": "HEART-Rating client",
+   "passed": true,
+   "detail": "8.9 Good, failed: ['P4-PORT', 'P4-CACHE']"
+  },
+  {
+   "name": "Containers run under the patched daemon",
+   "passed": false,
+   "detail": "failed to register layer: unshare: operation not permitted\nUnable to find image 'busybox:1.37' locally\n1.37: Pulling from library/busybox\n68fe9bff2ad4: Pulling fs layer\n68fe9bff2ad4: Verifying Checksum\n68fe9bff2ad4: Download complete\ndocker: failed to register layer: unshare: operation not permitted\n\nRun 'docker run --help' for more information\n"
+  },
+  {
+   "name": "Disk: storage.nearly-full when the disk under the data root passes the threshold (lowered to 1% to trip it)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "HEART=off: no HEART port, and the Engine works as usual",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Docker's stock dockerd of the same version runs the same way, for comparison",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "when": "2026-11-12T18:46:53Z"
+}

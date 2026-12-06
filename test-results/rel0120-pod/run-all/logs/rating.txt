@@ -1,0 +1,71 @@
+
+> heart-rating@1.0.0 test
+> node tools/build-worker.mjs && node --test test/
+
+worker/worker.js: 815 KB, metrics 2026.11.29, client 1.0.3, 17 templates
+✖ metrics and Part 9 list the same tests with the same weights (3.797445ms)
+✔ home page and health (29.699559ms)
+✔ latest metrics are served with an ETag, and revalidate (14.084601ms)
+✔ versions and a named version (3.918823ms)
+✔ the client can be downloaded (0.647253ms)
+✔ bundled metrics are accepted by the service's own checks (6.763313ms)
+✔ rating: everything passes gives 10, Excellent (2.754501ms)
+✔ rating: one critical failure caps at 3.9, Unsafe (1.918023ms)
+✔ rating: one MUST failure caps at 6.9 (1.919898ms)
+✔ rating: should failures lower the score but keep it Good or better (2.418572ms)
+✔ rating: untested required tests make it provisional and cap at 8.9 (1.336765ms)
+✔ rating: JavaScript and Python formulas agree (397.951762ms)
+✔ score endpoint computes a rating and rejects bad input (2.413241ms)
+✔ publishing: refused without setup, without a token, or with a wrong token (5.629278ms)
+✔ publishing: a newer valid version becomes latest; older or invalid ones are refused (11.028565ms)
+✔ unknown paths and methods (0.543067ms)
+✔ templates: catalog, details, and a zip that unpacks with the right files (84.155735ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 672.097065
+
+✖ failing tests:
+
+test at test/part9.test.mjs:9:1
+✖ metrics and Part 9 list the same tests with the same weights (3.797445ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      extra: [],
+  +   missing: [
+  +     'P6-BRAIN-OFFLINE-ENVELOPE',
+  +     'P6-PROOF-FRESH',
+  +     'P6-REACH',
+  +     'P6-RELAY-CHECK',
+  +     'P6-RELEASE-LOG',
+  +     'P6-SIGN-WHAT-YOU-SEE',
+  +     'P6-NO-FALLBACK',
+  +     'P6-ASK-LIMITS',
+  +     'P6-PROPOSER',
+  +     'P6-PLAIN-SCREEN',
+  +     'P6-NO-AGENT-PATH',
+  +     'P6-LAPSE-ERASE',
+  +     'P6-DRILL-TIME',
+  +     'P6-SAFETY-LIFT'
+  +   ]
+  -   missing: []
+    }
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/environment/heartpaper/heart-rating/test/part9.test.mjs:16:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { missing: [ 'P6-BRAIN-OFFLINE-ENVELOPE', 'P6-PROOF-FRESH', 'P6-REACH', 'P6-RELAY-CHECK', 'P6-RELEASE-LOG', 'P6-SIGN-WHAT-YOU-SEE', 'P6-NO-FALLBACK', 'P6-ASK-LIMITS', 'P6-PROPOSER', 'P6-PLAIN-SCREEN', 'P6-NO-AGENT-PATH', 'P6-LAPSE-ERASE', 'P6-DRILL-TIME', 'P6-SAFETY-LIFT' ], extra: [] },
+    expected: { missing: [], extra: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

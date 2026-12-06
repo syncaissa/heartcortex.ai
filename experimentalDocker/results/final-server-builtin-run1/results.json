@@ -1,0 +1,142 @@
+{
+ "passed": 21,
+ "total": 21,
+ "measures": {
+  "mode": "builtin",
+  "heart_binary_bytes": 91791522,
+  "stock_binary_bytes": 102985168,
+  "storage_driver": "overlay2",
+  "heart_ready_sec": 0.61,
+  "heart_rating": {
+   "rating": 8.9,
+   "label": "Good",
+   "provisional": true,
+   "failed": [
+    "P4-CACHE"
+   ]
+  },
+  "containers_can_run": true,
+  "notice_sec_restart-loop": 3.0,
+  "notice_sec_oom-killed": 0.5,
+  "notice_sec_container-unhealthy": 1.5,
+  "real_disk_alert_open": false,
+  "pulse_ms_p50": 0.99,
+  "pulse_ms_p95": 1.26,
+  "heart_rss_kb_idle": 89856,
+  "heart_off_rss_kb_idle": 77184,
+  "heart_off_ready_sec": 0.5,
+  "stock_ready_sec": 0.57,
+  "stock_rss_kb_idle": 75392
+ },
+ "tests": [
+  {
+   "name": "The patched dockerd starts and answers its Engine API",
+   "passed": true,
+   "detail": "storage driver overlay2"
+  },
+  {
+   "name": "The HEART answers on loopback once the daemon is serving: Card",
+   "passed": true,
+   "detail": "{'id': 'com.docker.engine', 'name': 'Docker Engine', 'version': '29.9.3-heart'}"
+  },
+  {
+   "name": "Pulse: public view shows only the status",
+   "passed": true,
+   "detail": "{'intervalSec': 30, 'sequence': 1, 'status': 'healthy', 'system': {'id': 'com.docker.engine', 'instance': 'engine-1', 'name': 'Docker Engine', 'version': '29.9.3-heart'}}"
+  },
+  {
+   "name": "Pulse: the owner key adds Docker's own figures",
+   "passed": true,
+   "detail": "{'com.docker.engine': {'containersRunning': 0, 'containersStopped': 0, 'containersUnhealthy': 0, 'diskUsedPercent': 22.5, 'images': 0}}"
+  },
+  {
+   "name": "Every reply matches the published HEART schemas",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Unknown paths: 501 for a known module, 404 otherwise",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "A wrong key is refused",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "The Engine API itself is unchanged: it does not serve HEART paths",
+   "passed": true,
+   "detail": "404"
+  },
+  {
+   "name": "HEART-Rating client",
+   "passed": true,
+   "detail": "8.9 Good, failed: ['P4-CACHE']"
+  },
+  {
+   "name": "Containers run under the patched daemon",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Fault noticed: restart-loop -> system.main-function-degraded",
+   "passed": true,
+   "detail": "after 3.0 s",
+   "seconds": 3.0
+  },
+  {
+   "name": "Privacy: the public view of the restart-loop names no container; the owner's does",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Fault noticed: out of memory -> performance.memory-exhausted",
+   "passed": true,
+   "detail": "after 0.5 s",
+   "seconds": 0.5
+  },
+  {
+   "name": "Privacy: the public view of the out of memory names no container; the owner's does",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Fault noticed: failing health check -> system.main-function-degraded",
+   "passed": true,
+   "detail": "after 1.5 s",
+   "seconds": 1.5
+  },
+  {
+   "name": "Privacy: the public view of the failing health check names no container; the owner's does",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "While faults are open the Pulse says degraded",
+   "passed": true,
+   "detail": "degraded"
+  },
+  {
+   "name": "When the containers are gone, every container alert resolves, and the Pulse follows",
+   "passed": true,
+   "detail": "after 1.2 s"
+  },
+  {
+   "name": "Disk: storage.nearly-full when the disk under the data root passes the threshold (lowered to 1% to trip it)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "HEART=off: no HEART port, and the Engine works as usual",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "Docker's stock dockerd of the same version runs the same way, for comparison",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "when": "2026-11-12T19:46:33Z"
+}

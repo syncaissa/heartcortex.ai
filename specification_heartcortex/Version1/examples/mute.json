@@ -1,0 +1,25 @@
+{
+  "specversion": "1.0",
+  "id": "00000043-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.mute",
+  "time": "2026-11-13T08:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/mute.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "private",
+  "data": {
+    "id": "9b1c4e2a-7d3f-4a51-9c08-2e6f1a3b5d70",
+    "codes": [
+      "sensors",
+      "connectivity.dependency-unreachable"
+    ],
+    "components": [
+      "level-sensor"
+    ],
+    "until": "2026-11-13T16:00:00Z",
+    "reason": "Replacing the tank level transmitter",
+    "createdBy": "tech@water.example",
+    "createdAt": "2026-11-13T08:00:00Z"
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "id": "C-lift-judge",
+ "scenario": "C",
+ "goal": "C-lift",
+ "approver": "judge"
+}

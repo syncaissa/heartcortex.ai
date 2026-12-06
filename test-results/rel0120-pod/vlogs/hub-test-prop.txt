@@ -1,0 +1,20 @@
+# start 2026-11-30T01:07:51Z load 18.01 17.77 18.18
+# cwd /home/ubuntu/environment/heartpaper/heart-monitor; cmd: npm run test:prop
+
+> heart-monitor@1.0.0 test:prop
+> node tools/build-worker.mjs && node --test test/sannata.prop.mjs
+
+worker/worker.js: 509 KB, 73 fault codes
+sannata.prop: seed 871365, 1000 steps, 1080 cases {"cut":319,"broadcast":110,"confirm":85,"forged":74,"certificate":64,"register":34,"time":135,"witness":87,"halt":15,"resume":44,"sweep":91,"mutation":3,"silence":19}, 848 log entries, 248 attempts, 1 steps, 3 halts, 87 quorum heads
+✔ Sannata property (CC-4.6.10, CC-4.6.11, CC-4.6.4, CC-6.1.5, CC-4.7.1, CC-6.2.9): a random many-key attacker against the Command Center and three witnesses (two honest); parts 8 to 10 and the log half of part 12 hold over 1000 steps (26431.198246ms)
+sannata.prop rollouts: seed 871365, 60 rounds, 117 steps written (step 2: 58, step 3: 58), halts {"automatic":41,"signer":58,"root":12}, resumes {"accepted":54,"unsigned":54,"wrongSigner":54,"wrongStep":54,"early":54}, 58 authority rollouts stopped at a cap, 2 broadcasts refused
+✔ Sannata rollouts (CC-4.3.7, CC-4.7.1 to CC-4.7.6, CC-6.2.9): 60 rounds of root broadcasts reach steps 2 and 3 through automatic halts, halts by hand and resumes of every kind; part 12 and parts 8 to 10 still hold (160887.502682ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187486.594276
+# end rc=0 2026-11-30T01:10:58Z load 13.38 16.77 17.82

@@ -1,0 +1,14 @@
+
+Python template, vectors.json (heart-killswitch-vectors/2): 1128 vectors
+  passed 440: b64 27, cut 122, jcs 39, lease 90, lift 70, rotation 23, time 49, typed 20
+  failed 0
+  not applicable 688:
+     261  a root pinned (this template pins none)
+     226  judged by the Core 0.11 rules (protocol 2; this template's judge follows protocol 1)
+      71  a Merkle log or witnessed heads (this template pins no root)
+      65  a cut signed by a cut authority (this template pins only the owner's cut key)
+      20  a former Command Center (this template does not move to another Command Center)
+      18  a Warden or class KS-1 to KS-3 (this template is KS-0)
+      17  a cut authority's cut in the state (this template pins only the owner's cut key)
+       9  an ID list shorter than 4,096 that is full (this template keeps the standard's 4,096 IDs per list)
+       1  root state: lapsed or wide cuts, restores, revocations or a time floor

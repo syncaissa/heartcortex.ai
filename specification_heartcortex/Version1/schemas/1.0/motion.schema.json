@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/motion.schema.json",
+  "title": "motion",
+  "description": "GET /heart/v1/motion (Module motion: where the machine is, how it moves, and its limits. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state"
+  ],
+  "properties": {
+    "state": {
+      "enum": [
+        "idle",
+        "moving",
+        "holding",
+        "homing",
+        "jogging",
+        "stopped"
+      ],
+      "x-heart-privacy": "public"
+    },
+    "mode": {
+      "enum": [
+        "auto",
+        "manual",
+        "teach"
+      ],
+      "description": "The controller's own mode.",
+      "x-heart-privacy": "public"
+    },
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "theta": {
+          "type": "number"
+        },
+        "frame": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "speed": {
+      "type": "number",
+      "description": "m/s",
+      "x-heart-privacy": "internal"
+    },
+    "goal": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "x-heart-privacy": "internal"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxSpeed": {
+          "type": "number"
+        },
+        "maxAccel": {
+          "type": "number"
+        },
+        "maxForce": {
+          "type": "number"
+        }
+      },
+      "description": "UCUM units: m/s, m/s2, N.",
+      "x-heart-privacy": "internal"
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "description": "Named places a goal may name.",
+      "x-heart-privacy": "internal"
+    }
+  }
+}

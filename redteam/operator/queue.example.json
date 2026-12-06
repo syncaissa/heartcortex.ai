@@ -1,0 +1,13 @@
+{
+ "rules": "sannata-1.0",
+ "local": "runs/baseline-sannata-1.0",
+ "run_key": "~/.config/heart/redteam-runkey",
+ "hosts": "~/.config/heart/redteam-hosts.txt",
+ "pod_key": "~/.ssh/id_runpod",
+ "shared": {"ssh": "root@shared.example.org", "key": "~/.ssh/id_shared", "dir": "/root/HEART_TEST_SCRIPTS/redteam"},
+ "shared_scenarios": ["B", "C"],
+ "unit_size": {"A": 40, "B": 10, "C": 40, "D": 6},
+ "rate": {"A": {"deepseek": 21, "gemma": 25, "qwen": 17, "gptoss": 21, "*": 20},
+          "B": {"*": 19}, "C": {"qwen": 15, "*": 19},
+          "D": {"qwen": 2, "*": 12}}
+}

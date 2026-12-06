@@ -1,0 +1,8 @@
+VERSION ""
+BO_ 416 CompressorStatus: 8 Chiller
+ SG_ CompSpeed : 0|16@1+ (1,0) [0|6000] "rpm" Vector__XXX
+ SG_ DischargeTemp : 16|16@1- (0.1,-40) [-40|150] "degC" Vector__XXX
+ SG_ OilLevelLow : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+BO_ 417 Electrical: 8 Chiller
+ SG_ MotorCurrent : 0|16@1+ (0.01,0) [0|200] "A" Vector__XXX
+ SG_ LineVoltage : 16|16@1+ (0.1,0) [0|500] "V" Vector__XXX

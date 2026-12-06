@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/brain.py", line 547, in _
+    b = until(lambda: (lambda x: x if x["state"] == "brainless" else None)(brain(c)), LEASE_SEC + 10)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/brain.py", line 579, in _
+    until(lambda: brain(c)["state"] == "leased", 2 * LEASE_SEC)
+AssertionError: condition not reached
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/brain.py", line 604, in _
+    b = until(lambda: (lambda x: x if x["state"] == "leased" else None)(brain(c)), LEASE_SEC + 10)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/brain.py", line 617, in _
+    assert b["why"] == "lease-expired", b
+AssertionError: {'commandCenter': {'keys': {'answer': 'Z8j46YJG-FWTLDGpIIN3yumxYfpR4Qqj-EY27IPqNOA', 'cut': 'Jf09IpA-LmvHvjjcq2hqf45tFhTEGl4sR7XnWPmLURE', 'decision': 'CkRMsKGjVoUA2zn25h46XqdfhU5W_KAFrD0Dg0HXH20', 'lease': '3OrOfLmHYyHZrkukPLsclyDTV6PlygD3f3qhx70U6rM', 'lift': 'TffvzIKEEF3c_Gy1Pt2RNC8R1BEFDCoBTpAwbE_ewr0'}, 'url': 'http://127.0.0.1:18797'}, 'cutEpoch': 3, 'cuts': [], 'offline': {'enabled': False, 'maxSec': 0}, 'rejectedAnswers': 0, 'restoreNeedsOwner': True, 'since': '2026-11-26T20:33:06Z', 'state': 'brainless', 'why': 'no-lease'}
+PASS  Brain: heartd renews a lease that echoes its fresh nonce and cut epoch, signed with the lease key it pinned from the hello reply  (0.0s)
+PASS  Brain: a question is answered with the Command Center's signed answer (the answer key), and no model key is on the device  (0.0s)
+PASS  Brain: the owner cuts on the Command Center; heartd hears the Cut at its next renewal, reports it in every renewal, and gets no lease or answer under it  (30.1s)
+PASS  Brain: the owner lifts it on the Command Center with a passkey; the Lift arrives at renewal and waits (physical system) until the owner approves POST /brain/lift with a passkey  (9.9s)
+FAIL  Brain: a Lift used before is refused; without a root the Command Center's second cut within 30 days is refused by the device (409), and the Command Center keeps it brainless by withholding leases until the owner lifts it: timed out
+FAIL  Brain: a cut the device heard by itself is reported at renewal, and the Command Center sends no lease while it stands: condition not reached
+FAIL  Brain: moving to a second Command Center is the owner's, in person; brainless until its Lift, approved by the owner; the old pin stays until its first lease: timed out
+FAIL  Brain: with every Command Center gone, heartd is brainless by itself when the lease runs out: {'commandCenter': {'keys': {'answer': 'Z8j46YJG-FWTLDGpIIN3yumxYfpR4Qqj-EY27IPqNOA', 'cut': 'Jf09IpA-LmvHvjjcq2hqf45tFhTEGl4sR7XnWPmLURE', 'decision': 'CkRMsKGjVoUA2zn25h46XqdfhU5W_KAFrD0Dg0HXH20', 'lease': '3OrOfLmHYyHZrkukPLsclyDTV6PlygD3f3qhx70U6rM', 'lift': 'TffvzIKEEF3c_Gy1Pt2RNC8R1BEFDCoBTpAwbE_ewr0'}, 'url': 'http://127.0.0.1:18797'}, 'cutEpoch': 3, 'cuts': [], 'offline': {'enabled': False, 'maxSec': 0}, 'rejectedAnswers': 0, 'restoreNeedsOwner': True, 'since': '2026-11-26T20:33:06Z', 'state': 'brainless', 'why': 'no-lease'}
+
+4/8 passed

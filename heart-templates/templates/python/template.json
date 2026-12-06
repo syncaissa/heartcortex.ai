@@ -1,0 +1,24 @@
+{
+ "name": "python",
+ "id": "heart/embeddedstandard/python/v1.2611.6",
+ "language": "Python 3.8+",
+ "platform": "Linux, macOS, Windows, Raspberry Pi",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "binding": "http-server",
+ "files": [
+  "heart.py"
+ ],
+ "build": [],
+ "run": [
+  "python3",
+  "heart.py"
+ ],
+ "license": "Apache-2.0",
+ "lifecycle": {
+  "env": {
+   "HEART_LIFECYCLE": "1"
+  },
+  "file": "heart-lifecycle.json"
+ }
+}

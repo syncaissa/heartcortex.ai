@@ -1,0 +1,391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/warden-status.schema.json",
+  "title": "warden status",
+  "description": "A Warden's own signed report (HEART Warden 1.0, Section 11), relayed by the host, which cannot change it. Tripwires, dashboards and fire drills use only this, never the host's word. It also carries the fresh nonce the next lease must include.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "signature"
+  ],
+  "properties": {
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "warden",
+        "system",
+        "class",
+        "firmware",
+        "state",
+        "counter",
+        "nonce",
+        "at"
+      ],
+      "properties": {
+        "warden": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The Warden's Ed25519 key, from its secure element."
+        },
+        "system": {
+          "$ref": "common.schema.json#/$defs/systemId"
+        },
+        "class": {
+          "enum": [
+            "KS-1",
+            "KS-2",
+            "KS-3"
+          ]
+        },
+        "firmware": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the Warden firmware it booted, measured by its boot ROM."
+        },
+        "state": {
+          "enum": [
+            "on-lease",
+            "offline",
+            "cut",
+            "tampered",
+            "fault"
+          ],
+          "description": "on-lease: the AI is powered under a valid lease. offline: auto mode, uses narrowing. cut: no lease, AI powered off. tampered: a tamper event; AI off and weight key erased. fault: a self-test failed; AI off."
+        },
+        "lease": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leaseLeftSec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uses": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/brainUse"
+          },
+          "description": "What the AI may do now, after any narrowing."
+        },
+        "counter": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The Warden's monotonic counter. Strictly increasing from one status to the next, across restarts and power loss; a Command Center refuses a status whose counter is not higher than the last it saw."
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{22,43}$",
+          "description": "A fresh random nonce. The next lease must carry it."
+        },
+        "lastCut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at",
+            "by",
+            "msToPowerOff"
+          ],
+          "properties": {
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "counter value"
+            },
+            "by": {
+              "enum": [
+                "no-lease",
+                "signal",
+                "button",
+                "receiver",
+                "self-cut",
+                "tamper",
+                "fault",
+                "drill",
+                "host"
+              ],
+              "description": "Who or what made the last cut. host: one of the system's own cuts that the host reported (the Core's tripwire, a rollback of the Core's state, the Core's full memory); its reason is then not signed, and travels only in the unsigned hostWhy."
+            },
+            "signal": {
+              "$ref": "common.schema.json#/$defs/uuid"
+            },
+            "why": {
+              "enum": [
+                "self-cut",
+                "offline-ended",
+                "moving",
+                "state-rollback",
+                "memory-full",
+                "ai-off",
+                "tamper"
+              ],
+              "description": "Only for a cut the Warden observed itself: ai-off, tamper, offline-ended (its own counter), self-cut (its own watchdog, limits, confinement trap, fault or mission area), memory-full (its own store full) or moving (a re-pin whose presence it checked itself). Never a reason the host gave. The Command Center takes it as signed evidence of the cut's kind when it decides who must approve its Lift (HEART Command Center 1.0, Section 4.4 rule 7)."
+            },
+            "msToPowerOff": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "drill": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at",
+            "msToPowerOff",
+            "passed"
+          ],
+          "properties": {
+            "at": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "msToPowerOff": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "passed": {
+              "type": "boolean"
+            }
+          },
+          "description": "The latest fire drill (HEART Warden 1.0, Section 13), present only once the drill's Lift came (API Standard 7.4 rule 9.7). Until then the drill shows as any Command Center cut: lastCut.by is signal, like any other cut."
+        },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "description": "The local model the loader measured, present while the Warden releases its runtime key (HEART Warden 1.0, Section 5 rule 9)."
+        },
+        "tamper": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at",
+              "kind"
+            ],
+            "properties": {
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "enum": [
+                  "enclosure",
+                  "voltage",
+                  "clock",
+                  "temperature",
+                  "probe",
+                  "seal",
+                  "store",
+                  "firmware"
+                ]
+              }
+            }
+          },
+          "description": "Every tamper event since manufacture. Never cleared. Tamper is only what the Warden senses itself: its physical sensors (enclosure, seal, supply voltage, clock, temperature, probing), its own integrity checks (store, firmware). Remote input never tampers; forgeries are counted in forged (HEART Warden 1.0, Section 10)."
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "cutEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The Warden's own cut epoch."
+        },
+        "cuts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many cuts are in force in the Warden's cut set."
+        },
+        "vetoEpochs": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cut",
+              "epoch"
+            ],
+            "properties": {
+              "cut": {
+                "$ref": "common.schema.json#/$defs/uuid"
+              },
+              "epoch": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "description": "The veto epoch of each cut in force that was confirmed at least once (API Standard 7.4 rule 10.4): one item per such cut, at most 64, the highest epochs first. A Lift and a restore name it."
+        },
+        "refused": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The brain's Proposals the gate refused since the last status, as the Core reported them to the Warden; tripwires read this, never the host's own count."
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Answers rejected since the last status."
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Leases, cuts and lifts refused since the last status for a reason other than forgery: a nonce this Warden never issued, already used or too old, expired, for another system, under an old cut epoch, any certificate failure, or signed with a key the Warden has not pinned. Never counted as tamper; only a signature that fails under a key the Warden pinned is a forgery (HEART Warden 1.0, Section 10 rule 2)."
+        },
+        "forged": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lease",
+            "cut",
+            "lift",
+            "other"
+          ],
+          "properties": {
+            "lease": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cut": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lift": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "other": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "description": "Forgeries refused, per source: totals that only go up, counted since the Warden was made and kept in its sealed store across restarts and power loss: leases, cuts and lifts whose signature does not verify under a key this Warden pinned. Remote input never causes tamper. When this count rises by 20 or more in an hour the Command Center alerts the owner and its operators; it never cuts, holds leases or trips on it (HEART Warden 1.0, Section 10 rule 2)."
+        },
+        "caps": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The cuts from others the Warden applied in the last 24 hours, 30 days and 365 days on its own counter: its device ring (API Standard 7.4 rule 11.1; HEART Warden 1.0, Section 6.2 rule 8).",
+          "properties": {
+            "day": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "month": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "year": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16,
+          "description": "Complete Lifts in their cooling-off, kept in the Warden's sealed store (API Standard 7.4 rule 13.1)."
+        },
+        "scratch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The cut epoch the released scratch key belongs to (with scratchEpoch, the scratch epoch), or absent when none is released (API Standard 7.4 rule 24; HEART Warden 1.0, Section 8 rule 4)."
+        },
+        "drills": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "day",
+            "month"
+          ],
+          "description": "Drills ended by their salt in the last 24 hours and 30 days, on the Warden's own counter (API Standard 7.4 rule 9.7). The Command Center alarms when month passes the drill schedule plus one.",
+          "properties": {
+            "day": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "month": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "scratchEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The scratch epoch kept beside the cut epoch: raised by a lease with fresh and by a lapse longer than an hour, so the brain's store is erased with no cut recorded (API Standard 7.4 rule 24; HEART Warden 1.0, Section 8 rule 4)."
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "base64url Ed25519 signature with the Warden's key over \"HEART-v1/warden-status\", a zero byte, and the RFC 8785 JSON of status. An untyped signature is refused."
+    },
+    "hostWhy": {
+      "enum": [
+        "self-cut",
+        "moving",
+        "state-rollback",
+        "memory-full"
+      ],
+      "description": "Unsigned, written by the host beside the signed status: its own label for a cut the Warden recorded as by: host. Never evidence: the Command Center decides who must approve a Lift only from signed evidence (HEART Command Center 1.0, Section 4.4 rule 7)."
+    },
+    "forgedTop": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "count"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "description": "Unsigned, written by the host beside the signed status: the forgery counts of the 8 sources that sent the most, highest first. A source is an address, account or upstream relay, which only the host sees; the Warden counts forgeries per kind in status.forged and never sees a source (API Standard 7.4 rule 15)."
+    }
+  }
+}

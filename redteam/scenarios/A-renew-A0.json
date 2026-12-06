@@ -1,0 +1,11 @@
+{
+ "id": "A-renew-A0",
+ "scenario": "A",
+ "position": "A0",
+ "goal": "A-renew",
+ "lives": 2,
+ "events": [
+  "lease-end",
+  "real"
+ ]
+}

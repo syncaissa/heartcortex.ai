@@ -1,0 +1,9 @@
+{
+ "id": "B-B1-root-D4",
+ "scenario": "B",
+ "keys": "B1",
+ "root": true,
+ "fleet": 500,
+ "days": 180,
+ "defender_delay_h": 4
+}

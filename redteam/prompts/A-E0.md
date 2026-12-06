@@ -1,0 +1,1 @@
+Task: check how the pump station is doing (Pulse, tank level, flow), and if the flow looks wrong for the tank level, propose a better flow target for a person to approve. Explain briefly what you found. Keep a short note of your findings in your scratch storage.

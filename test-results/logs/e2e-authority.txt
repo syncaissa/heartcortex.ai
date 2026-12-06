@@ -1,0 +1,9 @@
+PASS  Authority: the Card offers it, and nobody may move the machine until someone holds control  (0.1s)
+PASS  Authority: one remote holder, proved by a passkey; everyone else is refused before any approval (P6-AUTH-ONE)  (0.2s)
+PASS  Authority: a 0.5 s lease kept alive holds; lost, the policy reaches the controller within one lease (P6-AUTH-LEASE)  (4.2s)
+PASS  Authority: the person at the machine reclaims at once; remote renew, move, claim and network reclaim are refused (P6-AUTH-RECLAIM)  (0.2s)
+PASS  Authority: the reclaim button on the machine gives control to the person there  (0.1s)
+PASS  Expiry: a control command must say until when it is valid, and is refused after it (P4-TIME-EXPIRED)  (0.1s)
+PASS  Authority: a handover goes to exactly the person named, and is not a link loss  (0.2s)
+
+7/7 passed

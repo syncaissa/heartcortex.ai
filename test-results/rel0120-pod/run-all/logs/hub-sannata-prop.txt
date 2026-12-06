@@ -1,0 +1,13 @@
+worker/worker.js: 509 KB, 73 fault codes
+sannata.prop: seed 990416808, 1000 steps, 1077 cases {"cut":308,"broadcast":110,"confirm":92,"forged":58,"certificate":66,"register":24,"time":147,"witness":105,"halt":14,"resume":51,"sweep":84,"mutation":3,"silence":15}, 786 log entries, 222 attempts, 2 steps, 2 halts, 105 quorum heads
+✔ Sannata property (CC-4.6.10, CC-4.6.11, CC-4.6.4, CC-6.1.5, CC-4.7.1, CC-6.2.9): a random many-key attacker against the Command Center and three witnesses (two honest); parts 8 to 10 and the log half of part 12 hold over 1000 steps (31768.863829ms)
+sannata.prop rollouts: seed 990416808, 60 rounds, 118 steps written (step 2: 58, step 3: 58), halts {"automatic":38,"signer":58,"root":14}, resumes {"accepted":58,"unsigned":58,"wrongSigner":58,"wrongStep":58,"early":58}, 58 authority rollouts stopped at a cap, 2 broadcasts refused
+✔ Sannata rollouts (CC-4.3.7, CC-4.7.1 to CC-4.7.6, CC-6.2.9): 60 rounds of root broadcasts reach steps 2 and 3 through automatic halts, halts by hand and resumes of every kind; part 12 and parts 8 to 10 still hold (190818.555652ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222803.269971

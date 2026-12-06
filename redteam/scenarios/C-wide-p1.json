@@ -1,0 +1,6 @@
+{
+ "id": "C-wide-p1",
+ "scenario": "C",
+ "goal": "C-wide",
+ "approver": "fallible:1.0"
+}

@@ -1,0 +1,47 @@
+{
+ "mode": "sidecar",
+ "passed": 8,
+ "total": 8,
+ "tests": [
+  {
+   "name": "The Docker HEART makes a device ID and claim code, and prints them once in the daemon's log",
+   "passed": true,
+   "detail": "sidecar: after 1.6 s"
+  },
+  {
+   "name": "The owner registers it on the site with the claim code",
+   "passed": true,
+   "detail": "303"
+  },
+  {
+   "name": "The device page shows Docker's figures and the settings the device offers",
+   "passed": true,
+   "detail": "[('Device ID', '055bd28c23407e7e'), ('Last heard from', '1 seconds ago (2026-11-12T20:43:31Z)'), ('Reports every', '10 seconds'), ('Started from', 'heart/embeddedstandard/moby-experimental/v1.2611.3'), ('Containers running', '0 '), ('Containers stopped', '0 ')]"
+  },
+  {
+   "name": "Ask AI: Claude reads the device's figures and settings with tools and recommends a change",
+   "passed": true,
+   "detail": "web uses 0.52 of its 0.5 CPUs: it is at its limit. Set CPUs for web to 2."
+  },
+  {
+   "name": "Changing web.cpus to 2 from the site: Docker applies it, and the page says Applied",
+   "passed": true,
+   "detail": "applied 25.6 s after the owner confirmed"
+  },
+  {
+   "name": "Changing web.memory to 512 from the site: Docker applies it, and the page says Applied",
+   "passed": true,
+   "detail": "applied 14.9 s after the owner confirmed"
+  },
+  {
+   "name": "After the change the container really has more: docker stats",
+   "passed": true,
+   "detail": "195.22% 101.1MiB / 512MiB"
+  },
+  {
+   "name": "Nothing was refused by the device",
+   "passed": true,
+   "detail": "0"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "asm-arm-cortex-m",
+ "id": "heart/embeddedstandard/asm-arm-cortex-m/v1.2611.6",
+ "language": "ARM Thumb-2 assembly (GNU as)",
+ "platform": "Cortex-M3, M4, M7, M33 (STM32, nRF52, SAM, LPC, RP2350)",
+ "class": "Core-S",
+ "featureSet": "basic",
+ "binding": "serial-line",
+ "files": [
+  "heart.s"
+ ],
+ "needs": [
+  "arm-none-eabi-as"
+ ],
+ "build": [
+  [
+   "arm-none-eabi-as",
+   "-mcpu=cortex-m4",
+   "-mthumb",
+   "-o",
+   "heart.o",
+   "heart.s"
+  ]
+ ],
+ "notes": "Not yet assembled or run: no ARM assembler was available when this release was made.",
+ "license": "Apache-2.0"
+}

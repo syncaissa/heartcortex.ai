@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-templates/tools/run_vectors_esp32.py", line 315, in <module>
+    sys.exit(main())
+  File "/home/ubuntu/environment/heartpaper/heart-templates/tools/run_vectors_esp32.py", line 272, in main
+    proc = subprocess.run([str(exe)], input="\n".join(lines) + "\n", capture_output=True, text=True)
+  File "/usr/lib/python3.10/subprocess.py", line 503, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/usr/lib/python3.10/subprocess.py", line 971, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.10/subprocess.py", line 1863, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 13] Permission denied: '/dev/shm/heart-vectors-esp32-_4vqkt72/vectors'

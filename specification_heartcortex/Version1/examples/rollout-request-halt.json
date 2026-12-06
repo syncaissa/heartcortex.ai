@@ -1,0 +1,11 @@
+{
+  "rollout": {
+    "type": "rollout",
+    "cut": "0520000d-0000-4000-8000-00000000000d",
+    "key": "p1kC8vGLeiZQvGIRlBcf7pE_0CgJL5vDg-xt8rAUZdE",
+    "step": 2,
+    "at": "2026-11-19T10:40:00Z",
+    "halt": true
+  },
+  "signature": "tfr9u2FvX-P6LUR6-xJF6BENhNa5H7zSENm7D3-NID_6QlBbcrU9OGxK4hmMwOHZt7S--3LLBAbVAFwzDqzuDw"
+}

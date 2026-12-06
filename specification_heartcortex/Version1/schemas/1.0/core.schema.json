@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/core.schema.json",
+  "title": "Core status",
+  "type": "object",
+  "required": [
+    "class",
+    "activeTier"
+  ],
+  "properties": {
+    "class": {
+      "enum": [
+        "core-s",
+        "core-m",
+        "core-l"
+      ],
+      "x-heart-privacy": "public"
+    },
+    "activeTier": {
+      "$ref": "common.schema.json#/$defs/tier",
+      "x-heart-privacy": "public"
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/tier"
+      },
+      "x-heart-privacy": "public"
+    },
+    "delegatesTo": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "indexVersion": {
+      "type": "string",
+      "x-heart-privacy": "public"
+    },
+    "mapRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "internal"
+    },
+    "playbooks": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "internal"
+    },
+    "restarts": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "internal"
+    },
+    "lastRestart": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal"
+    },
+    "memoryBytes": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "internal"
+    },
+    "memoryLimitBytes": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "internal"
+    },
+    "cpuShare": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "x-heart-privacy": "internal"
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    }
+  }
+}

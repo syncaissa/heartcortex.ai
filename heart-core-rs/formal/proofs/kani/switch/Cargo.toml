@@ -1,0 +1,17 @@
+# Bounded proofs about the Core's switch, on the Rust code as written (heart-core, crates/heart-core/src/switch.rs).
+[package]
+name = "kani-switch"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+heart-core = { path = "../../../../crates/heart-core" }
+# SHA-256 in plain Rust: Kani cannot run the CPU's SHA instructions or their detection.
+sha2 = { version = "0.10", default-features = false, features = ["force-soft"] }
+
+[workspace]
+
+# The Merkle proof replaces the node hash (it never decides whether a path is taken).
+[package.metadata.kani.unstable]
+stubbing = true

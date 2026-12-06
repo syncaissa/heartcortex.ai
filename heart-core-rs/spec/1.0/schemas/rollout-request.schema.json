@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/rollout-request.schema.json",
+  "title": "rollout request",
+  "description": "The body of POST /cc/v1/rollout/{id}/halt and POST /cc/v1/rollout/{id}/resume (HEART Command Center 1.0, Section 4.7 rules 3 and 4). A halt carries halt: true and is signed by the cut's signer or the root; a resume carries no halt and is signed by the cut's signer, or by the root for a root cut. rollout.cut is the {id} of the path. The Command Center logs a halt entry, or keeps the resume and writes it with the next rollout entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rollout",
+    "signature"
+  ],
+  "properties": {
+    "rollout": {
+      "$ref": "common.schema.json#/$defs/rolloutObject"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "base64url Ed25519 signature over \"HEART-v1/rollout\", a zero byte, and the RFC 8785 JSON of rollout."
+    }
+  }
+}

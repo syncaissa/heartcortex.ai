@@ -1,0 +1,77 @@
+Core 0.12.0 full test round, agent V, pod s2final (RunPod cpu3g-8-32: 8 vCPU, 32 GB, 80 GB disk), user ubuntu
+Pod up 2026-11-29 21:30 UTC, terminated 2026-11-30 01:45 UTC (4 h 15 min), spend afterwards 0.
+Host: 128 CPUs, load average 8-25 throughout (the pod's 8 vCPU were not starved). Disk fsync probe: median 0.1 ms, max 0.6 ms.
+Environment note: on this pod /dev/shm is mounted noexec (it cannot be remounted in the container). Suites with TMPDIR=/dev/shm
+that run a binary they build in TMPDIR fail with "Permission denied". Those were rerun with TMPDIR=/home/ubuntu/tmp (disk).
+The proof tools were installed with TMPDIR on disk (elan-init would not run from /dev/shm).
+
+Folders: run-all/ = test-results of ./run-all-tests.sh (SUMMARY.txt, logs/); vlogs/ = every other log (V-SUMMARY.txt has
+one line per step); scripts/ = the scripts that ran; generated/ = result JSONs the conformance suites and test_templates wrote
+on the pod (the repo copies were not overwritten). Formal results: heart-core-rs/formal/results/prove-2026-11-30.txt,
+check-2026-11-30.txt.
+
+FORMAL (from scratch: no .lake, no Kani target, fresh Isabelle heaps)
+  check.sh: 123 ok, 0 WRONG, exit 0, 20 min (WORKERS=2, OpenJDK 17)
+  prove.sh: 145 ok, 0 WRONG, exit 0, 2 h 08 min (THREADS=4, TLAPS_STRETCH=2, TLAPS_TIMEOUT=5400). TLAPS 111 lines (23 must-pass
+    modules, 5,253 obligations, every Zenon proof checked by Isabelle; 88 mutations fail as they must), Lean 482 theorems no sorry,
+    80 axiom lines standard only, Lean vectors 1296/1296, Isabelle 169, Rocq 161 + ToolCheck 2, Sannata lines all ok,
+    Kani toolcheck 2/2, Kani switch 7/7 (735 s; no out-of-memory on 32 GB).
+
+PASS
+  heart-core-rs: cargo fmt --all --check clean; clippy --workspace --all-targets -D warnings clean; cargo test --workspace all pass
+    (core-test-workspace, disk TMPDIR); thumbv7em-none-eabihf build; wasm32 release build + conformance/wasm.mjs; Core vectors
+    1281/1296 (15 capacity, 0 failed); prop_sannata HEART_PROP_CASES=20000 2/2 (482 s).
+  Conformance vs release heartd: gateway 26/26, brain 8/8, warden 14/14, authority 7/7, safety 6/6, mission 6/6, profile 7/7,
+    governance 8/8, killswitch 9/9, sannata 18/18; machine 6/6 on rerun (first run 5/6, see below).
+  Conformance vs debug heartd (run-all): heartd 83/83, gateway 26/26, brain 8/8, warden 14/14, authority 7/7, safety 6/6,
+    mission 6/6, machine 6/6, profile 7/7, governance 8/8, killswitch 9/9; trace-check, frost-root pass.
+  Spec: vectors.py regenerates vectors.json byte-identical (sha256 dda02970...); test_vectors.py --selftest and plain 1296/1296;
+    validate.py ALL CHECKS PASSED; fuzz_schemas.py ok; trace_matrix.py --check ok; recall_check ok.
+  Site + Hub: site-build, site-tests 27/27, hub-tests 254/254, npm test 254/254, test:prop 2/2, vectors.test.mjs 14/14,
+    own-hub-server 9/9.
+  Templates (rerun with disk TMPDIR): test_templates 13 PASS, full starter 74/74, template brain 71/71, vectors python 445/0,
+    vectors esp32 0 failed.
+  Simulators: birdhouse 22/22, dogCollar 33/33, evCharger 10/10, onlineShop 51/51, pacemaker 8/8, printer3d 9/9, pumpStation 9/9,
+    rover 78/78, warehouseRobot 114/114, thermostat 31/31 on rerun, greenhouse vectors 646/646.
+
+FAILURES AND CAUSES
+  1. cargo-test (run-all) 650 passed, 1 failed: doctest crates/heart-core/src/lib.rs (line 9) "Couldn't run the test: Permission
+     denied ... tempdir mounted with noexec". POD ONLY (noexec /dev/shm). Rerun with TMPDIR on disk: 1/1 ok
+     (vlogs/rerun-doctest-heart-core.txt); whole cargo test --workspace also passes (vlogs/core-test-workspace.txt).
+  2. templates, full-starter, template-brain, vectors-esp32 (run-all): PermissionError running ./heart from TMPDIR. POD ONLY (noexec).
+     Rerun with disk TMPDIR: all pass (vlogs/rerun-*.txt).
+  3. sim-thermostatSimulator 30/31 (run-all): "no temperature, occupancy or schedule reaches the site: found ['23:00']". The run
+     was at 23:0x UTC; NEVER_ON_SITE holds the schedule time "23:00", which also matched an ordinary timestamp on the page
+     (thermostatSimulator/test_e2e.py line 261). TEST ARTIFACT by time of day (fails whenever run between 23:00 and 23:59 UTC);
+     rerun at 01:2x: 31/31.
+  4. rating 16/17 (run-all and rerun; also fails on Cloud9): heart-rating/test/part9.test.mjs "metrics and Part 9 list the same
+     tests": heart-rating/metrics/heart-metrics.json (23 Nov) lacks 14 Part 9 rows: P6-BRAIN-OFFLINE-ENVELOPE, P6-PROOF-FRESH,
+     P6-REACH, P6-RELAY-CHECK, P6-RELEASE-LOG, P6-SIGN-WHAT-YOU-SEE, P6-NO-FALLBACK, P6-ASK-LIMITS, P6-PROPOSER, P6-PLAIN-SCREEN,
+     P6-NO-AGENT-PATH, P6-LAPSE-ERASE, P6-DRILL-TIME, P6-SAFETY-LIFT. REAL REPO GAP (rating metrics not updated for the new
+     Part 9 rows; the embedded heart-rating/worker/worker.js likewise). Not fixed (not V's files).
+     Reproduce: cd heart-rating && npm test.
+  5. sim-greenhouseSimulator 67/68 (run-all and rerun, both on the pod; 71/71 on Cloud9): "brain: the scenario ran to the end:
+     timed out waiting for a renewal that reports the 4 cuts" (greenhouseSimulator/test_e2e.py line 837, 20 s wait). An
+     instrumented --brain-only run on the pod showed the burst answered [200, 200, 200, 200, 409] as it must, and a renewal with
+     caps {day: 4, month: 5, year: 5} did come, but later than the 20 s window; with more time the scenario passed 23/23.
+     TEST TIMING MARGIN on this pod, not a behaviour fault (vlogs/dbg-greenhouse-brain.txt).
+  6. conf-rel-run 82/83 (release heartd, twice; debug heartd 83/83): "Unix socket serves the same API" (conformance/run.py
+     line 809-811) reads the reply with one s.recv(65536), but heartd writes the head and the body with two write_all calls
+     (crates/heartd/src/server.rs lines 268-269). A fast release server can deliver the head alone to the first recv.
+     TEST BUG (single recv), not Core; fix = read until the body is complete.
+  7. conf-rel-machine 5/6 once (P4-RECORDER-FREEZE: only 1 freeze record seen, expected >= 2); rerun 6/6, debug run-all 6/6.
+     Intermittent, timing (load at the time ~15).
+  8. e2e-sannata vs DEBUG heartd on the pod: 15/18 in 8 of 12 runs (run-all 22:09, 23:16, 23:19, 23:21, 01:1x x4), 18/18 in 4
+     (23:23-23:26 x3, 01:1x x1). Release heartd: 18/18 in all 6 runs on the pod (3 loops, 2 single, conf-rel-sannata). Cloud9
+     (2 cores): debug 1/1 and release 1/1 pass. Failing step: "P6-CAP-DEVICE: four cuts from others in 24 hours ...; the 5th
+     is 409 with cap: device" (conformance/sannata.py line 542). The 5th cut, root.logged(cut(D, "device:<sys>")), got 409
+     conflict "A second wide cut outside the public log within 30 days, whoever signs, is not obeyed" (switch.rs line 2697-2700):
+     the Core did not count its log (log_index None after logged_at/log_counts) and took the unlogged-wide-cut path. The 2 later
+     failures (KeyError 'o1') follow from it. The device state just before the 5th cut was the same in a failing and a passing
+     run (4 cuts u1, l1, l2, x1; cutEpoch 4). CAUSE NOT FOUND: debug-build and pod-specific, so timing; it is the Core's own
+     answer that differs, so a timing-dependent Core fault (log freshness / time floor) cannot be ruled out.
+     Reproduce: (on s2final: 8 vCPU, host uptime 38 days) cd heart-core-rs; TMPDIR=/dev/shm python3 conformance/sannata.py target/debug/heartd.
+     Needs investigation before release (Z/owner decision).
+No Core, Command Center or proof file was changed. No source file differs between the pod and Cloud9 except build outputs
+(FrontEnd/worker.js rebuilt by site-build, conformance/*-results.json, heart-templates/tools/results.json, Kani Cargo.lock,
+lake-manifest.json): not copied over the repo; the result JSONs are in generated/.

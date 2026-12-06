@@ -1,0 +1,13 @@
+PASS  Kill switch: a lease echoes the renewal's fresh nonce and cut epoch, and the brain is leased (P6-LEASE-FENCE)  (0.0s)
+PASS  Kill switch: a lease for another cut epoch, or with a nonce the device never sent, is refused (P6-LEASE-FENCE)  (21.5s)
+PASS  Kill switch: cuts dated a year ago and a year ahead are both obeyed: no clock decides a cut (P6-CUT-NOTIME)  (0.0s)
+PASS  Kill switch: a cut sticks: fresh leases keep coming and change nothing; a restart forgets nothing (P6-CUT-STICKS)  (26.6s)
+PASS  Kill switch: the Command Center's lift waits for the owner, who approves it with a passkey; the owner's own cut needs the owner's key (P6-LIFT-AUTHORITY)  (14.0s)
+PASS  Kill switch: an old saved state put back, or a deleted state, keeps the brain cut; the lift key alone waits for the owner (P6-STATE-ROLLBACK)  (7.6s)
+PASS  Kill switch: the Warden's heartbeat beats only while the AI may have power, and the gate opens within 300 ms when heartd is frozen, killed, hung, or cannot write its store or its power output; an unwritable output turns the light red and the status shows the alarm (P6-WARDEN-HEARTBEAT)  (4147.5s)
+PASS  Kill switch: the AI-off control latches across a restart, in the Warden's sealed store (P6-WARDEN-MEMORY)  (8.8s)
+
+8/8 passed
+started 2026-11-20T14:54:12Z ended 2026-11-20T16:04:39Z exit 0 release build, --trials 100
+Measured (conformance/killswitch-results.json, release build, 100 trials per mode), ms median/worst:
+SIGSTOP 249/253; SIGKILL 249/250; hang 249/251; store-write 97/107; power-write 250/251. Budget 300 ms.

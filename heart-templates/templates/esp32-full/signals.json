@@ -1,0 +1,30 @@
+{
+  "$comment": "Example signal table for the ESP32 Full starter. SPDX-License-Identifier: Apache-2.0",
+  "format": "heart-signals/1",
+  "system": "org.example.fan-controller",
+  "template": "heart/embeddedstandard/esp32-full/v1.2611.6",
+  "reviewed": {"by": "Example reviewer (CHANGE: your name)", "at": "2026-11-08"},
+  "signals": [
+    {"name": "org.example.fan-controller.room_temp", "title": "Room temperature", "type": "number", "unit": "Cel",
+     "range": {"min": -20, "max": 60}, "source": {"protocol": "on-chip", "channel": 3, "scale": 0.0244, "offset": -20},
+     "sampleSec": 5, "privacy": "internal",
+     "alerts": [{"when": "outside-range", "code": "sensors.out-of-range", "severity": "warning"}]},
+    {"name": "org.example.fan-controller.fan_rpm", "title": "Fan speed", "type": "integer", "unit": "/min",
+     "range": {"min": 0, "max": 3000}, "source": {"protocol": "on-chip", "symbol": "fan_rpm"}, "privacy": "public"},
+    {"name": "org.example.fan-controller.fan_speed_target", "title": "Target fan speed", "type": "number", "unit": "%",
+     "range": {"min": 0, "max": 100}, "source": {"protocol": "on-chip", "symbol": "fan_speed_target"},
+     "privacy": "internal", "writable": true, "physical": true},
+    {"name": "org.example.fan-controller.display_brightness", "title": "Display brightness", "type": "integer", "unit": "%",
+     "range": {"min": 0, "max": 100}, "source": {"protocol": "on-chip", "symbol": "display_brightness"},
+     "privacy": "internal", "writable": true},
+    {"name": "org.example.fan-controller.overheat_trip", "title": "Overheat trip",
+     "description": "Wired to the motor's thermal cut-out. HEART only watches it.", "type": "boolean",
+     "source": {"protocol": "on-chip", "channel": 4}, "privacy": "internal", "safety": true},
+    {"name": "org.example.fan-controller.occupancy", "title": "Room occupied",
+     "description": "Whether someone is in the room: personal data.", "type": "boolean",
+     "source": {"protocol": "on-chip", "channel": 5}, "privacy": "private"},
+    {"name": "org.example.fan-controller.wifi_password_hash", "title": "Wi-Fi credential check value",
+     "description": "Never leaves the device.", "type": "string",
+     "source": {"protocol": "on-chip", "symbol": "wifi_check"}, "privacy": "never-share"}
+  ]
+}

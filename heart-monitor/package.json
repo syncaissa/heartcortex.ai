@@ -1,0 +1,13 @@
+{
+  "name": "heart-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "HEART Monitor: device health pages (specification_heartcortex/Version1/HEART-Monitor-1.0.md)",
+  "scripts": {
+    "build": "node tools/build-worker.mjs",
+    "test": "node tools/build-worker.mjs && node --test test/",
+    "test:prop": "node tools/build-worker.mjs && node --test test/sannata.prop.mjs"
+  }
+}

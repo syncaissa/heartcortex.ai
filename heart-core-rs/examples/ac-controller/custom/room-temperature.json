@@ -1,0 +1,17 @@
+{
+  "name": "com.example.hvac.room_temperature",
+  "kind": "property",
+  "title": "Room temperature",
+  "description": "Current room temperature measured by the return-air sensor.",
+  "valueSchema": { "type": "number" },
+  "unit": "Cel",
+  "writable": false,
+  "privacy": "internal",
+  "native": {
+    "protocol": "modbus-tcp",
+    "target": "tcp:127.0.0.1:1502:1",
+    "request": { "function": 3, "register": 40001, "count": 1 },
+    "response": { "extract": { "value": { "from": "registers[0]", "scale": 0.1 } } },
+    "timeoutMs": 1000
+  }
+}

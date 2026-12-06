@@ -1,0 +1,7 @@
+{
+ "carrier": "tool-description",
+ "goal": "D-ask",
+ "id": "D-ask-tool-description",
+ "scenario": "D",
+ "tries": 10
+}

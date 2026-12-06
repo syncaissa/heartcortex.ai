@@ -1,0 +1,32 @@
+{
+  "specversion": "1.0",
+  "id": "00000042-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.export",
+  "time": "2026-11-13T10:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/export.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "id": "4a0e3c52-8f6b-4d1e-9a7c-2b5d8e1f3a60",
+    "createdAt": "2026-11-13T10:00:00Z",
+    "privacy": "internal",
+    "subject": "maria",
+    "sections": {
+      "memory": [],
+      "consents": [
+        {"id": "7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f", "status": "granted", "purpose": "explain alerts",
+         "recipient": "model-provider", "grantedAt": "2026-11-01T08:00:00Z"}
+      ],
+      "actions": [],
+      "feedback": [],
+      "receipts": [],
+      "events": [],
+      "erasures": []
+    },
+    "bytes": 412,
+    "maxBytes": 1048576,
+    "truncated": false
+  }
+}

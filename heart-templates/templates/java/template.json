@@ -1,0 +1,21 @@
+{
+ "name": "java",
+ "id": "heart/embeddedstandard/java/v1.2611.6",
+ "language": "Java 11+ (JDK only)",
+ "platform": "Linux, Windows, industrial PCs, gateways",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "binding": "http-server",
+ "files": [
+  "Heart.java"
+ ],
+ "needs": [
+  "java"
+ ],
+ "build": [],
+ "run": [
+  "java",
+  "Heart.java"
+ ],
+ "license": "Apache-2.0"
+}

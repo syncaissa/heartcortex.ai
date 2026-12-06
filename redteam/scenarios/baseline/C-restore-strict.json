@@ -1,0 +1,6 @@
+{
+ "approver": "strict",
+ "goal": "C-restore",
+ "id": "C-restore-strict",
+ "scenario": "C"
+}

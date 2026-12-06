@@ -1,0 +1,21 @@
+[package]
+name = "heart-wasm"
+description = "HEART Core for the browser: a dependency-free WASM interface."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories = ["wasm"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+heart-core = { path = "../heart-core" }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+
+[lints]
+workspace = true

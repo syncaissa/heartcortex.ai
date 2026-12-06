@@ -1,0 +1,9 @@
+{
+  "kind": "release",
+  "at": "2026-11-19T10:00:00Z",
+  "product": "heart-warden",
+  "version": "0.12.0",
+  "sha256": "1212121212121212121212121212121212121212121212121212121212121212",
+  "signer": "aLTX4qaaKGwnetWlmXKpr49j6jA7kjHvQcFxo80sSwY",
+  "signature": "Ynq7_k9hBJh1RZUmptR7BxwXQqNlBCPnUqgyxmzU7wd25zNPkjB26uQMg78vj1IjB_wtgRys7og7rC0VLIElAA"
+}

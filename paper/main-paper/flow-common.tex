@@ -1,0 +1,45 @@
+% Shared look of the three flow charts (standard, kill switch, Sannata Syndrome). Same palette as
+% HEART-Embedded-System-Diagram.tex. Every box has a fixed text width, so text wraps inside its border.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.misc,shapes.geometric}
+\definecolor{heart}{HTML}{C8102E}
+\definecolor{heartsoft}{HTML}{FDECEE}
+\definecolor{navy}{HTML}{1F3A68}
+\definecolor{navysoft}{HTML}{E4ECF8}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{tealsoft}{HTML}{DDF3F0}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{ambersoft}{HTML}{FDF0D9}
+\definecolor{violet2}{HTML}{5B3A9B}
+\definecolor{violetsoft}{HTML}{ECE6F8}
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{mute}{HTML}{5B6673}
+\definecolor{shell}{HTML}{F3F5F7}
+\colorlet{violet2soft}{violetsoft}
+\colorlet{mutesoft}{shell}
+\tikzset{
+  every node/.style={font=\sffamily\footnotesize,text=ink},
+  step/.style={draw=#1,fill=#1soft,line width=0.8pt,rounded corners=3pt,align=left,
+               inner sep=5pt,text width=\stepw,minimum height=9mm},
+  step/.default=navy,
+  smallstep/.style={draw=#1,fill=#1soft,line width=0.8pt,rounded corners=3pt,align=center,
+               inner sep=4.5pt,text width=\smallw,minimum height=12mm},
+  smallstep/.default=navy,
+  decision/.style={draw=#1,fill=white,line width=1.1pt,chamfered rectangle,chamfered rectangle xsep=2.5mm,
+               align=center,inner sep=4pt,text width=\stepw,minimum height=9mm},
+  decision/.default=amber,
+  outcome/.style={draw=#1,fill=#1,text=white,line width=0.8pt,rounded corners=3pt,align=center,
+               inner sep=4pt,text width=\stepw,minimum height=8mm,font=\sffamily\footnotesize\bfseries},
+  outcome/.default=teal,
+  num/.style={circle,fill=#1,text=white,inner sep=0pt,minimum size=4.6mm,font=\sffamily\scriptsize\bfseries},
+  num/.default=navy,
+  lane/.style={draw=#1,line width=1pt,rounded corners=8pt,fill=#1soft!45},
+  lanetitle/.style={font=\sffamily\small\bfseries,text=#1,anchor=north west,align=left},
+  flow/.style={-{Stealth[length=2.6mm,width=2.1mm]},line width=1.1pt,draw=ink},
+  soft/.style={-{Stealth[length=2.4mm,width=2mm]},line width=0.9pt,draw=mute,dashed},
+  lbl/.style={font=\sffamily\scriptsize\itshape,text=mute,fill=white,inner sep=1.5pt,align=center},
+  title/.style={font=\sffamily\bfseries\Large,text=heart},
+  subtitle/.style={font=\sffamily\small,text=mute},
+}

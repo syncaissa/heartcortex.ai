@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/zones.schema.json",
+  "title": "zones",
+  "description": "GET /heart/v1/zones (Module zones: geofences, no-go areas, speed zones, work cells, people-present zones. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "breached"
+  ],
+  "properties": {
+    "zones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/zone"
+      },
+      "x-heart-privacy": "internal"
+    },
+    "breached": {
+      "type": "boolean",
+      "description": "True while the machine is somewhere it must not be.",
+      "x-heart-privacy": "public"
+    }
+  },
+  "$defs": {
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "shape"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+        },
+        "kind": {
+          "enum": [
+            "no-go",
+            "speed",
+            "cell",
+            "people"
+          ]
+        },
+        "shape": {
+          "type": "object",
+          "description": "A GeoJSON Polygon (RFC 7946) or a local polygon in the map's frame: {\"type\": \"Polygon\", \"coordinates\": [[[x, y], ...]], \"frame\"?}.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "const": "Polygon"
+            },
+            "coordinates": {
+              "type": "array"
+            },
+            "frame": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        },
+        "maxSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "description": "m/s, for a speed zone."
+        },
+        "active": {
+          "type": "boolean",
+          "default": true
+        },
+        "source": {
+          "enum": [
+            "owner",
+            "machine"
+          ],
+          "description": "machine: a zone the machine's own sensing keeps, such as people present."
+        }
+      }
+    }
+  }
+}

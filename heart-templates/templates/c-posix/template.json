@@ -1,0 +1,32 @@
+{
+ "name": "c-posix",
+ "id": "heart/embeddedstandard/c-posix/v1.2611.6",
+ "language": "C99 (POSIX)",
+ "platform": "Embedded Linux, BSD, macOS, Yocto, Buildroot, OpenWrt",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "binding": "http-server",
+ "files": [
+  "heart.c"
+ ],
+ "needs": [
+  "cc"
+ ],
+ "build": [
+  [
+   "cc",
+   "-O2",
+   "-std=c99",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-o",
+   "heart",
+   "heart.c"
+  ]
+ ],
+ "run": [
+  "./heart"
+ ],
+ "license": "Apache-2.0"
+}

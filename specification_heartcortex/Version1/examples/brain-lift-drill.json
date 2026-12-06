@@ -1,0 +1,13 @@
+{
+  "lift": {
+    "type": "lift",
+    "id": "0000d360-0000-4000-8000-0000000000d2",
+    "cut": "0000d360-0000-4000-8000-0000000000d1",
+    "scope": "device:com.acme.greenhouse",
+    "epoch": 0,
+    "by": "command-center",
+    "at": "2026-12-03T14:14:05Z",
+    "drill": "4bVU5FGjxCYi8hp_Rqonlhpuh3jbfgtyCSZrMxFSueg"
+  },
+  "signature": "hxC0LrK7H-WjRUU2GhnMDl5neWJrVcXrsEYIuXWzS31PqgNzBm66klOnhkZSfEnxzLNv-wGhIU0ICAZmQSbmBQ"
+}

@@ -1,0 +1,1276 @@
+== TLA+ tools v1.7.4
+== Lean leanprover/lean4:v4.36.0
+info: downloading installer
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+info: installing /home/ubuntu/heart-proof-tools/elan/toolchains/leanprover--lean4---v4.36.0
+
+leanprover/lean4:v4.36.0 installed - Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+info: default toolchain set to 'leanprover/lean4:v4.36.0'
+== Isabelle2026
+No configuration file found, using built-in defaults.
+Checking for available remotes: rsync and local, git, mercurial, darcs. Perfect!
+
+<><> Fetching repository information ><><><><><><><><><><><><><><><><><><><><><>
+[default] Initialised
+default (at https://opam.ocaml.org): 
+    [INFO] opam is out-of-date. Please consider updating (https://opam.ocaml.org/doc/Install.html)
+
+default (at https://opam.ocaml.org): 
+    [INFO] please ensure to have GNU patch installed as `patch`. Otherwise update may fail silently (since it can't remove files).
+
+default (at https://opam.ocaml.org): 
+    [WARNING] opam >= 2.5.2 includes important security fixes; please consider upgrading (https://opam.ocaml.org/doc/Install.html)
+
+== TLAPS from source, commit 961e909fa3aca1fba412ee0908c5848b808e4b24 (OCaml packages pinned in tlapm-opam.export)
+
+<><> Installing new switch packages <><><><><><><><><><><><><><><><><><><><><><>
+Switch invariant: ["ocaml-base-compiler" {= "5.3.0"}]
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed base-bigarray.base
+∗ installed base-threads.base
+∗ installed base-unix.base
+∗ installed ocaml-options-vanilla.1
+⬇ retrieved ocaml-config.3  (2 extra sources)
+⬇ retrieved ocaml-compiler.5.3.0  (https://opam.ocaml.org/cache)
+∗ installed ocaml-compiler.5.3.0
+∗ installed ocaml-base-compiler.5.3.0
+∗ installed ocaml-config.3
+∗ installed ocaml.5.3.0
+∗ installed base-domains.base
+∗ installed base-effects.base
+∗ installed base-nnp.base
+Done.
+# Run eval $(opam env --switch=tlapm) to update the current shell environment
+The following actions will be performed:
+  ∗ install conf-g++                    1.0
+  ∗ install seq                         base
+  ∗ install ocamlfind                   1.9.8
+  ∗ install conf-pkg-config             5
+  ∗ install ocamlbuild                  0.16.1
+  ∗ install dune                        3.25.0
+  ∗ install cmdliner                    2.1.1
+  ∗ install num                         1.6
+  ∗ install conf-zlib                   1
+  ∗ install topkg                       1.1.1
+  ∗ install yojson                      3.0.0
+  ∗ install top-closure                 3.25.0
+  ∗ install thread-table                1.0.0
+  ∗ install stdlib-shims                0.3.0
+  ∗ install spawn                       v0.17.0
+  ∗ install sexplib0                    v0.17.0
+  ∗ install re                          1.14.0
+  ∗ install psq                         0.2.1
+  ∗ install ppx_derivers                1.2.1
+  ∗ install pp                          2.0.0
+  ∗ install ordering                    3.25.0
+  ∗ install optint                      0.3.1
+  ∗ install ocaml-compiler-libs         v0.17.0
+  ∗ install ocaml_intrinsics_kernel     v0.17.3
+  ∗ install lwt-dllist                  1.1.0
+  ∗ install jane-street-headers         v0.17.0
+  ∗ install fs-io                       3.25.0
+  ∗ install dune-build-info             3.25.0
+  ∗ install csexp                       1.5.2
+  ∗ install cppo                        1.8.0
+  ∗ install base32                      1.0.0
+  ∗ install camlzip                     1.14
+  ∗ install xmlm                        1.4.0
+  ∗ install uutf                        1.0.4
+  ∗ install mtime                       2.2.0
+  ∗ install hmap                        0.8.1
+  ∗ install fmt                         0.11.0
+  ∗ install astring                     0.8.5
+  ∗ install ppx_yojson_conv_lib         v0.17.0
+  ∗ install jsonrpc                     1.27.0
+  ∗ install domain-local-await          1.0.1
+  ∗ install ounit2                      2.2.7
+  ∗ install parsexp                     v0.17.0
+  ∗ install dyn                         3.25.0
+  ∗ install ppxlib                      0.39.0
+  ∗ install dune-configurator           3.25.0
+  ∗ install ocolor                      1.3.1
+  ∗ install cstruct                     6.3.0
+  ∗ install alcotest                    1.10.1
+  ∗ install lsp                         1.27.0
+  ∗ install sexplib                     v0.17.0
+  ∗ install stdune                      3.25.0
+  ∗ install ppxlib_jane                 v0.17.4
+  ∗ install ppx_pipebang                v0.17.0
+  ∗ install ppx_ignore_instrumentation  v0.17.0
+  ∗ install ppx_deriving                6.2.0
+  ∗ install iomux                       0.4
+  ∗ install bigstringaf                 0.10.0
+  ∗ install base                        v0.17.3
+  ∗ install uring                       2.15.1
+  ∗ install dune-private-libs           3.25.0
+  ∗ install eio                         1.6
+  ∗ install variantslib                 v0.17.0
+  ∗ install typerep                     v0.17.1
+  ∗ install stdio                       v0.17.0
+  ∗ install regex_parser_intf           v0.17.0
+  ∗ install ppx_tydi                    v0.17.1
+  ∗ install ppx_stable_witness          v0.17.0
+  ∗ install ppx_stable                  v0.17.1
+  ∗ install ppx_sexp_conv               v0.17.1
+  ∗ install ppx_optional                v0.17.0
+  ∗ install ppx_here                    v0.17.0
+  ∗ install ppx_globalize               v0.17.2
+  ∗ install ppx_fixed_literal           v0.17.0
+  ∗ install ppx_enumerate               v0.17.0
+  ∗ install ppx_disable_unused_warnings v0.17.0
+  ∗ install ppx_compare                 v0.17.0
+  ∗ install ppx_cold                    v0.17.0
+  ∗ install fieldslib                   v0.17.0
+  ∗ install dune-site                   3.25.0
+  ∗ install eio_posix                   1.6
+  ∗ install eio_linux                   1.6
+  ∗ install ppx_variants_conv           v0.17.1
+  ∗ install ppx_typerep_conv            v0.17.1
+  ∗ install ppx_optcomp                 v0.17.1
+  ∗ install ppx_custom_printf           v0.17.0
+  ∗ install ppx_sexp_value              v0.17.0
+  ∗ install ppx_sexp_message            v0.17.0
+  ∗ install ppx_let                     v0.17.1
+  ∗ install ppx_hash                    v0.17.0
+  ∗ install ppx_assert                  v0.17.0
+  ∗ install ppx_fields_conv             v0.17.0
+  ∗ install eio_main                    1.6
+  ∗ install ppx_base                    v0.17.0
+  ∗ install jst-config                  v0.17.0
+  ∗ install bin_prot                    v0.17.0-1
+  ∗ install sexp_pretty                 v0.17.0
+  ∗ install ppx_string                  v0.17.0
+  ∗ install capitalization              v0.17.0
+  ∗ install time_now                    v0.17.0
+  ∗ install ppx_bin_prot                v0.17.1
+  ∗ install ppx_string_conv             v0.17.0
+  ∗ install ppx_module_timer            v0.17.0
+  ∗ install ppx_inline_test             v0.17.1
+  ∗ install ppx_expect                  v0.17.3
+  ∗ install ppx_bench                   v0.17.1
+  ∗ install ppx_log                     v0.17.0
+  ∗ install splittable_random           v0.17.0
+  ∗ install base_quickcheck             v0.17.1
+  ∗ install ppx_jane                    v0.17.0
+  ∗ install uopt                        v0.17.0
+  ∗ install jane_rope                   v0.17.0
+  ∗ install int_repr                    v0.17.0
+  ∗ install gel                         v0.17.0
+  ∗ install base_bigstring              v0.17.0
+  ∗ install ppx_diff                    v0.17.1
+  ∗ install core                        v0.17.2
+  ∗ install timezone                    v0.17.0
+  ∗ install sexp_diff                   v0.17.0
+  ∗ install re2                         v0.17.0
+  ∗ install patience_diff               v0.17.0
+  ∗ install expect_test_helpers_core    v0.17.0
+  ∗ install core_kernel                 v0.17.0
+  ∗ install core_unix                   v0.17.1
+  ∗ install patdiff                     v0.17.0
+===== ∗ 125 =====
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved astring.0.8.5  (https://opam.ocaml.org/cache)
+⬇ retrieved base.v0.17.3  (https://opam.ocaml.org/cache)
+⬇ retrieved base32.1.0.0  (https://opam.ocaml.org/cache)
+⬇ retrieved alcotest.1.10.1  (https://opam.ocaml.org/cache)
+⬇ retrieved base_bigstring.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved bigstringaf.0.10.0  (https://opam.ocaml.org/cache)
+⬇ retrieved base_quickcheck.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved camlzip.1.14  (https://opam.ocaml.org/cache)
+⬇ retrieved capitalization.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed conf-g++.1.0
+⬇ retrieved cmdliner.2.1.1  (https://opam.ocaml.org/cache)
+⬇ retrieved conf-pkg-config.5  (2 extra sources)
+∗ installed conf-pkg-config.5
+∗ installed conf-zlib.1
+⬇ retrieved bin_prot.v0.17.0-1  (https://opam.ocaml.org/cache)
+⬇ retrieved core.v0.17.2  (https://opam.ocaml.org/cache)
+⬇ retrieved core_kernel.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved core_unix.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved cppo.1.8.0  (https://opam.ocaml.org/cache)
+⬇ retrieved csexp.1.5.2  (https://opam.ocaml.org/cache)
+⬇ retrieved domain-local-await.1.0.1  (https://opam.ocaml.org/cache)
+⬇ retrieved cstruct.6.3.0  (https://opam.ocaml.org/cache)
+∗ installed cmdliner.2.1.1
+⬇ retrieved dune.3.25.0  (https://opam.ocaml.org/cache)
+⬇ retrieved dune-build-info.3.25.0  (https://opam.ocaml.org/cache)
+⬇ retrieved dune-private-libs.3.25.0  (cached)
+⬇ retrieved dune-site.3.25.0  (cached)
+⬇ retrieved dune-configurator.3.25.0  (https://opam.ocaml.org/cache)
+⬇ retrieved dyn.3.25.0  (cached)
+⬇ retrieved eio.1.6  (https://opam.ocaml.org/cache)
+⬇ retrieved eio_posix.1.6  (cached)
+⬇ retrieved expect_test_helpers_core.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved eio_linux.1.6  (https://opam.ocaml.org/cache)
+⬇ retrieved fieldslib.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved fmt.0.11.0  (https://opam.ocaml.org/cache)
+⬇ retrieved gel.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved eio_main.1.6  (https://opam.ocaml.org/cache)
+⬇ retrieved hmap.0.8.1  (https://opam.ocaml.org/cache)
+⬇ retrieved int_repr.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved iomux.0.4  (https://opam.ocaml.org/cache)
+⬇ retrieved jane-street-headers.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved jane_rope.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved fs-io.3.25.0  (cached)
+⬇ retrieved jst-config.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved jsonrpc.1.27.0  (https://opam.ocaml.org/cache)
+⬇ retrieved lwt-dllist.1.1.0  (https://opam.ocaml.org/cache)
+⬇ retrieved mtime.2.2.0  (https://opam.ocaml.org/cache)
+⬇ retrieved num.1.6  (https://opam.ocaml.org/cache)
+⬇ retrieved ocaml-compiler-libs.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ocaml_intrinsics_kernel.v0.17.3  (https://opam.ocaml.org/cache)
+⬇ retrieved ocamlbuild.0.16.1  (https://opam.ocaml.org/cache)
+⬇ retrieved lsp.1.27.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ocamlfind.1.9.8  (https://opam.ocaml.org/cache)
+⬇ retrieved ocolor.1.3.1  (https://opam.ocaml.org/cache)
+⬇ retrieved optint.0.3.1  (https://opam.ocaml.org/cache)
+∗ installed num.1.6
+⬇ retrieved ounit2.2.2.7  (https://opam.ocaml.org/cache)
+⬇ retrieved parsexp.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved patdiff.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved patience_diff.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved pp.2.0.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ordering.3.25.0  (cached)
+⬇ retrieved ppx_assert.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_base.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_bench.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_bin_prot.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_cold.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_compare.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_derivers.1.2.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_custom_printf.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_diff.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_deriving.6.2.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_disable_unused_warnings.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_enumerate.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_fields_conv.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed ocamlfind.1.9.8
+⬇ retrieved ppx_expect.v0.17.3  (https://opam.ocaml.org/cache)
+∗ installed ocamlbuild.0.16.1
+⬇ retrieved ppx_fixed_literal.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_globalize.v0.17.2  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_here.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_ignore_instrumentation.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_hash.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed camlzip.1.14
+⬇ retrieved ppx_inline_test.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_jane.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_let.v0.17.1  (https://opam.ocaml.org/cache)
+∗ installed dune.3.25.0
+∗ installed base32.1.0.0
+∗ installed cppo.1.8.0
+∗ installed csexp.1.5.2
+∗ installed dune-build-info.3.25.0
+∗ installed fs-io.3.25.0
+∗ installed jane-street-headers.v0.17.0
+∗ installed lwt-dllist.1.1.0
+∗ installed ocaml-compiler-libs.v0.17.0
+∗ installed ocaml_intrinsics_kernel.v0.17.3
+∗ installed optint.0.3.1
+∗ installed ordering.3.25.0
+∗ installed pp.2.0.0
+∗ installed ppx_derivers.1.2.1
+⬇ retrieved ppx_log.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_module_timer.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_optcomp.v0.17.1  (https://opam.ocaml.org/cache)
+∗ installed ocolor.1.3.1
+∗ installed dune-configurator.3.25.0
+⬇ retrieved ppx_optional.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_pipebang.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_sexp_conv.v0.17.1  (https://opam.ocaml.org/cache)
+∗ installed dyn.3.25.0
+⬇ retrieved ppx_sexp_message.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_sexp_value.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed bigstringaf.0.10.0
+∗ installed iomux.0.4
+⬇ retrieved ppx_stable_witness.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_stable.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_string.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_string_conv.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_tydi.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_typerep_conv.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_variants_conv.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppx_yojson_conv_lib.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved psq.0.2.1  (https://opam.ocaml.org/cache)
+⬇ retrieved ppxlib_jane.v0.17.4  (https://opam.ocaml.org/cache)
+⬇ retrieved ppxlib.0.39.0  (https://opam.ocaml.org/cache)
+⬇ retrieved re.1.14.0  (https://opam.ocaml.org/cache)
+⬇ retrieved regex_parser_intf.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved re2.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved sexp_diff.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved seq.base  (2 extra sources)
+∗ installed seq.base
+⬇ retrieved sexp_pretty.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed psq.0.2.1
+⬇ retrieved sexplib.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved sexplib0.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed re.1.14.0
+⬇ retrieved spawn.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved splittable_random.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved stdio.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed spawn.v0.17.0
+⬇ retrieved stdlib-shims.0.3.0  (https://opam.ocaml.org/cache)
+∗ installed sexplib0.v0.17.0
+∗ installed stdlib-shims.0.3.0
+⬇ retrieved thread-table.1.0.0  (https://opam.ocaml.org/cache)
+⬇ retrieved time_now.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved timezone.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed thread-table.1.0.0
+⬇ retrieved topkg.1.1.1  (https://opam.ocaml.org/cache)
+⬇ retrieved stdune.3.25.0  (cached)
+∗ installed parsexp.v0.17.0
+∗ installed ounit2.2.2.7
+⬇ retrieved top-closure.3.25.0  (cached)
+∗ installed base.v0.17.3
+∗ installed domain-local-await.1.0.1
+∗ installed topkg.1.1.1
+∗ installed sexplib.v0.17.0
+∗ installed fieldslib.v0.17.0
+⬇ retrieved typerep.v0.17.1  (https://opam.ocaml.org/cache)
+⬇ retrieved uopt.v0.17.0  (https://opam.ocaml.org/cache)
+∗ installed regex_parser_intf.v0.17.0
+∗ installed top-closure.3.25.0
+∗ installed stdio.v0.17.0
+∗ installed astring.0.8.5
+∗ installed fmt.0.11.0
+∗ installed hmap.0.8.1
+∗ installed mtime.2.2.0
+⬇ retrieved uring.2.15.1  (https://opam.ocaml.org/cache)
+∗ installed typerep.v0.17.1
+⬇ retrieved uutf.1.0.4  (https://opam.ocaml.org/cache)
+⬇ retrieved variantslib.v0.17.0  (https://opam.ocaml.org/cache)
+⬇ retrieved xmlm.1.4.0  (https://opam.ocaml.org/cache)
+∗ installed cstruct.6.3.0
+∗ installed variantslib.v0.17.0
+⬇ retrieved yojson.3.0.0  (https://opam.ocaml.org/cache)
+∗ installed alcotest.1.10.1
+∗ installed uutf.1.0.4
+∗ installed xmlm.1.4.0
+∗ installed ppxlib.0.39.0
+∗ installed yojson.3.0.0
+∗ installed eio.1.6
+∗ installed jsonrpc.1.27.0
+∗ installed ppx_yojson_conv_lib.v0.17.0
+∗ installed uring.2.15.1
+∗ installed ppx_optcomp.v0.17.1
+∗ installed ppxlib_jane.v0.17.4
+∗ installed ppx_cold.v0.17.0
+∗ installed ppx_disable_unused_warnings.v0.17.0
+∗ installed ppx_stable_witness.v0.17.0
+∗ installed ppx_tydi.v0.17.1
+∗ installed ppx_here.v0.17.0
+∗ installed ppx_typerep_conv.v0.17.1
+∗ installed ppx_variants_conv.v0.17.1
+∗ installed eio_posix.1.6
+∗ installed stdune.3.25.0
+∗ installed ppx_deriving.6.2.0
+∗ installed ppx_fields_conv.v0.17.0
+∗ installed ppx_fixed_literal.v0.17.0
+∗ installed ppx_ignore_instrumentation.v0.17.0
+∗ installed ppx_pipebang.v0.17.0
+∗ installed ppx_stable.v0.17.1
+∗ installed eio_linux.1.6
+∗ installed ppx_compare.v0.17.0
+∗ installed ppx_enumerate.v0.17.0
+∗ installed ppx_globalize.v0.17.2
+∗ installed ppx_sexp_conv.v0.17.1
+∗ installed ppx_optional.v0.17.0
+∗ installed ppx_let.v0.17.1
+∗ installed eio_main.1.6
+∗ installed dune-private-libs.3.25.0
+∗ installed lsp.1.27.0
+∗ installed ppx_hash.v0.17.0
+∗ installed ppx_sexp_message.v0.17.0
+∗ installed ppx_sexp_value.v0.17.0
+∗ installed ppx_assert.v0.17.0
+∗ installed dune-site.3.25.0
+∗ installed ppx_custom_printf.v0.17.0
+∗ installed ppx_base.v0.17.0
+∗ installed capitalization.v0.17.0
+∗ installed jst-config.v0.17.0
+∗ installed sexp_pretty.v0.17.0
+∗ installed bin_prot.v0.17.0-1
+∗ installed ppx_string.v0.17.0
+∗ installed time_now.v0.17.0
+∗ installed ppx_bin_prot.v0.17.1
+∗ installed ppx_string_conv.v0.17.0
+∗ installed ppx_module_timer.v0.17.0
+∗ installed ppx_inline_test.v0.17.1
+∗ installed ppx_bench.v0.17.1
+∗ installed ppx_expect.v0.17.3
+∗ installed splittable_random.v0.17.0
+∗ installed ppx_log.v0.17.0
+∗ installed base_quickcheck.v0.17.1
+∗ installed ppx_jane.v0.17.0
+∗ installed uopt.v0.17.0
+∗ installed gel.v0.17.0
+∗ installed jane_rope.v0.17.0
+∗ installed int_repr.v0.17.0
+∗ installed base_bigstring.v0.17.0
+∗ installed ppx_diff.v0.17.1
+∗ installed core.v0.17.2
+∗ installed sexp_diff.v0.17.0
+∗ installed expect_test_helpers_core.v0.17.0
+∗ installed timezone.v0.17.0
+∗ installed patience_diff.v0.17.0
+∗ installed core_kernel.v0.17.0
+∗ installed core_unix.v0.17.1
+∗ installed patdiff.v0.17.0
+∗ installed re2.v0.17.0
+Done.
+# Run eval $(opam env) to update the current shell environment
+12 shift/reduce conflicts.
+--2026-11-29 21:49:44--  https://github.com/tlaplus/CommunityModules/releases/latest/download/CommunityModules.jar
+Resolving github.com (github.com)... 140.82.114.3
+Connecting to github.com (github.com)|140.82.114.3|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://github.com/tlaplus/CommunityModules/releases/download/202611191749/CommunityModules.jar [following]
+--2026-11-29 21:49:44--  https://github.com/tlaplus/CommunityModules/releases/download/202611191749/CommunityModules.jar
+Reusing existing connection to github.com:443.
+HTTP request sent, awaiting response... 302 Found
+Location: https://release-assets.githubusercontent.com/github-production-release-asset/187963737/b4796b36-67d4-455a-b078-da105f22ccd4?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-29T22%3A25%3A23Z&rscd=attachment%3B+filename%3DCommunityModules.jar&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-29T21%3A24%3A36Z&ske=2026-11-29T22%3A25%3A23Z&sks=b&skv=2018-11-09&sig=KX%2B3RNbzeYrMP00OXl9iDGZwTbC4ru1YKOBVH8vLxCU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTk4OTI4NCwibmJmIjoxNzk1OTg4OTg0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.sOipHGgh03NmTGIMHUp_sGLsTOs3Ffx-hk_0mPcy9dM&response-content-disposition=attachment%3B%20filename%3DCommunityModules.jar&response-content-type=application%2Foctet-stream [following]
+--2026-11-29 21:49:44--  https://release-assets.githubusercontent.com/github-production-release-asset/187963737/b4796b36-67d4-455a-b078-da105f22ccd4?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-29T22%3A25%3A23Z&rscd=attachment%3B+filename%3DCommunityModules.jar&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-29T21%3A24%3A36Z&ske=2026-11-29T22%3A25%3A23Z&sks=b&skv=2018-11-09&sig=KX%2B3RNbzeYrMP00OXl9iDGZwTbC4ru1YKOBVH8vLxCU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTk4OTI4NCwibmJmIjoxNzk1OTg4OTg0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.sOipHGgh03NmTGIMHUp_sGLsTOs3Ffx-hk_0mPcy9dM&response-content-disposition=attachment%3B%20filename%3DCommunityModules.jar&response-content-type=application%2Foctet-stream
+Resolving release-assets.githubusercontent.com (release-assets.githubusercontent.com)... 185.199.108.133, 185.199.109.133, 185.199.110.133, ...
+Connecting to release-assets.githubusercontent.com (release-assets.githubusercontent.com)|185.199.108.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 145238 (142K) [application/octet-stream]
+Saving to: ‘CommunityModules.jar’
+
+     0K .......... .......... .......... .......... .......... 35% 6.52M 0s
+    50K .......... .......... .......... .......... .......... 70% 21.8M 0s
+   100K .......... .......... .......... .......... .         100% 8.11M=0.01s
+
+2026-11-29 21:49:44 (9.38 MB/s) - ‘CommunityModules.jar’ saved [145238/145238]
+
+make: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/tla2tools.jar'
+wget --progress=dot:giga https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+make: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/tla2tools.jar'
+--2026-11-29 21:49:44--  https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+Resolving github.com (github.com)... 140.82.114.3
+Connecting to github.com (github.com)|140.82.114.3|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://release-assets.githubusercontent.com/github-production-release-asset/50906927/e933574f-0674-40e2-b007-bd90c3b29d3e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-29T22%3A26%3A54Z&rscd=attachment%3B+filename%3Dtla2tools.jar&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-29T21%3A25%3A57Z&ske=2026-11-29T22%3A26%3A54Z&sks=b&skv=2018-11-09&sig=Qyqa5VnpPshXFi5Q%2FYcbkAwn1FJyX6ybUnaYwin0pps%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTk4OTI4NCwibmJmIjoxNzk1OTg4OTg0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.sOipHGgh03NmTGIMHUp_sGLsTOs3Ffx-hk_0mPcy9dM&response-content-disposition=attachment%3B%20filename%3Dtla2tools.jar&response-content-type=application%2Foctet-stream [following]
+--2026-11-29 21:49:44--  https://release-assets.githubusercontent.com/github-production-release-asset/50906927/e933574f-0674-40e2-b007-bd90c3b29d3e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-29T22%3A26%3A54Z&rscd=attachment%3B+filename%3Dtla2tools.jar&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-29T21%3A25%3A57Z&ske=2026-11-29T22%3A26%3A54Z&sks=b&skv=2018-11-09&sig=Qyqa5VnpPshXFi5Q%2FYcbkAwn1FJyX6ybUnaYwin0pps%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTk4OTI4NCwibmJmIjoxNzk1OTg4OTg0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.sOipHGgh03NmTGIMHUp_sGLsTOs3Ffx-hk_0mPcy9dM&response-content-disposition=attachment%3B%20filename%3Dtla2tools.jar&response-content-type=application%2Foctet-stream
+Resolving release-assets.githubusercontent.com (release-assets.githubusercontent.com)... 185.199.110.133, 185.199.111.133, 185.199.108.133, ...
+Connecting to release-assets.githubusercontent.com (release-assets.githubusercontent.com)|185.199.110.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 4511361 (4.3M) [application/octet-stream]
+Saving to: ‘tla2tools.jar’
+
+     0K ....                               100% 79.8M=0.05s
+
+2026-11-29 21:49:44 (79.8 MB/s) - ‘tla2tools.jar’ saved [4511361/4511361]
+
+Archive:  CommunityModules.jar
+   creating: META-INF/
+  inflating: META-INF/MANIFEST.MF    
+   creating: tlc2/
+   creating: tlc2/overrides/
+  inflating: tlc2/overrides/AbstractGraphs$Endpoints.class  
+  inflating: tlc2/overrides/AbstractGraphs$Mode.class  
+  inflating: tlc2/overrides/AbstractGraphs.class  
+  inflating: tlc2/overrides/BagsExt.class  
+  inflating: tlc2/overrides/Bitwise.class  
+  inflating: tlc2/overrides/CBOR$Decoder.class  
+  inflating: tlc2/overrides/CBOR$Encoder.class  
+  inflating: tlc2/overrides/CBOR.class  
+  inflating: tlc2/overrides/CSV.class  
+  inflating: tlc2/overrides/Combinatorics.class  
+  inflating: tlc2/overrides/CommunityModules.class  
+  inflating: tlc2/overrides/DyadicRationals.class  
+  inflating: tlc2/overrides/FiniteSetsExt.class  
+  inflating: tlc2/overrides/Functions.class  
+  inflating: tlc2/overrides/GraphViz.class  
+  inflating: tlc2/overrides/Graphs.class  
+  inflating: tlc2/overrides/IOUtils.class  
+  inflating: tlc2/overrides/Json.class  
+  inflating: tlc2/overrides/SVG$JUngraph.class  
+  inflating: tlc2/overrides/SVG.class  
+  inflating: tlc2/overrides/SequencesExt.class  
+  inflating: tlc2/overrides/Statistics.class  
+  inflating: tlc2/overrides/TLCOverrides.class  
+  inflating: tlc2/overrides/UndirectedGraphs$UnionFind.class  
+  inflating: tlc2/overrides/UndirectedGraphs.class  
+  inflating: tlc2/overrides/VectorClocks$1.class  
+  inflating: tlc2/overrides/VectorClocks$GraphNode.class  
+  inflating: tlc2/overrides/VectorClocks.class  
+  inflating: BagsExt.tla             
+  inflating: Bitwise.tla             
+  inflating: CBOR.tla                
+  inflating: CSV.tla                 
+  inflating: Combinatorics.tla       
+  inflating: DifferentialEquations.tla  
+  inflating: DyadicRationals.tla     
+  inflating: FiniteSetsExt.tla       
+  inflating: FiniteSetsExtTheorems.tla  
+  inflating: FiniteSetsExtTheorems_proofs.tla  
+  inflating: Folds.tla               
+  inflating: FoldsTheorems.tla       
+  inflating: FoldsTheorems_proofs.tla  
+  inflating: FunctionTheorems.tla    
+  inflating: FunctionTheorems_proofs.tla  
+  inflating: Functions.tla           
+  inflating: GraphTheorems.tla       
+  inflating: GraphTheorems_proofs.tla  
+  inflating: GraphViz.tla            
+  inflating: Graphs.tla              
+  inflating: HTML.tla                
+  inflating: IOUtils.tla             
+  inflating: Json.tla                
+  inflating: Quorum.tla              
+  inflating: QuorumTheorems.tla      
+  inflating: QuorumTheorems_proofs.tla  
+  inflating: Relation.tla            
+  inflating: SVG.tla                 
+  inflating: SequencesExt.tla        
+  inflating: SequencesExtTheorems.tla  
+  inflating: SequencesExtTheorems_proofs.tla  
+  inflating: ShiViz.tla              
+  inflating: Statistics.tla          
+  inflating: UndirectedGraphs.tla    
+  inflating: VectorClocks.tla        
+  inflating: LICENSE                 
+  inflating: README.md               
+make: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/z3'
+wget --progress=dot:giga https://github.com/Z3Prover/z3/releases/download/z3-4.8.9/z3-4.8.9-x64-ubuntu-16.04.zip
+rm -rf z3-4.8.9-x64-ubuntu-16.04
+unzip z3-4.8.9-x64-ubuntu-16.04.zip
+Archive:  z3-4.8.9-x64-ubuntu-16.04.zip
+  inflating: z3-4.8.9-x64-ubuntu-16.04/LICENSE.txt  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_v1.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_macros.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_version.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_fpa.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_fixedpoint.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_polynomial.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_rcf.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_ast_containers.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_api.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_optimization.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_spacer.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3_algebraic.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/include/z3++.h  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/Microsoft.Z3.dll  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/libz3java.so  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/libz3.so  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/z3  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/Microsoft.Z3.deps.json  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/com.microsoft.z3.jar  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/Microsoft.Z3.xml  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/libz3.a  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/example.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3consts.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3util.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3util.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3consts.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3types.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3num.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3num.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3printer.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3rcf.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3printer.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3core.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3rcf.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3types.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/__init__.pyc  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/__init__.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3core.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3poly.py  
+  inflating: z3-4.8.9-x64-ubuntu-16.04/bin/python/z3/z3poly.pyc  
+cp -f z3-4.8.9-x64-ubuntu-16.04/bin/z3 z3
+chmod ugo+x z3
+make: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/z3'
+--2026-11-29 21:49:44--  https://github.com/Z3Prover/z3/releases/download/z3-4.8.9/z3-4.8.9-x64-ubuntu-16.04.zip
+Resolving github.com (github.com)... 140.82.114.3
+Connecting to github.com (github.com)|140.82.114.3|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://release-assets.githubusercontent.com/github-production-release-asset/32944298/5b2f4c80-f36e-11ea-8390-b557d47394a0?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-29T22%3A29%3A53Z&rscd=attachment%3B+filename%3Dz3-4.8.9-x64-ubuntu-16.04.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-29T21%3A29%3A09Z&ske=2026-11-29T22%3A29%3A53Z&sks=b&skv=2018-11-09&sig=fWJBoN6t1iPdbBmFV4R%2BNOvoIWV3fsJsQWEImcFW3vs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTk5MDc4NCwibmJmIjoxNzk1OTg4OTg0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.xubtyCqf8G19fPLHxbzq4u1jW_7R71LYjn7k9HrTXLM&response-content-disposition=attachment%3B%20filename%3Dz3-4.8.9-x64-ubuntu-16.04.zip&response-content-type=application%2Foctet-stream [following]
+--2026-11-29 21:49:44--  https://release-assets.githubusercontent.com/github-production-release-asset/32944298/5b2f4c80-f36e-11ea-8390-b557d47394a0?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-29T22%3A29%3A53Z&rscd=attachment%3B+filename%3Dz3-4.8.9-x64-ubuntu-16.04.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-29T21%3A29%3A09Z&ske=2026-11-29T22%3A29%3A53Z&sks=b&skv=2018-11-09&sig=fWJBoN6t1iPdbBmFV4R%2BNOvoIWV3fsJsQWEImcFW3vs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTk5MDc4NCwibmJmIjoxNzk1OTg4OTg0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.xubtyCqf8G19fPLHxbzq4u1jW_7R71LYjn7k9HrTXLM&response-content-disposition=attachment%3B%20filename%3Dz3-4.8.9-x64-ubuntu-16.04.zip&response-content-type=application%2Foctet-stream
+Resolving release-assets.githubusercontent.com (release-assets.githubusercontent.com)... 185.199.109.133, 185.199.110.133, 185.199.111.133, ...
+Connecting to release-assets.githubusercontent.com (release-assets.githubusercontent.com)|185.199.109.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 40754307 (39M) [application/octet-stream]
+Saving to: ‘z3-4.8.9-x64-ubuntu-16.04.zip’
+
+     0K ........ ........ ........ ........ 82%  159M 0s
+ 32768K ......                             100%  134M=0.3s
+
+2026-11-29 21:49:44 (154 MB/s) - ‘z3-4.8.9-x64-ubuntu-16.04.zip’ saved [40754307/40754307]
+
+make: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4'
+wget --progress=dot:giga https://github.com/quickbeam123/ls4/archive/v1.0.zip
+rm -rf ls4-1.0
+unzip v1.0.zip
+Archive:  v1.0.zip
+f7383bd5d3f1c1e9399a23a16e7f12f8153d41e5
+   creating: ls4-1.0/
+  inflating: ls4-1.0/.gitignore      
+  inflating: ls4-1.0/LICENSE         
+   creating: ls4-1.0/core/
+  inflating: ls4-1.0/core/Aiger2Spec.cc  
+  inflating: ls4-1.0/core/Aiger2Spec.h  
+  inflating: ls4-1.0/core/Dimacs.h   
+  inflating: ls4-1.0/core/Main.cc    
+  inflating: ls4-1.0/core/Makefile   
+  inflating: ls4-1.0/core/Solver.cc  
+  inflating: ls4-1.0/core/Solver.h   
+  inflating: ls4-1.0/core/SolverTypes.h  
+  inflating: ls4-1.0/core/Trp2Spec.cc  
+  inflating: ls4-1.0/core/Trp2Spec.h  
+  inflating: ls4-1.0/core/aiger.c    
+  inflating: ls4-1.0/core/aiger.h    
+  inflating: ls4-1.0/core/aiger.o    
+  inflating: ls4-1.0/core/aiger.o_32  
+  inflating: ls4-1.0/how_to.txt      
+   creating: ls4-1.0/mtl/
+  inflating: ls4-1.0/mtl/Alg.h       
+  inflating: ls4-1.0/mtl/Alloc.h     
+  inflating: ls4-1.0/mtl/Heap.h      
+  inflating: ls4-1.0/mtl/IntTypes.h  
+  inflating: ls4-1.0/mtl/Map.h       
+  inflating: ls4-1.0/mtl/Queue.h     
+  inflating: ls4-1.0/mtl/Sort.h      
+  inflating: ls4-1.0/mtl/Vec.h       
+  inflating: ls4-1.0/mtl/XAlloc.h    
+  inflating: ls4-1.0/mtl/config.mk   
+  inflating: ls4-1.0/mtl/template.mk  
+   creating: ls4-1.0/simp/
+  inflating: ls4-1.0/simp/Main.cc    
+  inflating: ls4-1.0/simp/Makefile   
+  inflating: ls4-1.0/simp/SimpSolver.cc  
+  inflating: ls4-1.0/simp/SimpSolver.h  
+   creating: ls4-1.0/utils/
+  inflating: ls4-1.0/utils/Makefile  
+  inflating: ls4-1.0/utils/Options.cc  
+  inflating: ls4-1.0/utils/Options.h  
+  inflating: ls4-1.0/utils/ParseUtils.h  
+  inflating: ls4-1.0/utils/System.cc  
+  inflating: ls4-1.0/utils/System.h  
+  inflating: ls4-1.0/what_is_this.txt  
+touch ls4-1.0 # To avoid rebuilds.
+( set -x && patch -p0 <ls4.patch )
+patching file ls4-1.0/core/SolverTypes.h
+patching file ls4-1.0/utils/Options.h
+cd ls4-1.0/core && cc -c aiger.c
+make -C ls4-1.0/core
+make[1]: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core'
+Making dependencies
+Compiling: /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Aiger2Spec.o
+Compiling: /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Main.o
+Compiling: /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Solver.o
+Compiling: /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Trp2Spec.o
+Compiling: utils/Options.o
+Compiling: utils/System.o
+Compiling: simp/SimpSolver.o
+Linking: ls4 ( /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Aiger2Spec.o /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Main.o /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Solver.o /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Trp2Spec.o utils/Options.o utils/System.o simp/SimpSolver.o )
+make[1]: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core'
+cp -f ls4-1.0/core/ls4 ls4
+make: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4'
+--2026-11-29 21:49:44--  https://github.com/quickbeam123/ls4/archive/v1.0.zip
+Resolving github.com (github.com)... 140.82.114.3
+Connecting to github.com (github.com)|140.82.114.3|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://codeload.github.com/quickbeam123/ls4/zip/refs/tags/v1.0 [following]
+--2026-11-29 21:49:44--  https://codeload.github.com/quickbeam123/ls4/zip/refs/tags/v1.0
+Resolving codeload.github.com (codeload.github.com)... 140.82.114.10
+Connecting to codeload.github.com (codeload.github.com)|140.82.114.10|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [application/zip]
+Saving to: ‘v1.0.zip’
+
+     0K                                     10.8M=0.01s
+
+2026-11-29 21:49:44 (10.8 MB/s) - ‘v1.0.zip’ saved [134986]
+
++ patch -p0
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Aiger2Spec.cc: In function ‘void aiger_LoadSpec(const char*, int, int, int, int, int, int, int&, Clauses&, Clauses&, Clauses&, Clauses&)’:
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Aiger2Spec.cc:605:5: warning: this ‘else’ clause does not guard... [-Wmisleading-indentation]
+  605 |     else ; // undefined = no constraint
+      |     ^~~~
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Aiger2Spec.cc:608:11: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘else’
+  608 |           if (refs[lit])
+      |           ^~
+In file included from ../core/Aiger2Spec.h:24,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Aiger2Spec.cc:42:
+../mtl/Vec.h: In instantiation of ‘void Minisat::vec<T>::capacity(int) [with T = Minisat::vec<Minisat::Lit>]’:
+../mtl/Vec.h:128:13:   required from ‘void Minisat::vec<T>::growTo(int) [with T = Minisat::vec<Minisat::Lit>]’
+../mtl/Vec.h:86:48:   required from ‘void Minisat::vec<T>::push(const T&) [with T = Minisat::vec<Minisat::Lit>]’
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Aiger2Spec.cc:135:20:   required from here
+../mtl/Vec.h:112:54: warning: ‘void* realloc(void*, size_t)’ moving an object of non-trivially copyable type ‘class Minisat::vec<Minisat::Lit>’; use ‘new’ and ‘delete’ instead [-Wclass-memaccess]
+  112 |     if (add > INT_MAX - cap || ((data = (T*)::realloc(data, (cap += add) * sizeof(T))) == NULL) && errno == ENOMEM)
+      |                                             ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ../core/Aiger2Spec.h:24,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Aiger2Spec.cc:42:
+../mtl/Vec.h:44:7: note: ‘class Minisat::vec<Minisat::Lit>’ declared here
+   44 | class vec {
+      |       ^~~
+In file included from ../utils/Options.h:29,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Main.cc:34:
+../mtl/Vec.h: In instantiation of ‘void Minisat::vec<T>::capacity(int) [with T = Minisat::vec<Minisat::Lit>]’:
+../mtl/Vec.h:128:13:   required from ‘void Minisat::vec<T>::growTo(int) [with T = Minisat::vec<Minisat::Lit>]’
+../mtl/Vec.h:86:48:   required from ‘void Minisat::vec<T>::push(const T&) [with T = Minisat::vec<Minisat::Lit>]’
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Main.cc:606:24:   required from here
+../mtl/Vec.h:112:54: warning: ‘void* realloc(void*, size_t)’ moving an object of non-trivially copyable type ‘class Minisat::vec<Minisat::Lit>’; use ‘new’ and ‘delete’ instead [-Wclass-memaccess]
+  112 |     if (add > INT_MAX - cap || ((data = (T*)::realloc(data, (cap += add) * sizeof(T))) == NULL) && errno == ENOMEM)
+      |                                             ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ../utils/Options.h:29,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Main.cc:34:
+../mtl/Vec.h:44:7: note: ‘class Minisat::vec<Minisat::Lit>’ declared here
+   44 | class vec {
+      |       ^~~
+In file included from ../mtl/Sort.h:24,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Solver.cc:29:
+../mtl/Vec.h: In instantiation of ‘void Minisat::vec<T>::capacity(int) [with T = Minisat::vec<Minisat::Solver::Watcher>]’:
+../mtl/Vec.h:128:13:   required from ‘void Minisat::vec<T>::growTo(int) [with T = Minisat::vec<Minisat::Solver::Watcher>]’
+../core/SolverTypes.h:266:50:   required from ‘void Minisat::OccLists<Idx, Vec, Deleted>::init(const Idx&) [with Idx = Minisat::Lit; Vec = Minisat::vec<Minisat::Solver::Watcher>; Deleted = Minisat::Solver::WatcherDeleted]’
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Solver.cc:123:19:   required from here
+../mtl/Vec.h:112:54: warning: ‘void* realloc(void*, size_t)’ moving an object of non-trivially copyable type ‘class Minisat::vec<Minisat::Solver::Watcher>’; use ‘new’ and ‘delete’ instead [-Wclass-memaccess]
+  112 |     if (add > INT_MAX - cap || ((data = (T*)::realloc(data, (cap += add) * sizeof(T))) == NULL) && errno == ENOMEM)
+      |                                             ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ../mtl/Sort.h:24,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Solver.cc:29:
+../mtl/Vec.h:44:7: note: ‘class Minisat::vec<Minisat::Solver::Watcher>’ declared here
+   44 | class vec {
+      |       ^~~
+In file included from ../mtl/Sort.h:24,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Solver.cc:29:
+../mtl/Vec.h: In instantiation of ‘void Minisat::vec<T>::capacity(int) [with T = Minisat::vec<Minisat::Lit>]’:
+../mtl/Vec.h:128:13:   required from ‘void Minisat::vec<T>::growTo(int) [with T = Minisat::vec<Minisat::Lit>]’
+../mtl/Vec.h:86:48:   required from ‘void Minisat::vec<T>::push(const T&) [with T = Minisat::vec<Minisat::Lit>]’
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Solver.cc:178:16:   required from here
+../mtl/Vec.h:112:54: warning: ‘void* realloc(void*, size_t)’ moving an object of non-trivially copyable type ‘class Minisat::vec<Minisat::Lit>’; use ‘new’ and ‘delete’ instead [-Wclass-memaccess]
+  112 |     if (add > INT_MAX - cap || ((data = (T*)::realloc(data, (cap += add) * sizeof(T))) == NULL) && errno == ENOMEM)
+      |                                             ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ../mtl/Sort.h:24,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Solver.cc:29:
+../mtl/Vec.h:44:7: note: ‘class Minisat::vec<Minisat::Lit>’ declared here
+   44 | class vec {
+      |       ^~~
+In file included from ../core/Trp2Spec.h:24,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Trp2Spec.cc:38:
+../mtl/Vec.h: In instantiation of ‘void Minisat::vec<T>::capacity(int) [with T = Minisat::vec<Minisat::Lit>]’:
+../mtl/Vec.h:128:13:   required from ‘void Minisat::vec<T>::growTo(int) [with T = Minisat::vec<Minisat::Lit>]’
+../mtl/Vec.h:86:48:   required from ‘void Minisat::vec<T>::push(const T&) [with T = Minisat::vec<Minisat::Lit>]’
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Trp2Spec.cc:435:20:   required from here
+../mtl/Vec.h:112:54: warning: ‘void* realloc(void*, size_t)’ moving an object of non-trivially copyable type ‘class Minisat::vec<Minisat::Lit>’; use ‘new’ and ‘delete’ instead [-Wclass-memaccess]
+  112 |     if (add > INT_MAX - cap || ((data = (T*)::realloc(data, (cap += add) * sizeof(T))) == NULL) && errno == ENOMEM)
+      |                                             ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ../core/Trp2Spec.h:24,
+                 from /home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Trp2Spec.cc:38:
+../mtl/Vec.h:44:7: note: ‘class Minisat::vec<Minisat::Lit>’ declared here
+   44 | class vec {
+      |       ^~~
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Trp2Spec.cc:62:1: warning: ‘void wrn(const char*, ...)’ defined but not used [-Wunused-function]
+   62 | wrn (const char *fmt, ...)
+      | ^~~
+/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/ls4/ls4-1.0/core/Trp2Spec.cc:50:1: warning: ‘void msg(const char*, ...)’ defined but not used [-Wunused-function]
+   50 | msg (const char *fmt, ...)
+      | ^~~
+In file included from ../mtl/Sort.h:24,
+                 from ../simp/SimpSolver.cc:21:
+../mtl/Vec.h: In instantiation of ‘void Minisat::vec<T>::capacity(int) [with T = Minisat::vec<unsigned int>]’:
+../mtl/Vec.h:128:13:   required from ‘void Minisat::vec<T>::growTo(int) [with T = Minisat::vec<unsigned int>]’
+../core/SolverTypes.h:266:50:   required from ‘void Minisat::OccLists<Idx, Vec, Deleted>::init(const Idx&) [with Idx = int; Vec = Minisat::vec<unsigned int>; Deleted = Minisat::SimpSolver::ClauseDeleted]’
+../simp/SimpSolver.cc:85:24:   required from here
+../mtl/Vec.h:112:54: warning: ‘void* realloc(void*, size_t)’ moving an object of non-trivially copyable type ‘class Minisat::vec<unsigned int>’; use ‘new’ and ‘delete’ instead [-Wclass-memaccess]
+  112 |     if (add > INT_MAX - cap || ((data = (T*)::realloc(data, (cap += add) * sizeof(T))) == NULL) && errno == ENOMEM)
+      |                                             ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ../mtl/Sort.h:24,
+                 from ../simp/SimpSolver.cc:21:
+../mtl/Vec.h:44:7: note: ‘class Minisat::vec<unsigned int>’ declared here
+   44 | class vec {
+      |       ^~~
+make: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon'
+TARGET_DIR=/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon && cd zenon-src && ./configure -coqc : -prefix "${TARGET_DIR}/zenon-install"
+make[1]: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-src'
+echo '(* This file is automatically generated. *)' >config.ml.tmp
+echo 'let libdir = "/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-install/lib";;' >> config.ml.tmp
+if ! cmp -s config.ml config.ml.tmp; then cp config.ml.tmp config.ml; fi
+rm -f config.ml.tmp
+ocamlyacc -v parsezen.mly
+ocamllex lexzen.mll
+91 states, 1911 transitions, table size 8190 bytes
+ocamlyacc -v parsetptp.mly
+ocamllex lextptp.mll
+82 states, 1931 transitions, table size 8216 bytes
+ocamlyacc -v parsecoq.mly
+ocamllex lexcoq.mll
+246 states, 11581 transitions, table size 47800 bytes
+2852 additional bytes used for bindings
+echo '(* This file is automatically generated. *)' >checksum.ml
+echo 'let v = "'`sum version.ml config.ml misc.ml heap.ml globals.ml error.ml progress.ml namespace.ml expr.ml phrase.ml llproof.ml mlproof.ml watch.ml eqrel.ml index.ml print.ml step.ml node.ml extension.ml mltoll.ml parsezen.ml lexzen.ml parsetptp.ml lextptp.ml parsecoq.ml lexcoq.ml tptp.ml coqterm.ml lltocoq.ml enum.ml isar_case.ml lltoisar.ml ext_focal.ml ext_tla.ml ext_recfun.ml ext_equiv.ml ext_induct.ml prove.ml checksum.ml versionnum.ml main.ml zenon.ml | sum`'";;' >>checksum.ml
+ocamldep version.ml config.ml misc.ml heap.ml globals.ml error.ml progress.ml namespace.ml expr.ml phrase.ml llproof.ml mlproof.ml watch.ml eqrel.ml index.ml print.ml step.ml node.ml extension.ml mltoll.ml parsezen.ml lexzen.ml parsetptp.ml lextptp.ml parsecoq.ml lexcoq.ml tptp.ml coqterm.ml lltocoq.ml enum.ml isar_case.ml lltoisar.ml ext_focal.ml ext_tla.ml ext_recfun.ml ext_equiv.ml ext_induct.ml prove.ml checksum.ml versionnum.ml main.ml zenon.ml version.mli config.mli misc.mli heap.mli globals.mli error.mli progress.mli namespace.mli expr.mli phrase.mli llproof.mli mlproof.mli watch.mli eqrel.mli index.mli print.mli step.mli node.mli extension.mli mltoll.mli parsezen.mli lexzen.mli parsetptp.mli lextptp.mli parsecoq.mli lexcoq.mli tptp.mli coqterm.mli lltocoq.mli enum.mli isar_case.mli lltoisar.mli ext_focal.mli ext_tla.mli ext_recfun.mli ext_equiv.mli ext_induct.mli prove.mli checksum.mli versionnum.mli main.mli zenon.mli >.depend
+: -I . zenon.v zenon_coqbool.v zenon_equiv.v zenon_induct.v zenon_focal.v >>.depend
+make[1]: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-src'
+Configuration summary for zenon:
+EXE=
+INSTALL_BIN_DIR=/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-install/bin
+INSTALL_LIB_DIR=/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-install/lib
+BYT_DEBUG_FLAGS=
+BIN_DEBUG_FLAGS=
+SUM=sum
+CONVERT=:
+GS=:
+CAMLBYT=ocamlc.opt
+CAMLBIN=ocamlopt.opt
+CAMLLEX=ocamllex
+CAMLYACC=ocamlyacc
+CAMLDEP=ocamldep
+COQC=:
+COQDEP=:
+make -C zenon-src all
+make[1]: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-src'
+ocamlc.opt -warn-error ""  -c version.mli
+ocamlc.opt -warn-error ""  -c version.ml
+ocamlc.opt -warn-error ""  -c config.mli
+ocamlc.opt -warn-error ""  -c config.ml
+ocamlc.opt -warn-error ""  -c misc.mli
+ocamlc.opt -warn-error ""  -c misc.ml
+ocamlc.opt -warn-error ""  -c heap.mli
+ocamlc.opt -warn-error ""  -c heap.ml
+ocamlc.opt -warn-error ""  -c globals.mli
+ocamlc.opt -warn-error ""  -c globals.ml
+ocamlc.opt -warn-error ""  -c error.mli
+ocamlc.opt -warn-error ""  -c error.ml
+ocamlc.opt -warn-error ""  -c progress.mli
+ocamlc.opt -warn-error ""  -c progress.ml
+ocamlc.opt -warn-error ""  -c namespace.mli
+ocamlc.opt -warn-error ""  -c namespace.ml
+ocamlc.opt -warn-error ""  -c expr.mli
+ocamlc.opt -warn-error ""  -c expr.ml
+ocamlc.opt -warn-error ""  -c phrase.mli
+ocamlc.opt -warn-error ""  -c phrase.ml
+ocamlc.opt -warn-error ""  -c llproof.mli
+ocamlc.opt -warn-error ""  -c llproof.ml
+ocamlc.opt -warn-error ""  -c mlproof.mli
+ocamlc.opt -warn-error ""  -c mlproof.ml
+ocamlc.opt -warn-error ""  -c watch.mli
+ocamlc.opt -warn-error ""  -c watch.ml
+ocamlc.opt -warn-error ""  -c eqrel.mli
+ocamlc.opt -warn-error ""  -c eqrel.ml
+ocamlc.opt -warn-error ""  -c index.mli
+ocamlc.opt -warn-error ""  -c index.ml
+ocamlc.opt -warn-error ""  -c print.mli
+ocamlc.opt -warn-error ""  -c print.ml
+ocamlc.opt -warn-error ""  -c step.mli
+ocamlc.opt -warn-error ""  -c step.ml
+ocamlc.opt -warn-error ""  -c node.mli
+ocamlc.opt -warn-error ""  -c node.ml
+ocamlc.opt -warn-error ""  -c extension.mli
+ocamlc.opt -warn-error ""  -c extension.ml
+ocamlc.opt -warn-error ""  -c mltoll.mli
+ocamlc.opt -warn-error ""  -c mltoll.ml
+ocamlc.opt -warn-error ""  -c parsezen.mli
+ocamlc.opt -warn-error ""  -c parsezen.ml
+ocamlc.opt -warn-error ""  -c lexzen.mli
+ocamlc.opt -warn-error ""  -c lexzen.ml
+ocamlc.opt -warn-error ""  -c parsetptp.mli
+ocamlc.opt -warn-error ""  -c parsetptp.ml
+ocamlc.opt -warn-error ""  -c lextptp.mli
+ocamlc.opt -warn-error ""  -c lextptp.ml
+ocamlc.opt -warn-error ""  -c parsecoq.mli
+ocamlc.opt -warn-error ""  -c parsecoq.ml
+ocamlc.opt -warn-error ""  -c lexcoq.mli
+ocamlc.opt -warn-error ""  -c lexcoq.ml
+ocamlc.opt -warn-error ""  -c tptp.mli
+ocamlc.opt -warn-error ""  -c tptp.ml
+ocamlc.opt -warn-error ""  -c coqterm.mli
+ocamlc.opt -warn-error ""  -c coqterm.ml
+ocamlc.opt -warn-error ""  -c lltocoq.mli
+ocamlc.opt -warn-error ""  -c lltocoq.ml
+ocamlc.opt -warn-error ""  -c enum.mli
+ocamlc.opt -warn-error ""  -c enum.ml
+ocamlc.opt -warn-error ""  -c isar_case.mli
+ocamlc.opt -warn-error ""  -c isar_case.ml
+ocamlc.opt -warn-error ""  -c lltoisar.mli
+ocamlc.opt -warn-error ""  -c lltoisar.ml
+ocamlc.opt -warn-error ""  -c ext_focal.mli
+ocamlc.opt -warn-error ""  -c ext_focal.ml
+ocamlc.opt -warn-error ""  -c ext_tla.mli
+ocamlc.opt -warn-error ""  -c ext_tla.ml
+ocamlc.opt -warn-error ""  -c ext_recfun.mli
+ocamlc.opt -warn-error ""  -c ext_recfun.ml
+ocamlc.opt -warn-error ""  -c ext_equiv.mli
+ocamlc.opt -warn-error ""  -c ext_equiv.ml
+ocamlc.opt -warn-error ""  -c ext_induct.mli
+ocamlc.opt -warn-error ""  -c ext_induct.ml
+ocamlc.opt -warn-error ""  -c prove.mli
+ocamlc.opt -warn-error ""  -c prove.ml
+ocamlc.opt -warn-error ""  -c checksum.mli
+ocamlc.opt -warn-error ""  -c checksum.ml
+ocamlc.opt -warn-error ""  -c versionnum.mli
+ocamlc.opt -warn-error ""  -c versionnum.ml
+ocamlc.opt -warn-error ""  -c main.mli
+ocamlc.opt -warn-error ""  -c main.ml
+ocamlc.opt -warn-error ""  -c zenon.mli
+ocamlc.opt -warn-error ""  -c zenon.ml
+ocamlc.opt -warn-error ""  -o zenon.byt version.cmo config.cmo misc.cmo heap.cmo globals.cmo error.cmo progress.cmo namespace.cmo expr.cmo phrase.cmo llproof.cmo mlproof.cmo watch.cmo eqrel.cmo index.cmo print.cmo step.cmo node.cmo extension.cmo mltoll.cmo parsezen.cmo lexzen.cmo parsetptp.cmo lextptp.cmo parsecoq.cmo lexcoq.cmo tptp.cmo coqterm.cmo lltocoq.cmo enum.cmo isar_case.cmo lltoisar.cmo ext_focal.cmo ext_tla.cmo ext_recfun.cmo ext_equiv.cmo ext_induct.cmo prove.cmo checksum.cmo versionnum.cmo main.cmo zenon.cmo
+ocamlopt.opt -warn-error ""  -c version.ml
+ocamlopt.opt -warn-error ""  -c config.ml
+ocamlopt.opt -warn-error ""  -c misc.ml
+ocamlopt.opt -warn-error ""  -c heap.ml
+ocamlopt.opt -warn-error ""  -c globals.ml
+ocamlopt.opt -warn-error ""  -c error.ml
+ocamlopt.opt -warn-error ""  -c progress.ml
+ocamlopt.opt -warn-error ""  -c namespace.ml
+ocamlopt.opt -warn-error ""  -c expr.ml
+ocamlopt.opt -warn-error ""  -c phrase.ml
+ocamlopt.opt -warn-error ""  -c llproof.ml
+ocamlopt.opt -warn-error ""  -c mlproof.ml
+ocamlopt.opt -warn-error ""  -c watch.ml
+ocamlopt.opt -warn-error ""  -c eqrel.ml
+ocamlopt.opt -warn-error ""  -c index.ml
+ocamlopt.opt -warn-error ""  -c print.ml
+ocamlopt.opt -warn-error ""  -c step.ml
+ocamlopt.opt -warn-error ""  -c node.ml
+ocamlopt.opt -warn-error ""  -c extension.ml
+ocamlopt.opt -warn-error ""  -c mltoll.ml
+ocamlopt.opt -warn-error ""  -c parsezen.ml
+ocamlopt.opt -warn-error ""  -c lexzen.ml
+ocamlopt.opt -warn-error ""  -c parsetptp.ml
+ocamlopt.opt -warn-error ""  -c lextptp.ml
+ocamlopt.opt -warn-error ""  -c parsecoq.ml
+ocamlopt.opt -warn-error ""  -c lexcoq.ml
+ocamlopt.opt -warn-error ""  -c tptp.ml
+ocamlopt.opt -warn-error ""  -c coqterm.ml
+ocamlopt.opt -warn-error ""  -c lltocoq.ml
+ocamlopt.opt -warn-error ""  -c enum.ml
+ocamlopt.opt -warn-error ""  -c isar_case.ml
+ocamlopt.opt -warn-error ""  -c lltoisar.ml
+ocamlopt.opt -warn-error ""  -c ext_focal.ml
+ocamlopt.opt -warn-error ""  -c ext_tla.ml
+ocamlopt.opt -warn-error ""  -c ext_recfun.ml
+ocamlopt.opt -warn-error ""  -c ext_equiv.ml
+ocamlopt.opt -warn-error ""  -c ext_induct.ml
+ocamlopt.opt -warn-error ""  -c prove.ml
+ocamlopt.opt -warn-error ""  -c checksum.ml
+ocamlopt.opt -warn-error ""  -c versionnum.ml
+ocamlopt.opt -warn-error ""  -c main.ml
+ocamlopt.opt -warn-error ""  -c zenon.ml
+ocamlopt.opt -warn-error ""  -o zenon.bin version.cmx config.cmx misc.cmx heap.cmx globals.cmx error.cmx progress.cmx namespace.cmx expr.cmx phrase.cmx llproof.cmx mlproof.cmx watch.cmx eqrel.cmx index.cmx print.cmx step.cmx node.cmx extension.cmx mltoll.cmx parsezen.cmx lexzen.cmx parsetptp.cmx lextptp.cmx parsecoq.cmx lexcoq.cmx tptp.cmx coqterm.cmx lltocoq.cmx enum.cmx isar_case.cmx lltoisar.cmx ext_focal.cmx ext_tla.cmx ext_recfun.cmx ext_equiv.cmx ext_induct.cmx prove.cmx checksum.cmx versionnum.cmx main.cmx zenon.cmx
+if test -x zenon.bin; then \
+  cp zenon.bin zenon; \
+        else \
+  cp zenon.byt zenon; \
+fi
+: -q zenon.v
+: -q zenon_coqbool.v
+: -q zenon_equiv.v
+: -q zenon_induct.v
+: -q zenon_focal.v
+make[1]: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-src'
+make -C zenon-src install
+make[1]: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-src'
+mkdir -p "/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-install/bin"
+cp zenon "/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-install/bin/"
+mkdir -p "/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-install/lib"
+cp zenon.v zenon_coqbool.v zenon_equiv.v zenon_induct.v zenon_focal.v "/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-install/lib/"
+for i in zenon.vo zenon_coqbool.vo zenon_equiv.vo zenon_induct.vo zenon_focal.vo; \
+  do [ ! -f $i ] || cp $i "/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-install/lib/"; \
+done
+make[1]: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon/zenon-src'
+cp -vf zenon-install/bin/zenon zenon
+'zenon-install/bin/zenon' -> 'zenon'
+make: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/zenon'
+1 shift/reduce conflict, 1 reduce/reduce conflict.
+mkdir -p /home/ubuntu/heart-proof-tools/tlapm-src/_build_cache
+(echo "3d1d66de371823fe31aa8ae66638f73575bac244f00b31aee1dcb62f38147c56 */home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz" | shasum -a 256 -c -) || ( \
+	(rm -f /home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz) && \
+	(wget --progress=dot:giga --directory-prefix=/home/ubuntu/heart-proof-tools/tlapm-src/_build_cache https://isabelle.in.tum.de/website-Isabelle2025/dist/Isabelle2025_linux.tar.gz) && \
+	(echo "3d1d66de371823fe31aa8ae66638f73575bac244f00b31aee1dcb62f38147c56 */home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz" | shasum -a 256 -c -) \
+)
+/home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz: FAILED open or read
+/home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz: OK
+rm -f Isabelle2025_linux.tar.gz
+ln -s /home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz Isabelle2025_linux.tar.gz
+rm -rf Isabelle
+tar -xzf Isabelle2025_linux.tar.gz
+mv Isabelle2025 Isabelle
+cd Isabelle && rm -rf ./contrib/e-3.1-1/src/lib/
+cp -r Isabelle Isabelle-test
+cd Isabelle \
+	&& rm -rf contrib/ProofGeneral* doc heaps/*/HOL contrib/vscodium* contrib/vscode* \
+	&& awk '/^((contrib\/(vscode_extension|vscodium))|(src\/Tools\/Demo))/{ print "#rm at TLA# " $0; next } END { print "src/TLA+" } { print }' etc/components > etc/components.tmp \
+	&& rm etc/components && mv etc/components.tmp etc/components
+mkdir -p Isabelle/src/TLA+ \
+	&& cp -a ../../isabelle/* Isabelle/src/TLA+/ \
+	&& chmod -R u+w Isabelle/src/TLA+/ \
+	&& make -C Isabelle/src/TLA+/ clean
+make[1]: Entering directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/isabelle/Isabelle/src/TLA+'
+rm -rf output/ examples/output/
+make[1]: Leaving directory '/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/isabelle/Isabelle/src/TLA+'
+cd Isabelle/ \
+	&& ./bin/isabelle build -o system_heaps -o document=false -b -v -d src/Pure Pure \
+	&& ./bin/isabelle build -o system_heaps -o document=false -b -c -v -d src/TLA+ TLA+ \
+	&& rm -rf ./heaps/polyml-*/log/*
+Started at Sun Nov 29 21:51:21 GMT 2026 (polyml-5.9.1_x86_64_32-linux on c6005a222eb7)
+ISABELLE_TOOL_JAVA_OPTIONS="-Djava.awt.headless=true -Xms512m -Xmx4g -Xss16m"
+ISABELLE_BUILD_OPTIONS=""
+
+ML_PLATFORM="x86_64_32-linux"
+ML_HOME="/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/isabelle/Isabelle/contrib/polyml-5.9.1/x86_64_32-linux"
+ML_SYSTEM="polyml-5.9.1"
+ML_OPTIONS="--minheap 500"
+
+Session Pure/Pure
+
+Finished at Sun Nov 29 21:51:23 GMT 2026
+0:00:01 elapsed time
+Started at Sun Nov 29 21:51:25 GMT 2026 (polyml-5.9.1_x86_64_32-linux on c6005a222eb7)
+ISABELLE_TOOL_JAVA_OPTIONS="-Djava.awt.headless=true -Xms512m -Xmx4g -Xss16m"
+ISABELLE_BUILD_OPTIONS=""
+
+ML_PLATFORM="x86_64_32-linux"
+ML_HOME="/home/ubuntu/heart-proof-tools/tlapm-src/_build/default/deps/isabelle/Isabelle/contrib/polyml-5.9.1/x86_64_32-linux"
+ML_SYSTEM="polyml-5.9.1"
+ML_OPTIONS="--minheap 500"
+
+Session Pure/Pure
+Session TLA+/TLA+
+Building TLA+ ...
+TLA+: theory TLA+.PredicateLogic
+TLA+: theory TLA+.SetTheory
+TLA+: theory TLA+.FixedPoints
+TLA+: theory TLA+.Functions
+TLA+: theory TLA+.Integers
+TLA+: theory TLA+.IntegerArithmetic
+TLA+: theory TLA+.IntegerDivision
+TLA+: theory TLA+.Tuples
+TLA+: theory TLA+.CaseExpressions
+TLA+: theory TLA+.Strings
+TLA+: theory Constant
+TLA+: theory Zenon
+Timing TLA+ (8 threads, 12.370s elapsed time, 32.242s cpu time, 3.164s GC time, factor 2.61)
+Finished TLA+ (0:00:21 elapsed time, 0:00:35 cpu time, factor 1.65)
+
+Finished at Sun Nov 29 21:51:50 GMT 2026
+0:00:25 elapsed time, 0:00:35 cpu time, factor 1.40
+cd Isabelle \
+	&& ./bin/isabelle env sh -c 'basename "$ML_HOME"' > etc/ml_platform.txt
+cd Isabelle \
+	&& PLATFORM=$(cat etc/ml_platform.txt) \
+	&& ./bin/isabelle process \
+		-e 'ML_Heap.save_child "heaps/polyml-5.9.1_'"$PLATFORM"'/Options";' \
+		-d src/TLA+ -l TLA+
+val it = (): unit
+rm -rf Isabelle-install
+mkdir -p Isabelle-install/poly Isabelle-install/etc Isabelle-install/heaps
+cp -a Isabelle/etc/ISABELLE_IDENTIFIER Isabelle-install/etc/ISABELLE_IDENTIFIER
+PLATFORM=$(cat Isabelle/etc/ml_platform.txt) \
+	&& cp -a Isabelle/contrib/polyml-5.9.1/$PLATFORM/. Isabelle-install/poly/ \
+	&& cp -a Isabelle/heaps/polyml-5.9.1_$PLATFORM/Pure Isabelle-install/heaps/Pure \
+	&& cp -a Isabelle/heaps/polyml-5.9.1_$PLATFORM/TLA+ Isabelle-install/heaps/TLA+ \
+	&& cp -a Isabelle/heaps/polyml-5.9.1_$PLATFORM/Options Isabelle-install/heaps/Options
+shasum: /home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz: No such file or directory
+shasum: WARNING: 1 listed file could not be read
+--2026-11-29 21:49:44--  https://isabelle.in.tum.de/website-Isabelle2025/dist/Isabelle2025_linux.tar.gz
+Resolving isabelle.in.tum.de (isabelle.in.tum.de)... 131.159.46.82, 2a09:80c0:46::82
+Connecting to isabelle.in.tum.de (isabelle.in.tum.de)|131.159.46.82|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 1083266495 (1.0G) [application/x-gzip]
+Saving to: ‘/home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz’
+
+     0K ........ ........ ........ ........  3% 13.8M 72s
+ 32768K ........ ........ ........ ........  6% 14.0M 70s
+ 65536K ........ ........ ........ ........  9% 14.3M 67s
+ 98304K ........ ........ ........ ........ 12% 15.0M 63s
+131072K ........ ........ ........ ........ 15% 15.0M 61s
+163840K ........ ........ ........ ........ 18% 15.6M 58s
+196608K ........ ........ ........ ........ 21% 15.6M 55s
+229376K ........ ........ ........ ........ 24% 15.8M 52s
+262144K ........ ........ ........ ........ 27% 18.2M 49s
+294912K ........ ........ ........ ........ 30% 19.4M 46s
+327680K ........ ........ ........ ........ 34% 23.2M 43s
+360448K ........ ........ ........ ........ 37% 25.4M 39s
+393216K ........ ........ ........ ........ 40% 28.6M 36s
+425984K ........ ........ ........ ........ 43% 21.7M 34s
+458752K ........ ........ ........ ........ 46% 18.1M 32s
+491520K ........ ........ ........ ........ 49% 18.3M 30s
+524288K ........ ........ ........ ........ 52% 19.4M 28s
+557056K ........ ........ ........ ........ 55% 20.4M 26s
+589824K ........ ........ ........ ........ 58% 19.4M 24s
+622592K ........ ........ ........ ........ 61% 20.4M 22s
+655360K ........ ........ ........ ........ 65% 19.5M 20s
+688128K ........ ........ ........ ........ 68% 20.5M 18s
+720896K ........ ........ ........ ........ 71% 20.6M 16s
+753664K ........ ........ ........ ........ 74% 21.9M 15s
+786432K ........ ........ ........ ........ 77% 23.4M 13s
+819200K ........ ........ ........ ........ 80% 25.3M 11s
+851968K ........ ........ ........ ........ 83% 27.4M 9s
+884736K ........ ........ ........ ........ 86% 29.7M 7s
+917504K ........ ........ ........ ........ 89% 32.5M 5s
+950272K ........ ........ ........ ........ 92% 21.0M 4s
+983040K ........ ........ ........ ........ 96% 18.4M 2s
+1015808K ........ ........ ........ ........ 99% 20.5M 0s
+1048576K ........ .                         100% 22.8M=53s
+
+2026-11-29 21:50:54 (19.4 MB/s) - ‘/home/ubuntu/heart-proof-tools/tlapm-src/_build_cache/Isabelle2025_linux.tar.gz’ saved [1083266495/1083266495]
+
+total:   14
+success: 14
+failure: 0
+== Rocq 9.3.0, standard library 9.2.0 (OCaml 5.3.0)
+
+<><> Installing new switch packages <><><><><><><><><><><><><><><><><><><><><><>
+Switch invariant: ["ocaml-base-compiler" {= "5.3.0"}]
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved ocaml-config.3  (cached)
+∗ installed base-bigarray.base
+∗ installed base-threads.base
+∗ installed base-unix.base
+∗ installed ocaml-options-vanilla.1
+⬇ retrieved ocaml-compiler.5.3.0  (cached)
+∗ installed ocaml-compiler.5.3.0
+∗ installed ocaml-base-compiler.5.3.0
+∗ installed ocaml-config.3
+∗ installed ocaml.5.3.0
+∗ installed base-domains.base
+∗ installed base-effects.base
+∗ installed base-nnp.base
+Done.
+# Run eval $(opam env --switch=rocq) to update the current shell environment
+The following actions will be performed:
+  ∗ install dune                3.25.0 [required by rocq-core]
+  ∗ install conf-pkg-config     5      [required by zarith]
+  ∗ install conf-linux-libc-dev 0      [required by rocq-runtime]
+  ∗ install conf-gmp            5      [required by zarith]
+  ∗ install ocamlfind           1.9.8  [required by rocq-runtime]
+  ∗ install zarith              1.14   [required by rocq-runtime]
+  ∗ install rocq-runtime        9.3.0  [required by rocq-core, rocq-stdlib]
+  ∗ install rocq-core           9.3.0
+  ∗ install rocq-stdlib         9.2.0
+===== ∗ 9 =====
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved conf-pkg-config.5  (cached)
+⬇ retrieved conf-gmp.5  (https://opam.ocaml.org/cache)
+⬇ retrieved dune.3.25.0  (cached)
+⬇ retrieved ocamlfind.1.9.8  (cached)
+∗ installed conf-gmp.5
+∗ installed conf-linux-libc-dev.0
+∗ installed conf-pkg-config.5
+⬇ retrieved rocq-core.9.3.0  (https://opam.ocaml.org/cache)
+⬇ retrieved rocq-stdlib.9.2.0  (https://opam.ocaml.org/cache)
+⬇ retrieved zarith.1.14  (https://opam.ocaml.org/cache)
+⬇ retrieved rocq-runtime.9.3.0  (https://opam.ocaml.org/cache)
+∗ installed ocamlfind.1.9.8
+∗ installed zarith.1.14
+∗ installed dune.3.25.0
+∗ installed rocq-runtime.9.3.0
+∗ installed rocq-core.9.3.0
+∗ installed rocq-stdlib.9.2.0
+Done.
+# Run eval $(opam env) to update the current shell environment
+== Rust 1.99.1 and Kani 0.68.0
+info: downloading installer
+info: profile set to minimal
+info: default host tuple is x86_64-unknown-linux-gnu
+info: syncing channel updates for 1.99.1-x86_64-unknown-linux-gnu
+info: latest update on 2026-10-15 for version 1.99.1 (58cf8f9c3 2026-10-13)
+info: downloading 3 components
+info: default toolchain set to 1.99.1-x86_64-unknown-linux-gnu
+
+  1.99.1-x86_64-unknown-linux-gnu installed - rustc 1.99.1 (58cf8f9c3 2026-10-13)
+
+
+Rust is installed now. Great!
+
+To get started you need Cargo's bin directory 
+(/home/ubuntu/heart-proof-tools/cargo/bin) in your PATH
+environment variable. This has not been done automatically.
+
+To configure your current shell, you need to source
+the corresponding env file under /home/ubuntu/heart-proof-tools/cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "/home/ubuntu/heart-proof-tools/cargo/env" # For sh/ash/dash/pdksh/bash
+cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+CC_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+CC_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=HOST_CC
+HOST_CC = None
+cargo:rerun-if-env-changed=CC
+CC = None
+cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+cargo:rerun-if-env-changed=CPATH
+cargo:rerun-if-env-changed=C_INCLUDE_PATH
+cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=COMPILER_PATH
+cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded kani-verifier v0.68.0
+  Installing kani-verifier v0.68.0
+    Updating crates.io index
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.4
+  Downloaded anyhow v1.0.104
+  Downloaded cfg_aliases v0.2.2
+  Downloaded nix v0.31.3
+  Downloaded os_info v3.15.0
+  Downloaded log v0.4.34
+  Downloaded libc v0.2.189
+  Downloaded home v0.5.12
+  Downloaded bitflags v2.13.2
+   Compiling libc v0.2.189
+   Compiling cfg_aliases v0.2.2
+   Compiling anyhow v1.0.104
+   Compiling cfg-if v1.0.4
+   Compiling bitflags v2.13.2
+   Compiling kani-verifier v0.68.0
+   Compiling log v0.4.34
+   Compiling home v0.5.12
+   Compiling nix v0.31.3
+   Compiling os_info v3.15.0
+    Finished `release` profile [optimized] target(s) in 2.96s
+  Installing /home/ubuntu/heart-proof-tools/cargo/bin/cargo-kani
+  Installing /home/ubuntu/heart-proof-tools/cargo/bin/kani
+   Installed package `kani-verifier v0.68.0` (executables `cargo-kani`, `kani`)
+[0/5] Running Kani first-time setup...
+[1/5] Ensuring the existence of: /home/ubuntu/.kani/kani-0.68.0
+[2/5] Downloading Kani release bundle: kani-0.68.0-x86_64-unknown-linux-gnu.tar.gz
+[3/5] Installing rust toolchain version: nightly-2026-08-21-x86_64-unknown-linux-gnu
+info: syncing channel updates for nightly-2026-08-21-x86_64-unknown-linux-gnu
+info: latest update on 2026-08-21 for version 1.100.0-nightly (8925ea358 2026-08-20)
+info: downloading 3 components
+
+  nightly-2026-08-21-x86_64-unknown-linux-gnu installed - rustc 1.100.0-nightly (8925ea358 2026-08-20)
+
+info: checking for self-update (current version: 1.29.3)
+[5/5] Successfully completed Kani first-time setup.
+== installed
+openjdk version "17.0.21.1" 2026-11-17
+tlapm 961e909fa3aca1fba412ee0908c5848b808e4b24
+ls4
+ptl_to_trp
+tla2tools.jar
+z3
+zenon
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Isabelle2026
+The Rocq Prover, version 9.3.0
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+INSTALL_RC=0

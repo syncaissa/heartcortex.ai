@@ -1,0 +1,115 @@
+time="2026-11-12T18:38:53.881002338Z" level=info msg="Starting up"
+time="2026-11-12T18:38:53.881394213Z" level=warning msg="Error while setting daemon root propagation, this is not generally critical but may cause some functionality to not work or fallback to less desirable behavior" dir=/var/tmp/hd-heart/root error="could not setup daemon root propagation to shared: mount /var/tmp/hd-heart/root:/var/tmp/hd-heart/root, flags: 0x1000: operation not permitted"
+time="2026-11-12T18:38:53.882899112Z" level=warning msg="could not change group /var/tmp/hd-heart/docker.sock to docker: group docker not found"
+time="2026-11-12T18:38:53.883128789Z" level=info msg="containerd not running, starting managed containerd"
+time="2026-11-12T18:38:53.884188535Z" level=info msg="started new containerd process" address=/var/tmp/hd-heart/exec/containerd/containerd.sock binary=/opt/docker/containerd module=supervisor pid=22755
+time="2026-11-12T18:38:53Z" level=warning msg="Configuration migrated from version 2, use `containerd config migrate` to avoid migration" t="8.529µs"
+time="2026-11-12T18:38:53.891402988Z" level=info msg="starting containerd" revision=b7a25261e029d68978bbf290df0a62fc819b3c51 version=v2.4.2
+time="2026-11-12T18:38:53.891497536Z" level=info msg="loading plugin" id=io.containerd.content.v1.content type=io.containerd.content.v1
+time="2026-11-12T18:38:53.891746163Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: inappropriate ioctl for device" path=/var/tmp/hd-heart/root/containerd/daemon/io.containerd.content.v1.content
+time="2026-11-12T18:38:53.891761823Z" level=info msg="loading plugin" id=io.containerd.image-verifier.v1.bindir type=io.containerd.image-verifier.v1
+time="2026-11-12T18:38:53.891769453Z" level=info msg="loading plugin" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+time="2026-11-12T18:38:53.891787503Z" level=info msg="loading plugin" id=io.containerd.warning.v1.deprecations type=io.containerd.warning.v1
+time="2026-11-12T18:38:53.891793602Z" level=info msg="loading plugin" id=io.containerd.event.v1.exchange type=io.containerd.event.v1
+time="2026-11-12T18:38:53.891812492Z" level=info msg="loading plugin" id=io.containerd.mount-handler.v1.erofs type=io.containerd.mount-handler.v1
+time="2026-11-12T18:38:53.891819262Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.891862552Z" level=info msg="skip loading plugin" error="no scratch file generator: skip plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.891867731Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.891874071Z" level=info msg="skip loading plugin" error="devmapper not configured: skip plugin" id=io.containerd.snapshotter.v1.devmapper type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.891878301Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.891930241Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.overlayfs type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.892128538Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.892151548Z" level=info msg="skip loading plugin" error="lstat /var/tmp/hd-heart/root/containerd/daemon/io.containerd.snapshotter.v1.zfs: no such file or directory: skip plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.892157498Z" level=info msg="loading plugin" id=io.containerd.monitor.task.v1.cgroups type=io.containerd.monitor.task.v1
+time="2026-11-12T18:38:53.892312365Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.892446024Z" level=info msg="skip loading plugin" error="EROFS unsupported, please `modprobe erofs`: skip plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+time="2026-11-12T18:38:53.892462233Z" level=info msg="loading plugin" id=io.containerd.metadata.v1.bolt type=io.containerd.metadata.v1
+time="2026-11-12T18:38:53.892489823Z" level=info msg="metadata content store policy set" policy=shared
+time="2026-11-12T18:38:53.899580598Z" level=info msg="loading plugin" id=io.containerd.gc.v1.scheduler type=io.containerd.gc.v1
+time="2026-11-12T18:38:53.899631347Z" level=info msg="loading plugin" id=io.containerd.server.v1.metrics type=io.containerd.server.v1
+time="2026-11-12T18:38:53.899639087Z" level=info msg="skip loading plugin" error="skip plugin" id=io.containerd.server.v1.metrics type=io.containerd.server.v1
+time="2026-11-12T18:38:53.899644497Z" level=info msg="loading plugin" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+time="2026-11-12T18:38:53.899666426Z" level=info msg="skip loading plugin" error="skip plugin: tracing endpoint not configured" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+time="2026-11-12T18:38:53.899671846Z" level=info msg="loading plugin" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+time="2026-11-12T18:38:53.899677826Z" level=info msg="skip loading plugin" error="skip plugin: tracing endpoint not configured" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+time="2026-11-12T18:38:53.899682596Z" level=info msg="loading plugin" id=io.containerd.nri.v1.nri type=io.containerd.nri.v1
+time="2026-11-12T18:38:53.899753085Z" level=info msg="built-in NRI default validator is disabled"
+time="2026-11-12T18:38:53.899758065Z" level=info msg="runtime interface created"
+time="2026-11-12T18:38:53.899761595Z" level=info msg="created NRI interface"
+time="2026-11-12T18:38:53.899768455Z" level=info msg="loading plugin" id=io.containerd.ttrpc.v1.otelttrpc type=io.containerd.ttrpc.v1
+time="2026-11-12T18:38:53.899773875Z" level=info msg="loading plugin" id=io.containerd.service.v1.containers-service type=io.containerd.service.v1
+time="2026-11-12T18:38:53.899782605Z" level=info msg="loading plugin" id=io.containerd.service.v1.content-service type=io.containerd.service.v1
+time="2026-11-12T18:38:53.899787315Z" level=info msg="loading plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+time="2026-11-12T18:38:53.899837334Z" level=info msg="skip loading plugin" error="failed to check mkfs.erofs availability: failed to run mkfs.erofs --help: exec: \"mkfs.erofs\": executable file not found in $PATH: skip plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+time="2026-11-12T18:38:53.899843604Z" level=info msg="loading plugin" id=io.containerd.mount-manager.v1.bolt type=io.containerd.mount-manager.v1
+time="2026-11-12T18:38:53.901662219Z" level=info msg="loading plugin" id=io.containerd.differ.v1.walking type=io.containerd.differ.v1
+time="2026-11-12T18:38:53.901687149Z" level=info msg="loading plugin" id=io.containerd.service.v1.diff-service type=io.containerd.service.v1
+time="2026-11-12T18:38:53.901696099Z" level=info msg="loading plugin" id=io.containerd.service.v1.images-service type=io.containerd.service.v1
+time="2026-11-12T18:38:53.901703309Z" level=info msg="loading plugin" id=io.containerd.service.v1.introspection-service type=io.containerd.service.v1
+time="2026-11-12T18:38:53.901710419Z" level=info msg="loading plugin" id=io.containerd.service.v1.namespaces-service type=io.containerd.service.v1
+time="2026-11-12T18:38:53.901716749Z" level=info msg="loading plugin" id=io.containerd.service.v1.snapshots-service type=io.containerd.service.v1
+time="2026-11-12T18:38:53.901722739Z" level=info msg="loading plugin" id=io.containerd.shim.v1.manager type=io.containerd.shim.v1
+time="2026-11-12T18:38:53.901731229Z" level=info msg="loading plugin" id=io.containerd.runtime.v2.task type=io.containerd.runtime.v2
+time="2026-11-12T18:38:53.901838947Z" level=info msg="loading plugin" id=io.containerd.service.v1.tasks-service type=io.containerd.service.v1
+time="2026-11-12T18:38:53.901853087Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.containers type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901864137Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.content type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901874477Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.diff type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901883256Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.events type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901890186Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.images type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901901446Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.introspection type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901907036Z" level=info msg="loading plugin" id=io.containerd.lease.v1.manager type=io.containerd.lease.v1
+time="2026-11-12T18:38:53.901915106Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.leases type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901921746Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.mounts type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901927206Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.namespaces type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.901935206Z" level=info msg="loading plugin" id=io.containerd.sandbox.controller.v1.shim type=io.containerd.sandbox.controller.v1
+time="2026-11-12T18:38:53.902019285Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandbox-controllers type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.902031275Z" level=info msg="loading plugin" id=io.containerd.sandbox.store.v1.local type=io.containerd.sandbox.store.v1
+time="2026-11-12T18:38:53.902035824Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandboxes type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.902041254Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.snapshots type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.902047394Z" level=info msg="loading plugin" id=io.containerd.streaming.v1.manager type=io.containerd.streaming.v1
+time="2026-11-12T18:38:53.902053104Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.streaming type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.902058204Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.tasks type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.902064634Z" level=info msg="loading plugin" id=io.containerd.transfer.v1.local type=io.containerd.transfer.v1
+time="2026-11-12T18:38:53.902093994Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.transfer type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.902100814Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.version type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.902104904Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.healthcheck type=io.containerd.grpc.v1
+time="2026-11-12T18:38:53.902110223Z" level=info msg="loading plugin" id=io.containerd.server.v1.ttrpc type=io.containerd.server.v1
+time="2026-11-12T18:38:53.902179273Z" level=info msg="loading plugin" id=io.containerd.monitor.container.v1.restart type=io.containerd.monitor.container.v1
+time="2026-11-12T18:38:53.902234942Z" level=info msg="loading plugin" id=io.containerd.metrics.v1.grpc-prometheus type=io.containerd.metrics.v1
+time="2026-11-12T18:38:53.902261951Z" level=info msg="loading plugin" id=io.containerd.metrics.v1.grpc-otel type=io.containerd.metrics.v1
+time="2026-11-12T18:38:53.902275621Z" level=info msg="loading plugin" id=io.containerd.server.v1.grpc type=io.containerd.server.v1
+time="2026-11-12T18:38:53.904500181Z" level=info msg="loading plugin" id=io.containerd.server.v1.grpc-tcp type=io.containerd.server.v1
+time="2026-11-12T18:38:53.904543101Z" level=info msg="skip loading plugin" error="skip plugin" id=io.containerd.server.v1.grpc-tcp type=io.containerd.server.v1
+time="2026-11-12T18:38:53.904549831Z" level=info msg="loading plugin" id=io.containerd.http.v1.pprof type=io.containerd.http.v1
+time="2026-11-12T18:38:53.904586560Z" level=info msg="loading plugin" id=io.containerd.server.v1.debug type=io.containerd.server.v1
+time="2026-11-12T18:38:53.904890046Z" level=info msg=serving... address=/var/tmp/hd-heart/exec/containerd/containerd.sock.ttrpc
+time="2026-11-12T18:38:53.904907796Z" level=info msg="starting GRPC server" address=/var/tmp/hd-heart/exec/containerd/containerd.sock gid=0 uid=0
+time="2026-11-12T18:38:53.904962795Z" level=info msg=serving... address=/var/tmp/hd-heart/exec/containerd/containerd.sock
+time="2026-11-12T18:38:53.905003245Z" level=info msg=serving... address=/var/tmp/hd-heart/exec/containerd/containerd-debug.sock
+time="2026-11-12T18:38:53.905023204Z" level=info msg="containerd successfully booted in 0.014357s"
+time="2026-11-12T18:38:53.906037971Z" level=info msg="started managed containerd" binary=/opt/docker/containerd module=supervisor pid=22755
+time="2026-11-12T18:38:53.906251388Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-11-12T18:38:53.906372026Z" level=info msg="CDI directory does not exist, skipping" dir=/etc/cdi
+time="2026-11-12T18:38:53.906377556Z" level=info msg="CDI directory does not exist, skipping" dir=/var/run/cdi
+time="2026-11-12T18:38:53.916002486Z" level=info msg="loaded extension" extension=org.mobyproject.namesgenerator.legacy.v1 origin=builtin providers="[org.mobyproject.extension.containernamegenerator.v0 org.mobyproject.extension.servicenamegenerator.v0]"
+time="2026-11-12T18:38:53.916053956Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-11-12T18:38:53.916061745Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-11-12T18:38:53.916456150Z" level=info msg="Creating a containerd client" address=/var/tmp/hd-heart/exec/containerd/containerd.sock timeout=1m0s
+time="2026-11-12T18:38:53.917180450Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: inappropriate ioctl for device" path=/var/tmp/hd-heart/root/plugins/storage
+time="2026-11-12T18:38:53.923979389Z" level=info msg="Loading containers: start."
+time="2026-11-12T18:38:53.924028988Z" level=info msg="NRI is disabled"
+time="2026-11-12T18:38:53.924038898Z" level=info msg="[graphdriver] trying configured driver: vfs"
+time="2026-11-12T18:38:53.925982092Z" level=info msg="Restoring containers: start."
+time="2026-11-12T18:38:53.932270497Z" level=info msg="Loading containers: done."
+time="2026-11-12T18:38:53.938351495Z" level=info msg="Docker daemon" commit=70efc0e-heart containerd-snapshotter=false storage-driver=vfs version=29.9.3-heart
+time="2026-11-12T18:38:53.938498763Z" level=info msg="Initializing buildkit"
+time="2026-11-12T18:38:53.938866498Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: inappropriate ioctl for device" path=/var/tmp/hd-heart/root/buildkit/content
+time="2026-11-12T18:38:54.027511614Z" level=info msg="Completed buildkit initialization"
+time="2026-11-12T18:38:54.030268137Z" level=info msg="Daemon has completed initialization"
+time="2026-11-12T18:38:54.030364905Z" level=info msg="API listen on /var/tmp/hd-heart/docker.sock"
+2026/11/12 18:38:54 HEART: not started: no unix or plain tcp Engine API listener to read from
+time="2026-11-12T18:39:19.394648160Z" level=info msg="Processing signal 'terminated'"
+time="2026-11-12T18:39:19.395817714Z" level=info msg="stopping event stream following graceful shutdown" error="grpc: the client connection is closing: context canceled" module=libcontainerd namespace=moby
+time="2026-11-12T18:39:19.478511890Z" level=info msg="stopping containerd healthcheck following graceful shutdown" binary=/opt/docker/containerd module=supervisor pid=22755
+time="2026-11-12T18:39:19.478648298Z" level=info msg="stopping event stream following graceful shutdown" error="context canceled" module=libcontainerd namespace=plugins.moby
+time="2026-11-12T18:39:20.480315772Z" level=info msg="Daemon shutdown complete"

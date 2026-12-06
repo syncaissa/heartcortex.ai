@@ -1,0 +1,59 @@
+[
+  {
+    "id": "controller-silent",
+    "enabled": true,
+    "origin": "owner",
+    "description": "The unit's control board stopped answering",
+    "status": "adopted",
+    "when": {
+      "event": "component.failed",
+      "count": 3,
+      "windowSec": 60
+    },
+    "then": {
+      "raise": {
+        "code": "connectivity.dependency-unreachable",
+        "severity": "error",
+        "summary": "Control board is not answering"
+      }
+    }
+  },
+  {
+    "id": "short-cycling",
+    "enabled": true,
+    "origin": "owner",
+    "description": "The compressor is starting too often, which wears it out",
+    "status": "adopted",
+    "when": {
+      "event": "compressor.started",
+      "count": 6,
+      "windowSec": 3600
+    },
+    "then": {
+      "raise": {
+        "code": "com.example.hvac.short-cycling",
+        "severity": "warning",
+        "summary": "Compressor started 6 times in an hour"
+      }
+    }
+  },
+  {
+    "id": "weak-cooling",
+    "enabled": true,
+    "origin": "owner",
+    "description": "Air leaving the unit is not much colder than air entering it: dirty filter or low refrigerant",
+    "status": "adopted",
+    "when": {
+      "signal": "deltaTCelsius",
+      "op": "<",
+      "value": 6
+    },
+    "then": {
+      "raise": {
+        "code": "com.example.hvac.weak-cooling",
+        "severity": "warning",
+        "summary": "Cooling is weak: check the filter, then call a technician"
+      }
+    }
+  }
+]

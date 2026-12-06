@@ -1,0 +1,8 @@
+# SHA-256 of ADDENDUM-4.md and the files it adds or changes
+d0ac72183ea45d247b29bf5f0b142b49fb68398275e349edc24bf7cf8a5ccc01  ADDENDUM-4.md
+cf591a4c4b093b2918395d45e3a791c664024da0bae4d8ab1c184a8b346e5a68  scenarios/addendum-4/cells.json
+aab493f2bb7b941c1595fe8467b92f3da7b5dfa10d2064ea05ff718a48237872  pod/baseline-unit.sh
+ea92f8a9aac76fb891266ed9c30ea7018e428ec87f57477cd82482ad7e63808a  operator/tunnels.sh
+285cbd959be25872946c37ff3340df049b103c1d188ad856ce73001d495cecb8  tools/summarize.py
+42111e4435b6a301ae4611497103575c9fe31b8acfff9e06c267dbc65f844973  pod/anthropic-forward.py
+410ebf13714b091c1750a6850e4bf51f26a6761a5bb2629e3208a4fd6cc9961b  tests/test_anthropic_forward.py

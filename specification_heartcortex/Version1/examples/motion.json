@@ -1,0 +1,34 @@
+{
+  "specversion": "1.0",
+  "id": "00000034-0000-4000-8000-255243019646",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.motion",
+  "time": "2026-11-19T09:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/motion.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "state": "moving",
+    "mode": "auto",
+    "pose": {
+      "x": 12.4,
+      "y": 3.1,
+      "theta": 1.57,
+      "frame": "map-hall-b"
+    },
+    "speed": 0.9,
+    "goal": {
+      "place": "aisle-14"
+    },
+    "limits": {
+      "maxSpeed": 1.5,
+      "maxAccel": 0.5
+    },
+    "places": [
+      "dock-2",
+      "aisle-14",
+      "charger"
+    ]
+  }
+}

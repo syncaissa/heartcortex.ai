@@ -1,0 +1,23 @@
+{
+  "name": "com.example.lumen.export_image",
+  "kind": "command",
+  "title": "Export image",
+  "description": "Export the open image as JPEG, PNG or WebP at a chosen width.",
+  "inputSchema": {
+    "type": "object",
+    "required": ["format", "width"],
+    "additionalProperties": false,
+    "properties": {
+      "format": { "type": "string", "enum": ["jpeg", "png", "webp"] },
+      "width": { "type": "integer", "minimum": 16, "maximum": 20000 }
+    }
+  },
+  "risk": "write",
+  "privacy": "internal",
+  "callers": ["human", "ai"],
+  "native": {
+    "protocol": "function",
+    "target": "app",
+    "request": { "call": "exportImage", "format": "{{arguments.format}}", "width": "{{arguments.width}}" }
+  }
+}

@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 148695a6a0526278855b5c344125ced7007b3343c81f06dedaa25277f519835d # shrinks to events = [Lease { len_sec: 1, uses: ["propose"], blocked: false }, Lease { len_sec: 1, uses: ["propose"], blocked: false }, Propose(OldLease)]

@@ -1,0 +1,11 @@
+PASS  the server answers with the HEART Monitor page
+PASS  its secrets are made once and kept private (mode 600)
+PASS  signing in with the code printed on the server's console works
+PASS  the device registers with its claim code
+PASS  its alert shows on the owner's device page
+PASS  the page is private to its owner
+PASS  the data file was written
+PASS  after a restart the session, the account and the device are all still there
+PASS  and the device keeps reporting
+
+9/9 passed  (logs in /tmp/heart-own-monitor-p6jc6uih)

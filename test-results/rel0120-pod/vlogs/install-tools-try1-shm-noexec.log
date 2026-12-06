@@ -1,0 +1,6 @@
+== TLA+ tools v1.7.4
+== Lean leanprover/lean4:v4.36.0
+info: downloading installer
+Cannot execute /dev/shm/tmp.3BoMNT6MNY/elan-init (likely because of mounting /tmp as noexec).
+Please copy the file to a location where you can execute binaries and run ./elan-init.
+INSTALL_RC=1

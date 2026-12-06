@@ -1,0 +1,10 @@
+PASS  Brain: heartd renews a lease that echoes its fresh nonce and cut epoch, signed with the lease key it pinned from the hello reply  (0.1s)
+PASS  Brain: a question is answered with the Command Center's signed answer (the answer key), and no model key is on the device  (0.1s)
+PASS  Brain: the owner cuts on the Command Center; heartd hears the Cut at its next renewal, reports it in every renewal, and gets no lease or answer under it  (30.1s)
+PASS  Brain: the owner lifts it on the Command Center with a passkey; the Lift arrives at renewal and waits (physical system) until the owner approves POST /brain/lift with a passkey  (10.0s)
+PASS  Brain: a Lift used before is refused; without a root the Command Center's second cut within 30 days is refused by the device (409), and the Command Center keeps it brainless by withholding leases until the owner lifts it  (40.6s)
+PASS  Brain: a cut the device heard by itself is reported at renewal, and the Command Center sends no lease while it stands  (30.1s)
+PASS  Brain: moving to a second Command Center is the owner's, in person; brainless until its Lift, approved by the owner; the old pin stays until its first lease  (30.1s)
+PASS  Brain: with every Command Center gone, heartd is brainless by itself when the lease runs out  (30.1s)
+
+8/8 passed

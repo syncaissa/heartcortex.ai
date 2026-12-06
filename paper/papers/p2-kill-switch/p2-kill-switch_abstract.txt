@@ -1,0 +1,9 @@
+A Machine-Checked Kill Switch for AI in Devices
+Lease, Cut and Lift: stopping an AI from outside it, proved and tested
+Milind K. Patil, Syncaissa Systems Inc. (December 2026)
+
+Abstract
+
+An AI inside a device is today stopped from inside: by its own software, its company, or the model agreeing to stop. This paper presents a kill switch that puts the stop outside the AI. Three signed objects, a Lease, a Cut and a Lift, are joined by one rule: the brain may run only while there is a valid Lease and no Cut is in force. Within one lease period, 300 seconds by default, a device becomes brainless whether or not any message reaches it; any one entitled party can cut at once; and a Lift needs more parties than the cut it removes and waits an hour. Brainless is a safe state, and on machines that run their model on board a separate Warden holds the AI's power. Six properties are stated with proofs. Twenty-two TLA+ models are model-checked over 123 configurations and proved for every size with TLAPS in 5,246 obligations; Lean proves three properties for any sequence of events, Isabelle and Rocq prove the bounds on lifts again, and seven Kani proofs reach the Rust code. Two implementations agree on shared test vectors, and hostile end-to-end tests cut the AI's power within 253 ms in the worst case seen. The hardware Warden is specified, not built.
+
+Paper: https://github.com/syncaissa/heartcortex.ai/blob/main/paper/papers/p2-kill-switch/p2-kill-switch.pdf

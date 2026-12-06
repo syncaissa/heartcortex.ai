@@ -1,0 +1,11 @@
+# start 2026-11-29T23:47:29Z load 29.29 22.20 17.25
+# cwd /home/ubuntu/environment/heartpaper/heart-core-rs; cmd: python3 conformance/mission.py target/release/heartd
+PASS  Missions: checked whole before anyone is asked; one approval with proof of presence creates it  (0.1s)
+PASS  Missions: simulated against the twin first; then each step runs in order without asking again, under autonomy control, with stages (P6-MISSION-ONE, P4-ACTION-STAGES)  (1.5s)
+PASS  Missions: a hazardous step waits for its own approval, arming and firing by a present person (P6-MISSION-HAZARD)  (0.9s)
+PASS  Missions: the daemon restarts in the middle of a mission, which goes on from its step  (7.7s)
+PASS  Missions: a failing interlock ends the mission by its onFailure, and system.mission-failed is raised  (0.5s)
+PASS  Missions: pause and abort need no approval; a started mission can be aborted at once  (0.0s)
+
+6/6 passed
+# end rc=0 2026-11-29T23:47:41Z load 30.05 22.60 17.43

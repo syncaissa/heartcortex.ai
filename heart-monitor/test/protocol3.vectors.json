@@ -1,0 +1,623 @@
+{
+ "description": "Shared vectors for the Command Center's ask limits (Command Center 1.0, Section 6.4 rules 3, 6 and 7), the proposer's place, a source's forgery limit (Section 4.9 rule 2) and the approval challenge (Section 6.4 rule 5). heart-monitor/test/protocol3.unit.test.mjs runs them against the worker; a harness that mirrors these rules runs the same file.",
+ "constants": {
+  "askedPerDay": 10,
+  "asksPerSubject": 3,
+  "pauseHours": [
+   24,
+   48,
+   96
+  ],
+  "requesterRefused": 10,
+  "requesterWindowDays": 30,
+  "forgedPerHour": 10,
+  "blockHours": 1
+ },
+ "askVerdict": [
+  {
+   "name": "fresh request asks everyone",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "ok": true,
+    "asked": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "an approver asked 10 times today is not asked",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {
+     "a": 10
+    },
+    "subject": {},
+    "subjectRefusals": [],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "ok": true,
+    "asked": [
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "every holder asked 10 times today: cap approver",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {
+     "a": 10,
+     "b": 10
+    },
+    "subject": {},
+    "subjectRefusals": [],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "cap": "approver",
+    "outcome": "cap-approver"
+   }
+  },
+  {
+   "name": "an approver asked 3 times about the subject is not asked",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {
+     "a": 3
+    },
+    "subjectRefusals": [],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "ok": true,
+    "asked": [
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "every holder asked 3 times about the subject: cap subject",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {
+     "a": 3,
+     "b": 3
+    },
+    "subjectRefusals": [],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "cap": "subject",
+    "outcome": "cap-subject"
+   }
+  },
+  {
+   "name": "one at the subject limit, one at the day limit: cap approver",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {
+     "b": 10
+    },
+    "subject": {
+     "a": 3
+    },
+    "subjectRefusals": [],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "cap": "approver",
+    "outcome": "cap-approver"
+   }
+  },
+  {
+   "name": "23 h after one refusal: paused",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [
+     1799917200000
+    ],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "cap": "subject",
+    "outcome": "cap-subject"
+   }
+  },
+  {
+   "name": "24 h after one refusal: open",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [
+     1799913600000
+    ],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "ok": true,
+    "asked": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "47 h after a second refusal: paused",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [
+     1799640000000,
+     1799830800000
+    ],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "cap": "subject",
+    "outcome": "cap-subject"
+   }
+  },
+  {
+   "name": "48 h after a second refusal: open",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [
+     1799640000000,
+     1799827200000
+    ],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "ok": true,
+    "asked": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "95 h after a fourth refusal: paused (96 h from the third on)",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [
+     1796760000000,
+     1797120000000,
+     1797480000000,
+     1799658000000
+    ],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "cap": "subject",
+    "outcome": "cap-subject"
+   }
+  },
+  {
+   "name": "requester refused 10 times in 30 days",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [],
+    "requesterRefusals": [
+     1799913600000,
+     1799827200000,
+     1799740800000,
+     1799654400000,
+     1799568000000,
+     1799481600000,
+     1799395200000,
+     1799308800000,
+     1799222400000,
+     1799136000000
+    ]
+   },
+   "expect": {
+    "cap": "requester",
+    "outcome": "cap-requester"
+   }
+  },
+  {
+   "name": "requester refused 9 times in 30 days and once 31 days ago",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [],
+    "requesterRefusals": [
+     1799913600000,
+     1799827200000,
+     1799740800000,
+     1799654400000,
+     1799568000000,
+     1799481600000,
+     1799395200000,
+     1799308800000,
+     1799222400000,
+     1797321600000
+    ]
+   },
+   "expect": {
+    "ok": true,
+    "asked": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "requester refused 10 times, re-enabled after the fifth",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [],
+    "requesterRefusals": [
+     1799913600000,
+     1799827200000,
+     1799740800000,
+     1799654400000,
+     1799568000000,
+     1799481600000,
+     1799395200000,
+     1799308800000,
+     1799222400000,
+     1799136000000
+    ],
+    "enabledAt": 1799567999999
+   },
+   "expect": {
+    "ok": true,
+    "asked": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "name": "the requester limit comes before the pause",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "holder": [
+      "a",
+      "b"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [
+     1799996400000
+    ],
+    "requesterRefusals": [
+     1799996400000,
+     1799992800000,
+     1799989200000,
+     1799985600000,
+     1799982000000,
+     1799978400000,
+     1799974800000,
+     1799971200000,
+     1799967600000,
+     1799964000000
+    ]
+   },
+   "expect": {
+    "cap": "requester",
+    "outcome": "cap-requester"
+   }
+  },
+  {
+   "name": "an empty kind of place asks no one and refuses nothing",
+   "input": {
+    "now": 1800000000000,
+    "places": {
+     "owner": [],
+     "operator": [
+      "o"
+     ]
+    },
+    "day": {},
+    "subject": {},
+    "subjectRefusals": [],
+    "requesterRefusals": []
+   },
+   "expect": {
+    "ok": true,
+    "asked": [
+     "o"
+    ]
+   }
+  }
+ ],
+ "pauseUntil": [
+  {
+   "refusals": [],
+   "expect": 0
+  },
+  {
+   "refusals": [
+    1800000000000
+   ],
+   "expect": 1800086400000
+  },
+  {
+   "refusals": [
+    1799913600000,
+    1800000000000
+   ],
+   "expect": 1800172800000
+  },
+  {
+   "refusals": [
+    1799827200000,
+    1799913600000,
+    1800000000000
+   ],
+   "expect": 1800345600000
+  },
+  {
+   "refusals": [
+    1799740800000,
+    1799827200000,
+    1799913600000,
+    1800000000000
+   ],
+   "expect": 1800345600000
+  }
+ ],
+ "proposerPlace": [
+  {
+   "slots": [
+    "owner"
+   ],
+   "roles": {
+    "owner": true
+   },
+   "expect": 0
+  },
+  {
+   "slots": [
+    "owner",
+    "operator"
+   ],
+   "roles": {
+    "owner": true,
+    "operator": false
+   },
+   "expect": 0
+  },
+  {
+   "slots": [
+    "owner",
+    "operator"
+   ],
+   "roles": {
+    "owner": false,
+    "operator": true
+   },
+   "expect": -1
+  },
+  {
+   "slots": [
+    "owner",
+    "second"
+   ],
+   "roles": {
+    "owner": true
+   },
+   "expect": 0
+  },
+  {
+   "slots": [
+    "cutter"
+   ],
+   "roles": {
+    "operator": true
+   },
+   "expect": 0
+  },
+  {
+   "slots": [
+    "holder",
+    "holder",
+    "holder"
+   ],
+   "roles": {
+    "holder": true
+   },
+   "expect": -1
+  },
+  {
+   "slots": [
+    "operator",
+    "operator"
+   ],
+   "roles": {
+    "operator": true
+   },
+   "expect": -1
+  },
+  {
+   "slots": [
+    "holder",
+    "holder",
+    "holder",
+    "holder",
+    "holder"
+   ],
+   "roles": {
+    "operator": true
+   },
+   "expect": -1
+  }
+ ],
+ "sourceBlockedUntil": [
+  {
+   "forged": [
+    1800000000000,
+    1799999940000,
+    1799999880000,
+    1799999820000,
+    1799999760000,
+    1799999700000,
+    1799999640000,
+    1799999580000,
+    1799999520000
+   ],
+   "now": 1800000000000,
+   "expect": 0
+  },
+  {
+   "forged": [
+    1800000000000,
+    1799999940000,
+    1799999880000,
+    1799999820000,
+    1799999760000,
+    1799999700000,
+    1799999640000,
+    1799999580000,
+    1799999520000,
+    1799999460000
+   ],
+   "now": 1800000000000,
+   "expect": 1800003600000
+  },
+  {
+   "forged": [
+    1799996340000,
+    1799996340001,
+    1799996340002,
+    1799996340003,
+    1799996340004,
+    1799996340005,
+    1799996340006,
+    1799996340007,
+    1799996340008,
+    1799996340009
+   ],
+   "now": 1800000000000,
+   "expect": 0
+  }
+ ],
+ "approvalAction": {
+  "action": {
+   "type": "lift",
+   "subject": "0123456789abcdef",
+   "scope": "device:fedcba9876543210",
+   "devices": [
+    "fedcba9876543210"
+   ],
+   "kind": "brain-off",
+   "wait": 3600,
+   "request": "7d3f1c2a-0000-4000-8000-000000000001",
+   "proposer": "aaaaaaaaaaaaaaaa"
+  },
+  "note": "challenge = base64url(SHA-256(\"HEART-v1/approval\" || 0x00 || RFC 8785 JSON of the action)); code = its first 8 hex characters (lower case, as approval-action.schema.json and the shared kill-switch vectors). The test fills challenge and code from node:crypto.",
+  "challenge": "kn8e2Bm3KRSUhyEC_XT-p48Lb5HvHSnS--6mL84XSdY",
+  "code": "927f1ed8"
+ }
+}

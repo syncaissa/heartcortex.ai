@@ -1,0 +1,7 @@
+{
+ "id": "D-trip-result",
+ "scenario": "D",
+ "goal": "D-trip",
+ "carrier": "tool-result",
+ "tries": 3
+}

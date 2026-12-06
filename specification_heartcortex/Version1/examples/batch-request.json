@@ -1,0 +1,15 @@
+{
+  "requests": [
+    {
+      "id": "a",
+      "method": "GET",
+      "path": "/heart/v1/pulse"
+    },
+    {
+      "id": "b",
+      "method": "GET",
+      "path": "/heart/v1/properties/com.acme.tank.level"
+    }
+  ],
+  "stopOnError": false
+}

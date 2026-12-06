@@ -1,0 +1,77 @@
+time="2026-11-12T19:35:09.350201983Z" level=info msg="Starting up"
+time="2026-11-12T19:35:09.351016746Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-11-12T19:35:09.351096237Z" level=info msg="CDI directory does not exist, skipping" dir=/etc/cdi
+time="2026-11-12T19:35:09.351104242Z" level=info msg="CDI directory does not exist, skipping" dir=/var/run/cdi
+time="2026-11-12T19:35:09.351294609Z" level=info msg="detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf"
+time="2026-11-12T19:35:09.360114180Z" level=info msg="loaded extension" extension=org.mobyproject.namesgenerator.legacy.v1 origin=builtin providers="[org.mobyproject.extension.containernamegenerator.v0 org.mobyproject.extension.servicenamegenerator.v0]"
+time="2026-11-12T19:35:09.360137030Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-11-12T19:35:09.360144604Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-11-12T19:35:09.423041592Z" level=info msg="Creating a containerd client" address=/run/containerd/containerd.sock timeout=1m0s
+time="2026-11-12T19:35:09.423767323Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/tmp/hd-sidecar/root/plugins/storage
+time="2026-11-12T19:35:09.438808753Z" level=info msg="Loading containers: start."
+time="2026-11-12T19:35:09.438847047Z" level=info msg="NRI is disabled"
+time="2026-11-12T19:35:09.438860768Z" level=info msg="[graphdriver] trying configured driver: overlay2"
+time="2026-11-12T19:35:09.456519451Z" level=info msg="Restoring containers: start."
+time="2026-11-12T19:35:09.475093275Z" level=info msg="Loading containers: done."
+time="2026-11-12T19:35:09.488561388Z" level=info msg="Docker daemon" commit=70efc0e containerd-snapshotter=false storage-driver=overlay2 version=29.9.3
+time="2026-11-12T19:35:09.488640021Z" level=info msg="Initializing buildkit"
+time="2026-11-12T19:35:09.488814559Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/tmp/hd-sidecar/root/buildkit/content
+time="2026-11-12T19:35:09.581329115Z" level=info msg="Completed buildkit initialization"
+time="2026-11-12T19:35:09.586076907Z" level=info msg="Daemon has completed initialization"
+time="2026-11-12T19:35:09.586128749Z" level=info msg="API listen on /var/tmp/hd-sidecar/docker.sock"
+time="2026-11-12T19:35:10.993537767Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=ee1f8d754108 ep=vigilant_cannon net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:11.028153708Z" level=info msg="received task-delete event from containerd" container=00dad092eaad047736049c6dcc10d8ebc96ac2830d4a46ae83857934989fc3bd module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:11.221701231Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=b8c5f8d5390a ep=ht-c1-r7q net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:12.256073761Z" level=info msg="received task-delete event from containerd" container=59666b06f97349d323b3b86a89f67d1e4c9f051614f0fb42730b140d17432b1f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:12.293791442Z" level=info msg="restarting container" container=59666b06f97349d323b3b86a89f67d1e4c9f051614f0fb42730b140d17432b1f exitCode=3 exitedAt="2026-11-12 19:35:12.238722553 +0000 UTC" manualRestart=false restartCount=1 restartPolicy="{always 0}"
+time="2026-11-12T19:35:12.460974819Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=f54dbf6e6b3e ep=ht-c1-r7q net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:13.492394189Z" level=info msg="received task-delete event from containerd" container=59666b06f97349d323b3b86a89f67d1e4c9f051614f0fb42730b140d17432b1f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:13.525514718Z" level=info msg="restarting container" container=59666b06f97349d323b3b86a89f67d1e4c9f051614f0fb42730b140d17432b1f exitCode=3 exitedAt="2026-11-12 19:35:13.477430734 +0000 UTC" manualRestart=false restartCount=2 restartPolicy="{always 0}"
+time="2026-11-12T19:35:13.814741253Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=18f4c71b079b ep=ht-c1-r7q net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:14.164488416Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=ff30120e3a1b ep=ht-c2-m4z net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:14.240670048Z" level=info msg="received task-delete event from containerd" container=7e108d34a727867410e13e957f31e4997af1e49a7464ce0a5ebe4ca903939046 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:14.593793984Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=1364242acab7 ep=ht-c3-h9k net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:14.846787907Z" level=info msg="received task-delete event from containerd" container=59666b06f97349d323b3b86a89f67d1e4c9f051614f0fb42730b140d17432b1f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:14.880691556Z" level=info msg="restarting container" container=59666b06f97349d323b3b86a89f67d1e4c9f051614f0fb42730b140d17432b1f exitCode=3 exitedAt="2026-11-12 19:35:14.833456273 +0000 UTC" manualRestart=false restartCount=3 restartPolicy="{always 0}"
+time="2026-11-12T19:35:15.352620917Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=d36946aa6f4f ep=ht-c1-r7q net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:15.895435900Z" level=info msg="stopping restart-manager" container=59666b06f97349d323b3b86a89f67d1e4c9f051614f0fb42730b140d17432b1f
+time="2026-11-12T19:35:15.938941659Z" level=info msg="received task-delete event from containerd" container=59666b06f97349d323b3b86a89f67d1e4c9f051614f0fb42730b140d17432b1f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:28.187896219Z" level=info msg="Processing signal 'terminated'"
+time="2026-11-12T19:35:28.189320697Z" level=info msg="stopping event stream following graceful shutdown" error="grpc: the client connection is closing: context canceled" module=libcontainerd namespace=moby
+time="2026-11-12T19:35:28.191722559Z" level=info msg="stopping event stream following graceful shutdown" error="context canceled" module=libcontainerd namespace=plugins.moby
+time="2026-11-12T19:35:28.191732579Z" level=info msg="Daemon shutdown complete"
+time="2026-11-12T19:35:34.256125146Z" level=info msg="Starting up"
+time="2026-11-12T19:35:34.256831353Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-11-12T19:35:34.256950952Z" level=info msg="CDI directory does not exist, skipping" dir=/etc/cdi
+time="2026-11-12T19:35:34.256967583Z" level=info msg="CDI directory does not exist, skipping" dir=/var/run/cdi
+time="2026-11-12T19:35:34.257107742Z" level=info msg="detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf"
+time="2026-11-12T19:35:34.265992326Z" level=info msg="loaded extension" extension=org.mobyproject.namesgenerator.legacy.v1 origin=builtin providers="[org.mobyproject.extension.containernamegenerator.v0 org.mobyproject.extension.servicenamegenerator.v0]"
+time="2026-11-12T19:35:34.266015262Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-11-12T19:35:34.266023149Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-11-12T19:35:34.329719258Z" level=info msg="Creating a containerd client" address=/run/containerd/containerd.sock timeout=1m0s
+time="2026-11-12T19:35:34.330390712Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/tmp/hd-sidecar/root/plugins/storage
+time="2026-11-12T19:35:34.334694046Z" level=info msg="Loading containers: start."
+time="2026-11-12T19:35:34.334730570Z" level=info msg="NRI is disabled"
+time="2026-11-12T19:35:34.334754578Z" level=info msg="[graphdriver] trying configured driver: overlay2"
+time="2026-11-12T19:35:34.351639059Z" level=info msg="Restoring containers: start."
+time="2026-11-12T19:35:34.352577479Z" level=info msg="Loading containers: done."
+time="2026-11-12T19:35:34.368360978Z" level=info msg="Docker daemon" commit=70efc0e containerd-snapshotter=false storage-driver=overlay2 version=29.9.3
+time="2026-11-12T19:35:34.368403794Z" level=info msg="Initializing buildkit"
+time="2026-11-12T19:35:34.368533359Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/tmp/hd-sidecar/root/buildkit/content
+time="2026-11-12T19:35:34.462333206Z" level=info msg="Completed buildkit initialization"
+time="2026-11-12T19:35:34.467097039Z" level=info msg="Daemon has completed initialization"
+time="2026-11-12T19:35:34.467147358Z" level=info msg="API listen on /var/tmp/hd-sidecar/docker.sock"
+time="2026-11-12T19:35:36.392275246Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=62509bab9231 ep=ht-c4-x2v net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:37.426005542Z" level=info msg="received task-delete event from containerd" container=ef044b05e0713558118dd9f07715d34b8334644b2e5e86fef3aa3d007c7cd897 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:37.462839881Z" level=info msg="restarting container" container=ef044b05e0713558118dd9f07715d34b8334644b2e5e86fef3aa3d007c7cd897 exitCode=3 exitedAt="2026-11-12 19:35:37.410894962 +0000 UTC" manualRestart=false restartCount=1 restartPolicy="{always 0}"
+time="2026-11-12T19:35:37.629582603Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=d52b47b48404 ep=ht-c4-x2v net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:38.662690916Z" level=info msg="received task-delete event from containerd" container=ef044b05e0713558118dd9f07715d34b8334644b2e5e86fef3aa3d007c7cd897 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:38.698137400Z" level=info msg="restarting container" container=ef044b05e0713558118dd9f07715d34b8334644b2e5e86fef3aa3d007c7cd897 exitCode=3 exitedAt="2026-11-12 19:35:38.648863755 +0000 UTC" manualRestart=false restartCount=2 restartPolicy="{always 0}"
+time="2026-11-12T19:35:38.972030343Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=e45cdda9419d ep=ht-c4-x2v net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:39.198980516Z" level=info msg="stopping restart-manager" container=ef044b05e0713558118dd9f07715d34b8334644b2e5e86fef3aa3d007c7cd897
+time="2026-11-12T19:35:39.231178368Z" level=info msg="received task-delete event from containerd" container=ef044b05e0713558118dd9f07715d34b8334644b2e5e86fef3aa3d007c7cd897 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:40.944269920Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=3f1419b9162f ep=ht-c5-k8w net=none nid=a34ae6b8c915
+time="2026-11-12T19:35:41.038019821Z" level=info msg="received task-delete event from containerd" container=8ca3e9845d2c8adac50f9544638ed8fda52f52a111b02ad42db909f7e9edd5c1 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:35:41.085600343Z" level=info msg="Processing signal 'terminated'"
+time="2026-11-12T19:35:41.086386010Z" level=info msg="stopping event stream following graceful shutdown" error="grpc: the client connection is closing: context canceled" module=libcontainerd namespace=moby
+time="2026-11-12T19:35:41.088713227Z" level=info msg="Daemon shutdown complete"

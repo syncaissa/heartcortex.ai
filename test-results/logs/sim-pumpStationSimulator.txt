@@ -1,0 +1,11 @@
+PASS  the owner registers the device with its claim code
+PASS  every served message is valid against the official schemas
+PASS  public views carry only public data
+PASS  the PLC event log needs the owner key
+PASS  measurements need the owner key
+PASS  every change request is refused with 403 capability-not-allowed, even with the owner key
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no measurement or PLC event reaches the site
+PASS  the device page is private until shared
+
+9/9 passed  (simulator log: /tmp/heart-pump-station-tken3z_z/simulator.log)

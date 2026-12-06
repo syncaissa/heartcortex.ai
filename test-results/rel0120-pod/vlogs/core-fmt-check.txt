@@ -1,0 +1,3 @@
+# start 2026-11-29T23:26:52Z load 11.54 8.45 8.42
+# cwd /home/ubuntu/environment/heartpaper/heart-core-rs; cmd: env TMPDIR=/home/ubuntu/tmp cargo fmt --all --check
+# end rc=0 2026-11-29T23:26:53Z load 12.46 8.69 8.49

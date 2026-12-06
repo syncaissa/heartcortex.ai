@@ -1,0 +1,225 @@
+{
+  "lift": {
+    "type": "lift",
+    "id": "0000f003-0000-4000-8000-00000000f003",
+    "cut": "0000f001-0000-4000-8000-00000000f001",
+    "scope": "device:com.acme.greenhouse",
+    "epoch": 0,
+    "by": "command-center",
+    "at": "2026-11-19T10:00:00Z"
+  },
+  "signature": "tm_D4xaGoDQ0I-ztqvLPnVEaW_O3v4lO9nLE2S4wUpc282EUcmTiWgvNSgEddAqaK9kmCC3gCfqf9DUX__JwAA",
+  "certificate": {
+    "certificate": {
+      "serial": "0000f002-0000-4000-8000-00000000f002",
+      "key": "Ch1ZPXgEIIMwEXfd2xmv8_5F75Oe5ddAkZAF-5EyfSM",
+      "for": [
+        "lift"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "holder": "test",
+      "notBefore": "2026-11-19T09:00:00Z",
+      "notAfter": "2026-11-20T06:00:00Z",
+      "root": "dgD8rQzIyLqNQWdTqRo10rTbYHJ7-w2-ywmGo459hhs"
+    },
+    "signature": "gZXnoc1qZVzUJzZ6qDHMc6m-HlI28c6NTezSwOhvS09VUXaOt19fOmI4ay4G_cAH4aY6-189xq8XBAu1d0TLBg",
+    "log": {
+      "entry": {
+        "kind": "certificate",
+        "at": "2026-11-19T10:00:00Z",
+        "certificate": {
+          "serial": "0000f002-0000-4000-8000-00000000f002",
+          "key": "Ch1ZPXgEIIMwEXfd2xmv8_5F75Oe5ddAkZAF-5EyfSM",
+          "for": [
+            "lift"
+          ],
+          "scopes": [
+            "all"
+          ],
+          "holder": "test",
+          "notBefore": "2026-11-19T09:00:00Z",
+          "notAfter": "2026-11-20T06:00:00Z",
+          "root": "dgD8rQzIyLqNQWdTqRo10rTbYHJ7-w2-ywmGo459hhs"
+        },
+        "signature": "gZXnoc1qZVzUJzZ6qDHMc6m-HlI28c6NTezSwOhvS09VUXaOt19fOmI4ay4G_cAH4aY6-189xq8XBAu1d0TLBg"
+      },
+      "index": 11,
+      "path": [
+        "99d7ad5ca82aeae353fe23d6bedd28fa4ed28162980536ddf41091013ab84d51",
+        "125fd1eabee862ffbe74e9c993f3f536087bfe1b84021b47a8dded4ea12f28e0",
+        "4dbfee3e21803283d98b8c756199d576a8097713605f1424122a0ef4c7f22dd9"
+      ],
+      "head": {
+        "type": "head",
+        "size": 12,
+        "root": "75ea730afdeb75e2dca7f09c03e68fa4eba3c88e3859ade8d745fb6249e62b74",
+        "at": "2026-11-19T10:00:00Z",
+        "witnesses": [
+          {
+            "key": "7a9KMHBfj4g8t8T8vadcPjRwHJZhzUM8M2IL5spS2dQ",
+            "signature": "U1-Xr2vf3Zu1hEPsibB6fOF5F8_Mjs3aBYE9Yf_WytUOQSjQe8I9OTICG2TfHkNubsDoaMpe86bhRWhHQA-cCA"
+          },
+          {
+            "key": "aEYoWWID3zo0A-Lmx2ny15buDEEACvSFb0ssBZX6BLc",
+            "signature": "XWBICFWH-6EZWAskFybDQ0CDfxfU4rvEQcd_NWrqmFrWlt0gEzmOGDebGmapWiZbMsHHJmTOBA72cbzjkMonBQ"
+          },
+          {
+            "key": "BTikReTQX1pmfElqzfF45zUb_jq5xywzVTOQSSEicGo",
+            "signature": "k9ZF2bIqCCTUx2wxaHqXgmVBaFRq1Bu5EpYupN7W3fFgImgM1vWlv8H9YuLUSNqqXm-enK_FZFdbgpF8MLr4CQ"
+          }
+        ]
+      }
+    }
+  },
+  "approvals": [
+    {
+      "credential": "IjUeHGtByvu7HD2gkdIPNw",
+      "authenticatorData": "BKN_EbJDY4sjDz_l0OUfchcJfpCOS9RUX-xAYogzVB8FAAAABw",
+      "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUzlfSks2d0kxVDFDMlAwOVkwR2dHUGZHQ0I4RXpyN2JZQUJ2Sk54R05ucyIsIm9yaWdpbiI6Imh0dHBzOi8vaGVhcnRjb3J0ZXguYWkifQ",
+      "signature": "_JmoM744hkUS2YUi754PGJ4rLzaGLmAvbSWDXy-VnjaSRXMnl7bsBZiFpfVsMymH3zOz769Dbq8LTGTfPvj-AQ",
+      "passkeyLog": {
+        "entry": {
+          "kind": "passkey",
+          "at": "2026-11-19T10:00:00Z",
+          "credential": "IjUeHGtByvu7HD2gkdIPNw",
+          "publicKey": "Re9GG_KrZWeLWtgifIqHcZmnmLr1sN1cPjuQqOFqErs",
+          "account": "c9fe14b5436292702ee953c075c85738d6f537053df2036fe21c978244d12f1f",
+          "role": "owner",
+          "attested": true,
+          "by": "824f80ac906be00aa1cafa8b47ad10a515bd7291b667b5715b0bbbfb25a3b771",
+          "owner": "acme-farms"
+        },
+        "index": 5,
+        "path": [
+          "acd500adfbd43fb23abedcde131a243ef4f7790335640f337b7a531e1bc87a1e",
+          "f89eddc253f2823e528e4e0a5784b53e65b8574121593e0d28fd1a16c1a11cee",
+          "4d52c825ae752845940711e010fdba655421ed025e1aaa178e01b4155d54ece6",
+          "e2ed8bf77f79b0bf06d6107f5e37185af82ad5b08d29143b8abcf0b48d688812"
+        ],
+        "head": {
+          "type": "head",
+          "size": 12,
+          "root": "75ea730afdeb75e2dca7f09c03e68fa4eba3c88e3859ade8d745fb6249e62b74",
+          "at": "2026-11-19T10:00:00Z",
+          "witnesses": [
+            {
+              "key": "7a9KMHBfj4g8t8T8vadcPjRwHJZhzUM8M2IL5spS2dQ",
+              "signature": "U1-Xr2vf3Zu1hEPsibB6fOF5F8_Mjs3aBYE9Yf_WytUOQSjQe8I9OTICG2TfHkNubsDoaMpe86bhRWhHQA-cCA"
+            },
+            {
+              "key": "aEYoWWID3zo0A-Lmx2ny15buDEEACvSFb0ssBZX6BLc",
+              "signature": "XWBICFWH-6EZWAskFybDQ0CDfxfU4rvEQcd_NWrqmFrWlt0gEzmOGDebGmapWiZbMsHHJmTOBA72cbzjkMonBQ"
+            },
+            {
+              "key": "BTikReTQX1pmfElqzfF45zUb_jq5xywzVTOQSSEicGo",
+              "signature": "k9ZF2bIqCCTUx2wxaHqXgmVBaFRq1Bu5EpYupN7W3fFgImgM1vWlv8H9YuLUSNqqXm-enK_FZFdbgpF8MLr4CQ"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "action": {
+    "type": "lift",
+    "subject": "0000f001-0000-4000-8000-00000000f001",
+    "scope": "device:com.acme.greenhouse",
+    "devices": [
+      "e3adba371d1b5f5f9842f61b224954b33c4209724e6e07f5407c66b8abfc03a0"
+    ],
+    "kind": "brain-off",
+    "wait": 3600,
+    "request": "09100752-0000-4000-8000-000009100752",
+    "proposer": "359e1c2b7303c40be0622395ab2d28521c7f766d4c463357fa9cced683e36543"
+  },
+  "liftLog": {
+    "entry": {
+      "kind": "lift",
+      "at": "2026-11-19T10:00:00Z",
+      "cut": "0000f001-0000-4000-8000-00000000f001",
+      "lift": {
+        "type": "lift",
+        "id": "0000f003-0000-4000-8000-00000000f003",
+        "cut": "0000f001-0000-4000-8000-00000000f001",
+        "scope": "device:com.acme.greenhouse",
+        "epoch": 0,
+        "by": "command-center",
+        "at": "2026-11-19T10:00:00Z"
+      },
+      "approvals": [
+        {
+          "credential": "IjUeHGtByvu7HD2gkdIPNw",
+          "authenticatorData": "BKN_EbJDY4sjDz_l0OUfchcJfpCOS9RUX-xAYogzVB8FAAAABw",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUzlfSks2d0kxVDFDMlAwOVkwR2dHUGZHQ0I4RXpyN2JZQUJ2Sk54R05ucyIsIm9yaWdpbiI6Imh0dHBzOi8vaGVhcnRjb3J0ZXguYWkifQ",
+          "signature": "_JmoM744hkUS2YUi754PGJ4rLzaGLmAvbSWDXy-VnjaSRXMnl7bsBZiFpfVsMymH3zOz769Dbq8LTGTfPvj-AQ",
+          "passkeyLog": {
+            "entry": {
+              "kind": "passkey",
+              "at": "2026-11-19T10:00:00Z",
+              "credential": "IjUeHGtByvu7HD2gkdIPNw",
+              "publicKey": "Re9GG_KrZWeLWtgifIqHcZmnmLr1sN1cPjuQqOFqErs",
+              "account": "c9fe14b5436292702ee953c075c85738d6f537053df2036fe21c978244d12f1f",
+              "role": "owner",
+              "attested": true,
+              "by": "824f80ac906be00aa1cafa8b47ad10a515bd7291b667b5715b0bbbfb25a3b771",
+              "owner": "acme-farms"
+            },
+            "index": 5,
+            "path": [
+              "acd500adfbd43fb23abedcde131a243ef4f7790335640f337b7a531e1bc87a1e",
+              "f89eddc253f2823e528e4e0a5784b53e65b8574121593e0d28fd1a16c1a11cee",
+              "4d52c825ae752845940711e010fdba655421ed025e1aaa178e01b4155d54ece6",
+              "e2ed8bf77f79b0bf06d6107f5e37185af82ad5b08d29143b8abcf0b48d688812"
+            ],
+            "head": {
+              "type": "head",
+              "size": 12,
+              "root": "75ea730afdeb75e2dca7f09c03e68fa4eba3c88e3859ade8d745fb6249e62b74",
+              "at": "2026-11-19T10:00:00Z",
+              "witnesses": [
+                {
+                  "key": "7a9KMHBfj4g8t8T8vadcPjRwHJZhzUM8M2IL5spS2dQ",
+                  "signature": "U1-Xr2vf3Zu1hEPsibB6fOF5F8_Mjs3aBYE9Yf_WytUOQSjQe8I9OTICG2TfHkNubsDoaMpe86bhRWhHQA-cCA"
+                },
+                {
+                  "key": "aEYoWWID3zo0A-Lmx2ny15buDEEACvSFb0ssBZX6BLc",
+                  "signature": "XWBICFWH-6EZWAskFybDQ0CDfxfU4rvEQcd_NWrqmFrWlt0gEzmOGDebGmapWiZbMsHHJmTOBA72cbzjkMonBQ"
+                },
+                {
+                  "key": "BTikReTQX1pmfElqzfF45zUb_jq5xywzVTOQSSEicGo",
+                  "signature": "k9ZF2bIqCCTUx2wxaHqXgmVBaFRq1Bu5EpYupN7W3fFgImgM1vWlv8H9YuLUSNqqXm-enK_FZFdbgpF8MLr4CQ"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "index": 12,
+    "path": [
+      "e2ed8bf77f79b0bf06d6107f5e37185af82ad5b08d29143b8abcf0b48d688812",
+      "4dbfee3e21803283d98b8c756199d576a8097713605f1424122a0ef4c7f22dd9"
+    ],
+    "head": {
+      "type": "head",
+      "size": 13,
+      "root": "d3b51e66ac1c55185ca1efe91994cc9b91b420f27bbcfbec65eef4653a3fac29",
+      "at": "2026-11-19T10:00:00Z",
+      "witnesses": [
+        {
+          "key": "7a9KMHBfj4g8t8T8vadcPjRwHJZhzUM8M2IL5spS2dQ",
+          "signature": "cNi7aHmYOGG-yrV2LPM9DwlMf9hzjb6Cnv9RLtBxHDwZOf8cGlhm1k2PbGPYwPYkD2ZqZyylZ858rBc9aIOwAg"
+        },
+        {
+          "key": "aEYoWWID3zo0A-Lmx2ny15buDEEACvSFb0ssBZX6BLc",
+          "signature": "5UO6addH2pvlzET75Ay0Cb5GpjIOzsi7ftlJfv7U15bg7RUYSXBa4r5aYxPloOyFUx7FMUQwYCVVnBEFVW7MAA"
+        },
+        {
+          "key": "BTikReTQX1pmfElqzfF45zUb_jq5xywzVTOQSSEicGo",
+          "signature": "rCVa-_uG5V7tWfVBgSOtOf7YH0KKzfmbPPDrBoi09OJP2KCh2kdvVptKB4xkJYOAvcVSk1tYeAjTBCIm4Px1Bg"
+        }
+      ]
+    }
+  }
+}

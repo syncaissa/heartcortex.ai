@@ -1,0 +1,59 @@
+{
+  "system": {
+    "id": "org.example.pump-station",
+    "name": "Pump Station",
+    "version": "1.0.0",
+    "alias": "pump-station",
+    "owner": "Example"
+  },
+  "featureSet": "full",
+  "bindings": [
+    "http-server",
+    "unix-socket"
+  ],
+  "pulse": {
+    "intervalSec": 10
+  },
+  "modules": [
+    "control",
+    "properties",
+    "custom",
+    "core"
+  ],
+  "core": {
+    "class": "core-m",
+    "tiers": [
+      "reflex",
+      "recall",
+      "cloud"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  "shares": {
+    "pulse": "public",
+    "rhythm": "internal"
+  },
+  "valve": {
+    "llmCeiling": "internal"
+  },
+  "ai": {
+    "modes": [
+      "org-proxy"
+    ],
+    "providers": [
+      "any"
+    ],
+    "offline": "rules-only"
+  },
+  "capabilities": [],
+  "ext": {
+    "org.heartcore.poll": {
+      "sec": 1
+    }
+  },
+  "autonomy": {
+    "level": 4
+  }
+}

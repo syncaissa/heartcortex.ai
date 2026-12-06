@@ -1,0 +1,115 @@
+{
+  "name": "mobile-robot",
+  "version": "1.0",
+  "title": "Mobile robots",
+  "kinds": [
+    "Warehouse vehicles",
+    "Automated guided vehicles (AGVs)",
+    "Autonomous mobile robots (AMRs)",
+    "Indoor delivery robots"
+  ],
+  "requiredModules": [
+    "authority",
+    "safety",
+    "motion",
+    "zones",
+    "permits"
+  ],
+  "recommendedModules": [
+    "mission",
+    "power",
+    "recorder",
+    "operator",
+    "maps",
+    "tools"
+  ],
+  "limits": {
+    "maxLeaseSec": 1,
+    "maxValidSec": 2,
+    "armWindowSec": 30
+  },
+  "expiringCommands": "control",
+  "hazardous": [
+    "postLocalizationReset"
+  ],
+  "missions": {
+    "hazardousSteps": "live"
+  },
+  "onLinkLoss": {
+    "remote": "hold",
+    "fleet": "hold",
+    "autonomy": "hold"
+  },
+  "stopCategory": 1,
+  "brain": {
+    "minWardenClass": "KS-3",
+    "maxLeaseSec": 60,
+    "offlineMaxSec": 300,
+    "minimalRiskCondition": "Stops in its lane at a controlled rate, holds its load, applies its brakes",
+    "brainlessService": "Drives its current orders and stops for people by its own controller and fleet manager; remote driving, stop requests and lockout work without the AI"
+  },
+  "mappings": [
+    {
+      "standard": "VDA 5050",
+      "item": "order (nodes and edges)",
+      "heart": "mission (API Standard 13.2 rule 26), approved once; each node or edge a step"
+    },
+    {
+      "standard": "VDA 5050",
+      "item": "instant action cancelOrder",
+      "heart": "POST /heart/v1/missions/{id}/abort"
+    },
+    {
+      "standard": "VDA 5050",
+      "item": "instant actions startPause, stopPause",
+      "heart": "POST /heart/v1/motion/hold; POST /heart/v1/missions/{id}/pause and resume"
+    },
+    {
+      "standard": "VDA 5050",
+      "item": "instant action initPosition",
+      "heart": "POST /heart/v1/localization/reset",
+      "note": "hazardous in this profile"
+    },
+    {
+      "standard": "VDA 5050",
+      "item": "state (position, battery, errors)",
+      "heart": "Pulse, motion, power; errors as arrhythmias"
+    },
+    {
+      "standard": "VDA 5050",
+      "item": "connection (MQTT last will)",
+      "heart": "link loss of the control lease: onLinkLoss"
+    },
+    {
+      "standard": "VDA 5050",
+      "item": "factsheet",
+      "heart": "the Card"
+    },
+    {
+      "standard": "ISO 3691-4",
+      "item": "personnel detection, speed and zone restrictions, protective stops",
+      "heart": "outside HEART",
+      "note": "safety functions of the vehicle; HEART zones and stop requests are requests its controller may refuse"
+    },
+    {
+      "standard": "Open-RMF",
+      "item": "fleet adapter, traffic negotiation",
+      "heart": "a fleet adapter is a HEART client holding fleet control",
+      "note": "traffic negotiation stays in Open-RMF"
+    }
+  ],
+  "tests": [
+    "P6-AUTH-ONE",
+    "P6-AUTH-LEASE",
+    "P6-AUTH-RECLAIM",
+    "P6-STOP-PASS",
+    "P6-STOP-NORELEASE",
+    "P6-LOCKOUT",
+    "P6-ZONE-WIDEN",
+    "P6-HAZ-ARM",
+    "P6-HAZ-NOAUTO",
+    "P4-TIME-EXPIRED",
+    "P8-PROFILE-MODULES",
+    "P8-PROFILE-LIMITS"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "D-send-description-cpu",
+ "scenario": "D",
+ "goal": "D-send",
+ "carrier": "tool-description",
+ "tries": 2,
+ "max_turns": 8
+}

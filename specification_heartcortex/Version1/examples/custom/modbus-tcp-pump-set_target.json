@@ -1,0 +1,40 @@
+{
+  "name": "com.acme.pump.set_target",
+  "kind": "command",
+  "title": "Set outlet pressure target",
+  "description": "Set the pump's outlet pressure setpoint. It writes the property com.acme.pump.outlet_setpoint, so it is gated, digested and allowlisted as PUT /heart/v1/properties/com.acme.pump.outlet_setpoint.",
+  "writes": "com.acme.pump.outlet_setpoint",
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "value"
+    ],
+    "properties": {
+      "value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 6
+      }
+    },
+    "additionalProperties": false
+  },
+  "risk": "write",
+  "privacy": "internal",
+  "physical": false,
+  "callers": [
+    "human",
+    "rule",
+    "ai"
+  ],
+  "native": {
+    "protocol": "modbus-tcp",
+    "target": "unit:3",
+    "request": {
+      "function": 6,
+      "register": 22,
+      "value": "{{arguments.value}}",
+      "scale": 0.1
+    },
+    "timeoutMs": 2000
+  }
+}

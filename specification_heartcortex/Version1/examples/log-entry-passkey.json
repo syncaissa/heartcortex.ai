@@ -1,0 +1,12 @@
+{
+  "kind": "passkey",
+  "at": "2026-11-19T10:00:00Z",
+  "credential": "IjUeHGtByvu7HD2gkdIPNw",
+  "publicKey": "Re9GG_KrZWeLWtgifIqHcZmnmLr1sN1cPjuQqOFqErs",
+  "alg": -8,
+  "account": "c9fe14b5436292702ee953c075c85738d6f537053df2036fe21c978244d12f1f",
+  "role": "owner",
+  "attested": true,
+  "by": "claim",
+  "owner": "acme-farms"
+}

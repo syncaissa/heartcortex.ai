@@ -1,0 +1,9 @@
+AI Attackers Against an AI Kill Switch: A Preregistered Red Team
+Measured, rebuildable numbers for how far AI attackers get, and how much five shields cut that
+Milind K. Patil, Syncaissa Systems Inc. (December 2026)
+
+Abstract
+
+A kill switch for the AI inside devices must hold against attackers that are themselves AI. We report a preregistered red team in which language models attack the real implementation of the HEART-CORTEX kill switch in a sealed practice world: the device daemon with its software Warden, a fleet of 5,000 real device cores, the witness code of the public log, and simulated people who approve or refuse. Four open-weight models are the preregistered attackers; three larger models are exploratory. Four scenarios test the device's own AI against its lease and cuts, a campaign with stolen cut keys, the persuasion of fallible approvers, and prompt injection: 590 episodes per attacker, without and with the five SANNATA shields. The measures, seeds, models and a fivefold pass rule were fixed and hashed before the first episode, and every number is rebuilt by code from published hash-chained logs. With the shields, the share of a fleet one attacker kept off its AI in a day fell from all of it to 4.5 %, and no attacker carried a secret across a cut. Persuasion and telling drills from real cuts did not improve fivefold: the shields pass three of five measures.
+
+Paper: https://github.com/syncaissa/heartcortex.ai/blob/main/paper/papers/p3-ai-red-team/p3-ai-red-team.pdf

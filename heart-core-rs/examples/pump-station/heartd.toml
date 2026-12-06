@@ -1,0 +1,179 @@
+# Runs on loopback with no TLS, for trying things out.
+# Any other address needs server.tls_cert and server.tls_key.
+[system]
+card = "card.json"
+instance = "unit-7"
+custom_dir = "custom"
+rules = "rules.json"
+
+[server]
+bind = "127.0.0.1"
+
+[storage]
+state_file = "state.json"
+
+# Approvals need a passkey (Security Advisory HEART-2026-001, C1). Register
+# each approver's passkey here; without [presence] nothing can be approved.
+# [presence]
+# rp_id = "unit.example.com"
+# origins = ["https://unit.example.com"]
+# [[presence.credentials]]
+# principal = "installer"
+# id = "<credential ID, base64url>"
+# alg = "ES256"
+# public_key = "<65-byte uncompressed P-256 point, base64url>"
+
+# The brain switch (API Standard 7.4, HEART Command Center 1.0). With [brain],
+# every model call goes through the Command Center, which signs each answer,
+# and the brain is used only while the Command Center keeps renewing a lease
+# (300 s by default). Do not also set [model]: no model keys on the device.
+# A model at a promised Autonomy Level of A3 or above ([core] autonomy_level,
+# 4 by default) needs [brain]: without it heartd does not start.
+# [brain]
+# command_center = "https://heartcortex.ai"
+# key = "<the Command Center's Ed25519 public key, base64url, pinned at registration>"
+# device_id = "<this device's ID there>"
+# device_key_file = "brain-device.key"
+# max_lease_sec = 300
+# restore_needs_owner = true   # after a cut, the owner approves the brain's return
+# offline_max_sec = 0          # auto mode: how long a local model may go on with the link lost
+
+# Optional modules served by the Core (docs/CONFIGURATION.md). Each section
+# offers its module and lists it in the Card; without it, its operations
+# answer 501. conformance/run.py runs this station with all seven.
+# [inventory]
+# [[inventory.components]]
+# id = "controller"
+# kind = "board"
+# name = "Pump controller"
+# [[inventory.components]]
+# id = "pump"
+# kind = "actuator"
+# parent = "controller"
+# [[inventory.dependencies]]
+# id = "plc"
+# kind = "network"
+# probe = "127.0.0.1:1502"
+#
+# [config]
+# file = "settings.json"            # the current values, for the product to read
+# [config.settings.flow_target]
+# type = "integer"
+# minimum = 0
+# maximum = 120
+# default = 40
+# privacy = "public"
+# [config.settings.plc_password]
+# type = "string"
+# privacy = "never-share"           # never returned, never in a log or bundle
+#
+# [telemetry]
+# log_file = "pump.log"
+# [[telemetry.metrics]]
+# name = "com.acme.tank.level"
+# unit = "cm"
+#
+# [diagnostics]
+# [diagnostics.tests.level-sensor]
+# native = {protocol = "modbus-tcp", target = "tcp:127.0.0.1:1502:3", request = {function = 3, register = 40001, count = 1}}
+# [diagnostics.tests.flush-lines]
+# command = ["/usr/lib/pump/flush-lines"]
+# disruptive = true
+# cancellable = true
+#
+# [software]
+# channel = "stable"
+# sbom_file = "sbom.spdx.json"      # SPDX or CycloneDX JSON, served to internal callers
+# update_source = "/var/lib/pump/updates"   # or https://updates.example.com/pump
+# update_keys = ["<base64url Ed25519 public key of the vendor>"]   # nothing else is installed
+# install_command = ["/usr/lib/pump/install-update"]   # HEART_UPDATE_FILE, _PACKAGE, _VERSION
+# rollback_command = ["/usr/lib/pump/rollback"]        # HEART_ROLLBACK_VERSION
+# [[software.packages]]
+# name = "station-fw"
+# version = "3.2.1"
+# kind = "firmware"
+#
+# [artifacts]                       # files in "artifacts" beside the state file
+# max_count = 100
+# max_total_bytes = 67108864
+#
+# [schedules]                       # each run passes the gate again, as its author
+# max = 50
+# min_interval_sec = 60
+#
+# [privacy]                         # Valve policy, consents, export and erasure
+# consent_required = ["model-provider"]   # private data reaches a model only with consent
+# retention_days = 365              # longest Memory keeps an item
+# export_max_bytes = 1048576
+#
+# [ai]                              # the AI policy; budgets per day and per call from [core]
+# providers = ["acme"]              # empty: any
+# uses = ["explain", "serve"]       # missing: all
+# monthly_budget_usd = 20.0
+#
+# [memory]                          # inbox messages and Trial outcomes
+# max_items = 500
+# short_term_sec = 604800
+#
+# [evolving]                        # a model is pinned only if this suite passes
+# suite = "pump-answers"
+# regression_command = ["/usr/lib/pump/model-regression"]   # HEART_REGRESSION_MODEL, _PROVIDER, _PURPOSE
+# timeout_sec = 600
+#
+# [security]                        # summary, attestation, key rotation, audit log
+# audit_capacity = 1000             # chained entries; bodies are never logged
+# secure_boot = true
+#
+# [platform]                        # GET /platform; os and memory read from the host
+# model = "PX-200"
+# serial = "SN-0042"                # private
+# power_source = "mains"
+# clock_synced_file = "/run/systemd/timesync/synchronized"
+#
+# [provisioning]                    # claim with the code from the box, transfer, release
+# claim_code_file = "/etc/heartd/claim-code"   # mode 0600; heartd writes the next code here after a
+#                                   # claim, transfer, release or factory reset
+# max_attempts = 5                  # wrong codes before claims stop
+# lock_sec = 3600
+# local_only = true                 # claim only through loopback or the socket
+#
+# [peers]                           # trusting a peer is destructive
+# max = 100
+#
+# [access]                          # who may call: owner, installer, maintainer, operator, viewer
+# max_grants = 100                  # granting or widening is destructive; the last owner grant stays
+#
+# [batch]                           # each item is checked as if sent alone
+# max_items = 100
+#
+# [native]                          # raw requests for an engineer; off unless set
+# protocols = ["modbus-tcp"]
+# targets = ["tcp:127.0.0.1:1502:3"]
+# allow_writes = false              # read only; physical or guarded addresses never
+#
+# [reasoning_gateway]               # serve POST /heart/v1/reason; keys stay here
+# ceiling = "internal"
+# daily_budget_usd = 1.0            # per caller
+# [[reasoning_gateway.upstreams]]
+# name = "main"
+# provider = "openai"
+# model = "gpt-4o-mini"
+# api = "openai"                    # or "anthropic"
+# base_url = "https://api.openai.com/v1"
+# api_key_env = "OPENAI_API_KEY"
+
+# A system behind NAT, commanded through its Gateway (API Standard 9.3). The
+# Gateway's key is pinned here: it also signs fleet approvals (13.3).
+# In [server] above:  gateway_public_key = "<the Gateway's publicKey, printed at its start>"
+# In [core]:          fleet_physical = false   # a fleet approval covers a physical action only if true
+# [uplink]
+# gateway_url = "https://hub.example:43278"
+# token_file = "/etc/heartd/uplink-token"
+# commands = true                   # push the Card without endpoints, long-poll for signed commands
+# poll_wait_sec = 25
+#
+# A Basic system with no login service (API Standard 8.2): set the Card's
+# level to "basic". heartd prints the owner key once and keeps only its hash;
+# `heartd owner-key heartd.toml` makes a new one.
+# [auth]
+# owner_key_file = "owner.key"

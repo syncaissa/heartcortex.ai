@@ -1,0 +1,32 @@
+{
+  "specversion": "1.0",
+  "id": "00000015-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.platform",
+  "time": "2026-11-07T20:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/platform.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "hardware": {
+      "model": "Acme PS-4",
+      "cpu": "Cortex-A53",
+      "memoryBytes": 1073741824
+    },
+    "os": "Linux 6.6",
+    "power": {
+      "source": "mains",
+      "lowPower": false
+    },
+    "network": {
+      "connected": true,
+      "kind": "ethernet"
+    },
+    "clock": {
+      "synced": true,
+      "source": "ntp",
+      "driftMs": 3
+    }
+  }
+}

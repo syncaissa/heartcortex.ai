@@ -1,0 +1,22 @@
+{
+ "name": "micropython",
+ "id": "heart/embeddedstandard/micropython/v1.2611.6",
+ "language": "MicroPython 1.20+ (also runs on CPython)",
+ "platform": "ESP32, Raspberry Pi Pico, STM32, nRF",
+ "class": "Core-S",
+ "featureSet": "basic",
+ "binding": "serial-line",
+ "files": [
+  "main.py"
+ ],
+ "needs": [
+  "python3"
+ ],
+ "build": [],
+ "run": [
+  "python3",
+  "main.py"
+ ],
+ "notes": "Tested under CPython, not yet on a MicroPython board.",
+ "license": "Apache-2.0"
+}

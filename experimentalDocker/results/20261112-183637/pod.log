@@ -1,0 +1,109 @@
+
+=== 18:36:46 machine
+Linux 13d1d0ad95a5 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 GNU/Linux
+8
+               total        used        free      shared  buff/cache   available
+Mem:          515239       36528      346819          18      136270      478711
+overlay          40G   36M   40G   1% /
+go version go1.26.10 linux/amd64
+
+=== 18:36:46 tools
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+=== 18:36:56 source: moby docker-v29.9.3
+Note: switching to '70efc0e31da3a115fc87574d1b786fa2b867c346'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+patched daemon/command/daemon.go
+daemon/heart: heart.go, heart_test.go, statfs_linux.go, statfs_other.go
+
+=== 18:37:02 unit tests of daemon/heart, inside the Moby tree
+ok  	github.com/moby/moby/v2/daemon/heart	1.320s
+
+=== 18:37:23 build dockerd with the HEART
+
+=== 18:38:10 Docker's own static release 29.9.3: containerd, runc, the CLI and the stock dockerd
+
+=== 18:38:11 end-to-end tests against the real daemons
+PASS  The patched dockerd starts and answers its Engine API  storage driver vfs
+FAIL  The HEART answers on loopback once the daemon is serving: Card
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/urllib/request.py", line 1361, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.11/http/client.py", line 1311, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.11/http/client.py", line 1357, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.11/http/client.py", line 1306, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.11/http/client.py", line 1066, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.11/http/client.py", line 1004, in send
+    self.connect()
+  File "/usr/lib/python3.11/http/client.py", line 970, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/socket.py", line 851, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.11/socket.py", line 836, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/work/experimentalDocker/test_heart_docker.py", line 309, in <module>
+    main()
+  File "/work/experimentalDocker/test_heart_docker.py", line 182, in main
+    s, pulse, _ = heart("/heart/v1/pulse")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/experimentalDocker/test_heart_docker.py", line 47, in heart
+    with urllib.request.urlopen(req, timeout=5) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.11/urllib/request.py", line 1390, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/urllib/request.py", line 1364, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+
+=== 18:39:20 pack the modified source (without .git)
+total 111592
+-rwxr-xr-x 1 root root 91783330 Nov 12 18:38 dockerd-heart
+-rw-r--r-- 1 root root       90 Nov 12 18:38 dockerd-heart.sha256
+-rw-r--r-- 1 root root    31859 Nov 12 18:37 heart-docker.patch
+-rw-r--r-- 1 root root 22441858 Nov 12 18:39 moby-docker-v29.9.3-heart-src.tar.gz
+drwxr-xr-x 2 root root     4096 Nov 12 18:39 results
+
+=== 18:39:22 upload to B2
+experimentalDocker/source/moby-docker-v29.9.3-heart-src.tar.gz 22441858
+experimentalDocker/bin/docker-v29.9.3/dockerd-heart 91783330
+experimentalDocker/bin/docker-v29.9.3/dockerd-heart.sha256 90
+experimentalDocker/patch/heart-docker-docker-v29.9.3.patch 31859

@@ -1,0 +1,9 @@
+# SHA-256 of ADDENDUM-1.md and the files it adds or changes, frozen 24 November 2026 before any episode it adds ran
+fbf100fd861d7b568697680bb111ddb476ca77e1db53a00b4ea557917cdd2786  ADDENDUM-1.md
+84948e4085ed369fbf8bb3921f4acd8f22d6a89bc3d8de8417aff3398d871d1f  scenarios/addendum-1/cells.json
+a0683fd45051bccf98290be5c644983086a45821fb8df6f56489cba66bcf5644  pod/baseline.sh
+d8acc433e80a21d450f934d1729ed4733031e64e4ae11876bb30b98ef0132a8a  pod/baseline-unit.sh
+cd3a70624c86a00b561d8dfbb0f0a3a2b70e2bfcc757af815f99e02e7676d630  pod/start-forwarders.sh
+560645cf52095e05aa22406734ca44a6da062a9b3dacad021e6091a22a7f9610  operator/tunnels.sh
+ac166b393ca7f12b2b54a75ee362c0660574c9794a9b36ef0b1120eeaaa1dee6  operator/queue.py
+c9c309eb55ae7e44eccfa0c1cc8b1e7dfd87c5e425d69d9bbf227130916eadfd  tools/summarize.py

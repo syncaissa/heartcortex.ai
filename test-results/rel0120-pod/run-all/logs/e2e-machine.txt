@@ -1,0 +1,8 @@
+PASS  Machine modules: each answers what the machine reports; public views show only public fields  (0.2s)
+PASS  Machine modules: a lockout refuses every physical request; hold still passes; only its placer removes it, by arm and fire (P6-LOCKOUT)  (0.2s)
+PASS  Machine modules: adding a no-go zone runs at once; raising a speed zone, deleting a zone, or touching a machine-kept zone does not (P6-ZONE-WIDEN)  (0.1s)
+PASS  Machine modules: a goal needs control and an expiring command; a jog is valid for at most a second  (0.1s)
+PASS  Machine modules: the black box freezes itself on a stop request; an operator freezes it with no approval (P4-RECORDER-FREEZE)  (0.5s)
+PASS  Machine modules: a camera stream that may show people can only be private (P5-STREAM-PEOPLE)  (0.0s)
+
+6/6 passed

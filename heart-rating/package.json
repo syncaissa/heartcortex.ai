@@ -1,0 +1,11 @@
+{
+  "name": "heart-rating",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HEART-Rating: metrics, the rating client, and a one-file Cloudflare Worker.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-worker.mjs",
+    "test": "node tools/build-worker.mjs && node --test test/"
+  }
+}

@@ -1,0 +1,4 @@
+entries 198, cases 50 + 3 unanswerable
+top-1 43/50 = 86%
+top-8 47/50 = 94%
+rejected unanswerable 2/3

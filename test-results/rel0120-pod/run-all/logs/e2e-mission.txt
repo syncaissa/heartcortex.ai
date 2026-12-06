@@ -1,0 +1,8 @@
+PASS  Missions: checked whole before anyone is asked; one approval with proof of presence creates it  (0.2s)
+PASS  Missions: simulated against the twin first; then each step runs in order without asking again, under autonomy control, with stages (P6-MISSION-ONE, P4-ACTION-STAGES)  (1.4s)
+PASS  Missions: a hazardous step waits for its own approval, arming and firing by a present person (P6-MISSION-HAZARD)  (1.0s)
+PASS  Missions: the daemon restarts in the middle of a mission, which goes on from its step  (7.8s)
+PASS  Missions: a failing interlock ends the mission by its onFailure, and system.mission-failed is raised  (0.5s)
+PASS  Missions: pause and abort need no approval; a started mission can be aborted at once  (0.1s)
+
+6/6 passed

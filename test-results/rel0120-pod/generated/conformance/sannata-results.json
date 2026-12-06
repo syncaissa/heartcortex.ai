@@ -1,0 +1,81 @@
+{
+ "passed": 15,
+ "total": 18,
+ "tests": [
+  {
+   "name": "P6-SANNATA: a broadcast autonomy-stop for all, and an autonomy-stop from a cut authority, are refused and nothing stops",
+   "passed": true
+  },
+  {
+   "name": "P6-SANNATA: a broadcast brain-off for all with cut: hard makes the system brainless with a controlled cut, never hard",
+   "passed": true
+  },
+  {
+   "name": "P6-SANNATA: while brainless, a fault an adopted Playbook covers is still fixed by the Playbook",
+   "passed": true
+  },
+  {
+   "name": "P6-SANNATA: while brainless, an Action a person asks for and approves runs",
+   "passed": true
+  },
+  {
+   "name": "P6-SANNATA, P6-UNLOGGED-ONE: with a root pinned, a cut authority's wide cut without log holds only as provisional; a second unlogged wide cut in 30 days is refused, from that signer or any other",
+   "passed": true
+  },
+  {
+   "name": "P6-SANNATA: with a root pinned, a second unconfirmed wide cut from that authority holds only as provisional; a broad lasting wide cut leaves only through the root",
+   "passed": true
+  },
+  {
+   "name": "Under a root the Command Center's own cut is provisional, its logged version does not make it lasting (only a wide cut is upgraded), and its next cut in 30 days is refused",
+   "passed": true
+  },
+  {
+   "name": "P6-CAP-DEVICE: four cuts from others in 24 hours, whoever signs; the 5th is 409 with cap: device and changes nothing; the owner's and the system's own cuts are never capped; the renewal reports the counts",
+   "passed": false,
+   "error": "('the 5th cut from others in 24 hours', 409, {'code': 'conflict', 'detail': 'A second wide cut outside the public log within 30 days, whoever signs, is not obeyed', 'status': 409, 'title': 'conflict', 'type': 'https://heartcortex.ai/problems/conflict'})"
+  },
+  {
+   "name": "P6-SANNATA, P6-CAP-DEVICE: the wall clock decides nothing: 25 hours ahead on the wall clock alone, every provisional cut still holds and the cap still counts",
+   "passed": false,
+   "error": "'o1'"
+  },
+  {
+   "name": "P6-SANNATA: the unlogged and over-limit wide cuts, and the Command Center's, lapse after 24 hours of the monotonic clock; the lasting ones stay; a day on, the 5th cut applies",
+   "passed": false,
+   "error": "'o1'"
+  },
+  {
+   "name": "P6-SANNATA: the logged version does not make the over-limit cut lasting, and the lapsed over-limit cut is never applied again",
+   "passed": true
+  },
+  {
+   "name": "P6-SANNATA: with a root pinned, a fourth wide cut from that authority in 30 days holds only as provisional",
+   "passed": true
+  },
+  {
+   "name": "P6-SANNATA, P6-UNLOGGED-ONE: with a root pinned, an unlogged wide cut followed by its logged version, while its signer holds another lasting unconfirmed wide cut, stays provisional; another signer's unlogged wide cut within 30 days is refused",
+   "passed": true
+  },
+  {
+   "name": "P6-ROLLOUT: a broad cut reaches a system only at its step: 200 with staged: true and nothing recorded beyond it; a step proof a second early is ignored; on time it applies; the owner's broad cut is never staged",
+   "passed": true
+  },
+  {
+   "name": "Every lasting wide cut counts to its signer's three in 30 days, lifted or not: after three cuts taken back (the authority and the owner, logged, then an hour), the fourth is provisional; a wide cut under a head over an hour old is provisional (P6-PROOF-FRESH)",
+   "passed": true
+  },
+  {
+   "name": "Without a root the Command Center's cut and a cut authority's lapse after 24 hours, the owner's stays; one Command Center cut per 30 days, counted on the monotonic clock, never the wall clock or the cut's at",
+   "passed": true
+  },
+  {
+   "name": "P6-CONFIRM-TARGET, P6-DRILL-TIME: every drill ended by its salt is refunded and its salt Lift held an hour like a real cut's; drill, drill, then a real Command Center cut in one day: the real cut applies",
+   "passed": true
+  },
+  {
+   "name": "A system with the brain module has an ID of at most 128 bytes: 129 bytes refuses the start; with 128 its own device: cut is applied and lifted, and a cut or Lift naming a longer ID is refused (400)",
+   "passed": true
+  }
+ ]
+}

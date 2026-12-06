@@ -1,0 +1,48 @@
+time="2026-11-12T19:41:58.577936478Z" level=info msg="Starting up"
+time="2026-11-12T19:41:58.578580776Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-11-12T19:41:58.578657709Z" level=info msg="CDI directory does not exist, skipping" dir=/etc/cdi
+time="2026-11-12T19:41:58.578665191Z" level=info msg="CDI directory does not exist, skipping" dir=/var/run/cdi
+time="2026-11-12T19:41:58.578786433Z" level=info msg="detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf"
+time="2026-11-12T19:41:58.587747309Z" level=info msg="loaded extension" extension=org.mobyproject.namesgenerator.legacy.v1 origin=builtin providers="[org.mobyproject.extension.containernamegenerator.v0 org.mobyproject.extension.servicenamegenerator.v0]"
+time="2026-11-12T19:41:58.587768984Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-11-12T19:41:58.587776202Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-11-12T19:41:58.652006288Z" level=info msg="Creating a containerd client" address=/run/containerd/containerd.sock timeout=1m0s
+time="2026-11-12T19:41:58.652760570Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/tmp/hd-heart/root/plugins/storage
+time="2026-11-12T19:41:58.667688768Z" level=info msg="Loading containers: start."
+time="2026-11-12T19:41:58.667729529Z" level=info msg="NRI is disabled"
+time="2026-11-12T19:41:58.667745394Z" level=info msg="[graphdriver] trying configured driver: overlay2"
+time="2026-11-12T19:41:58.681422620Z" level=info msg="Restoring containers: start."
+time="2026-11-12T19:41:58.701290900Z" level=info msg="Loading containers: done."
+time="2026-11-12T19:41:58.712594202Z" level=info msg="Docker daemon" commit=70efc0e-heart containerd-snapshotter=false storage-driver=overlay2 version=29.9.3-heart
+time="2026-11-12T19:41:58.712681091Z" level=info msg="Initializing buildkit"
+time="2026-11-12T19:41:58.712859972Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/tmp/hd-heart/root/buildkit/content
+time="2026-11-12T19:41:58.810484274Z" level=info msg="Completed buildkit initialization"
+time="2026-11-12T19:41:58.819739078Z" level=info msg="Daemon has completed initialization"
+time="2026-11-12T19:41:58.819806049Z" level=info msg="API listen on /var/tmp/hd-heart/docker.sock"
+2026/11/12 19:41:58 HEART: owner key for private views (shown once, kept in /var/tmp/hd-heart/root/heart/owner.key): Sv5KAeL-73RcWlqAlC6Oloi8L0a0VPLDJBQbVBa9YfM
+2026/11/12 19:41:58 HEART: heart/embeddedstandard/moby-experimental/v1.2611.3 listening on 127.0.0.1:43278 (Card at /.well-known/heart-card.json)
+2026/11/12 19:41:58 HEART: The disk under Docker's data root is nearly full (storage.nearly-full)
+time="2026-11-12T19:41:59.690626704Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=dd9a63fcb158 ep=blissful_hawking net=none nid=e79258f2ae0c
+time="2026-11-12T19:41:59.728039957Z" level=info msg="received task-delete event from containerd" container=e6a5bb9a261d597bf54dbb94de16c7d906b1093dfde7a81f0022efc0dfdf2213 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:41:59.917400873Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=6016727f7c6a ep=ht-c1-r7q net=none nid=e79258f2ae0c
+time="2026-11-12T19:42:00.951617566Z" level=info msg="received task-delete event from containerd" container=7aaadd5471bb0542f6f422a1d30a83f80bd8f09288632868f19c9e54ddb4bdd2 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:42:00.990766864Z" level=info msg="restarting container" container=7aaadd5471bb0542f6f422a1d30a83f80bd8f09288632868f19c9e54ddb4bdd2 exitCode=3 exitedAt="2026-11-12 19:42:00.936365271 +0000 UTC" manualRestart=false restartCount=1 restartPolicy="{always 0}"
+time="2026-11-12T19:42:01.155917616Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=5ebe87bdf676 ep=ht-c1-r7q net=none nid=e79258f2ae0c
+time="2026-11-12T19:42:02.191984164Z" level=info msg="received task-delete event from containerd" container=7aaadd5471bb0542f6f422a1d30a83f80bd8f09288632868f19c9e54ddb4bdd2 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:42:02.231931168Z" level=info msg="restarting container" container=7aaadd5471bb0542f6f422a1d30a83f80bd8f09288632868f19c9e54ddb4bdd2 exitCode=3 exitedAt="2026-11-12 19:42:02.17523371 +0000 UTC" manualRestart=false restartCount=2 restartPolicy="{always 0}"
+time="2026-11-12T19:42:02.507656317Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=d7da509c9127 ep=ht-c1-r7q net=none nid=e79258f2ae0c
+2026/11/12 19:42:02 HEART: A container keeps restarting (system.main-function-degraded)
+time="2026-11-12T19:42:02.877594229Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=799bdcb5bfbb ep=ht-c2-m4z net=none nid=e79258f2ae0c
+2026/11/12 19:42:02 HEART: A container ran out of memory (performance.memory-exhausted)
+time="2026-11-12T19:42:02.953375082Z" level=info msg="received task-delete event from containerd" container=52a2f810f899d7248cba3e018b9160021c9dcb0d8df7091e01d7b0130f6b0ffc module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:42:03.317940606Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=ad0b2ec3f72b ep=ht-c3-h9k net=none nid=e79258f2ae0c
+time="2026-11-12T19:42:03.539316195Z" level=info msg="received task-delete event from containerd" container=7aaadd5471bb0542f6f422a1d30a83f80bd8f09288632868f19c9e54ddb4bdd2 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:42:03.572624898Z" level=info msg="restarting container" container=7aaadd5471bb0542f6f422a1d30a83f80bd8f09288632868f19c9e54ddb4bdd2 exitCode=3 exitedAt="2026-11-12 19:42:03.52492869 +0000 UTC" manualRestart=false restartCount=3 restartPolicy="{always 0}"
+time="2026-11-12T19:42:04.042391456Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=e0a1d67cbbcf ep=ht-c1-r7q net=none nid=e79258f2ae0c
+2026/11/12 19:42:04 HEART: A container is unhealthy (system.main-function-degraded)
+time="2026-11-12T19:42:04.616851335Z" level=info msg="stopping restart-manager" container=7aaadd5471bb0542f6f422a1d30a83f80bd8f09288632868f19c9e54ddb4bdd2
+time="2026-11-12T19:42:04.660909561Z" level=info msg="received task-delete event from containerd" container=7aaadd5471bb0542f6f422a1d30a83f80bd8f09288632868f19c9e54ddb4bdd2 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:42:04.665236742Z" level=info msg="received task-delete event from containerd" container=6904d1c32cc3cabcfeddb2f08d5e4fb0eb81afb67b3f8779abd983004db4e2e8 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T19:42:15.392390412Z" level=info msg="Processing signal 'terminated'"
+time="2026-11-12T19:42:15.393485693Z" level=info msg="stopping event stream following graceful shutdown" error="grpc: the client connection is closing: context canceled" module=libcontainerd namespace=moby
+time="2026-11-12T19:42:15.395854364Z" level=info msg="Daemon shutdown complete"

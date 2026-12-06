@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/operator.schema.json",
+  "title": "operator",
+  "description": "GET /heart/v1/operator (Module operator: who is at the controls. Everything about a person is private. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "present"
+  ],
+  "properties": {
+    "present": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "operator": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "since": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "qualifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "x-heart-privacy": "private"
+    },
+    "attention": {
+      "enum": [
+        "ok",
+        "low",
+        "unknown"
+      ],
+      "x-heart-privacy": "internal"
+    }
+  }
+}

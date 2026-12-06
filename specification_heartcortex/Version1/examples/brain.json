@@ -1,0 +1,44 @@
+{
+  "specversion": "1.0",
+  "id": "0000d360-0000-4000-8000-000000000003",
+  "source": "/heart/com.acme.greenhouse/house-2",
+  "type": "heart.brain",
+  "time": "2026-11-12T20:02:11Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/brain.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "state": "leased",
+    "since": "2026-11-12T19:00:00Z",
+    "lease": {
+      "id": "0000d360-0000-4000-8000-000000000001",
+      "models": [
+        {
+          "id": "example/model-large",
+          "version": "2026-10-01"
+        }
+      ],
+      "uses": [
+        "explain"
+      ],
+      "expiresAt": "2026-11-12T20:05:00Z"
+    },
+    "commandCenter": {
+      "url": "https://heartcortex.ai/commandcenter",
+      "keys": {
+        "lease": "-nNysybWAUy8dKmQDixh1EomTikdO0m9PG6pRh70r7Q",
+        "cut": "PqNysybWAUy8dKmQDixh1EomTikdO0m9PG6pRh70r7Q",
+        "lift": "LfNysybWAUy8dKmQDixh1EomTikdO0m9PG6pRh70r7Q",
+        "answer": "AnNysybWAUy8dKmQDixh1EomTikdO0m9PG6pRh70r7Q"
+      }
+    },
+    "restoreNeedsOwner": true,
+    "cutEpoch": 0,
+    "rejectedAnswers": 0,
+    "offline": {
+      "enabled": true,
+      "maxSec": 1800
+    }
+  }
+}

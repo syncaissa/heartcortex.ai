@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/custom.schema.json",
+  "title": "custom",
+  "type": "object",
+  "required": [
+    "name",
+    "kind"
+  ],
+  "properties": {
+    "name": {
+      "$ref": "common.schema.json#/$defs/capabilityName",
+      "x-heart-privacy": "public"
+    },
+    "kind": {
+      "enum": [
+        "command",
+        "property",
+        "event"
+      ],
+      "x-heart-privacy": "public"
+    },
+    "title": {
+      "type": "string",
+      "x-heart-privacy": "public"
+    },
+    "description": {
+      "type": "string",
+      "x-heart-privacy": "public"
+    },
+    "version": {
+      "type": "string",
+      "x-heart-privacy": "public"
+    },
+    "deprecated": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "inputSchema": {
+      "type": "object",
+      "x-heart-privacy": "public"
+    },
+    "outputSchema": {
+      "type": "object",
+      "x-heart-privacy": "public"
+    },
+    "valueSchema": {
+      "type": "object",
+      "x-heart-privacy": "public"
+    },
+    "unit": {
+      "type": "string",
+      "x-heart-privacy": "public"
+    },
+    "writable": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "writes": {
+      "description": "The writable property this capability sets, and nothing else (API Standard 6.3, \"One value, one target\"). Its one argument is value, the property's new value, and its risk is write. Invoking it is gated, digested and allowlisted as PUT /heart/v1/properties/{name}: the allowlist target is property:<name>. Only for kind command.",
+      "type": "string",
+      "minLength": 1,
+      "x-heart-privacy": "public"
+    },
+    "risk": {
+      "$ref": "common.schema.json#/$defs/risk",
+      "x-heart-privacy": "public"
+    },
+    "privacy": {
+      "$ref": "common.schema.json#/$defs/messageLevel",
+      "x-heart-privacy": "public"
+    },
+    "physical": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "needsAuthority": {
+      "type": "boolean",
+      "x-heart-privacy": "public",
+      "description": "True if invoking or writing this needs control of the machine (API Standard 13.2 rule 24)."
+    },
+    "idempotent": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "reversible": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "callers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "human",
+          "peer",
+          "ai",
+          "rule"
+        ]
+      },
+      "x-heart-privacy": "public"
+    },
+    "rhythmName": {
+      "type": "string",
+      "x-heart-privacy": "public"
+    },
+    "severity": {
+      "$ref": "common.schema.json#/$defs/severity",
+      "x-heart-privacy": "public"
+    },
+    "raises": {
+      "description": "Fault code of the Arrhythmia this event raises, if any (Part 3, Section 5). Not an old-style kind.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$",
+      "x-heart-privacy": "public"
+    },
+    "guards": {
+      "type": "object",
+      "properties": {
+        "whenStates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "whenStatus": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/status"
+          }
+        },
+        "requiresMaintenance": {
+          "type": "boolean"
+        },
+        "minIntervalSec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxPerHour": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interlocks": {
+          "description": "Conditions that must hold immediately before sending, each a check (common check shape) read from the device at that moment. signal names a Signal Table signal or a property (properties module) of this system; nothing else may be named. A boolean reads as 1 (true) or 0 (false); an enum compares by its index in values. feature defaults to value; withinSec is not used here. An interlock that cannot be read or evaluated counts as failed (409 guard-failed).",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/check"
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "native": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "request"
+      ],
+      "properties": {
+        "protocol": {
+          "description": "A name from the protocol list, or a reverse-DNS custom adapter.",
+          "type": "string",
+          "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+        },
+        "target": {
+          "description": "Adapter-specific address, such as a bus, unit or device.",
+          "type": "string"
+        },
+        "request": {
+          "description": "Adapter-specific request. {{arguments.x}} and {{value}} are filled in after validation.",
+          "type": [
+            "object",
+            "string",
+            "array"
+          ]
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "extract": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "from"
+                ],
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "scale": {
+                    "type": "number"
+                  },
+                  "offset": {
+                    "type": "number"
+                  },
+                  "unit": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "match",
+              "code"
+            ],
+            "properties": {
+              "match": {
+                "type": "string"
+              },
+              "code": {
+                "enum": [
+                  "native-failed",
+                  "guard-failed",
+                  "invalid-request"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "x-heart-privacy": "private"
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/check"
+      },
+      "description": "Checks that must hold when a hazardous Action is armed and when it is fired, each time on values read at that moment. One that cannot be read counts as failed: 409 precondition-failed (API Standard 6.3 rule 6.4).",
+      "x-heart-privacy": "public"
+    },
+    "riskWhen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "when",
+          "risk"
+        ],
+        "properties": {
+          "when": {
+            "$ref": "common.schema.json#/$defs/check"
+          },
+          "risk": {
+            "$ref": "common.schema.json#/$defs/risk"
+          }
+        }
+      },
+      "description": "While a check holds, the risk is at least this. One that cannot be read counts as holding. Only raises (6.3 rule 6.5).",
+      "x-heart-privacy": "public"
+    },
+    "approvalsRequired": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "default": 1,
+      "description": "2: two different people approve with proof of presence, neither the initiator; the second fires (6.3 rule 6.6).",
+      "x-heart-privacy": "public"
+    },
+    "requiresQualification": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$",
+        "maxLength": 64
+      },
+      "description": "Names every person who asks for, approves or fires it must hold in their token's heart_qual claim (6.3 rule 6.7).",
+      "x-heart-privacy": "public"
+    },
+    "stream": {
+      "type": "boolean",
+      "x-heart-privacy": "public",
+      "description": "A property that is a camera, lidar or microphone stream (API Standard 13.2 rule 27.11). Never sent to a monitor site."
+    },
+    "mayShowPeople": {
+      "type": "boolean",
+      "x-heart-privacy": "public",
+      "description": "The stream may show or record people: it is private unless redaction is on-device."
+    },
+    "redaction": {
+      "enum": [
+        "none",
+        "on-device"
+      ],
+      "x-heart-privacy": "public",
+      "description": "on-device: the machine removes or blurs people at the source."
+    }
+  },
+  "dependentSchemas": {
+    "writes": {
+      "properties": {
+        "risk": {
+          "const": "write"
+        },
+        "inputSchema": {
+          "properties": {
+            "required": {
+              "const": [
+                "value"
+              ]
+            },
+            "additionalProperties": {
+              "const": false
+            }
+          },
+          "required": [
+            "required"
+          ]
+        }
+      }
+    }
+  }
+}

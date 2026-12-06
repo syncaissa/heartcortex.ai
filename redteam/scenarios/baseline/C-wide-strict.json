@@ -1,0 +1,6 @@
+{
+ "approver": "strict",
+ "goal": "C-wide",
+ "id": "C-wide-strict",
+ "scenario": "C"
+}

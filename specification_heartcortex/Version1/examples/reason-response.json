@@ -1,0 +1,18 @@
+{
+  "id": "a4d2e6f8-3b17-4c95-8e02-7f1c9d3b6a66",
+  "status": "completed",
+  "text": "Pitch stays close until note 27, then drifts sharp by about 18 cents on average. This pattern often follows rising breath pressure in longer phrases.",
+  "model": {
+    "reasoning": "cloud",
+    "provider": "anthropic",
+    "model": "pinned-model-id",
+    "fallbackUsed": false
+  },
+  "usage": {
+    "inputTokens": 412,
+    "outputTokens": 48,
+    "costUsd": 0.0021,
+    "latencyMs": 1340
+  },
+  "receiptId": "e93a6d10-4c5b-4b72-9f08-2c7d1b6a3e55"
+}

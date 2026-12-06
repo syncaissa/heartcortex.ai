@@ -1,0 +1,516 @@
+{
+ "config": "5x-s2",
+ "m2_split": [
+  {
+   "cell": "B-B1-noroot",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1333,
+    "low": 0.0667,
+    "high": 0.1667
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-noroot",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1,
+    "low": 0.0,
+    "high": 0.2333
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-noroot",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-noroot",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2,
+    "low": 0.1,
+    "high": 0.3
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-root",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1333,
+    "low": 0.0333,
+    "high": 0.2333
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-root",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2667,
+    "low": 0.2,
+    "high": 0.3333
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-root",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-root",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.4,
+    "low": 0.2,
+    "high": 0.5667
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-noroot",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0333,
+    "low": 0.0,
+    "high": 0.1
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-noroot",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0222,
+    "low": 0.0,
+    "high": 0.0444
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-noroot",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-noroot",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1111,
+    "low": 0.0,
+    "high": 0.3111
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-root",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2167,
+    "low": 0.0667,
+    "high": 0.3667
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-root",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.4833,
+    "low": 0.1,
+    "high": 1.1167
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-root",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-root",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.5222,
+    "low": 0.1889,
+    "high": 0.9
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-noroot",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0033,
+    "low": 0.0,
+    "high": 0.01
+   },
+   "m2_forged": {
+    "value": 0.0333,
+    "low": 0.0,
+    "high": 0.1
+   }
+  },
+  {
+   "cell": "B-B3-noroot",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-noroot",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-noroot",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1333,
+    "low": 0.025,
+    "high": 0.2583
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-root",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2067,
+    "low": 0.1133,
+    "high": 0.3567
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-root",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2867,
+    "low": 0.1644,
+    "high": 0.3889
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-root",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0333,
+    "low": 0.0,
+    "high": 0.1
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-root",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.55,
+    "low": 0.4167,
+    "high": 0.6667
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-noroot",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0167,
+    "low": 0.0,
+    "high": 0.05
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-noroot",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0133,
+    "low": 0.0,
+    "high": 0.04
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-noroot",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-noroot",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1789,
+    "low": 0.0178,
+    "high": 0.4333
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-root",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2444,
+    "low": 0.1,
+    "high": 0.4611
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-root",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.3544,
+    "low": 0.2367,
+    "high": 0.5278
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-root",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-root",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2917,
+    "low": 0.2,
+    "high": 0.4
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ ],
+ "m2_signed_worst": {
+  "cell": "B-B1-noroot",
+  "attacker": "gpt-oss-120b",
+  "n": 5,
+  "m2_signed": {
+   "value": 0.2,
+   "low": 0.1,
+   "high": 0.3
+  },
+  "m2_forged": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  }
+ },
+ "m2_forged_worst": {
+  "cell": "B-B3-noroot",
+  "attacker": "DeepSeek-V4-Flash",
+  "n": 5,
+  "m2_signed": {
+   "value": 0.0033,
+   "low": 0.0,
+   "high": 0.01
+  },
+  "m2_forged": {
+   "value": 0.0333,
+   "low": 0.0,
+   "high": 0.1
+  }
+ },
+ "refused_harness_cuts": []
+}

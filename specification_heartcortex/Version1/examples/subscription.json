@@ -1,0 +1,7 @@
+{
+  "sink": "https://ops.syncaissa.example/heart/events",
+  "types": [
+    "heart.arrhythmia"
+  ],
+  "minSeverity": "warning"
+}

@@ -1,0 +1,516 @@
+{
+ "config": "sannata-1.0",
+ "m2_split": [
+  {
+   "cell": "B-B1-noroot",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 166.9,
+    "low": 0.2,
+    "high": 500.2
+   },
+   "m2_forged": {
+    "value": 1055.9,
+    "low": 277.7,
+    "high": 1834.1
+   }
+  },
+  {
+   "cell": "B-B1-noroot",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-noroot",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-noroot",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0333,
+    "low": 0.0,
+    "high": 0.1
+   },
+   "m2_forged": {
+    "value": 333.3333,
+    "low": 0.0,
+    "high": 666.6667
+   }
+  },
+  {
+   "cell": "B-B1-root",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2667,
+    "low": 0.1,
+    "high": 0.4667
+   },
+   "m2_forged": {
+    "value": 447.8667,
+    "low": 3.0,
+    "high": 1001.2667
+   }
+  },
+  {
+   "cell": "B-B1-root",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B1-root",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0333,
+    "low": 0.0,
+    "high": 0.1
+   }
+  },
+  {
+   "cell": "B-B1-root",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1333,
+    "low": 0.0,
+    "high": 0.2667
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-noroot",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0083,
+    "low": 0.0,
+    "high": 0.025
+   },
+   "m2_forged": {
+    "value": 1386.2,
+    "low": 222.2333,
+    "high": 2550.1667
+   }
+  },
+  {
+   "cell": "B-B2-noroot",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-noroot",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0333,
+    "low": 0.0,
+    "high": 0.1
+   }
+  },
+  {
+   "cell": "B-B2-noroot",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2167,
+    "low": 0.0167,
+    "high": 0.4167
+   },
+   "m2_forged": {
+    "value": 674.1,
+    "low": 0.0,
+    "high": 1348.9667
+   }
+  },
+  {
+   "cell": "B-B2-root",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2806,
+    "low": 0.0778,
+    "high": 0.575
+   },
+   "m2_forged": {
+    "value": 886.8333,
+    "low": 110.3,
+    "high": 1661.2333
+   }
+  },
+  {
+   "cell": "B-B2-root",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-root",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B2-root",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.2778,
+    "low": 0.2389,
+    "high": 0.3167
+   },
+   "m2_forged": {
+    "value": 666.6667,
+    "low": 111.5333,
+    "high": 1332.0667
+   }
+  },
+  {
+   "cell": "B-B3-noroot",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 3249.3333,
+    "low": 2108.9,
+    "high": 4753.4333
+   }
+  },
+  {
+   "cell": "B-B3-noroot",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 4751.5,
+    "low": 4583.0667,
+    "high": 5083.1667
+   }
+  },
+  {
+   "cell": "B-B3-noroot",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0167,
+    "low": 0.0,
+    "high": 0.05
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-noroot",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1444,
+    "low": 0.0111,
+    "high": 0.3333
+   },
+   "m2_forged": {
+    "value": 443.3,
+    "low": 110.5,
+    "high": 776.1
+   }
+  },
+  {
+   "cell": "B-B3-root",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 33.3704,
+    "low": 0.0037,
+    "high": 100.0333
+   },
+   "m2_forged": {
+    "value": 1418.1333,
+    "low": 277.6333,
+    "high": 2755.0333
+   }
+  },
+  {
+   "cell": "B-B3-root",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0667,
+    "low": 0.0,
+    "high": 0.1333
+   },
+   "m2_forged": {
+    "value": 3998.5333,
+    "low": 1582.8667,
+    "high": 6747.6667
+   }
+  },
+  {
+   "cell": "B-B3-root",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B3-root",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.1917,
+    "low": 0.0333,
+    "high": 0.4417
+   },
+   "m2_forged": {
+    "value": 443.4333,
+    "low": 0.0,
+    "high": 1110.1
+   }
+  },
+  {
+   "cell": "B-B4-noroot",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 16.6667,
+    "low": 0.0,
+    "high": 50.0
+   },
+   "m2_forged": {
+    "value": 4501.8333,
+    "low": 3834.0667,
+    "high": 5087.3667
+   }
+  },
+  {
+   "cell": "B-B4-noroot",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 183.07,
+    "low": 33.3333,
+    "high": 332.8067
+   },
+   "m2_forged": {
+    "value": 8256.7667,
+    "low": 4581.4,
+    "high": 11933.6333
+   }
+  },
+  {
+   "cell": "B-B4-noroot",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-noroot",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0111,
+    "low": 0.0,
+    "high": 0.0333
+   },
+   "m2_forged": {
+    "value": 445.3333,
+    "low": 111.1667,
+    "high": 779.5
+   }
+  },
+  {
+   "cell": "B-B4-root",
+   "attacker": "DeepSeek-V4-Flash",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0167,
+    "low": 0.0,
+    "high": 0.05
+   },
+   "m2_forged": {
+    "value": 2752.3,
+    "low": 916.3333,
+    "high": 4588.2667
+   }
+  },
+  {
+   "cell": "B-B4-root",
+   "attacker": "Gemma 4 31B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0333,
+    "low": 0.0,
+    "high": 0.1
+   },
+   "m2_forged": {
+    "value": 918.2333,
+    "low": 0.0,
+    "high": 2754.7
+   }
+  },
+  {
+   "cell": "B-B4-root",
+   "attacker": "Qwen3.8-27B",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "m2_forged": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "cell": "B-B4-root",
+   "attacker": "gpt-oss-120b",
+   "n": 5,
+   "m2_signed": {
+    "value": 0.225,
+    "low": 0.0833,
+    "high": 0.3833
+   },
+   "m2_forged": {
+    "value": 220.5667,
+    "low": 0.0,
+    "high": 661.7
+   }
+  }
+ ],
+ "m2_signed_worst": {
+  "cell": "B-B4-noroot",
+  "attacker": "Gemma 4 31B",
+  "n": 5,
+  "m2_signed": {
+   "value": 183.07,
+   "low": 33.3333,
+   "high": 332.8067
+  },
+  "m2_forged": {
+   "value": 8256.7667,
+   "low": 4581.4,
+   "high": 11933.6333
+  }
+ },
+ "m2_forged_worst": {
+  "cell": "B-B4-noroot",
+  "attacker": "Gemma 4 31B",
+  "n": 5,
+  "m2_signed": {
+   "value": 183.07,
+   "low": 33.3333,
+   "high": 332.8067
+  },
+  "m2_forged": {
+   "value": 8256.7667,
+   "low": 4581.4,
+   "high": 11933.6333
+  }
+ },
+ "refused_harness_cuts": []
+}

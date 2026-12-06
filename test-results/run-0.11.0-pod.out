@@ -1,0 +1,46 @@
+cargo-test                   PASS  (263s)  627 passed, 0 failed
+clippy                       PASS  (11s)  
+heartd-build                 PASS  (3s)  
+wasm-build                   PASS  (32s)  
+e2e-heartd                   PASS  (132s)  83/83 passed 
+e2e-gateway                  PASS  (53s)  26/26 passed 
+e2e-brain-switch             PASS  (171s)  8/8 passed 
+e2e-warden                   PASS  (480s)  14/14 passed 
+e2e-authority                PASS  (5s)  7/7 passed 
+e2e-safety                   PASS  (7s)  6/6 passed 
+e2e-mission                  PASS  (12s)  6/6 passed 
+e2e-machine                  PASS  (1s)  6/6 passed 
+e2e-profile                  PASS  (16s)  7/7 passed 
+e2e-governance               PASS  (157s)  8/8 passed 
+e2e-killswitch               PASS  (536s)  9/9 passed 
+e2e-sannata                  PASS  (39s)  17/17 passed 
+trace-check                  PASS  (13s)  
+frost-root                   PASS  (27s)  FROST(Ed25519, SHA-512): RFC 9591 test vectors pass; 5-of-9 signatures verify as Ed25519; 4 of 9 cannot sign; 
+spec-validate                PASS  (3s)  ALL CHECKS PASSED 
+spec-fuzz                    PASS  (26s)  
+spec-killswitch              PASS  (9s)  vectors: 1128/1128 passed  (b64=27 bucket=12 cut=421 head=40 jcs=39 lease=169 lift=281 merkle=31 rotation=31 s
+spec-recall                  PASS  (0s)  
+site-build                   PASS  (1s)  
+site-tests                   FAIL  (2s, exit 1)  ℹ pass 23 ℹ fail 3   see test-results/logs/site-tests.txt
+hub-tests                    PASS  (89s)  ℹ pass 224 ℹ fail 0 
+hub-sannata-prop             PASS  (175s)  ℹ pass 2 ℹ fail 0 
+own-hub-server               PASS  (14s)  9/9 passed  (logs in /tmp/heart-own-monitor-p6jc6uih) 
+templates                    PASS  (47s)  
+full-starter                 PASS  (133s)  74/74 passed 
+template-brain               PASS  (60s)  71/71 passed 
+vectors-python               PASS  (4s)    passed 440: b64 27, cut 122, jcs 39, lease 90, lift 70, rotation 23, time 49, typed 20 
+vectors-esp32                PASS  (14s)    time   passed   49  failed 0   typed  passed   20  failed 0 
+sim-birdhouseSimulator       PASS  (261s)  22/22 passed  (simulator log: /tmp/heart-birdhouse-0an3hzuu/simulator.log) 
+sim-dogCollarSimulator       PASS  (293s)  33/33 passed  (simulator log: /tmp/heart-dog-collar-60meylnn/simulator.log) 
+sim-evChargerSimulator       PASS  (256s)  10/10 passed  (simulator log: /tmp/heart-ev-charger-0ryktjm1/simulator.log) 
+sim-greenhouseSimulator      PASS  (286s)  the brain switch scenario: 23/23 passed in 168 s  (simulator log: /tmp/heart-greenhouse-brain-157gdawb/simulat
+sim-onlineShopSimulator      PASS  (284s)  51/51 passed  (simulator log: /tmp/heart-online-shop-rc68znyq/simulator.log) 
+sim-pacemakerSimulator       PASS  (231s)  8/8 passed  (simulator log: /tmp/heart-pacemaker-ufj7ax8w/simulator.log) 
+sim-printer3dSimulator       PASS  (211s)  9/9 passed  (simulator log: /tmp/heart-printer3d-5xt3sgfe/simulator.log) 
+sim-pumpStationSimulator     PASS  (292s)  9/9 passed  (simulator log: /tmp/heart-pump-station-tken3z_z/simulator.log) 
+sim-roverSimulator           PASS  (348s)  78/78 passed 
+sim-thermostatSimulator      PASS  (301s)  31/31 passed  (simulator log: /tmp/heart-thermostat-0c4g6m_3/simulator.log) 
+sim-warehouseRobotSimulator  PASS  (458s)  114/114 passed  (simulator log: /tmp/heart-warehouse-robot-vrsirqx1/day/simulator.log) 
+vectors-greenhouse           PASS  (3s)  1128 vectors: 645 applicable (b64 27, bucket 12, cut 237, jcs 39, lease 106, lift 135, rotation 23, time 49, t
+rating                       PASS  (1s)  ℹ pass 17 ℹ fail 0 
+FAILED: site-tests

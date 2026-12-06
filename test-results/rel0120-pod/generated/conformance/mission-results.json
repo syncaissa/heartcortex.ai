@@ -1,0 +1,30 @@
+{
+ "passed": 6,
+ "total": 6,
+ "tests": [
+  {
+   "name": "Missions: checked whole before anyone is asked; one approval with proof of presence creates it",
+   "passed": true
+  },
+  {
+   "name": "Missions: simulated against the twin first; then each step runs in order without asking again, under autonomy control, with stages (P6-MISSION-ONE, P4-ACTION-STAGES)",
+   "passed": true
+  },
+  {
+   "name": "Missions: a hazardous step waits for its own approval, arming and firing by a present person (P6-MISSION-HAZARD)",
+   "passed": true
+  },
+  {
+   "name": "Missions: the daemon restarts in the middle of a mission, which goes on from its step",
+   "passed": true
+  },
+  {
+   "name": "Missions: a failing interlock ends the mission by its onFailure, and system.mission-failed is raised",
+   "passed": true
+  },
+  {
+   "name": "Missions: pause and abort need no approval; a started mission can be aborted at once",
+   "passed": true
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+[package]
+name = "fleetd"
+description = "Many HEART Cores with the brain module on one clock, for the AI red team's fleet campaigns."
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Its own workspace: it builds apart from heart-core-rs and changes nothing in it.
+[workspace]
+
+[dependencies]
+heart-core = { path = "../../heart-core-rs/crates/heart-core" }
+serde_json = "1"
+
+[profile.release]
+debug = false

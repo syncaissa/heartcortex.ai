@@ -1,0 +1,128 @@
+ZENON BUG: TLAPS's Zenon back end proves a false lemma
+=====================================================
+
+Found:     21 November 2026, during HEART formal proofs phase 1 (TLAPS proofs of the kill-switch models)
+Status:    confirmed and reproduced in an 11-line module; cause found (below); NOT yet reported
+           upstream (owner to decide). HEART keeps using Zenon, with every Zenon proof checked by Isabelle.
+Tools:     TLAPS (tlapm) built from source, commit 961e909fa3aca1fba412ee0908c5848b808e4b24 (20 Nov 2026,
+           the commit the 1.6.0-pre release is built from); bundled Zenon 0.8.4 [a268] 2017-11-14;
+           bundled Z3 4.8.9; Isabelle back end Isabelle/TLA+; Ubuntu 22.04, x86_64.
+           Installed by heart-core-rs/formal/proofs/install-tools.sh.
+
+
+WHAT HAPPENS
+------------
+Zenon reports "proved" for a statement that is false. SMT (Z3) and Isabelle both refuse the same
+statement.
+
+TLAPS tries its back ends in turn (SMT, then Zenon, then Isabelle) and accepts the first that says
+"proved". So, by default, a step that only Zenon proves cannot be trusted.
+
+There are really two problems:
+  1. Zenon returns a wrong proof (cause below).
+  2. With Isabelle checking on (tlapm -C), Isabelle DOES reject that proof:
+        Isabelle/TLA+ rejected the proof of obligation 1.
+        *** Undefined fact: "z_Hcl"
+     but tlapm only prints a warning, still reports "All 2 obligations proved", and exits with 0.
+     So a script that reads tlapm's summary or exit code is fooled even with -C.
+
+
+SMALLEST EXAMPLE (save as ZenonSubset.tla, run: tlapm --cleanfp ZenonSubset.tla)
+--------------------------------------------------------------------------------
+---- MODULE ZenonSubset ----
+EXTENDS TLAPS
+CONSTANT F
+VARIABLES c, s, l
+D(x) == IF x \in s /\ ~F THEN UNCHANGED <<c, s, l>>
+                         ELSE /\ s' = s \cup {x}
+                              /\ c' = c \cup {x}
+                              /\ UNCHANGED l
+
+LEMMA Y1 == ASSUME F, NEW x, D(x), x \in s, l \subseteq s PROVE c' = c /\ s' = s /\ l' = l
+  BY Zenon DEF D                      \* Zenon: PROVED   <-- WRONG, the lemma is false
+
+LEMMA Z1 == ASSUME F, NEW x, D(x), x \in s, l \subseteq s PROVE UNCHANGED <<c, s, l>>
+  BY Zenon DEF D                      \* Zenon: PROVED   <-- WRONG, the lemma is false
+
+LEMMA Z2 == ASSUME F, NEW x, D(x), x \in s PROVE UNCHANGED <<c, s, l>>
+  BY Zenon DEF D                      \* Zenon: fails (correct). Only "l \subseteq s" was removed.
+
+LEMMA Z3 == ASSUME F, NEW x, D(x), x \in s, l \subseteq s PROVE c' = c
+  BY Zenon DEF D                      \* Zenon: fails (correct). Yet Y1, which includes c' = c, "proves".
+
+LEMMA Z4 == ASSUME F, NEW x, D(x), x \in s, l \subseteq s PROVE UNCHANGED <<c, s, l>>
+  BY SMT DEF D                        \* SMT: fails (correct)
+
+LEMMA Z5 == ASSUME F, NEW x, D(x), x \in s, l \subseteq s PROVE UNCHANGED <<c, s, l>>
+  BY Isa DEF D                        \* Isabelle: fails (correct)
+====
+
+
+WHY Y1 AND Z1 ARE FALSE (a counterexample)
+------------------------------------------
+Take F = TRUE, x = 1, s = {1}, l = {1}, c = {}.
+  Every hypothesis holds: F; x \in s; l \subseteq s; and D(1) takes the ELSE branch (because ~F is
+  false), so s' = {1}, c' = {1}, l' = {1}.
+  The conclusion needs c' = c, but c' = {1} and c = {}.
+So the lemma is false, and no sound prover may prove it.
+
+
+WHAT SEEMS TO TRIGGER IT
+------------------------
+- A hypothesis of the form "l \subseteq s" (removing it makes Zenon fail correctly, Z2).
+- A conclusion that is a conjunction of several primed equalities, or UNCHANGED of a tuple
+  (the single equality c' = c fails correctly, Z3).
+
+CAUSE (found 21 Nov 2026)
+-------------------------
+tlapm's translation is correct: the problem file it gives Zenon (.tlacache/.../tlapm_*.znn) states
+exactly the false lemma. The fault is in Zenon itself. Zenon writes its proof as an Isabelle script;
+in it, the negated goal ~(c' = c /\ s' = s /\ l' = l) must be split into three cases (c' # c, s' # s,
+l' # l). Zenon keeps only the case s' # s, closes it, and drops the case c' # c, which is the one
+where the lemma is false. The script then cites a hypothesis "z_Hcl" for s' # s that is never
+introduced. That is why Isabelle rejects it ("Undefined fact").
+
+
+HOW WE FOUND IT
+---------------
+prove.sh reruns each TLAPS proof with one rule of the model switched off (a "mutation"); the proof
+must then FAIL. For CutIds.tla, the mutation NoDuplicateCheck (a cut the device has already seen is
+applied again) wrongly came back "All 57 obligations proved". TLC finds a real counterexample for
+that mutation (a lifted cut, replayed, comes back into force), so a proof of it must be wrong.
+Step by step, the false step was narrowed to one Zenon proof, then to the module above.
+
+The mutation checks did their job: without them, this would have gone unnoticed.
+
+
+WHAT IT MEANS FOR THE HEART PROOFS
+----------------------------------
+- HEART still uses Zenon, safely: heart-core-rs/formal/prove.sh runs tlapm with -C, so Isabelle
+  checks every proof Zenon writes, and it counts "rejected the proof of obligation" as a FAILED
+  step, whatever tlapm's summary and exit code say. A wrong Zenon proof cannot get through.
+- The example above is a permanent test (heart-core-rs/formal/proofs/tlaps/ZenonBug.tla): prove.sh
+  expects it to fail. If a later tool version accepts it, prove.sh reports WRONG.
+- The CutIds proof: all 57 obligations proved with Zenon on and every Zenon proof checked. Its
+  mutation NoDuplicateCheck now fails as it must ("Isabelle rejected a Zenon proof"); its mutation
+  SharedIds fails at StepInv <1>1.
+- The same proof also passes with Zenon switched off (SMT and Isabelle only).
+- No published HEART result depends on TLAPS yet: the paper does not cite any TLAPS proof.
+
+
+NEXT STEPS
+----------
+1. Owner decides whether to report it to the TLAPS maintainers (github.com/tlaplus/tlapm issues),
+   with the module above. Nothing has been sent anywhere.
+2. Check whether the released TLAPS 1.4.5 / 1.5.0 has the same bug (to say which versions are hit).
+3. Keep -C and the rejection check in prove.sh for as long as Zenon is used.
+4. Possible upstream reports (owner to decide): Zenon's lost case, and tlapm treating an Isabelle
+   rejection of a Zenon proof as a warning instead of a failed obligation.
+
+
+>>
+Zenon is one of the backend provers that TLAPS (the TLA+ Proof System) calls to discharge proof obligations.
+
+- **How they fit together:** TLAPS's proof manager breaks a TLA+ proof into individual obligations and hands each one to a backend prover. Zenon is one of those backends, alongside Isabelle/TLA+ and SMT solvers such as Z3 and CVC.
+- **What Zenon is:** an automated theorem prover for first-order logic with equality, based on the tableau method, extended with rules for TLA+ set theory. It is fast on simple obligations but limited on arithmetic, where the SMT backends do better.
+- **Default role:** when you write a plain `OBVIOUS` or `BY`, Zenon is among the provers TLAPS tries by default. You can also request it explicitly with `BY Zenon`, or with a longer timeout using `BY ZenonT(n)`.
+- **Proof certification:** Zenon doesn't just answer yes or no. It outputs a proof script that Isabelle/TLA+ can recheck, so a Zenon result need not be trusted blindly.
+- **Shared origin:** both came out of INRIA; Damien Doligez, Zenon's main author, is also a core TLAPS developer.

@@ -1,0 +1,12 @@
+{
+  "name": "com.example.lumen.clear_cache",
+  "kind": "command",
+  "title": "Clear preview cache",
+  "description": "Free memory by dropping cached previews. They are rebuilt when needed.",
+  "inputSchema": { "type": "object", "additionalProperties": false },
+  "risk": "write",
+  "privacy": "public",
+  "reversible": true,
+  "callers": ["human", "ai", "rule"],
+  "native": { "protocol": "function", "target": "app", "request": { "call": "clearCache" } }
+}

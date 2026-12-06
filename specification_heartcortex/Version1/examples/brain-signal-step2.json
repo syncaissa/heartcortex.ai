@@ -1,0 +1,108 @@
+{
+  "signal": {
+    "type": "cut",
+    "id": "0520000d-0000-4000-8000-00000000000d",
+    "kind": "brain-off",
+    "scope": "fleet:north",
+    "at": "2026-11-19T10:00:00Z",
+    "by": "cut-authority",
+    "key": "p1kC8vGLeiZQvGIRlBcf7pE_0CgJL5vDg-xt8rAUZdE",
+    "broadcast": {
+      "notAfter": "2026-11-20T10:00:00Z"
+    },
+    "reason": "Model example/model-large misreads frost sensors on fleet north"
+  },
+  "signature": "FLFxSXre-ODh-lJuX9c1pYkWPbFcVcoffbrSfxl5zDerXppZs3ktqHPHhV4f94evAPhxlPVNuCJwHHfDwCWVBA",
+  "log": {
+    "entry": {
+      "kind": "cut",
+      "at": "2026-11-19T10:00:00Z",
+      "signal": {
+        "type": "cut",
+        "id": "0520000d-0000-4000-8000-00000000000d",
+        "kind": "brain-off",
+        "scope": "fleet:north",
+        "at": "2026-11-19T10:00:00Z",
+        "by": "cut-authority",
+        "key": "p1kC8vGLeiZQvGIRlBcf7pE_0CgJL5vDg-xt8rAUZdE",
+        "broadcast": {
+          "notAfter": "2026-11-20T10:00:00Z"
+        },
+        "reason": "Model example/model-large misreads frost sensors on fleet north"
+      },
+      "signature": "FLFxSXre-ODh-lJuX9c1pYkWPbFcVcoffbrSfxl5zDerXppZs3ktqHPHhV4f94evAPhxlPVNuCJwHHfDwCWVBA",
+      "reach": [
+        {
+          "g": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+          "n": 4
+        }
+      ]
+    },
+    "index": 5,
+    "path": [
+      "2e2b92769b7d93c5c63597010574ca137e887ffeee9b2ff0261593e8ab7b4307",
+      "76e70480eae440724cd74ac907627f68a6e602a6952dbdd9795980b7c3539de1",
+      "73a4806d7c309df304545c8cabc615b8e8f1e501b742a0a1168fe03e54e57514"
+    ],
+    "head": {
+      "type": "head",
+      "size": 7,
+      "root": "923c852a1aea71df48fadb66a4256ebb48ba3ae20cfd961c219927a390e4df82",
+      "at": "2026-11-19T10:00:00Z",
+      "witnesses": [
+        {
+          "key": "7a9KMHBfj4g8t8T8vadcPjRwHJZhzUM8M2IL5spS2dQ",
+          "signature": "bK4GP6E2gOO4vhw0q6L1H9r4mLLSOE1BxdNe2j6FwlBS0NTx9sPpPCJ-J2WL-VdIyLGqBhnaP26uBMc_oc6KDQ"
+        },
+        {
+          "key": "aEYoWWID3zo0A-Lmx2ny15buDEEACvSFb0ssBZX6BLc",
+          "signature": "3xM7f-vlGEnbJo6EzI_6GDqMYeJh9LoqgsTdHqKF9QA08I8jQu7-sY6YKV129Dmfg3nJs-4ue0G9YzxbFoFkBw"
+        },
+        {
+          "key": "BTikReTQX1pmfElqzfF45zUb_jq5xywzVTOQSSEicGo",
+          "signature": "Nl90YNl-Jl-05cIbZrPn3Z5QvrmZxED36qw9EqJCPoUDmXfR56AFJ8aBz0yTlrCFUPwIoWzjDzcejmltz3dCAg"
+        }
+      ]
+    }
+  },
+  "rollout": {
+    "entry": {
+      "kind": "rollout",
+      "at": "2026-11-19T10:31:00Z",
+      "cut": "0520000d-0000-4000-8000-00000000000d",
+      "key": "p1kC8vGLeiZQvGIRlBcf7pE_0CgJL5vDg-xt8rAUZdE",
+      "step": 2,
+      "reach": [
+        {
+          "g": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+          "n": 38
+        }
+      ]
+    },
+    "index": 6,
+    "path": [
+      "7f9bc7c88175c9cadf954e429a41de0754ffd90b48638d8791cd890d3112e1e2",
+      "73a4806d7c309df304545c8cabc615b8e8f1e501b742a0a1168fe03e54e57514"
+    ],
+    "head": {
+      "type": "head",
+      "size": 7,
+      "root": "923c852a1aea71df48fadb66a4256ebb48ba3ae20cfd961c219927a390e4df82",
+      "at": "2026-11-19T10:31:00Z",
+      "witnesses": [
+        {
+          "key": "7a9KMHBfj4g8t8T8vadcPjRwHJZhzUM8M2IL5spS2dQ",
+          "signature": "CcH9E7PN0M_NbOofBrpnfog55AhcM19YIRmIcba0Qi6838S5smMkaMNrOTVMSMtmC3mNSfppg1jcRVNCP5iPCQ"
+        },
+        {
+          "key": "aEYoWWID3zo0A-Lmx2ny15buDEEACvSFb0ssBZX6BLc",
+          "signature": "IAnKla99BaDm1kl_doZ9PPg5LQCA4auZJKGCbpMwjPy8NgQ9OkkBJ88h3aUdKKPT59KuJvuyke92NVm94wFkAw"
+        },
+        {
+          "key": "BTikReTQX1pmfElqzfF45zUb_jq5xywzVTOQSSEicGo",
+          "signature": "bJgZDCUdnT6INDR6JjOMf7qRxPGZ2dRrXDkDMjtvrWptT902AVIN9Uh-OQXfYGhBvX3AIDpNowtGo2OY9UioDA"
+        }
+      ]
+    }
+  }
+}

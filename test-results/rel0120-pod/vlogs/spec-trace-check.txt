@@ -1,0 +1,4 @@
+# start 2026-11-30T01:06:08Z load 18.27 18.38 18.42
+# cwd /home/ubuntu/environment/heartpaper/specification_heartcortex/Version1; cmd: python3 tools/trace_matrix.py --check
+trace_matrix: 299 rules, 274 with an executable test, 24 not executable, 0 with failing tests only, 0 Part 9 only, 1 model only, 0 not yet covered
+# end rc=0 2026-11-30T01:06:09Z load 18.27 18.38 18.42

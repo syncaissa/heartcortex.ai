@@ -1,0 +1,12 @@
+PASS  the owner registers the device with its claim code
+PASS  every served message is valid against the official schemas
+PASS  public views carry only public data
+PASS  public properties are only the in-service state
+PASS  private charging sessions need the owner key
+PASS  charging sessions hold times and energy only: no card or vehicle ID
+PASS  nothing can change the charger through the API (403 capability-not-allowed, even with the owner key)
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no measurement, session or connector state reaches the site
+PASS  the device page is private until shared
+
+10/10 passed  (simulator log: /tmp/heart-ev-charger-0ryktjm1/simulator.log)

@@ -1,0 +1,382 @@
+{
+ "groups": {
+  "server-builtin": {
+   "runs": 3,
+   "passed": [
+    21,
+    21,
+    21
+   ],
+   "total": [
+    21,
+    21,
+    21
+   ],
+   "measures": [
+    {
+     "mode": "builtin",
+     "heart_binary_bytes": 91791522,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.61,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 3.0,
+     "notice_sec_oom-killed": 0.5,
+     "notice_sec_container-unhealthy": 1.5,
+     "real_disk_alert_open": false,
+     "pulse_ms_p50": 0.99,
+     "pulse_ms_p95": 1.26,
+     "heart_rss_kb_idle": 89856,
+     "heart_off_rss_kb_idle": 77184,
+     "heart_off_ready_sec": 0.5,
+     "stock_ready_sec": 0.57,
+     "stock_rss_kb_idle": 75392
+    },
+    {
+     "mode": "builtin",
+     "heart_binary_bytes": 91791522,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.52,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 3.3,
+     "notice_sec_oom-killed": 0.6,
+     "notice_sec_container-unhealthy": 1.5,
+     "real_disk_alert_open": false,
+     "pulse_ms_p50": 0.99,
+     "pulse_ms_p95": 1.33,
+     "heart_rss_kb_idle": 89984,
+     "heart_off_rss_kb_idle": 76928,
+     "heart_off_ready_sec": 1.23,
+     "stock_ready_sec": 0.5,
+     "stock_rss_kb_idle": 76032
+    },
+    {
+     "mode": "builtin",
+     "heart_binary_bytes": 91791522,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.77,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 3.3,
+     "notice_sec_oom-killed": 0.5,
+     "notice_sec_container-unhealthy": 1.5,
+     "real_disk_alert_open": false,
+     "pulse_ms_p50": 0.91,
+     "pulse_ms_p95": 1.25,
+     "heart_rss_kb_idle": 89344,
+     "heart_off_rss_kb_idle": 77056,
+     "heart_off_ready_sec": 0.83,
+     "stock_ready_sec": 0.63,
+     "stock_rss_kb_idle": 77184
+    }
+   ]
+  },
+  "server-sidecar": {
+   "runs": 3,
+   "passed": [
+    23,
+    23,
+    23
+   ],
+   "total": [
+    23,
+    23,
+    23
+   ],
+   "measures": [
+    {
+     "mode": "sidecar",
+     "heart_binary_bytes": 6664354,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.8,
+     "sidecar_ready_sec": 0.11,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 3.3,
+     "notice_sec_oom-killed": 0.5,
+     "notice_sec_container-unhealthy": 1.6,
+     "real_disk_alert_open": false,
+     "pulse_ms_p50": 1.02,
+     "pulse_ms_p95": 1.23,
+     "sidecar_rss_kb_idle": 10752,
+     "stock_rss_kb_idle": 86912,
+     "notice_sec_engine-down": 5.5
+    },
+    {
+     "mode": "sidecar",
+     "heart_binary_bytes": 6664354,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.58,
+     "sidecar_ready_sec": 0.11,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 3.0,
+     "notice_sec_oom-killed": 0.5,
+     "notice_sec_container-unhealthy": 1.5,
+     "real_disk_alert_open": false,
+     "pulse_ms_p50": 0.99,
+     "pulse_ms_p95": 1.94,
+     "sidecar_rss_kb_idle": 10880,
+     "stock_rss_kb_idle": 87936,
+     "notice_sec_engine-down": 6.0
+    },
+    {
+     "mode": "sidecar",
+     "heart_binary_bytes": 6664354,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.55,
+     "sidecar_ready_sec": 0.1,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 3.3,
+     "notice_sec_oom-killed": 0.5,
+     "notice_sec_container-unhealthy": 1.5,
+     "real_disk_alert_open": false,
+     "pulse_ms_p50": 0.9,
+     "pulse_ms_p95": 1.17,
+     "sidecar_rss_kb_idle": 10496,
+     "stock_rss_kb_idle": 85888,
+     "notice_sec_engine-down": 6.0
+    }
+   ]
+  },
+  "vm-builtin": {
+   "runs": 3,
+   "passed": [
+    21,
+    21,
+    21
+   ],
+   "total": [
+    21,
+    21,
+    21
+   ],
+   "measures": [
+    {
+     "mode": "builtin",
+     "heart_binary_bytes": 91791522,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.5,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 2.9,
+     "notice_sec_oom-killed": 0.4,
+     "notice_sec_container-unhealthy": 1.4,
+     "real_disk_alert_open": true,
+     "pulse_ms_p50": 0.49,
+     "pulse_ms_p95": 0.55,
+     "heart_rss_kb_idle": 86832,
+     "heart_off_rss_kb_idle": 75772,
+     "heart_off_ready_sec": 0.5,
+     "stock_ready_sec": 0.5,
+     "stock_rss_kb_idle": 76400
+    },
+    {
+     "mode": "builtin",
+     "heart_binary_bytes": 91791522,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.5,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 2.9,
+     "notice_sec_oom-killed": 0.4,
+     "notice_sec_container-unhealthy": 1.4,
+     "real_disk_alert_open": true,
+     "pulse_ms_p50": 0.5,
+     "pulse_ms_p95": 0.57,
+     "heart_rss_kb_idle": 87336,
+     "heart_off_rss_kb_idle": 75800,
+     "heart_off_ready_sec": 0.5,
+     "stock_ready_sec": 0.5,
+     "stock_rss_kb_idle": 77368
+    },
+    {
+     "mode": "builtin",
+     "heart_binary_bytes": 91791522,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.5,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 2.9,
+     "notice_sec_oom-killed": 0.4,
+     "notice_sec_container-unhealthy": 1.4,
+     "real_disk_alert_open": true,
+     "pulse_ms_p50": 0.49,
+     "pulse_ms_p95": 0.69,
+     "heart_rss_kb_idle": 86948,
+     "heart_off_rss_kb_idle": 76268,
+     "heart_off_ready_sec": 0.5,
+     "stock_ready_sec": 0.5,
+     "stock_rss_kb_idle": 76640
+    }
+   ]
+  },
+  "vm-sidecar": {
+   "runs": 3,
+   "passed": [
+    23,
+    23,
+    23
+   ],
+   "total": [
+    23,
+    23,
+    23
+   ],
+   "measures": [
+    {
+     "mode": "sidecar",
+     "heart_binary_bytes": 6664354,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.5,
+     "sidecar_ready_sec": 0.01,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 2.9,
+     "notice_sec_oom-killed": 0.4,
+     "notice_sec_container-unhealthy": 1.4,
+     "real_disk_alert_open": true,
+     "pulse_ms_p50": 0.5,
+     "pulse_ms_p95": 0.74,
+     "sidecar_rss_kb_idle": 11296,
+     "stock_rss_kb_idle": 88016,
+     "notice_sec_engine-down": 6.0
+    },
+    {
+     "mode": "sidecar",
+     "heart_binary_bytes": 6664354,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.5,
+     "sidecar_ready_sec": 0.5,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 2.9,
+     "notice_sec_oom-killed": 0.4,
+     "notice_sec_container-unhealthy": 1.4,
+     "real_disk_alert_open": true,
+     "pulse_ms_p50": 0.5,
+     "pulse_ms_p95": 0.57,
+     "sidecar_rss_kb_idle": 11404,
+     "stock_rss_kb_idle": 86800,
+     "notice_sec_engine-down": 6.0
+    },
+    {
+     "mode": "sidecar",
+     "heart_binary_bytes": 6664354,
+     "stock_binary_bytes": 102985168,
+     "storage_driver": "overlay2",
+     "heart_ready_sec": 0.5,
+     "sidecar_ready_sec": 0.5,
+     "heart_rating": {
+      "rating": 8.9,
+      "label": "Good",
+      "provisional": true,
+      "failed": [
+       "P4-CACHE"
+      ]
+     },
+     "containers_can_run": true,
+     "notice_sec_restart-loop": 2.9,
+     "notice_sec_oom-killed": 0.4,
+     "notice_sec_container-unhealthy": 1.4,
+     "real_disk_alert_open": true,
+     "pulse_ms_p50": 0.68,
+     "pulse_ms_p95": 2.19,
+     "sidecar_rss_kb_idle": 11312,
+     "stock_rss_kb_idle": 86060,
+     "notice_sec_engine-down": 6.0
+    }
+   ]
+  }
+ }
+}

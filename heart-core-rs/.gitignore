@@ -1,0 +1,7 @@
+/target
+__pycache__/
+*.pyc
+.venv/
+conformance/results.local.json
+examples/pump-station/state.json
+examples/pump-station/state.tmp

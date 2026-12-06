@@ -1,0 +1,20 @@
+{
+  "specversion": "1.0",
+  "id": "00000033-0000-4000-8000-000000000001",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.safety",
+  "time": "2026-11-19T09:10:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/safety.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "stopped": true,
+    "estop": false,
+    "protectiveStop": {"active": false},
+    "limits": ["0.3 m/s in aisle 14: a person is near"],
+    "category": 1,
+    "heartStop": {"state": "stopped", "category": 1, "by": "shift-lead@warehouse.example", "at": "2026-11-19T09:09:58Z", "reason": "Fallen tote in aisle 14", "controller": "Stopped in 0.8 s"},
+    "note": "HEART's stop request is not a safety function. The machine's own emergency stop is."
+  }
+}

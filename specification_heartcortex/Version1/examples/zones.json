@@ -1,0 +1,51 @@
+{
+  "specversion": "1.0",
+  "id": "00000034-0000-4000-8000-003544009159",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.zones",
+  "time": "2026-11-19T09:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/zones.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "breached": false,
+    "zones": [
+      {
+        "id": "aisle-14-slow",
+        "kind": "speed",
+        "maxSpeed": 0.3,
+        "shape": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                10,
+                0
+              ],
+              [
+                14,
+                0
+              ],
+              [
+                14,
+                30
+              ],
+              [
+                10,
+                30
+              ],
+              [
+                10,
+                0
+              ]
+            ]
+          ],
+          "frame": "map-hall-b"
+        },
+        "active": true,
+        "source": "owner"
+      }
+    ]
+  }
+}

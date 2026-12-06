@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "maxSec": 1800,
+  "actionId": "5b0c7f2e-8d43-4c1a-9e6b-2f7a1d3c9e40",
+  "presence": {
+    "method": "webauthn",
+    "digest": "9f2b6c1d0e4a7b3c5d8e1f2a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e",
+    "proof": "eyJjcmVkZW50aWFsSWQiOiJleGFtcGxlIn0"
+  }
+}

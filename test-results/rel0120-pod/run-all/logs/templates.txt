@@ -1,0 +1,13 @@
+FAIL  heart/embeddedstandard/asm-x86-64-linux/v1.2611.6: [Errno 13] Permission denied: './heart'
+FAIL  heart/embeddedstandard/c-baremetal/v1.2611.6: [Errno 13] Permission denied: './heart'
+FAIL  heart/embeddedstandard/c-posix/v1.2611.6: [Errno 13] Permission denied: './heart'
+FAIL  heart/embeddedstandard/esp32-full/v1.2611.6: [Errno 13] Permission denied: './heart'
+FAIL  heart/embeddedstandard/go/v1.2611.6: [Errno 13] Permission denied: './heart'
+PASS  heart/embeddedstandard/java/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/javascript-node/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE  lifecycle: pass
+PASS  heart/embeddedstandard/micropython/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/php/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/python/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE  lifecycle: pass
+PASS  heart/embeddedstandard/ruby/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+FAIL  heart/embeddedstandard/rust/v1.2611.6: [Errno 13] Permission denied: './heart'
+PASS  heart/embeddedstandard/wasm-wat/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE

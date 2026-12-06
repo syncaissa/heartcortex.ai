@@ -1,0 +1,11 @@
+PASS  the owner registers the device with its claim code
+PASS  every served message is valid against the official schemas
+PASS  public views carry only public data
+PASS  private print jobs (file names) need the owner key
+PASS  the job name is private
+PASS  nothing can heat, move or pause the printer through the API (403 capability-not-allowed)
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no measurement or job name reaches the site
+PASS  the device page is private until shared
+
+9/9 passed  (simulator log: /tmp/heart-printer3d-5xt3sgfe/simulator.log)

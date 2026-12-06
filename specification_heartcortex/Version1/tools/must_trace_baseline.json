@@ -1,0 +1,101 @@
+{
+  "documents": {
+    "API Standard": {
+      "must": 11,
+      "notexec": 0,
+      "tested": 11,
+      "untested": 0
+    },
+    "Command Center": {
+      "must": 85,
+      "notexec": 1,
+      "tested": 83,
+      "untested": 1
+    },
+    "Hub (Monitor)": {
+      "must": 14,
+      "notexec": 0,
+      "tested": 6,
+      "untested": 8
+    },
+    "Kill Switch": {
+      "must": 62,
+      "notexec": 0,
+      "tested": 62,
+      "untested": 0
+    },
+    "Part 1": {
+      "must": 8,
+      "notexec": 0,
+      "tested": 4,
+      "untested": 4
+    },
+    "Part 2": {
+      "must": 28,
+      "notexec": 0,
+      "tested": 4,
+      "untested": 24
+    },
+    "Part 3": {
+      "must": 30,
+      "notexec": 0,
+      "tested": 0,
+      "untested": 30
+    },
+    "Part 4": {
+      "must": 96,
+      "notexec": 0,
+      "tested": 39,
+      "untested": 57
+    },
+    "Part 5": {
+      "must": 19,
+      "notexec": 0,
+      "tested": 9,
+      "untested": 10
+    },
+    "Part 6": {
+      "must": 55,
+      "notexec": 0,
+      "tested": 36,
+      "untested": 19
+    },
+    "Part 7 (Core)": {
+      "must": 44,
+      "notexec": 0,
+      "tested": 2,
+      "untested": 42
+    },
+    "Part 8": {
+      "must": 15,
+      "notexec": 0,
+      "tested": 7,
+      "untested": 8
+    },
+    "Part 9": {
+      "must": 41,
+      "notexec": 0,
+      "tested": 37,
+      "untested": 4
+    },
+    "Signal Tables": {
+      "must": 8,
+      "notexec": 0,
+      "tested": 7,
+      "untested": 1
+    },
+    "Warden": {
+      "must": 122,
+      "notexec": 21,
+      "tested": 95,
+      "untested": 6
+    }
+  },
+  "note": "Written by tools/must_trace.py --write-baseline. --check fails if 'untested' in total rises.",
+  "total": {
+    "must": 638,
+    "notexec": 22,
+    "tested": 402,
+    "untested": 214
+  }
+}

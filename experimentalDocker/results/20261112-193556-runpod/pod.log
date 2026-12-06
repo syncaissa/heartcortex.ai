@@ -1,0 +1,104 @@
+
+=== 19:36:14 machine
+Linux 359c20e3bcba 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 GNU/Linux
+8
+               total        used        free      shared  buff/cache   available
+Mem:          515322      113764      126469          13      279462      401558
+overlay          40G   36M   40G   1% /
+go version go1.26.10 linux/amd64
+
+=== 19:36:14 tools
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+=== 19:36:23 source: moby docker-v29.9.3
+Note: switching to '70efc0e31da3a115fc87574d1b786fa2b867c346'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+patched daemon/command/daemon.go
+daemon/heart: heart.go, heart_test.go, statfs_linux.go, statfs_other.go
+
+=== 19:36:29 unit tests of daemon/heart, inside the Moby tree
+ok  	github.com/moby/moby/v2/daemon/heart	1.636s
+
+=== 19:36:51 build dockerd with the HEART
+
+=== 19:37:36 build the sidecar: the same package as its own program, beside an unchanged dockerd
+
+=== 19:37:41 Docker's own static release 29.9.3: containerd, runc, the CLI and the stock dockerd
+
+=== 19:37:43 end-to-end tests against the real daemons
+PASS  The patched dockerd starts and answers its Engine API  storage driver vfs
+PASS  The HEART answers on loopback once the daemon is serving: Card  {'id': 'com.docker.engine', 'name': 'Docker Engine', 'version': '29.9.3-heart'}
+PASS  Pulse: public view shows only the status  {'intervalSec': 30, 'sequence': 1, 'status': 'healthy', 'system': {'id': 'com.docker.engine', 'instance': 'engine-1', 'name': 'Docker Engine', 'version': '29.9.3-heart'}}
+PASS  Pulse: the owner key adds Docker's own figures  {'com.docker.engine': {'containersRunning': 0, 'containersStopped': 0, 'containersUnhealthy': 0, 'diskUsedPercent': 5.3, 'images': 0}}
+PASS  Every reply matches the published HEART schemas
+PASS  Unknown paths: 501 for a known module, 404 otherwise
+PASS  A wrong key is refused
+PASS  The Engine API itself is unchanged: it does not serve HEART paths  404
+PASS  HEART-Rating client  8.9 Good, failed: ['P4-CACHE']
+FAIL  Containers run under the patched daemon  failed to register layer: unshare: operation not permitted
+Unable to find image 'busybox:1.37' locally
+1.37: Pulling from library/busybox
+68fe9bff2ad4: Pulling fs layer
+68fe9bff2ad4: Verifying Checksu
+PASS  Disk: storage.nearly-full when the disk under the data root passes the threshold (lowered to 1% to trip it)
+PASS  HEART=off: no HEART port, and the Engine works as usual
+PASS  Docker's stock dockerd of the same version runs the same way, for comparison
+
+12/13 passed
+{
+ "mode": "builtin",
+ "heart_binary_bytes": 91791522,
+ "stock_binary_bytes": 102985168,
+ "storage_driver": "vfs",
+ "heart_ready_sec": 0.5,
+ "heart_rating": {
+  "rating": 8.9,
+  "label": "Good",
+  "provisional": true,
+  "failed": [
+   "P4-CACHE"
+  ]
+ },
+ "containers_can_run": false,
+ "pulse_ms_p50": 0.13,
+ "pulse_ms_p95": 0.19,
+ "heart_rss_kb_idle": 87852,
+ "heart_off_rss_kb_idle": 77496,
+ "heart_off_ready_sec": 0.5,
+ "stock_ready_sec": 0.5,
+ "stock_rss_kb_idle": 78416
+}
+
+=== 19:39:05 pack the modified source (without .git)
+total 118124
+-rwxr-xr-x 1 root root 91791522 Nov 12 19:37 dockerd-heart
+-rw-r--r-- 1 root root       90 Nov 12 19:37 dockerd-heart.sha256
+-rwxr-xr-x 1 root root  6664354 Nov 12 19:37 heart-docker-sidecar
+-rw-r--r-- 1 root root       97 Nov 12 19:37 heart-docker-sidecar.sha256
+-rw-r--r-- 1 root root    36759 Nov 12 19:36 heart-docker.patch
+-rw-r--r-- 1 root root 22444732 Nov 12 19:39 moby-docker-v29.9.3-heart-src.tar.gz
+drwxr-xr-x 2 root root     4096 Nov 12 19:39 results
+
+=== 19:39:07 upload to B2
+experimentalDocker/source/moby-docker-v29.9.3-heart-src.tar.gz 22444732
+experimentalDocker/bin/docker-v29.9.3/dockerd-heart 91791522
+experimentalDocker/bin/docker-v29.9.3/dockerd-heart.sha256 90
+experimentalDocker/bin/docker-v29.9.3/heart-docker-sidecar 6664354
+experimentalDocker/bin/docker-v29.9.3/heart-docker-sidecar.sha256 97
+experimentalDocker/patch/heart-docker-docker-v29.9.3.patch 36759

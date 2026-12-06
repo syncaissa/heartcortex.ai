@@ -1,0 +1,116 @@
+HOW TO REPORT THE ZENON BUG
+===========================
+
+Where:   github.com/tlaplus/tlapm/issues   (TLAPS ships Zenon in deps/zenon; tlapm runs it)
+         Optionally also github.com/zenon-prover/zenon/issues (Zenon's own repository).
+Title:   Zenon proves a false lemma (dropped case, proof cites an undefined fact);
+         tlapm -C rejects it but still reports the obligation proved
+
+Everything below can be pasted into the issue as it is.
+
+
+-----------------------------------------------------------------------------------------
+SUMMARY
+
+Zenon 0.8.4, as bundled with TLAPS, proves the false lemma below. The SMT and Isabelle back ends
+both fail on it, as they should. With tlapm -C, Isabelle rejects Zenon's proof ("Undefined fact"),
+but tlapm still prints "All 2 obligations proved" and exits with 0.
+
+
+VERSIONS
+
+tlapm built from source at commit 961e909fa3aca1fba412ee0908c5848b808e4b24 (the 1.6.0-pre build);
+Zenon 0.8.4 [a268] 2017-11-14 (bundled); Isabelle2026; Ubuntu 22.04, x86_64.
+
+
+THE EXAMPLE (save as ZenonBug.tla)
+
+---- MODULE ZenonBug ----
+EXTENDS TLAPS
+
+\* This lemma is FALSE. Counterexample: p = TRUE, x = 1, A = {}, B = {1}, C = {},
+\* A2 = {1}, B2 = {1}. Every hypothesis holds, but A2 = A is false ({1} # {}).
+LEMMA Bug == ASSUME NEW p, NEW x, NEW A, NEW B, NEW C, NEW A2, NEW B2,
+                    p => (B2 = B \cup {x} /\ A2 = A \cup {x}),
+                    p,
+                    x \in B,
+                    C \subseteq B
+             PROVE  A2 = A /\ B2 = B
+  BY Zenon
+====
+
+
+STEPS
+
+1. tlapm --threads 4 ZenonBug.tla
+
+   Expected: the obligation fails (the lemma is false).
+   Actual:   [INFO]: All 2 obligations proved.     exit code 0
+
+2. tlapm --threads 4 -C ZenonBug.tla               (Isabelle checks Zenon's proof)
+
+   Actual:   [INFO]: All 2 obligations proved.
+             Isabelle/TLA+ rejected the proof of obligation 1.
+             Warning: Isabelle/TLA+ returned non-zero exit code
+             exit code 0
+   and .tlacache/ZenonBug.tlaps/isabelle.log has:
+             *** Undefined fact: "z_Hcc"
+   Expected: when Isabelle rejects the proof, the obligation is reported as failed and the exit
+             code is not 0.
+
+   (--threads is needed only on machines that show 100 or more CPUs: tlapm's default thread
+   count is the number of CPUs, and src/backend/schedule.ml line 115 asserts it is below 100.)
+
+
+THE SAME BUG IN ZENON ALONE, without tlapm
+
+This is the input tlapm gives Zenon for the lemma (save as bug.znn):
+
+;; obligation #1
+$hyp "v'11" (=> a_CONSTANTunde_punde_a (/\ (= a_CONSTANTunde_B2unde_a
+(TLA.cup a_CONSTANTunde_Bunde_a (TLA.set a_CONSTANTunde_xunde_a)))
+(= a_CONSTANTunde_A2unde_a (TLA.cup a_CONSTANTunde_Aunde_a
+(TLA.set a_CONSTANTunde_xunde_a)))))
+$hyp "v'12" a_CONSTANTunde_punde_a
+$hyp "v'13" (TLA.in a_CONSTANTunde_xunde_a
+a_CONSTANTunde_Bunde_a)
+$hyp "v'14" (TLA.subseteq a_CONSTANTunde_Cunde_a
+a_CONSTANTunde_Bunde_a)
+$goal (/\ (= a_CONSTANTunde_A2unde_a a_CONSTANTunde_Aunde_a)
+(= a_CONSTANTunde_B2unde_a
+a_CONSTANTunde_Bunde_a))
+
+Run it the way tlapm does:
+
+   zenon -p0 -x tla -oisar -max-time 1m bug.znn
+
+   Actual:   (* PROOF-FOUND *), exit code 0. The Isabelle proof it prints uses the fact z_Hcc
+             (as "OF z_Hcc") but never introduces it with "have" or "assume".
+   Expected: no proof found (the goal does not follow).
+
+
+WHAT SEEMS TO GO WRONG
+
+The negated goal ~(A2 = A /\ B2 = B) must be split into two cases, A2 # A and B2 # B. Zenon's
+proof closes only the case B2 # B (B2 = B \cup {x} = B, because x \in B) and loses the case
+A2 # A, which is the case where the lemma is false. The missing case shows up in the proof as the
+undefined fact.
+
+
+WHAT IS NEEDED TO TRIGGER IT (each change below makes Zenon fail correctly)
+
+- The equalities must come through an implication (or an IF-THEN-ELSE). Giving
+  "B2 = B \cup {x} /\ A2 = A \cup {x}" directly as a hypothesis: Zenon fails correctly.
+- The hypothesis "C \subseteq B" must be there. Removing it, replacing it by "{} \subseteq B",
+  or by "C \in B": Zenon fails correctly. C appears nowhere else.
+- The goal must be a conjunction. Proving "A2 = A" alone: Zenon fails correctly.
+-----------------------------------------------------------------------------------------
+
+
+BEFORE SENDING (for the owner)
+
+- Nothing has been sent anywhere. Reporting is the owner's decision.
+- The example has nothing from HEART in it; it is generic.
+- Retested 21 Nov 2026 on the RunPod machine exactly as in STEPS above: both steps and the
+  Zenon-alone run behaved as written.
+- Our own record of how it was found and what it means for HEART: Zenon_bug.txt.

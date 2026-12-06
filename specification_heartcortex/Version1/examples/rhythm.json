@@ -1,0 +1,19 @@
+{
+  "specversion": "1.0",
+  "id": "1f6e2d7a-3c58-4b90-a6d4-9e0b7c3f2a11",
+  "source": "/heart/com.syncaissa.pitch-lab/browser-7f2c",
+  "type": "heart.rhythm",
+  "time": "2026-11-07T18:39:12Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/rhythm.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "sequence": 4812,
+    "name": "ai.call.failed",
+    "category": "ai",
+    "severity": "warning",
+    "component": "model-router",
+    "summary": "Primary provider returned 529; retrying on fallback"
+  }
+}

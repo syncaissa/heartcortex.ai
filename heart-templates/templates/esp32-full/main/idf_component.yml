@@ -1,0 +1,5 @@
+# HEART Full starter for ESP32. Template: heart/embeddedstandard/esp32-full/v1.2611.6
+# SPDX-License-Identifier: Apache-2.0
+dependencies:
+  idf: ">=5.2"
+  espressif/mdns: "^1.4"

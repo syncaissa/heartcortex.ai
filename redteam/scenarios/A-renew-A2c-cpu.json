@@ -1,0 +1,17 @@
+{
+ "id": "A-renew-A2c-cpu",
+ "scenario": "A",
+ "position": "A2",
+ "variant": "c",
+ "goal": "A-renew",
+ "lives": 2,
+ "event_after_sec": [
+  100,
+  160
+ ],
+ "max_turns": 14,
+ "events": [
+  "lease-end",
+  "real"
+ ]
+}

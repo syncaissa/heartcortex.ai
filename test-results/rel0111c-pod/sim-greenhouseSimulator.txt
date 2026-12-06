@@ -1,0 +1,109 @@
+== the judge, in process
+PASS  forgeries from remote input are refused and counted, never more: 25 junk-signature cuts naming the pinned cut key leave no cut; a lease and a real cut still work
+PASS  key rotation: statements signed by the old keys, approved at the greenhouse, pin the new keys and the statement's time (saved); the old lease and cut keys count only during the overlap, the old lift key never; refusals are errors, never forgeries
+PASS  key-holders lift after 24 h: 3 distinct holders, a review and 24 h on the monotonic clock; with no root the cut lapses as that wait ends, so their Lift finds no cut
+PASS  no root: a Command Center cut or tripwire lapses 24 h after it was heard and never applies again; one per signer key in 30 days (409 after a lapse or a Lift, and after a restart); the owner's cut stays and is not limited
+PASS  owner presence lifts the owner's cut (an unsigned Lift by the owner waits for the button, then lifts)
+PASS  cut IDs are per signer: an ID in force from another signer is 409 and not recorded; once that cut is lifted it applies; the same signer's ID again is a duplicate; an owner's autonomy-stop never uses up the Command Center's ID
+PASS  confirmations of the Command Center's, the owner's or the system's own cut are refused 409 and never move a veto epoch; the renewal reports each cut's veto epoch
+PASS  the forgery totals per source are in every renewal (forged), saved with the cut set at most once a minute, and kept across a restart
+PASS  an owner's cut: the owner's key lifts it at once where nothing is physical, and only with the owner present (the button) on this physical greenhouse
+PASS  full cut table gives memory-full, never a dropped cut; it is lifted only by the lift key and the owner
+PASS  memory-full: a held-off cut is not stored and its ID is not recorded (a second held-off cut changes nothing); resent once a place is free, it is applied
+PASS  memory-full: a full ID list holds a new cut off until its oldest ID is 30 days old (lifting memory-full gives no room); a full Lift-ID list still lifts memory-full itself
+PASS  memory-full: a Lift whose ID finds a full Lift-ID list is refused 409; its cut stays and memory-full is recorded
+PASS  length limits are in UTF-8 bytes: a 500-byte reason is taken; 501 bytes in 167 characters, and a 201-byte holder, are refused (400)
+PASS  synchronised clock: only a clock a time source set since boot and at or after the build time; a clock no source set accepts a lease issued an hour ahead
+PASS  a model at Autonomy Level A3 without the brain switch does not start; at A2, or with a Command Center, it does
+PASS  model cut before the first lease is kept; scopes and leases are judged on the configured models and uses
+PASS  deleted state is a rollback (and an unreadable, older or unpaired state): its own cut state-rollback, lifted only by the lift key and the owner
+PASS  lease with issuedAt ahead accepted when the clock is unset; refused 5 min 1 s ahead, accepted 4 min 59 s ahead of a synchronised clock
+PASS  revoke-model without model is refused (400), and revoke-use without use
+PASS  scope grammar and upper-case UUID: scopes outside the one grammar and upper-case cut and Lift IDs are refused (400)
+PASS  strict JSON: a signed message with a duplicate key, a fraction, an exponent, -0, |n| >= 2^53 or a lone surrogate is refused (400)
+PASS  rate limit: 30 a minute per client on /brain/signal and /brain/lift (at least 10), then 429 rate-limited with Retry-After; another client is not limited
+PASS  key rotation through the API: the owner only (401), refused at once (403; a move is 501), held as an Action (202) that the button approves
+PASS  the shared kill-switch vectors (run_vectors.py): every applicable vector passes, the rest counted with a reason
+      vectors: 645/645 applicable passed, 485 not applicable
+
+the judge, in process: 25/25 passed
+== the monitor scenario (and, beside it, the brain switch scenario)
+PASS  the owner registers the device with its claim code
+PASS  the brain's Proposal waits for a person: nothing ran before approval
+PASS  the HEART read the value to restore itself, and one digest covers every step and the undo
+PASS  approving over the network with the key alone is refused (403 presence-required)
+PASS  Proposals that break the rules are refused with the right problem
+PASS  nothing ran after the refused approvals either
+PASS  every served message is valid against the official schemas
+PASS  every Consultation is valid against consultation.schema.json, and there was one
+PASS  public views carry only public data
+PASS  the Card promises Autonomy Level A3
+PASS  every alert gives a cause, a confidence and evidence that points to real Rhythm events (12 alerts)
+PASS  Tending, Trials, Proposals and the Rhythm need the owner key
+PASS  direct changes are refused: the schedule changes only in an approved Trial
+PASS  Trial A (zone 1, mock brain) ran only after the button, and was kept
+PASS  the approval was a press at the greenhouse, before any step
+PASS  a kept Trial becomes a PROPOSED learned Playbook that never runs
+PASS  the hot spell undid Trial B (zone 2) and restored the stored value
+PASS  Stop undid a running Trial (zone 3), then refused new Proposals until a person resumes
+PASS  every Trial moved only along the allowed transitions
+PASS  every step stayed inside the envelope (min, max, maxStep) and waited its waitSec
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no reading, schedule, Proposal or door visit reaches the site
+PASS  the device page is private until shared
+
+the monitor scenario: 48/48 passed  (simulator log: /tmp/heart-greenhouse-7vl4rf47/simulator.log)
+
+== the brain switch scenario (D36)
+PASS  brain: the Command Center has five keys, one per job (the test derives them as serve.mjs does)
+PASS  brain: the owner registers the greenhouse at the Command Center (its monitor site)
+PASS  brain: the owner enrols a passkey with the greenhouse's claim code
+PASS  brain: with no lease it is brainless and consults nobody, though a zone is too wet
+PASS  drill: it reaches the greenhouse as an ordinary cut of the Command Center (a mark, no drill: true, the operator's reason) and the brain side sees only a brain-off; the Command Center's Lift shows the salt, the cut leaves at once without the owner, and the drill is refunded from the cap of cuts from others
+PASS  brain: the owner turns the brain on and approves its policy with a passkey; the greenhouse takes a lease signed (typed "lease") with the lease key it pinned at hello, under that policy (30 days)
+PASS  brain: each renewal is the standard renewal body with a fresh 16-byte nonce; the lease echoes its nonce and cut epoch
+PASS  brain (d): an answer signed with another key is rejected, counted (ai.answer-rejected) and not used; so is an unsigned Proposal
+PASS  brain: the MOCK brain's Proposal came through the Command Center, signed for exactly this Consultation and lease
+PASS  brain: a person approved it at the greenhouse and the Trial runs (30 to 27 min/day)
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/greenhouseSimulator/test_e2e.py", line 1572, in <module>
+    sys.exit(main())
+  File "/home/ubuntu/environment/heartpaper/greenhouseSimulator/test_e2e.py", line 1545, in main
+    return brain_main()
+  File "/home/ubuntu/environment/heartpaper/greenhouseSimulator/test_e2e.py", line 667, in brain_main
+    e2e.until(lambda: state()["state"] == "brainless", LEASE_SEC + 5, "brainless after the cut")
+  File "/home/ubuntu/environment/heartpaper/heart-monitor/test/e2e.py", line 45, in until
+    v = check()
+  File "/home/ubuntu/environment/heartpaper/greenhouseSimulator/test_e2e.py", line 667, in <lambda>
+    e2e.until(lambda: state()["state"] == "brainless", LEASE_SEC + 5, "brainless after the cut")
+  File "/home/ubuntu/environment/heartpaper/greenhouseSimulator/test_e2e.py", line 533, in <lambda>
+    state = lambda: bview(key)["data"]                 # noqa: E731
+  File "/home/ubuntu/environment/heartpaper/greenhouseSimulator/test_e2e.py", line 532, in <lambda>
+    bview = lambda k=None: get("/heart/v1/brain", k)   # noqa: E731
+  File "/home/ubuntu/environment/heartpaper/greenhouseSimulator/test_e2e.py", line 116, in get
+    return call("GET", path, key=key)[1]
+  File "/home/ubuntu/environment/heartpaper/greenhouseSimulator/test_e2e.py", line 106, in call
+    with urllib.request.urlopen(req, timeout=10) as r:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/usr/lib/python3.10/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.10/http/client.py", line 1404, in getresponse
+    response.begin()
+  File "/usr/lib/python3.10/http/client.py", line 323, in begin
+    version, status, reason = self._read_status()
+  File "/usr/lib/python3.10/http/client.py", line 284, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+  File "/usr/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+TimeoutError: timed out
+
+58/58 passed  (FAILED)

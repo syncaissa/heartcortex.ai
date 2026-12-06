@@ -1,0 +1,15 @@
+target/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+heart-core-rs/conformance/results.local.json
+heart-core-rs/examples/pump-station/state.json
+heart-core-rs/examples/pump-station/state.tmp
+.env
+*.env

@@ -1,0 +1,14 @@
+{
+ "name": "bridge",
+ "id": "heart/embeddedstandard/bridge/v1.2611.6",
+ "language": "Python 3.8+",
+ "platform": "Any Linux, Raspberry Pi, building controller",
+ "class": "Gateway helper",
+ "featureSet": "basic",
+ "binding": "serial-line to http-server",
+ "files": [
+  "heart_bridge.py"
+ ],
+ "build": [],
+ "license": "Apache-2.0"
+}

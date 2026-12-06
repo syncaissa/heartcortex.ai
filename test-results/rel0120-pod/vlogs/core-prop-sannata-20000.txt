@@ -1,0 +1,65 @@
+# start 2026-11-30T00:00:07Z load 8.33 16.39 17.36
+# cwd /home/ubuntu/environment/heartpaper/heart-core-rs; cmd: env TMPDIR=/home/ubuntu/tmp HEART_PROP_CASES=20000 cargo test --release -p heart-core --test prop_sannata
+   Compiling zeroize v1.9.1
+   Compiling typenum v1.20.1
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling rand_core v0.6.4
+   Compiling cfg-if v1.0.5
+   Compiling base16ct v0.2.0
+   Compiling cpufeatures v0.2.17
+   Compiling rand_core v0.10.1
+   Compiling serde_core v1.0.229
+   Compiling autocfg v1.5.1
+   Compiling ff v0.13.1
+   Compiling der v0.7.10
+   Compiling getrandom v0.4.3
+   Compiling curve25519-dalek v4.1.3
+   Compiling libc v0.2.191
+   Compiling syn v3.0.9
+   Compiling group v0.13.0
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling cpufeatures v0.3.1
+   Compiling memchr v2.8.3
+   Compiling num-traits v0.2.19
+   Compiling itoa v1.0.18
+   Compiling generic-array v0.14.7
+   Compiling chacha20 v0.10.2
+   Compiling libm v0.2.16
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-bigint v0.5.5
+   Compiling sec1 v0.7.3
+   Compiling digest v0.10.7
+   Compiling signature v2.2.0
+   Compiling hmac v0.12.1
+   Compiling sha2 v0.10.9
+   Compiling rfc6979 v0.4.0
+   Compiling ed25519 v2.2.3
+   Compiling rand v0.10.3
+   Compiling rand_xorshift v0.5.0
+   Compiling regex-syntax v0.8.11
+   Compiling elliptic-curve v0.13.8
+   Compiling ed25519-dalek v2.2.0
+   Compiling primeorder v0.13.6
+   Compiling ecdsa v0.16.9
+   Compiling unarray v0.1.4
+   Compiling core_detect v1.0.0
+   Compiling bitflags v2.13.2
+   Compiling p256 v0.13.2
+   Compiling serde_derive v1.0.229
+   Compiling proptest v1.12.0
+   Compiling heart-core v0.12.0 (/home/ubuntu/environment/heartpaper/heart-core-rs/crates/heart-core)
+    Finished `release` profile [optimized] target(s) in 54.36s
+     Running tests/prop_sannata.rs (target/release/deps/prop_sannata-48f28bde03df1d71)
+
+running 2 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test every_key_short_of_the_root_cannot_keep_the_brain_off_or_do_more has been running for over 60 seconds
+test every_key_short_of_the_root_cannot_keep_the_brain_off_or_do_more ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 482.35s
+
+# end rc=0 2026-11-30T00:09:04Z load 7.40 9.17 13.18

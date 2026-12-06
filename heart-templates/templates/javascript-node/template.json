@@ -1,0 +1,28 @@
+{
+ "name": "javascript-node",
+ "id": "heart/embeddedstandard/javascript-node/v1.2611.6",
+ "language": "JavaScript (Node.js 18+)",
+ "platform": "Linux, macOS, Windows, Electron",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "binding": "http-server",
+ "files": [
+  "heart.mjs"
+ ],
+ "needs": [
+  "node"
+ ],
+ "build": [],
+ "run": [
+  "node",
+  "heart.mjs"
+ ],
+ "license": "Apache-2.0",
+ "lifecycle": {
+  "env": {
+   "HEART_LIFECYCLE": "1"
+  },
+  "file": "heart-lifecycle.json",
+  "notInPlace": true
+ }
+}

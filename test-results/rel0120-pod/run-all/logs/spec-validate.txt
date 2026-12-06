@@ -1,0 +1,15 @@
+schemas: 87 valid 2020-12 documents
+examples: 111 checked
+privacy lint: done
+valve: views valid at every clearance; unclassified fields dropped
+negative: 31 broken messages tried
+operations: 183 in OpenAPI, 183 in the standard
+ports: consistent; aliases cannot look like system IDs; socket paths stay internal
+custom: 16 definitions across 13 protocols, injection rules hold
+coverage: 53 message types, 41 modules, 183 operations
+core: index covers all 183 operations; 53 test cases resolve
+fault codes: 73 codes in 11 areas match Part 3; 66 event types kept apart
+trace_matrix: 299 rules, 274 with an executable test, 24 not executable, 0 with failing tests only, 0 Part 9 only, 1 model only, 0 not yet covered
+profiles: 2 valid, every operation, module and test known; missions.hazardousSteps checked; card.profiles names checked
+
+ALL CHECKS PASSED

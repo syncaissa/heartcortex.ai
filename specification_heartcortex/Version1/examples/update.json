@@ -1,0 +1,19 @@
+{
+  "specversion": "1.0",
+  "id": "00000009-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.update",
+  "time": "2026-11-07T20:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/update.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "id": "11111111-2222-4333-8444-555555555555",
+    "status": "verifying",
+    "progress": 0.4,
+    "targetVersion": "3.2.2",
+    "artifactId": "11111111-2222-4333-8444-555555555555",
+    "signatureVerified": true
+  }
+}

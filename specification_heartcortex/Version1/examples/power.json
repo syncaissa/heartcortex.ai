@@ -1,0 +1,32 @@
+{
+  "specversion": "1.0",
+  "id": "00000034-0000-4000-8000-920290823347",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.power",
+  "time": "2026-11-19T09:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/power.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "mode": "balanced",
+    "sources": [
+      {
+        "id": "battery-1",
+        "kind": "LiFePO4",
+        "socPct": 64,
+        "healthPct": 91,
+        "charging": false
+      }
+    ],
+    "budgetW": 900,
+    "drawW": 420,
+    "loads": [
+      {
+        "id": "beacon",
+        "shed": false,
+        "priority": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "specversion": "1.0",
+  "id": "8e4b1a2c-7f30-4d6e-95c1-0a2d3e6f7b12",
+  "source": "/heart/com.syncaissa.pitch-lab/browser-7f2c",
+  "type": "heart.arrhythmia",
+  "time": "2026-11-07T18:41:05Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/arrhythmia.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "id": "4c2f8b16-9d07-4a63-8e15-b1a7d0e36c55",
+    "code": "ai.provider-unavailable",
+    "severity": "warning",
+    "status": "tending",
+    "detectedAt": "2026-11-07T18:40:58Z",
+    "component": "model-router",
+    "summary": "AI provider failing",
+    "explanation": "Five of the last six AI calls failed. The owner approved switching to the backup provider, and HEART has switched. Pitch analysis is unaffected because it runs locally.",
+    "evidence": [
+      4812,
+      4813,
+      4815
+    ],
+    "actions": [
+      "7a1c9e30-52bd-4e1f-b7a4-3d60f2c8e4b2"
+    ],
+    "cause": {
+      "component": "model-router",
+      "text": "The primary AI provider returned 'overloaded' for five of the last six calls.",
+      "confidence": "high"
+    }
+  }
+}

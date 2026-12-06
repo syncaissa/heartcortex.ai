@@ -1,0 +1,33 @@
+# A HEART Gateway: one port, many systems.
+# Run with: heartd gateway examples/gateway/heartd.toml
+[gateway]
+id = "org.example.building-gateway"
+instance = "hub-1"
+state_file = "gateway-state.json"
+# Systems routed over Unix sockets must keep their sockets in here.
+socket_dir = "/run/heart/systems"
+# Browser apps from these origins may push to the Gateway.
+allowed_origins = []
+allow_private_routes = false
+list_requires_auth = false
+
+[server]
+bind = "127.0.0.1"
+# For any other address, add tls_cert and tls_key.
+
+[auth]
+# issuer = "https://auth.example.com"
+# public_key = "base64 of the issuer's Ed25519 public key"
+
+# Fleet commands (API Standard 13.3): one operation to many systems, in
+# stages, with a failure limit. Anything that is not a read, and every resume,
+# needs a person's approval here, with a passkey. Without [presence], such
+# commands can be created but never approved.
+# [presence]
+# rp_id = "hub.example.com"
+# origins = ["https://hub.example.com"]
+# [[presence.credentials]]
+# principal = "operator"
+# id = "credential id, base64url"
+# alg = "ES256"
+# public_key = "uncompressed P-256 point, base64url"

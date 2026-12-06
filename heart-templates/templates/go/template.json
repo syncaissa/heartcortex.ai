@@ -1,0 +1,28 @@
+{
+ "name": "go",
+ "id": "heart/embeddedstandard/go/v1.2611.6",
+ "language": "Go 1.20+",
+ "platform": "Linux, macOS, Windows, embedded Linux (ARM, RISC-V, MIPS)",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "binding": "http-server",
+ "files": [
+  "main.go"
+ ],
+ "needs": [
+  "go"
+ ],
+ "build": [
+  [
+   "go",
+   "build",
+   "-o",
+   "heart",
+   "main.go"
+  ]
+ ],
+ "run": [
+  "./heart"
+ ],
+ "license": "Apache-2.0"
+}

@@ -1,0 +1,13 @@
+# Used only to check these files with `heartd check`. The editor itself
+# embeds the Core in-process (see guides), so it opens no network port.
+[system]
+card = "card.json"
+instance = "desktop-1"
+custom_dir = "custom"
+rules = "rules.json"
+
+[storage]
+state_file = "state.json"
+
+[core]
+allowlist = ["com.example.lumen.clear_cache"]

@@ -1,0 +1,76 @@
+PASS  T the checked-in heart_signals.h is the export of signals.json; the export carries alert codes, and bad ones are refused
+PASS  T port_esp32.c is C99 against the ESP-IDF stub headers (a syntax check, not an ESP-IDF build)
+PASS  T the C judge passes every kill-switch vector it can hold (tools/run_vectors_esp32.py); the rest are counted by reason
+PASS  T a short ID list never forgets early: built to keep 4 IDs per signer, a fifth cut gives memory-full and every ID is kept
+PASS  T synchronised clock: a lease issued 5 min 1 s ahead is refused only when a time source set the clock since boot and it reads at or after the build time
+PASS  T cut IDs are per signer: another signer's ID applies as a new cut, the same signer's is a duplicate; an ID in force from another signer is refused 409 and not recorded; an owner's drill and the system's own cut never use up the Command Center's ID
+PASS  T confirmations: a confirmation of the Command Center's, the owner's or the system's own cut is refused 409 by either signer, an error and no forgery, and no epoch moves
+PASS  T an owner's cut: the owner's key lifts it at once on a product with no physical capability, and only with the owner present (the button) on one with a physical capability
+PASS  T an empty or malformed system ID is refused with the brain switch: heart_init answers -6
+PASS  T memory-full: a cut held off by a full cut set is not recorded as seen; resent once a place is free, it is applied
+PASS  T replay window: a full short ID list pushes out its oldest ID only once that ID is 30 days old; lifting memory-full makes no room
+PASS  T a full Lift-ID list refuses a Lift 409 and records memory-full (the cut stays); memory-full itself is lifted without a place
+PASS  T lengths are UTF-8 bytes: a cut reason of 500 bytes is taken, 501 bytes in 167 characters is refused 400
+PASS  T the lease wrapper takes answerCertificate as an object (no root: not used); any other value is malformed
+PASS  T a model at Autonomy Level A3 or above without the brain switch does not start
+PASS  T a product with a physical signal and the brain switch does not start when its own cuts could be lifted without the owner
+PASS  F2 anonymous callers see only public signals
+PASS  F2 the owner sees internal and private signals, never never-share ones
+PASS  F4 a wrong key is refused
+PASS  F4 a non-physical write runs at once for the owner, inside its range
+PASS  F4 safety and read-only signals can never be written: 409 conflict
+PASS  F4 a physical write waits for the button; the key alone cannot approve
+PASS  F4 approve needs a proof the device can verify; deny and cancel need none
+PASS  F4 the digest is SHA-256 of the canonical action
+PASS  F4 only one action waits at a time, and an unanswered one expires
+PASS  F4 the control matches the Card: autonomy level 1, so current 1 and mode observe
+PASS  F4 Stop works at once and shows; a person's button-confirmed change still runs; starting again needs the button
+PASS  F4 control below Full: max 0 to 2 (2 or below, or the promised level 1); anything else is refused, and the other control operations are 501
+PASS  F4 a long press stops with no login and no network
+PASS  F3 an alert is analysed through the gateway; private data never leaves
+PASS  F3 the model's words reach the owner as a suggestion, escaped, and are never acted on
+PASS  F2 a signal outside its range raises the code and severity its signal table names, and clears
+PASS  L the Card lists lifecycle; restart and sleep, waking on a timer or the button, only to the owner
+PASS  L requests are checked: unknown, not offered, wrong fields, delaySec
+PASS  L Idempotency-Key and actionId: needed, repeats answer once, a chosen ID names the Action and its digest
+PASS  L a graceful restart waits for the product, fails at timeoutSec, and is never forced
+PASS  L a force restart waits for the button; afterwards the Action says it is done, and Stop still holds
+PASS  L deep sleep: unreachable, then wakes on the timer, and says so
+PASS  L the button wakes it early
+PASS  F4 repeated wrong keys pause logins
+PASS  B the brain needs the monitor site: without it the device refuses to start
+PASS  B pins the five keys at hello; every renewal is the standard renewal body with a fresh 16-byte nonce; the lease answering it is taken
+PASS  B the device states its kill switch class, KS-0 (no Warden), in its hello and in every renewal
+PASS  B auto mode: turning it off answers the brain view; turning it on is a conflict; other bodies are refused
+PASS  B an alert is explained through the Command Center under the lease; the answer, signed with the answer key, is checked, then shown
+PASS  B a forged answer (changed after signing) is rejected, recorded and never shown
+PASS  B with the link blocked the lease runs out on the device's own clock: brainless, and nothing is asked
+PASS  B fencing: a lease with a nonce the device never sent, for another cut epoch, or replayed, is refused
+PASS  B typed signatures, one key per job: a cut signed with the lift key or as another type, or a lift signed with the cut key, is refused
+PASS  B no clock decides a cut: cuts dated a year ago and a year ahead are obeyed at once; a repeat is a duplicate; leases change nothing
+PASS  B a cut sticks across a restart: the cut set and its epoch are saved; leases still change nothing
+PASS  B a Lift of the Command Center's cut needs the owner: the key alone waits (202), the button lifts it; scope, epoch and IDs are checked
+PASS  B the owner's own cut: the Command Center's Lift is refused; on this physical product the owner's key lifts it only with the owner at the device (the button)
+PASS  B revoke-model covers that model only, for a system that has it; its Lift brings the model back
+PASS  B a drill ends only the lease held, enters no cut set and no epoch; the next valid lease ends it
+PASS  B rollback: a saved cut set put back from an older copy is refused; the device cuts itself (state-rollback), its epoch past both
+PASS  B full cut table gives memory-full: a further cut is not kept, the device records its own memory-full cut, and the Command Center and the owner lift it
+PASS  B key-holders lift after 24 h: a broad Command Center cut needs by key-holders, the lift key, 3 holders, a review and 24 h on the monotonic clock, and the owner
+PASS  B owner presence lifts the owner's cut: a Lift by the owner with no signature waits for the button, and the button lifts it
+PASS  B strict time refuses 2027-02-31: a Cut's at must be a real RFC 3339 time, two digits per field, T and Z upper-case
+PASS  B lease with issuedAt ahead: 5 min 1 s ahead is accepted when the clock is unset, and refused when it is set; 4 min ahead is accepted either way (the 5-minute rule needs a synchronised clock)
+PASS  B deleted state is a rollback: the generation mark deleted while the state exists, and the state deleted while the mark exists, each cut the brain (state-rollback)
+PASS  B an autonomy-stop is Stop, like POST /heart/v1/tending/stop, and no brain cut
+PASS  B three rejected answers in an hour (two, a restart, one more) cut the brain itself: the count survives the restart
+PASS  B clock not set: cuts still act, a repeat is a duplicate; no Hub approval, a Hub deny acts
+PASS  B a remote-site proof is checked (typed decision key), but the owner key never approves its own Action; the Hub's approval in the report reply does
+PASS  B a tripwire's cut: its Lift needs a written review and an hour since the device heard it
+PASS  B the lease is never kept over a restart, the cut set is; a force restart runs at once with a Hub proof
+PASS  B no root, one Command Center cut in 30 days: a further cut, broad or not, is 409, also after a restart and after the cut lapsed; the tripwire lapses a day after the device heard it; the owner's cuts are not limited
+PASS  F model cut before the first lease is kept: model: and use: cuts match the configured facts, and the next lease never brings the model back
+PASS  F small-order key refused: an owner key of small order verifies nothing, so a forged owner's cut is refused
+PASS  F forgeries are refused and counted, never more: 25 junk-signature cuts naming the pinned cut key leave no cut, no stop and the lease in force; a real cut still works
+PASS  F rate limit: POST /heart/v1/brain/signal and /brain/lift take 30 a minute from one client, then 429 rate-limited with Retry-After; signal and lift share it; another client is not limited
+PASS  F key rotation: PUT /heart/v1/brain/command-center with statements signed by the old keys waits for the button (202); the press pins the new keys and the statement's time; leases with the new key are taken; the old cut key counts during the overlap only, the old lift key never; a restart keeps the keys
+
+74/74 passed

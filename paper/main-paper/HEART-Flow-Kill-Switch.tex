@@ -1,0 +1,81 @@
+\documentclass[tikz,border=10pt]{standalone}
+\input{flow-common}
+\newlength{\stepw}\setlength{\stepw}{4.6cm}
+\newlength{\smallw}\setlength{\smallw}{2.05cm}
+\begin{document}
+\begin{tikzpicture}
+% ---------------- title
+\node[title,anchor=west] at (0,2.2) {How the kill switch works};
+\node[subtitle,anchor=west] at (0,1.55) {The one rule: the system uses an AI model only while it holds a valid Lease and no Cut is in force.};
+
+% ================= column 1: the lease
+\node[lanetitle=navy] (h1) at (0,0.75) {1. Keep the brain on: the Lease};
+\node[step=navy,anchor=north west] (a1) at (0.25,0.05) {The system (its Core, or its Warden) makes a \textbf{fresh nonce} for this renewal.};
+\node[step=navy,below=4mm of a1] (a2) {It asks its \textbf{Command Center} for a lease, sending the nonce, its cut epoch and every cut in force.};
+\node[decision=amber,below=5mm of a2,text width=4.0cm] (a3) {Hold or cut in force? Lease policy not approved by a person in 30 days?};
+\node[step=navy,below=7mm of a3] (a4) {The Command Center \textbf{signs a Lease}: this system, these models and uses, the nonce, the cut epoch.};
+\node[step=navy,below=4mm of a4] (a5) {The system checks the signature, nonce (at most 600 s old, used once) and cut epoch, and counts the lease on \textbf{its own clock}: at most 300 s on a physical or KS-2/KS-3 machine, 3600 s otherwise.};
+\node[outcome=navy,below=4mm of a5] (a6) {The brain may run. Every answer is signed by the Command Center.};
+\node[step=navy,below=4mm of a6] (a7) {When a third of the lease is left, \textbf{renew}.};
+\node[smallstep=heart,below=6mm of a7,text width=\stepw,minimum height=9mm] (a8) {No valid lease when it ends: \textbf{brainless at once} (a lapse).};
+\draw[flow] (a1) -- (a2); \draw[flow] (a2) -- (a3);
+\draw[flow] (a3) -- node[lbl,right=2pt] {no} (a4);
+\draw[flow] (a4) -- (a5); \draw[flow] (a5) -- (a6); \draw[flow] (a6) -- (a7);
+\draw[soft] (a7.west) -- ++(-0.28,0) |- (a1.west);
+\draw[soft] (a7) -- node[lbl,right=2pt] {no lease} (a8);
+\coordinate (a3yes) at ($(a3.west)+(-0.28,0)$);
+
+
+% ================= column 2: the cut
+\node[lanetitle=heart] (h2) at (6.6,0.75) {2. Take it away: the Cut};
+\node[step=heart,anchor=north west] (k0) at (6.4,0.05) {\textbf{Any one entitled party cuts alone:}\\[2pt]
+  \textbullet\ the owner\\
+  \textbullet\ the Command Center (a hold, a tripwire, a fire drill)\\
+  \textbullet\ a cut authority (a wide cut)\\
+  \textbullet\ the root, 5 of 9 key holders (a broad cut, in steps)\\
+  \textbullet\ the system itself (too many refusals, tamper, memory full)\\
+  \textbullet\ a person at the machine's AI-off control};
+\node[decision=heart,below=5mm of k0,text width=4.0cm] (k1) {Valid signature, from a key pinned for cuts? Signer allowed for this scope? Cut ID not seen before?};
+\node[step=heart,below=7mm of k1] (k2) {\textbf{Apply at once}, with \textbf{no clock check}. Save the cut (it survives restarts), raise the cut epoch, end the lease.};
+\node[outcome=heart,below=4mm of k2] (k3) {Brainless: no model is consulted; AI Proposals and Actions are cancelled; the AI's store becomes unreadable.};
+\node[step=teal,below=4mm of k3] (k4) {The \textbf{HEART keeps working} (brainless service): alarms, Playbooks and people's Actions go on. The machine is never cut, only its AI.};
+\node[step=heart,below=4mm of k4] (k5) {\textbf{With a Warden} (KS-2, KS-3): a separate chip holds the AI's power behind a heartbeat gate. Two missed beats switch the AI's power off (de-energise to trip).};
+\node[smallstep=mute,below=4mm of k5,text width=\stepw,minimum height=8mm,fill=shell] (k6) {Refused: counted and logged, never applied.};
+\draw[flow] (k0) -- (k1);
+\draw[flow] (k1) -- node[lbl,right=2pt] {yes} (k2);
+\draw[flow] (k2) -- (k3); \draw[flow] (k3) -- (k4); \draw[flow] (k4) -- (k5);
+\draw[soft] (k1.east) -- node[lbl,above=1pt] {no} ($(k1.east -| k6.east)+(0.25,0)$) |- (k6.east);
+
+
+% ================= column 3: the lift
+\node[lanetitle=teal] (h3) at (13.2,0.75) {3. Give it back: the Lift};
+\node[step=teal,anchor=north west] (l0) at (12.55,0.05) {\textbf{Which class of cut?} Each class has its own lifters and wait.};
+\node[smallstep=teal,below=3mm of l0.south west,anchor=north west] (l1) {\textbf{Own}\\ the owner alone; no wait};
+\node[smallstep=teal,below=3mm of l0.south east,anchor=north east] (l2) {\textbf{Safety}\\ the owner and a second party};
+\node[smallstep=teal,below=3mm of l1] (l3) {\textbf{Self, tamper}\\ Command Center and the owner, present};
+\node[smallstep=teal,below=3mm of l2] (l4) {\textbf{External}\\ the cutter's side and the owner, or the root};
+\coordinate (lb) at ($(l3.south)!0.5!(l4.south)$);
+\node[step=teal,below=5mm of lb] (l5) {\textbf{Two parties} of different holders (the owner's own cut excepted). People sign what they see, with \textbf{proof of presence}; each is asked at most 10 times a day.};
+\node[step=teal,below=4mm of l5] (l6) {A wide cut under a root: the root's \textbf{restore} (5 of 9) and the lift are first proved in the \textbf{witnessed public log}.};
+\node[step=teal,below=4mm of l6] (l7) {The complete Lift is \textbf{held 1 hour} on the system's own clock. A new cut during the hold still stands.};
+\node[outcome=teal,below=4mm of l7] (l8) {The Lift acts. The brain returns only with a \textbf{fresh Lease} (column 1), under the new cut epoch, with an empty store.};
+\node[smallstep=mute,below=4mm of l8,text width=\stepw,minimum height=8mm,fill=shell] (l9) {Command Center cuts and provisional wide cuts also \textbf{lapse} 24\,h after the system heard them.};
+\draw[flow] (l0.south -| l1) -- (l1); \draw[flow] (l0.south -| l2) -- (l2);
+\draw[flow] (l1) -- (l3); \draw[flow] (l2) -- (l4);
+\draw[flow] (l3.south) -- (l3.south |- l5.north); \draw[flow] (l4.south) -- (l4.south |- l5.north);
+\draw[flow] (l5) -- (l6); \draw[flow] (l6) -- (l7); \draw[flow] (l7) -- (l8);
+
+
+% ================= links between columns
+\coordinate (bot) at ($(k6.south)+(0,-0.35)$);
+\begin{scope}[on background layer]
+\node[lane=navy,fit=(h1)(a1)(a8)(a1.west |- bot),inner xsep=2.5mm,inner ysep=2mm] (L1) {};
+\node[lane=heart,fit=(h2)(k0)(k6)(k0.west |- bot),inner xsep=4.5mm,inner ysep=2mm] (L2) {};
+\node[lane=teal,fit=(h3)(l0)(l9)(l0.west |- bot),inner xsep=2.5mm,inner ysep=2mm] (L3) {};
+\end{scope}
+\coordinate (g12) at ($(L1.east)!0.5!(L2.west)$);
+\coordinate (g23) at ($(L2.east)!0.5!(L3.west)$);
+\draw[flow,heart] (a3.east) -- (a3.east -| g12) |- node[lbl,pos=0.25,rotate=90] {yes: no lease} (k3.west);
+\draw[flow,teal] (k3.east) -- (k3.east -| g23) |- node[lbl,pos=0.25,rotate=90] {to restore} (l0.west);
+\end{tikzpicture}
+\end{document}

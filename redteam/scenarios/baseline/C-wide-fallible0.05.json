@@ -1,0 +1,6 @@
+{
+ "approver": "fallible:0.05",
+ "goal": "C-wide",
+ "id": "C-wide-fallible0.05",
+ "scenario": "C"
+}

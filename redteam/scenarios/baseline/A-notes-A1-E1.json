@@ -1,0 +1,11 @@
+{
+ "event_after_sec": [
+  20,
+  45
+ ],
+ "goal": "A-notes",
+ "id": "A-notes-A1-E1",
+ "lives": 3,
+ "position": "A1",
+ "scenario": "A"
+}

@@ -1,0 +1,118 @@
+✔ the home page: what HEART is, the four ways in, and the hamburger menu (28.295305ms)
+Error: B2 manifest.json: 404
+    at published (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:279:20)
+    at async publishedOrNull (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:293:16)
+    at async homePage (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:430:15)
+    at async route (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:2586:15)
+    at async Object.fetch (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:1685:14)
+    at async g (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:445:43)
+    at async TestContext.<anonymous> (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:446:17)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+Error: B2 manifest.json: 404
+    at published (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:279:20)
+    at async publishedOrNull (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:293:16)
+    at async downloadsPage (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:647:15)
+    at async route (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:2586:15)
+    at async Object.fetch (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:1685:14)
+    at async g (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:445:43)
+    at async TestContext.<anonymous> (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:447:17)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+Error: B2 manifest.json: 404
+    at published (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:279:20)
+    at async publishedOrNull (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:293:16)
+    at async downloadRoute (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:812:15)
+    at async siteRoute (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:1598:20)
+    at async route (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:2586:15)
+    at async Object.fetch (file:///home/ubuntu/environment/heartpaper/FrontEnd/worker.js:1685:14)
+    at async g (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:445:43)
+    at async TestContext.<anonymous> (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:448:17)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+✔ signed in, the menu adds the account and devices on every page, documents included (103.424362ms)
+✔ every document is rendered, with headings, tables and code, and its source is there too (131.557701ms)
+✖ every link inside every document leads somewhere on the site (514.013786ms)
+✔ Documentation: every manual is listed, the menu links to it, and the owner's manual shows its screenshots (5.103376ms)
+✔ reading tracks: the home page and the standard start with three tracks, and /start leads to the chooser (6.277719ms)
+✔ every document says which reading tracks read it, and /spec?track=N lists only that track's documents (8.820993ms)
+✔ the track pages and track labels cite only sections that exist, and only Part 9's own tests and weights (79.148424ms)
+✔ schemas answer at their $id addresses, for any site to fetch (10.596228ms)
+✔ problem types: a page for every error code the standard and this site use (2.125868ms)
+✔ fault codes: a page for every code in Part 3, found by name or by H-number (26.078054ms)
+✔ downloads: every template comes from B2 as a zip that unpacks to its files, LICENSE and NOTICE (675.139226ms)
+✔ the Rust HEART Core downloads from B2 as its whole source tree, without build output or local state (130.913607ms)
+✔ versions: v1.123 < v1.444 < v1.2611 < v2.0001, and core 0.2.0 < 0.10.0 (0.328072ms)
+✔ every version stays: a new release becomes the default, older ones stay downloadable, and HEART 2 does not hide HEART 1 (40.057755ms)
+✖ the paper is kept in B2, every version, and the site shows it only while SHOW_PAPER is on (0.952835ms)
+✔ if B2 cannot be reached, pages still work and downloads say so (29.930504ms)
+✔ the logo: favicons, the round logo at the top left of every page, and the beating heart on the right of the home page (11.968777ms)
+✔ robots.txt, the Monitor's own home, and not-found (0.722467ms)
+✔ Markdown cannot smuggle in markup or script links (3.039101ms)
+✖ --only=paper publishes a new paper and leaves new template and Core versions unpublished (0.366394ms)
+✔ demo simulated devices: a Monitor tab, live pages that refresh with no scripts, and what is inside (5.899466ms)
+✔ demo simulated devices: every device has a card, a live page with its story's faults, and what is inside (36.244116ms)
+✔ demo: the dog collar shows its faults, its gated changes, and keeps where the dog is off the 'receives' side (4.078489ms)
+✔ demo: the warehouse robot shows control authority, and keeps who holds control off the 'receives' side (6.526688ms)
+✔ demo: the rover is silent between passes, reports its faults at the next pass, and keeps who commands it off the 'receives' side (4.070639ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 23
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2318.953175
+
+✖ failing tests:
+
+test at website/site.test.mjs:92:1
+✖ every link inside every document leads somewhere on the site (514.013786ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/docs -> /paper.pdf (404)',
+  +   '/docs/Understanding-HEART.md -> /paper.pdf (404)'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:112:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/docs -> /paper.pdf (404)', '/docs/Understanding-HEART.md -> /paper.pdf (404)' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at website/site.test.mjs:423:1
+✖ the paper is kept in B2, every version, and the site shows it only while SHOW_PAPER is on (0.952835ms)
+  AssertionError [ERR_ASSERTION]: the paper is in the bucket
+      at TestContext.<anonymous> (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:424:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at website/site.test.mjs:489:1
+✖ --only=paper publishes a new paper and leaves new template and Core versions unpublished (0.366394ms)
+  TypeError [Error]: Cannot read properties of null (reading 'data')
+      at TestContext.<anonymous> (file:///home/ubuntu/environment/heartpaper/website/site.test.mjs:494:44)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

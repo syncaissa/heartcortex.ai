@@ -1,0 +1,60 @@
+[
+  {
+    "id": "gpu-memory-high",
+    "enabled": true,
+    "origin": "owner",
+    "description": "GPU memory is nearly full, so drop cached previews",
+    "status": "adopted",
+    "when": {
+      "signal": "gpuMemoryShare",
+      "op": ">",
+      "value": 0.9
+    },
+    "then": {
+      "capability": "com.example.lumen.clear_cache",
+      "arguments": {},
+      "raise": {
+        "code": "performance.memory-exhausted",
+        "severity": "warning",
+        "summary": "GPU memory above 90%"
+      }
+    }
+  },
+  {
+    "id": "plugin-crashes",
+    "enabled": true,
+    "origin": "owner",
+    "description": "A plugin keeps crashing",
+    "status": "adopted",
+    "when": {
+      "event": "plugin.crashed",
+      "count": 3,
+      "windowSec": 600
+    },
+    "then": {
+      "raise": {
+        "code": "com.example.lumen.plugin-unstable",
+        "severity": "warning",
+        "summary": "A plugin crashed 3 times in 10 minutes"
+      }
+    }
+  },
+  {
+    "id": "autosave-failed",
+    "enabled": true,
+    "origin": "owner",
+    "description": "Autosave failed: the user could lose work",
+    "status": "adopted",
+    "when": {
+      "event": "autosave.failed",
+      "count": 1
+    },
+    "then": {
+      "raise": {
+        "code": "storage.write-failed",
+        "severity": "error",
+        "summary": "Autosave failed"
+      }
+    }
+  }
+]

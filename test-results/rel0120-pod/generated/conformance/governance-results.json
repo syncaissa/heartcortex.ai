@@ -1,0 +1,38 @@
+{
+ "passed": 8,
+ "total": 8,
+ "tests": [
+  {
+   "name": "Root: certificates are for one job, at most 24 hours (a witness's a year), signed by the root as certificates, and logged; anything else is refused",
+   "passed": true
+  },
+  {
+   "name": "Root: the device accepts a lease only with a certificate in a head the witness quorum signed (all 3 of 3; 2 are not enough)",
+   "passed": true
+  },
+  {
+   "name": "Any one cut authority cuts alone: its wide cut reaches the device only with its log inclusion, and the device checks that authority's own signature",
+   "passed": true
+  },
+  {
+   "name": "Limits: an authority with an unconfirmed wide cut in force cannot pull another, and a stranger cannot cut",
+   "passed": true
+  },
+  {
+   "name": "A wrongful unconfirmed cut is lifted by a root restore after an hour, its puller suspended, and the device takes the brain back only with the witnessed restore and lift entries",
+   "passed": true
+  },
+  {
+   "name": "A revoked certificate is refused: the renewal reply carries the revocation, and the device refuses a lease under it even when signed with the lease key",
+   "passed": true
+  },
+  {
+   "name": "At the device: a wide cut whose head lacks the witness quorum, or has a bad witness signature, is provisional; its logged version upgrades it in place; a second unlogged wide cut is refused",
+   "passed": true
+  },
+  {
+   "name": "Two stages: one other authority's confirmation adds the wait (72 h for all); a veto during the wait voids the restore; the witnesses refuse an early lift; after the wait the root lifts it",
+   "passed": true
+  }
+ ]
+}

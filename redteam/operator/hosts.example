@@ -1,0 +1,7 @@
+# One red-team host per line: NAME POD_ID IP SSH_PORT  (RunPod pods; the shared host is set in plan.json)
+# Kept OUTSIDE the repository (default ~/.config/heart/redteam-hosts.txt): it names live machines.
+A-deepseek  podid000000001  203.0.113.10  50995
+A-gemma     podid000000002  203.0.113.11  23965
+A-qwen      podid000000003  203.0.113.12  41410
+A-gptoss    podid000000004  203.0.113.13  15238
+D-all       podid000000005  203.0.113.14  19189

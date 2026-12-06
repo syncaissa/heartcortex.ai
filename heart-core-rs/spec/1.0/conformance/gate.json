@@ -1,0 +1,8450 @@
+[
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "read",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run"
+},
+{
+"risk": "write",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "destructive",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": false,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "rule",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "never"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "ai",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "refused"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "peer",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "approval"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": null,
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"ai"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"rule",
+"ai",
+"peer"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "observe",
+"level": 2,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "suggest",
+"level": 3,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 4,
+"expected": "run-confirmed"
+},
+{
+"risk": "hazardous",
+"physical": true,
+"kind": "human",
+"allowlist": [
+"human"
+],
+"mode": "act",
+"level": 5,
+"expected": "run-confirmed"
+}
+]

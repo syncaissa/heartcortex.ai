@@ -1,0 +1,17 @@
+{
+  "kind": "rollout",
+  "at": "2026-11-19T12:41:00Z",
+  "cut": "0520000d-0000-4000-8000-00000000000d",
+  "key": "p1kC8vGLeiZQvGIRlBcf7pE_0CgJL5vDg-xt8rAUZdE",
+  "step": 3,
+  "resume": {
+    "rollout": {
+      "type": "rollout",
+      "cut": "0520000d-0000-4000-8000-00000000000d",
+      "key": "p1kC8vGLeiZQvGIRlBcf7pE_0CgJL5vDg-xt8rAUZdE",
+      "step": 3,
+      "at": "2026-11-19T12:40:00Z"
+    },
+    "signature": "_2kOBFFJ2N4a9oGzYn0shInNAf5q0x501UZ6nlHT97uaAzsPJ0ehV3r_KH8_zBA2KsysM5kobweUO2E1Wf7ADA"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "com.example.lumen.gpu_memory",
+  "kind": "property",
+  "title": "GPU memory used",
+  "description": "Share of GPU memory in use by the editor, from 0 to 1.",
+  "valueSchema": { "type": "number" },
+  "writable": false,
+  "privacy": "internal",
+  "native": { "protocol": "function", "target": "app", "request": { "call": "gpuMemoryShare" } }
+}

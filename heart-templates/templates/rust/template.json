@@ -1,0 +1,30 @@
+{
+ "name": "rust",
+ "id": "heart/embeddedstandard/rust/v1.2611.6",
+ "language": "Rust 1.70+ (std only)",
+ "platform": "Embedded Linux, desktop, server",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "binding": "http-server",
+ "files": [
+  "heart.rs"
+ ],
+ "needs": [
+  "rustc"
+ ],
+ "build": [
+  [
+   "rustc",
+   "-O",
+   "--edition",
+   "2021",
+   "-D",
+   "warnings",
+   "heart.rs"
+  ]
+ ],
+ "run": [
+  "./heart"
+ ],
+ "license": "Apache-2.0"
+}

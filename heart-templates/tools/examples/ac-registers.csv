@@ -1,0 +1,7 @@
+name,title,table,register,type,scale,unit,min,max,writable,description
+room_temp,Room temperature,input,30001,int16,0.1,degC,-20,60,no,Return-air sensor
+supply_temp,Supply air temperature,input,30002,int16,0.1,degC,-20,60,no,
+setpoint,Target temperature,holding,40010,int16,0.1,degC,16,30,yes,Set by the user
+compressor_run,Compressor running,coil,1,bool,,,,,no,
+high_pressure_trip,High-pressure trip,discrete,10003,bool,,,,,no,Hard-wired safety switch
+occupancy,Room occupied,discrete,10007,bool,,,,,no,PIR sensor

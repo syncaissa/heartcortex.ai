@@ -1,0 +1,29 @@
+{
+  "lease": {
+    "type": "lease",
+    "system": "com.acme.greenhouse",
+    "lease": "0000f006-0000-4000-8000-00000000f006",
+    "nonce": "nj8VYyTULw6ktvT86B1W-w",
+    "cutEpoch": 0,
+    "models": [
+      {
+        "id": "example/model-large",
+        "version": "2026-10-01"
+      },
+      {
+        "id": "example/robot-small",
+        "version": "3.1"
+      }
+    ],
+    "uses": [
+      "explain",
+      "propose",
+      "plan"
+    ],
+    "issuedAt": "2026-11-19T10:00:00Z",
+    "expiresAt": "2026-11-19T10:05:00Z",
+    "fresh": true,
+    "scope": "owner:acme-farms"
+  },
+  "signature": "ORo5RYAMlJBC35dAkSNAA37Hj8lIH3GPC-y23lvsq-J0wbXrmNJpSgZiHLxb9CC5dfymUEjkqQcfogyFc6FsBA"
+}

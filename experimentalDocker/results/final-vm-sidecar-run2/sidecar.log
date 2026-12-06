@@ -1,0 +1,10 @@
+2026/11/12 19:44:27 HEART: owner key for private views (shown once, kept in /var/tmp/hd-sidecar/sidecar-state/owner.key): kvIdM5nYmWK6pRkrzvJwBIIwnaF3Hb4YgN1hrtEfAm8
+2026/11/12 19:44:27 HEART: heart/embeddedstandard/moby-experimental/v1.2611.3 listening on 127.0.0.1:43278 (Card at /.well-known/heart-card.json)
+2026/11/12 19:44:27 HEART: The disk under Docker's data root is nearly full (storage.nearly-full)
+2026/11/12 19:44:31 HEART: A container keeps restarting (system.main-function-degraded)
+2026/11/12 19:44:31 HEART: A container ran out of memory (performance.memory-exhausted)
+2026/11/12 19:44:32 HEART: A container is unhealthy (system.main-function-degraded)
+2026/11/12 19:44:51 HEART: The Docker Engine does not answer (system.main-function-lost)
+2026/11/12 19:44:56 HEART: A container keeps restarting (system.main-function-degraded)
+2026/11/12 19:44:57 HEART: heart/embeddedstandard/moby-experimental/v1.2611.3 listening on 127.0.0.1:43278 (Card at /.well-known/heart-card.json)
+2026/11/12 19:44:57 HEART: The disk under Docker's data root is nearly full (storage.nearly-full)

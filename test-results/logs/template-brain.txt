@@ -1,0 +1,73 @@
+PASS  unit: RFC 8785 matches an independent implementation, for nested objects, arrays, numbers and text
+PASS  unit: typed signatures: each verifies only as its own type with its own key; untyped, fractions, small-order keys refused
+PASS  unit: a lease answering this device's renewal (fresh 16-byte nonce, cut epoch) is accepted and counted from receipt
+PASS  unit: nonce fencing: a nonce never sent, one already used, or one sent more than 600 s ago is refused
+PASS  unit: epoch fencing: a lease for another cut epoch is refused; after a cut, a lease signed before it is useless
+PASS  unit: leases with another key, for another system, issued ahead, unknown uses, models or uses outside the configuration, or bad times are refused
+PASS  unit: a lease longer than maxLeaseSec is clamped to it, on the device's own clock
+PASS  unit: a signed answer (typed "answer", the answer key) for a request this device sent is used; a replay is not
+PASS  unit: forged answers are rejected: changed, other key, the lease key, untyped, other request, model, lease, unsigned
+PASS  unit: three rejected answers in an hour: the system's own cut (scope device:<id>), lifted by the lift key and the owner
+PASS  unit: a lease that runs out is not a cut: the next one comes in without the owner
+PASS  unit: no clock decides a cut: dated a year ago or a year ahead, both are obeyed; a repeat is a duplicate
+PASS  unit: cuts are checked: wrong key, another job's key or type, by, system, scope, shape; and only lower risk
+PASS  unit: a fire drill ends only the lease held: no cut-set entry, no epoch, and the next valid lease ends it
+PASS  unit: cut IDs are per signer: an ID another signer used is a new cut, the same signer's again a duplicate; an ID in force from another signer is refused 409 and not recorded, so it applies once that cut is lifted; a drill or the system's own cut never uses up another signer's ID
+PASS  unit: confirmations: only a cut authority confirms, and only a wide authority cut; a confirmation of the Command Center's, the owner's or the system's own cut is refused 409 and never changes a veto epoch, which every renewal reports
+PASS  unit: the forgery counts per source go to the Command Center in every renewal (forged, as the Warden status has them), are saved with the cut set, and never go down across a restart
+PASS  unit: who may lift: the Command Center's cut needs its lift key AND the owner; a Lift with any other key is 403
+PASS  unit: who may lift: the owner's own cut by the owner's key at once; the Command Center alone only holds it for the owner
+PASS  unit: who may lift: with a physical capability the owner's cut needs the owner present, even with the owner's key
+PASS  unit: who may lift: a tripwire's cut needs the operator's review and an hour on the saved monotonic clock
+PASS  unit: a cut sticks across a restart, and an old saved state put back (rollback) cuts the brain
+PASS  unit: deleted state is a rollback: a missing, unreadable or older state, or a missing kept counter, cuts the brain (state-rollback)
+PASS  unit: a state-rollback or memory-full cut is lifted only by the lift key AND the owner, whatever restoreNeedsOwner says
+PASS  unit: key-holders lift after 24 h: a broad Command Center cut needs by key-holders, 3 holders, a review, 24 h, and the owner
+PASS  unit: no root, a Command Center cut or tripwire is provisional and lapses 24 h after the device heard it, on the saved monotonic clock; its ID stays seen, so it never applies again; the owner's cut stays
+PASS  unit: no root, one cut per signer key in 30 days: a further Command Center cut or tripwire is 409, whether the first lapsed or was lifted, also after a restart; 30 days on it applies; the owner, autonomy-stop and drills are not limited
+PASS  unit: owner presence lifts the owner's cut: a Lift by owner with no signature waits, and the owner at the device lifts it
+PASS  unit: full cut table gives memory-full: a valid cut is never dropped, and its ID is not remembered until there is room
+PASS  unit: model cut before the first lease is kept: model: and use: cuts are matched on the configuration, never on the lease
+PASS  unit: strict time refuses 2027-02-31, hour 24, :60, lower-case t or z, short fields and other digits
+PASS  unit: small-order key refused: keys and signature points of small order never verify, nor do non-canonical ones
+PASS  unit: the synchronised clock: a time source set it since start (CLOCK_SYNCED_FILE) and it reads after the build time
+PASS  unit: lengths are UTF-8 bytes: a 500-byte reason is a cut, a 501-byte one and a 201-byte model ID are malformed
+PASS  unit: a lease wrapper may carry answerCertificate: without a root it is ignored; one that is not an object is malformed
+PASS  unit: the device states its kill switch class, KS-0, in every renewal body
+PASS  unit: lease with issuedAt ahead accepted when the clock is unset; refused 5 min 1 s ahead of a set clock, accepted 4 min 59 s ahead
+PASS  unit: strict JSON for signed objects: duplicate keys, fractions, exponents, -0, 2^53 and lone surrogates are refused
+PASS  unit: forgeries from remote input are refused and counted, never more: 25 junk-signature cuts naming the pinned key leave no cut, no lock and no other effect; a lease and a real cut still work
+PASS  unit: key rotation (API Standard 7.4 rule 17): a statement signed by the old key, with the owner present, pins the new keys; the old lease, cut and answer keys count only during the overlap; the old lift key never again
+PASS  unit: a rotation is refused, as an error and never a forgery, for another signer, an old or repeated statement, a key that changes without a statement, a new key the owner did not approve, a certificate, overlapSec above 3600, another url, and no rotations at all (a move: not offered)
+PASS  unit: the shared kill-switch vectors (format 2): every vector this template can be configured for passes, with forgery and stateAfter
+PASS  unit: the owner's part of a Lift is the owner present at the device: a remote-site decision never gives it; brain-lift.flag does
+PASS  unit: with approvals off at the HEART Hub, a force restart is refused at once, saying how to go on; a Lift is held at the device
+PASS  unit: decisions: deny and cancel need no proof; approve needs a proof and is never the asker's own; finished is 409
+PASS  unit: Idempotency-Key: the same key and body return the first answer and run nothing, also after a restart
+PASS  unit: PUT /heart/v1/brain/offline: off answers the brain view, on is a conflict (no auto mode), malformed is 400
+PASS  python: a model at Autonomy Level A3 without the brain switch (BRAIN through MONITOR) does not start
+PASS  python: a physical product whose own cuts could be lifted without the owner gets no brain switch, so its A3 model does not start
+PASS  python: an empty or malformed SYSTEM_ID turns the brain off, so an A3 model does not start
+PASS  python: pins the five keys at hello, renews as the standard says, and shows the lease at GET /heart/v1/brain
+PASS  python: the lease is used to explain an alert, and the signed answer is shown as a suggestion
+PASS  python: a forged answer is rejected, counted, and never shown
+PASS  python: leases for another cut epoch, or with a nonce it never sent, are refused and logged (fencing)
+PASS  python: with the link blocked the lease runs out on the device's clock: brainless, no requests
+PASS  python: signed cuts dated a year ago and a year ahead both cut at once; forged and cross-type ones are refused
+PASS  python: a cut sticks: fresh leases keep coming and change nothing; the renewal reports it; a restart forgets nothing
+PASS  python: a Lift with the lift key waits for the owner (202, pendingLifts); a wrong key is 403; brain-lift.flag approves
+PASS  python: key rotation: PUT /heart/v1/brain/command-center with rotations waits for the owner (202), brain-lift.flag pins the new keys, leases signed with them are taken, a restart keeps them; a refused rotation changes nothing
+PASS  python: the Action operations are served, and PUT /heart/v1/brain/offline answers as a device with no auto mode
+PASS  python: a brain-off in a renewal reply cuts it too; no lease comes while it stands, and its Lift needs the owner
+PASS  python: brain POSTs read signed JSON strictly, and one client past its limit gets 429 rate-limited, never another client
+PASS  Command Center: the first operator enrols with the setup code, a key holder with the operator's invite, once
+PASS  python + Command Center: registered, the owner turns the brain on, and the device gets a lease for its renewal
+PASS  python + Command Center: an alert is explained by a cloud model, with the answer signed for this request
+PASS  python + Command Center: the owner cuts the brain; the device keeps the cut (typed, cut key) and is brainless
+PASS  python + Command Center: the owner lifts the cut on the site with a passkey; the Lift still waits for the owner at the device
+PASS  esp32-full + Command Center: registered, the owner turns the brain on, and the device gets a lease for its renewal
+PASS  esp32-full + Command Center: an alert is explained by a cloud model, with the answer signed for this request
+PASS  esp32-full + Command Center: the owner cuts the brain; the device keeps the cut (typed, cut key) and is brainless
+PASS  esp32-full + Command Center: the owner lifts the cut on the site with a passkey; the Lift still waits for the owner at the device
+
+71/71 passed

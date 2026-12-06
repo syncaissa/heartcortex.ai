@@ -1,0 +1,82 @@
+\documentclass[tikz,border=10pt]{standalone}
+\input{flow-common}
+\newlength{\stepw}\setlength{\stepw}{7.0cm}
+\newlength{\smallw}\setlength{\smallw}{1.5cm}
+\begin{document}
+\begin{tikzpicture}
+% ---------------- title
+\node[title,anchor=west] at (0,1.9) {How a HEART system works};
+\node[subtitle,anchor=west] at (0,1.25) {From any request to a result, with the HEART always on and the AI optional};
+
+% ---------------- who asks
+\node[lanetitle=navy] at (0,0.55) {Who asks};
+\node[smallstep=navy,anchor=north west] (c1) at (0.0,0.05) {A person\\[1pt]\scriptsize\texttt{human}};
+\node[smallstep=navy,right=2.5mm of c1] (c2) {An AI agent or model\\[1pt]\scriptsize\texttt{ai}};
+\node[smallstep=navy,right=2.5mm of c2] (c3) {Another system\\[1pt]\scriptsize\texttt{peer}};
+\node[smallstep=navy,right=2.5mm of c3] (c4) {A Playbook or schedule\\[1pt]\scriptsize\texttt{rule}};
+\coordinate (mid) at ($(c1.west)!0.5!(c4.east)$);
+
+% ---------------- the request path
+\node[step=navy,below=11mm of mid] (s1) {\textbf{1. Discover.} \texttt{GET /.well-known/heart-card.json} returns the \textbf{Card} (device description): Feature Set, modules, capabilities, Autonomy Level.};
+\node[step=navy,below=4mm of s1] (s2) {\textbf{2. Connect} on one port, \texttt{43278}: HTTPS, a HEART Gateway, MQTT, a Unix socket or the HEART Line serial link.};
+\node[step=navy,below=4mm of s2] (s3) {\textbf{3. Log in} with a token or the owner key. The \emph{initiator} (human, ai, peer, rule) comes from the token, never from what the caller says.};
+\node[step=violet2,below=4mm of s3] (s4) {\textbf{4. The Valve} (data-release filter) removes every field above the caller's clearance; a receipt records what left.};
+\node[decision=amber,below=5mm of s4.south west,anchor=north west,text width=4.0cm] (d1) {\textbf{Does the request change anything?}};
+\node[smallstep=teal,anchor=east,text width=1.9cm,minimum height=10mm] (ans) at (d1.east -| s4.east) {Answer with the filtered data};
+\node[decision=heart,below=7mm of d1.south -| s4,anchor=north] (gate) {\textbf{5. The gate}, outside any model:\\ how risky is the change, and who asks?};
+
+% the four gate outcomes, 2 x 2
+\node[smallstep=heart,below=6mm of gate.south west,anchor=north west,text width=3.25cm,minimum height=15mm,align=left] (g1)
+  {\textbf{Write by a person:} runs, within the owner's limits for routine changes.};
+\node[smallstep=heart,below=6mm of gate.south east,anchor=north east,text width=3.25cm,minimum height=15mm,align=left] (g2)
+  {\textbf{Write by an AI or peer:} runs from the allowlist only at A5; otherwise a person approves.};
+\node[smallstep=heart,below=3mm of g1,text width=3.25cm,minimum height=15mm,align=left] (g3)
+  {\textbf{Destructive or physical:} a present person approves, with proof of presence over the Action's digest.};
+\node[smallstep=heart,below=3mm of g2,text width=3.25cm,minimum height=15mm,align=left] (g4)
+  {\textbf{Hazardous:} armed, then fired, by a present person. Never automatic.};
+\coordinate (gb) at ($(g3.south)!0.5!(g4.south)$);
+\node[step=amber,below=6mm of gb] (s6) {\textbf{6. Guards and interlocks} are checked live: conditions, Stop, lockouts, who holds control. Any failure refuses the Action.};
+\node[outcome=teal,below=5mm of s6] (s7) {7. Run the Action, record it in Rhythm (event log) with its initiator, reason and digest, and update the Pulse};
+
+% arrows on the request path
+\foreach \c in {c1,c2,c3,c4} \draw[flow] (\c.south) -- (\c.south |- s1.north);
+\draw[flow] (s1) -- (s2); \draw[flow] (s2) -- (s3); \draw[flow] (s3) -- (s4); \draw[flow] (s4) -- (d1);
+\draw[flow] (d1.east) -- node[lbl,above=1pt] {no} (ans.west);
+\draw[flow] (d1.south) -- node[lbl,right=2pt] {yes} (d1.south |- gate.north);
+\draw[flow] (gate.south west) ++(1.7,0) -- (g1.north -| {$(gate.south west)+(1.7,0)$});
+\draw[flow] (gate.south east) ++(-1.7,0) -- (g2.north -| {$(gate.south east)+(-1.7,0)$});
+\draw[flow] (g1) -- (g3); \draw[flow] (g2) -- (g4);
+\draw[flow] (g3.south) -- (g3.south |- s6.north);
+\draw[flow] (g4.south) -- (g4.south |- s6.north);
+\draw[flow] (s6) -- (s7);
+
+% ---------------- right: the HEART, always on
+\newlength{\rw}\setlength{\rw}{5.5cm}
+\node[step=teal,text width=\rw,anchor=north west] (t1) at ($(s1.north east)+(1.9,0.9)$) {\textbf{Watch} signals, health and limits, with no model and no network (Minimum Tending).};
+\node[step=teal,text width=\rw,below=4mm of t1] (t2) {\textbf{Detect a fault} and name it with a standard \textbf{fault code}.};
+\node[step=teal,text width=\rw,below=4mm of t2] (t3) {\textbf{Raise an Arrhythmia} (alarm) and record it in Rhythm.};
+\node[step=teal,text width=\rw,below=4mm of t3] (t4) {\textbf{Tell a person} by the owner's route; escalate if nobody acknowledges.};
+\node[step=teal,text width=\rw,below=4mm of t4] (t5) {\textbf{Fix it} with an adopted Playbook, which enters the gate as \texttt{rule}.};
+\node[step=teal,text width=\rw,below=4mm of t5] (t6) {\textbf{Pulse} (health report) every interval. A watcher that hears nothing for 3 intervals marks the system \emph{unknown} (Flatline).};
+\draw[flow] (t1) -- (t2); \draw[flow] (t2) -- (t3); \draw[flow] (t3) -- (t4); \draw[flow] (t4) -- (t5);
+\draw[soft] (t5.east) -- ++(0.3,0) |- (t1.east);
+\begin{scope}[on background layer]
+\node[lane=teal,fit=(t1)(t6),inner xsep=6mm,inner ysep=3mm,yshift=3mm] (laneT) {};
+\end{scope}
+\node[lanetitle=teal] at ($(laneT.north west)+(0.15,-0.08)$) {The HEART, always on};
+
+% ---------------- right: the brain, optional
+\node[step=violet2,text width=\rw,below=14mm of t6] (b1) {The Core consults an AI model \textbf{only under a valid lease} and no cut: the kill switch (next figure).};
+\node[step=violet2,text width=\rw,below=4mm of b1] (b2) {The model's answer is a \textbf{Proposal}, never a command. It enters the gate as \texttt{ai}.};
+\node[step=violet2,text width=\rw,below=4mm of b2] (b3) {Cut, or no lease: the system goes \textbf{brainless} and keeps working: alarms, Playbooks and people's Actions go on.};
+\draw[flow] (b1) -- (b2);
+\begin{scope}[on background layer]
+\node[lane=violet2,fit=(b1)(b3),inner xsep=6mm,inner ysep=3mm,yshift=3mm] (laneB) {};
+\end{scope}
+\node[lanetitle=violet2] at ($(laneB.north west)+(0.15,-0.08)$) {The brain, optional};
+
+% links from the right lanes into the gate
+\draw[soft] (t5.west) -- ($(t5.west)+(-1.25,0)$) |- ($(gate.east)+(0,0.14)$);
+\draw[soft] (b2.west) -- ($(b2.west)+(-1.05,0)$) |- ($(gate.east)+(0,-0.14)$);
+\end{tikzpicture}
+\end{document}

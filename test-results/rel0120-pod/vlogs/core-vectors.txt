@@ -1,0 +1,13 @@
+# start 2026-11-29T23:31:27Z load 22.00 17.19 12.18
+# cwd /home/ubuntu/environment/heartpaper/heart-core-rs; cmd: env TMPDIR=/home/ubuntu/tmp cargo test -p heart-core --test vectors -- --nocapture
+   Compiling heart-core v0.12.0 (/home/ubuntu/environment/heartpaper/heart-core-rs/crates/heart-core)
+    Finished `test` profile [unoptimized] target(s) in 0.49s
+     Running tests/vectors.rs (target/debug/deps/vectors-2b632f2c4d173ccb)
+
+running 1 test
+vectors: 1281/1296 passed, 0 failed, 15 for a smaller store than the Core's
+test every_vector_agrees_with_the_core ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 51.50s
+
+# end rc=0 2026-11-29T23:32:19Z load 18.60 17.04 12.42

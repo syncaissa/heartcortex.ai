@@ -1,0 +1,13 @@
+{
+  "signal": {
+    "type": "cut",
+    "id": "0000f004-0000-4000-8000-00000000f004",
+    "kind": "brain-off",
+    "scope": "device:com.acme.greenhouse",
+    "at": "2026-11-19T10:00:00Z",
+    "system": "com.acme.greenhouse",
+    "safety": true,
+    "reason": "I think something is wrong"
+  },
+  "signature": "2A5d6smRa8ofsmazau4qn0y92uDTJO6HnhUz1nWIzca-LIacMUbh3F8DhffF85QnW7ruTIo4sruXwchnbyEPCQ"
+}

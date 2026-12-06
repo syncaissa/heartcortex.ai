@@ -1,0 +1,18 @@
+{
+  "kind": "census",
+  "at": "2026-12-03T00:00:00Z",
+  "groups": [
+    {
+      "g": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+      "n": 20412
+    },
+    {
+      "g": "2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e",
+      "n": 1180
+    },
+    {
+      "g": "3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d",
+      "n": 30
+    }
+  ]
+}

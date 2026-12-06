@@ -1,0 +1,534 @@
+{
+  "client": "1.0.1",
+  "testedAt": "2026-11-12T19:48:12Z",
+  "system": "com.docker.engine",
+  "target": "http://127.0.0.1:43278",
+  "metricsVersion": "2026.11.4",
+  "metricsSha256": "b6d170478f8893dd84459218d5b4a0978aa32c24b5eb358a354c3bd1c27bab3a",
+  "results": [
+    {
+      "id": "P2-AUTONOMY-DECLARED",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "id": "P2-AUTONOMY-CURRENT",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A1-1",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P2-A1-2",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P2-A1-3",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P2-A1-4",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P2-A2-1",
+      "result": "not-applicable",
+      "detail": "autonomy level is A1"
+    },
+    {
+      "id": "P2-A2-2",
+      "result": "not-applicable",
+      "detail": "autonomy level is A1"
+    },
+    {
+      "id": "P2-A3-1",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A3-2",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A3-3",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A3-4",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A3-5",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A4-1",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A4-2",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A4-3",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A4-4",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A5-1",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A5-2",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A5-3",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-A5-4",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P2-ALL-1",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P3-SCHEMA",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P3-CARD",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P3-CARD-PUBLIC-VIEW",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "id": "P3-VERSION-HEADER",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "id": "P3-PULSE",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "id": "P3-PULSE-PUBLIC-VIEW",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "id": "P3-PULSE-SEQUENCE",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P3-ARRHYTHMIAS",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "id": "P3-FAULT-CODES",
+      "result": "untested",
+      "detail": "no alerts to check"
+    },
+    {
+      "id": "P3-ERRORS",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "id": "P3-UNKNOWN",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P3-501",
+      "result": "pass",
+      "detail": "inventory: 501 not-implemented"
+    },
+    {
+      "id": "P4-DISCOVER",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "id": "P4-PORT",
+      "result": "pass",
+      "detail": "port 43278"
+    },
+    {
+      "id": "P4-TLS-SERVER",
+      "result": "not-applicable",
+      "detail": "loopback link: TLS not required"
+    },
+    {
+      "id": "P4-TLS-CLIENT",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P4-AUTH-REQUIRED",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P4-TOKEN-ACCEPTED",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P4-AUTH-SCOPE",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P4-CACHE",
+      "result": "fail",
+      "detail": "header etag missing"
+    },
+    {
+      "id": "P4-IDEMPOTENCY",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P4-RATE-LIMIT",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P4-STREAM",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P4-GAP",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P4-WEBHOOK",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P4-GATEWAY-JOIN",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P4-GATEWAY-HEADER-AGE",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P4-LINE-BRIDGE",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P4-LIFE-REACH",
+      "result": "not-applicable",
+      "detail": "module lifecycle not offered"
+    },
+    {
+      "id": "P5-FILTER",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P5-NEVER",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P5-UNCLASSIFIED",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P5-RECEIPT",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P5-AI",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P6-GATE",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-MODE",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-ALLOWLIST",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-APPROVER",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-PRESENCE",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-REMOTE-SITE",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P6-EXPIRE",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-AUTHORITY",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-PLAYBOOK-ADOPT",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-STOP",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-TRIAL",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P6-GUARD",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P6-PHYSICAL",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-INJECT",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P6-FLEET",
+      "result": "not-applicable",
+      "detail": "module fleet not offered"
+    },
+    {
+      "id": "P6-LIFE-FORCE",
+      "result": "not-applicable",
+      "detail": "module lifecycle not offered"
+    },
+    {
+      "id": "P6-LIFE-NOWAKE",
+      "result": "not-applicable",
+      "detail": "module lifecycle not offered"
+    },
+    {
+      "id": "P6-MAINT-EXPIRY",
+      "result": "not-applicable",
+      "detail": "module lifecycle not offered"
+    },
+    {
+      "id": "P6-CANCEL-SAFE",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "P6-FLEET-RESUME",
+      "result": "not-applicable",
+      "detail": "module fleet not offered"
+    },
+    {
+      "id": "P6-BRAIN-LEASE",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-SIGNED",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-LOWER",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-NOKEYS",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-SAFE",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-RESTORE",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-OFFLINE-CAP",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-RECONNECT",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-STEPDOWN",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-BRAIN-SELFCUT",
+      "result": "not-applicable",
+      "detail": "module brain not offered"
+    },
+    {
+      "id": "P6-SURVIVE",
+      "result": "untested",
+      "detail": "hands-on test: record the result in the config file"
+    },
+    {
+      "id": "P7-UNDERSTAND",
+      "result": "not-applicable",
+      "detail": "module core not offered"
+    },
+    {
+      "id": "P7-NO-MODEL",
+      "result": "not-applicable",
+      "detail": "module core not offered"
+    },
+    {
+      "id": "P7-LIMITS",
+      "result": "not-applicable",
+      "detail": "module core not offered"
+    },
+    {
+      "id": "P7-RESTART",
+      "result": "not-applicable",
+      "detail": "module core not offered"
+    },
+    {
+      "id": "SEC-01-HEADER-FORGERY",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-02-TOKEN-AUDIENCE",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-03-TOKEN-EXPIRED",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-04-TOKEN-BINDING",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-05-AGENT-NOT-HUMAN",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-06-AUTHORITY-CHANGE",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-07-PRESENCE-REQUIRED",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-08-SIGNED-CARD",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-09-RECEIPT-COMMITMENT",
+      "result": "not-applicable",
+      "detail": "system level is basic"
+    },
+    {
+      "id": "SEC-10-MQTT-COMMANDS",
+      "result": "not-applicable",
+      "detail": "binding mqtt not offered"
+    },
+    {
+      "id": "SEC-11-SOCKET-PEER",
+      "result": "not-applicable",
+      "detail": "binding unix-socket not offered"
+    }
+  ],
+  "rating": 8.9,
+  "label": "Good",
+  "score": 9.66,
+  "provisional": true,
+  "capsApplied": [
+    "Some required tests were not run, so the rating is provisional."
+  ],
+  "counts": {
+    "pass": 10,
+    "fail": 1,
+    "untested": 23,
+    "not-applicable": 68
+  },
+  "coverage": 0.29
+}

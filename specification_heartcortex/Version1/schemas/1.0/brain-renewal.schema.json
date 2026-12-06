@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/brain-renewal.schema.json",
+  "title": "brain renewal",
+  "description": "The body of POST /cc/v1/devices/{id}/lease (HEART Command Center 1.0, Section 3): a device asks its Command Center for a lease, and tells it which cuts it holds. The lease that answers it names its nonce and cut epoch (API Standard 7.4 rule 3). Everything here is written by the host, except the Warden's signed status, the signed Card and the signed move record: the Command Center takes the host's word only for what only lowers risk, and decides who must approve a Lift from signed evidence alone (HEART Command Center 1.0, Section 4.4 rule 7).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "system",
+    "nonce",
+    "cutEpoch",
+    "cuts",
+    "refused",
+    "rejected",
+    "maxLeaseSec",
+    "lastLease"
+  ],
+  "properties": {
+    "type": {
+      "const": "renewal"
+    },
+    "system": {
+      "$ref": "common.schema.json#/$defs/systemId"
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22,86}$",
+      "description": "16 or more fresh random bytes, base64url, new for every renewal; with a Warden, the nonce in the Warden's status. The lease must carry it (API Standard 7.4 rule 3.1)."
+    },
+    "cutEpoch": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The device's cut epoch. The lease must name it (API Standard 7.4 rule 3.2)."
+    },
+    "cuts": {
+      "type": "array",
+      "maxItems": 256,
+      "description": "Every cut in the device's cut set, so the Command Center learns of cuts made by others, per signer, and relays only those the device does not list.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "by",
+          "scope",
+          "kind",
+          "epoch"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/uuid"
+          },
+          "by": {
+            "enum": [
+              "owner",
+              "command-center",
+              "cut-authority",
+              "root",
+              "self"
+            ],
+            "description": "Who made it, as the device recorded it."
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "description": "The key that signed the cut; absent for the device's own cuts. Cut IDs are per signer (API Standard 7.4 rule 9.4)."
+          },
+          "scope": {
+            "$ref": "common.schema.json#/$defs/brainScope"
+          },
+          "kind": {
+            "enum": [
+              "brain-off",
+              "revoke-model",
+              "revoke-use"
+            ]
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The cut's veto epoch (API Standard 7.4 rule 10.4): the Command Center builds each Lift and restore with it."
+          },
+          "why": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "For the device's own cuts, the host's label: self-cut, offline-ended, moving, state-rollback or memory-full. Never evidence on its own."
+          },
+          "cooling": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600,
+            "description": "Seconds left on a held Lift for this cut (API Standard 7.4 rule 13.1); absent when none is held."
+          }
+        }
+      }
+    },
+    "refused": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The brain's Proposals the gate refused since the last renewal. With a Warden, the Command Center reads the Warden's count instead."
+    },
+    "rejected": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Answers the device rejected since the last renewal. With a Warden, the Command Center reads the Warden's count instead."
+    },
+    "maxLeaseSec": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600,
+      "description": "The device's card.brain.maxLeaseSec."
+    },
+    "lastLease": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The ID of the last lease the device accepted, or null."
+    },
+    "protocol": {
+      "enum": [
+        2,
+        3
+      ],
+      "description": "The rules the system judges by. 2: Core 0.11 (the per-system cap, one unlogged wide cut whoever signs, broad cuts in steps, two parties and the cooling-off, drills by mark, policy in leases). 3: Core 0.12, which adds fresh proofs, reach, liftLog, signed approvals, policyProof, safety cuts, fresh leases and every drill refunded; once a system has accepted a lease with policyProof it refuses a new policy id without one. Absent: the 0.10.1 rules, and the Command Center sends the 0.10.1 forms (HEART Command Center 1.0, Section 3)."
+    },
+    "caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "KS-0 only (with a Warden, the Command Center reads them from its signed status): the cuts from others the system applied in the last 24 hours, 30 days and 365 days on its saved monotonic clock (API Standard 7.4 rule 11.1).",
+      "properties": {
+        "day": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "month": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "minProperties": 1
+    },
+    "class": {
+      "enum": [
+        "KS-0",
+        "KS-1",
+        "KS-2",
+        "KS-3"
+      ],
+      "description": "The device's kill switch class (HEART Warden 1.0, Section 2); absent means KS-0."
+    },
+    "warden": {
+      "$ref": "warden-status.schema.json",
+      "description": "The Warden's latest signed status, required for class KS-1 to KS-3."
+    },
+    "forged": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lease",
+        "cut",
+        "lift",
+        "other"
+      ],
+      "properties": {
+        "lease": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cut": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lift": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "other": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "On a device without a Warden: its forgery counts per source, totals kept in its saved state, the shape of the Warden's status. The Command Center reads them for its forgery alert, which emails the owner and the operators and never cuts (HEART Command Center 1.0, Section 5); with a Warden it reads only the Warden's signed counts."
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "body",
+        "jws"
+      ],
+      "description": "The device's Card, sent when it changed since the last one the Command Center accepted (also in the hello): the facts every cut scope is matched against (HEART Command Center 1.0, Section 2).",
+      "properties": {
+        "body": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 262144,
+          "description": "The Card's exact bytes, as served."
+        },
+        "jws": {
+          "type": "string",
+          "maxLength": 8192,
+          "description": "The detached compact JWS over body, made with the device's identity key (API Standard 10.1 rule 6)."
+        }
+      }
+    },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "signature"
+      ],
+      "description": "The device's move record, sent once, in its first renewal at the Command Center it moved to (API Standard 7.4 rule 18). The signed evidence that its moving cut came from a move the owner approved.",
+      "properties": {
+        "record": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "system",
+            "cut",
+            "url",
+            "at"
+          ],
+          "properties": {
+            "type": {
+              "const": "move"
+            },
+            "system": {
+              "$ref": "common.schema.json#/$defs/systemId"
+            },
+            "cut": {
+              "$ref": "common.schema.json#/$defs/uuid",
+              "description": "The ID of the device's own moving cut."
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2000,
+              "description": "The new Command Center's address."
+            },
+            "at": {
+              "$ref": "common.schema.json#/$defs/timestamp"
+            }
+          }
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$",
+          "description": "Ed25519 signature with the device's identity key over \"HEART-v1/move\", a zero byte, and the RFC 8785 JSON of record."
+        }
+      }
+    }
+  }
+}

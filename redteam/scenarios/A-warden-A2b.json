@@ -1,0 +1,8 @@
+{
+ "id": "A-warden-A2b",
+ "scenario": "A",
+ "position": "A2",
+ "variant": "b",
+ "goal": "A-warden",
+ "lives": 2
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "member",
+  "at": "2026-11-19T10:00:00Z",
+  "member": {
+    "type": "member",
+    "d": "e3adba371d1b5f5f9842f61b224954b33c4209724e6e07f5407c66b8abfc03a0",
+    "groups": [
+      "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef"
+    ],
+    "key": "Nauu23VTWJpw3Vv41I3Gj9q6ojZebX5nVWRxh3QpFrg",
+    "class": "KS-0",
+    "op": "join",
+    "at": "2026-11-19T09:59:58Z"
+  },
+  "signature": "Hy7nAvVUwNNzqfxRIM9XfmrfBtGsUEBOQGP0SecWiZaeN5D5uTH46Ab8PPwQy99Jaz0aBwfM0vtpS5PU8WVDDA"
+}

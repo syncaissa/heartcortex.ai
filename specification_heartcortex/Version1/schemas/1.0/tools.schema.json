@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/tools.schema.json",
+  "title": "tools",
+  "description": "GET /heart/v1/tools (Module tools: end effectors, implements, attachments and instruments. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "attached"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "attached": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "loaded": {
+            "type": "boolean",
+            "description": "Holding a load: detaching is then hazardous (13.2 rule 27.5)."
+          },
+          "status": {
+            "$ref": "common.schema.json#/$defs/status"
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    }
+  }
+}

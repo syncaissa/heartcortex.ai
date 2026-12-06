@@ -1,0 +1,28 @@
+{
+  "specversion": "1.0",
+  "id": "00000099-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.core",
+  "time": "2026-11-07T20:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/core.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "class": "core-m",
+    "activeTier": "recall",
+    "tiers": [
+      "reflex",
+      "recall",
+      "cloud"
+    ],
+    "indexVersion": "1.0",
+    "mapRevision": 41,
+    "playbooks": 12,
+    "restarts": 1,
+    "lastRestart": "2026-11-02T04:00:00Z",
+    "memoryBytes": 18874368,
+    "memoryLimitBytes": 33554432,
+    "cpuShare": 0.01
+  }
+}

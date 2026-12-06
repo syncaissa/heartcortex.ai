@@ -1,0 +1,11 @@
+
+1128 vectors: 645 applicable (b64 27, bucket 12, cut 237, jcs 39, lease 106, lift 135, rotation 23, time 49, typed 17), 645 passed, 0 failed; 483 not applicable:
+   346  a root (certificates, logs, wide cuts)
+    71  Merkle logs and witnessed heads (a root's log)
+    27  a former Command Center (the greenhouse does not move to another Command Center)
+    20  a Warden
+     8  a Warden's scratch key (rule 24; this greenhouse has no Warden)
+     4  a root's state (wide cuts and their limits, restores, revocations, the time floor, certificates)
+     3  a signature type the greenhouse never checks (restore, decision, head, certificate, Warden status, ...)
+     3  a Warden's own cut (ai-off, tamper)
+     1  certificate revocations and witness certificates (a root's log)

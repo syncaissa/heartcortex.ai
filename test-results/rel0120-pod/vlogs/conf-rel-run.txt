@@ -1,0 +1,105 @@
+# start 2026-11-29T23:32:19Z load 18.60 17.04 12.42
+# cwd /home/ubuntu/environment/heartpaper/heart-core-rs; cmd: python3 conformance/run.py target/release/heartd
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/run.py", line 811, in _
+    assert b"200 OK" in data and b"heart.pulse" in data
+AssertionError
+PASS  Basic: public discovery without credentials  (0.0s)
+PASS  Basic: public Pulse holds only public fields  (0.0s)
+PASS  Valve: each clearance gets its own view  (0.0s)
+PASS  Auth: bad, expired and wrongly signed tokens are refused  (0.0s)
+PASS  Scopes and clearance are checked on every request  (0.0s)
+PASS  Unknown paths give 404, absent modules give 501  (0.0s)
+PASS  Custom property reads a real Modbus register, with scaling  (0.0s)
+PASS  Human command reaches the device, after the interlock is read and the person confirms in person  (0.0s)
+PASS  Retry with the same key does not write twice  (0.0s)
+PASS  Input outside the schema never reaches the device  (0.0s)
+PASS  Failed interlock blocks the device write  (0.0s)
+PASS  Peer asking for a physical action waits for a human  (0.0s)
+PASS  Plain language: read runs, write waits for approval  (0.0s)
+PASS  Injection in a request cannot skip approval  (0.0s)
+PASS  Unknown requests are not guessed  (0.0s)
+PASS  Rhythm pages and streams, and resumes from Last-Event-ID  (0.0s)
+FAIL  Unix socket serves the same API, with restricted permissions: 
+PASS  Host feed: the product's own events reach the Core; only its user may write  (0.0s)
+PASS  Webhooks: handshake, Ed25519 signature, Valve filtering  (9.8s)
+PASS  Webhook sinks must be https  (0.0s)
+PASS  Malformed and oversized requests are refused  (0.0s)
+PASS  Inbox accepts duplicates once, and never acts on them  (0.0s)
+PASS  Self-care with no model: device loss is detected, escalated, recovered  (5.9s)
+PASS  Lifecycle: a graceful restart runs at once, a forced one waits for a person in person, unknown ones are refused  (0.2s)
+PASS  Inventory: parts as a tree, outside services with their status, each at the caller's clearance  (1.9s)
+PASS  Config: each setting at its own level; never-share settings never come back  (0.0s)
+PASS  Config: a change is checked whole, applied by the product, and becomes a revision; retries run nothing  (0.3s)
+PASS  Config: a peer's change waits for a person, who approves it in person  (0.0s)
+PASS  Telemetry: metrics from properties and vitals, with time series  (0.0s)
+PASS  Telemetry: logs from the Core, the host feed and the product's log file, filtered, streamed, without secrets  (1.0s)
+PASS  Diagnostics: tests listed, run with time limits; a disruptive one is a write with an Action  (1.4s)
+PASS  Diagnostics: a peer's disruptive test waits for approval, and Stop cancels it while it runs  (1.6s)
+PASS  Diagnostics: a support bundle is scoped, filtered for the caller and bounded  (0.0s)
+PASS  Software: packages, SBOM and available updates, each at the caller's clearance  (0.0s)
+PASS  Software: a signed update is destructive, installs after proof, and returns with rollback  (0.1s)
+PASS  Software: unsigned and tampered updates are refused with signature-invalid, and nothing is installed  (0.0s)
+PASS  Artifacts: upload, list, download with ranges, privacy and bounds, delete  (0.1s)
+PASS  Schedules: a person's schedule fires as a new Action through the gate; a peer's waits to be adopted  (2.5s)
+PASS  Schedules: a delayed lifecycle request becomes a schedule and runs later  (1.9s)
+PASS  Privacy: the Valve policy tightens at once and loosens only in person; consents; export and erasure  (0.2s)
+PASS  Memory: received messages are remembered at their level, searched and forgotten  (0.0s)
+PASS  AI: any change to the policy is destructive and runs only in person; usage is listed per day  (0.0s)
+PASS  Evolving: a model is pinned only after its regression suite passes; rollback; lessons; feedback  (0.2s)
+PASS  Stop: immediate, needs no model, blocks AI, cancels what is waiting  (0.0s)
+PASS  One Stop: PUT /tending/autonomy max 2 is Stop, with heart.tend alone; stop the pump is not Stop  (0.1s)
+PASS  Presence methods: an enrolled passkey proves presence; listing shows no keys; removal needs no proof  (0.1s)
+PASS  Alerts carry a fault code; a report names one; one PATCH acknowledges, silences and resolves  (0.0s)
+PASS  Mutes: matching alerts are listed with silencedUntil, a critical one only by name; maintenance leaves alerts alone  (0.1s)
+PASS  Update policy: narrowing is a write, every widening waits for a person in person  (0.0s)
+PASS  Service records: a calibration sets the part's dates; an unknown part and a future date are refused  (0.0s)
+PASS  Monitoring: moving to another Hub is destructive, for a person only, and the old pin stays until the first hello  (0.0s)
+PASS  Custom definitions: preview sends nothing, unsafe ones are refused  (0.0s)
+PASS  Advisory C3: tokens for another system, and key-bound tokens without proof, are refused  (0.0s)
+PASS  Advisory C1: an AI agent cannot approve, and approval needs a passkey for that exact action  (0.1s)
+PASS  Advisory C2: an AI cannot add a Playbook; an administrator adopts it in person  (0.0s)
+PASS  Advisory C4: the Card is signed by the system's identity key  (0.0s)
+PASS  Advisory C3: Gateway headers on the socket count only from the Gateway's own user  (0.1s)
+PASS  Security: the summary, evidence signed over the caller's nonce, and a chained audit log  (0.5s)
+PASS  Security: a rotated identity key keeps clients working through the overlap, and a restart  (0.2s)
+PASS  Platform: hardware, power, network and clock, per clearance  (0.0s)
+PASS  Peers: trusting is destructive, the inbox takes only listed types, a blocked peer is refused  (0.1s)
+PASS  Batch: every item meets its scope, the gate and its own proof of presence  (0.0s)
+PASS  Native: passthrough reads only with proof of presence, never writes here, never for AI  (0.1s)
+PASS  Allowlist: widening is destructive with presence, narrowing is a write  (0.2s)
+PASS  Reasoning Gateway: keys stay in heartd, context stays untrusted, answers in the Reason format  (0.1s)
+PASS  Provisioning: claim with the code from the box, locks after wrong codes, transfer ends the old owner's tokens  (0.2s)
+PASS  Provisioning: claim by CPace key exchange, the code never travels; wrong tags count as wrong codes  (0.1s)
+PASS  Presence by the device's own button, and the owner's human envelope for routine physical changes  (0.2s)
+PASS  Release, then claim again: grants need presence to widen, ownership ends completely, the code is new and shown only at the device  (0.2s)
+PASS  Basic credential profile: one owner key, shown once, kept as a hash, replaced at the device  (0.1s)
+PASS  Measure: Pulse latency and memory at rest  (1.6s)
+PASS  Flood: 20,000 requests, memory stays bounded and it keeps answering  (8.7s)
+PASS  Port: a taken port fails clearly; another configured port is published in the Card  (0.1s)
+PASS  TLS: plain HTTP is refused on a non-loopback address  (0.0s)
+PASS  Model: answers go through the Valve, with receipts and budgets  (0.1s)
+PASS  Model: private data reaches the model only while consent is granted; usage per day  (0.1s)
+PASS  Model: losing the cloud steps down and keeps serving; a model at A3 without the brain switch does not start  (0.6s)
+PASS  Crash: kill -9 during a device write, the Action is not repeated  (5.0s)
+PASS  Power loss: 25 kills during heavy writes never damage state  (5.3s)
+PASS  Damaged state: the Core starts anyway and keeps the file  (0.1s)
+PASS  Watchdog: restarts a killed Core and a hung Core  (11.3s)
+PASS  Watchdog: repeated failure leaves the Core off  (4.5s)
+PASS  WASM: the same Core answers in Node, with the same Valve  (0.1s)
+
+82/83 passed
+{
+ "pulse_tls_ms_p50": 5.17,
+ "pulse_tls_ms_p95": 7.26,
+ "rss_rest_kb": 14072,
+ "flood_req_per_sec": 2319,
+ "flood_errors": 0,
+ "rss_flood_before_kb": 8016,
+ "rss_flood_after_kb": 30008,
+ "binary_bytes": 5749104,
+ "wasm_bytes": 1900761
+}
+# end rc=1 2026-11-29T23:33:27Z load 19.57 17.53 12.90

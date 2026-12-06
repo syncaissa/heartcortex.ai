@@ -1,0 +1,73 @@
+{
+  "specversion": "1.0",
+  "id": "0b9d3f4e-6a2c-4f77-8a10-5c1e7d2b9f02",
+  "source": "/heart/com.acme.greenhouse",
+  "type": "heart.card",
+  "time": "2026-11-12T19:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/card.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "system": {
+      "id": "com.acme.greenhouse",
+      "name": "Greenhouse",
+      "version": "2.1.0"
+    },
+    "featureSet": "full",
+    "heartVersion": "1.0.3",
+    "bindings": [
+      "http-server"
+    ],
+    "pulse": {
+      "intervalSec": 60
+    },
+    "modules": [
+      "control",
+      "properties",
+      "custom",
+      "core",
+      "brain"
+    ],
+    "brain": {
+      "commandCenter": {
+        "url": "https://heartcortex.ai/commandcenter",
+        "keys": {
+          "lease": "eeJZmPn3vIYqANDKpQsfZ7GJUWYK_rTv4oAIgg_sRxo",
+          "cut": "ma3CMbBFMx5RSlFrS3aA9YjjgjITq-kBc4vDrWey9vw",
+          "lift": "ezOmY7XnXS5KsldMiVyxNu4L9qAEgqD28kLPRcS-PxE",
+          "answer": "S11Y3apA_kCTXO-LDeMcgd63B15OXBYSIl7IiHvWIWU"
+        }
+      },
+      "owner": "acme-farms",
+      "offline": {
+        "maxSec": 1800,
+        "envelopes": {
+          "offline": {
+            "com.acme.greenhouse.set_vent": {
+              "arguments": {
+                "openPercent": {
+                  "min": 10,
+                  "max": 60,
+                  "maxStep": 10
+                }
+              },
+              "maxPerDay": 6,
+              "cooldownSec": 600
+            },
+            "property:target_temp": {
+              "arguments": {
+                "value": {
+                  "min": 18,
+                  "max": 24,
+                  "maxStep": 0.5
+                }
+              },
+              "maxPerDay": 4
+            }
+          }
+        }
+      }
+    }
+  }
+}

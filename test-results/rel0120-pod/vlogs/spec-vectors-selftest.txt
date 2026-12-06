@@ -1,0 +1,8 @@
+# start 2026-11-30T01:02:54Z load 14.39 19.29 18.72
+# cwd /home/ubuntu/environment/heartpaper/specification_heartcortex/Version1/tools/killswitch; cmd: python3 test_vectors.py --selftest
+vectors: 1296/1296 passed  (approval-action=16 b64=27 bucket=12 cut=453 head=40 jcs=39 lease=196 lift=355 merkle=31 relay=11 rotation=31 scratch=12 time=49 typed=24)
+selftest: cryptography cross-check, 40 keys agree
+selftest: P-256 cross-check with cryptography, 12 keys agree
+selftest: Merkle tree hash for 0..69 leaves and 2415 inclusion proofs agree with the naive build
+selftest: all passed
+# end rc=0 2026-11-30T01:03:43Z load 14.40 18.54 18.49

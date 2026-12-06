@@ -1,0 +1,27 @@
+[package]
+name = "heart-core"
+description = "Reference HEART Core: the I/O-free logic of the embedded AI runtime."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2 = { version = "0.10", default-features = false }
+ed25519-dalek = { version = "2", default-features = false }
+curve25519-dalek = { version = "4", default-features = false }
+# ECDSA P-256 for passkeys of COSE alg -7 (ES256), API Standard 7.4 rule 13.
+p256 = { version = "0.13", default-features = false, features = ["ecdsa"] }
+libm = "0.2"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }

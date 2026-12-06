@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/power.schema.json",
+  "title": "power",
+  "description": "GET /heart/v1/power (Module power: sources, budget, loads and power mode. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "performance",
+        "balanced",
+        "eco",
+        "survival"
+      ],
+      "x-heart-privacy": "public"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "socPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "healthPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "charging": {
+            "type": "boolean"
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "budgetW": {
+      "type": "number",
+      "x-heart-privacy": "internal"
+    },
+    "drawW": {
+      "type": "number",
+      "x-heart-privacy": "internal"
+    },
+    "loads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "shed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "shed": {
+            "type": "boolean"
+          },
+          "priority": {
+            "type": "integer"
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    }
+  }
+}

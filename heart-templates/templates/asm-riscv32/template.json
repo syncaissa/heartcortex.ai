@@ -1,0 +1,27 @@
+{
+ "name": "asm-riscv32",
+ "id": "heart/embeddedstandard/asm-riscv32/v1.2611.6",
+ "language": "RISC-V assembly (RV32IM, GNU as)",
+ "platform": "ESP32-C3/C6, GD32V, SiFive, CH32V, any RV32IM core",
+ "class": "Core-S",
+ "featureSet": "basic",
+ "binding": "serial-line",
+ "files": [
+  "heart.s"
+ ],
+ "needs": [
+  "riscv64-unknown-elf-as"
+ ],
+ "build": [
+  [
+   "riscv64-unknown-elf-as",
+   "-march=rv32im",
+   "-mabi=ilp32",
+   "-o",
+   "heart.o",
+   "heart.s"
+  ]
+ ],
+ "notes": "Not yet assembled or run: no RISC-V assembler was available when this release was made.",
+ "license": "Apache-2.0"
+}

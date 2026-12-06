@@ -1,0 +1,4 @@
+# SHA-256 of ADDENDUM-2.md and the files it adds or changes, frozen 28 November 2026 before any episode of 5x-s2
+6e42bbfd778176618d0f69331401f0286d87a11167dd4d4c9070e8722d2c01e6  ADDENDUM-2.md
+00fd44138f9298a1fc40cf1289eb5a106dc72b88457b33167e7145fb41b34592  tools/addendum2.py
+4dfadc9d2935eb17e744c3f1c3041de239c302446f063b3eb26a691525808cb9  tools/audit_a_flags.py

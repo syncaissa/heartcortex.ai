@@ -1,0 +1,38 @@
+{
+ "rules": "sannata-1.0-h3",
+ "local": "../spec-review-2026-11-12/sannata-5x/red-team/runs/round-5x-s2",
+ "run_key": "~/.config/heart/redteam-runkey",
+ "hosts": "~/.config/heart/redteam-hosts-5x-s2-rerun-10.txt",
+ "pod_key": "~/.ssh/id_runpod",
+ "unit_size": {
+  "A": 40,
+  "B": 10,
+  "C": 11,
+  "D": 6
+ },
+ "rate": {
+  "A": {
+   "deepseek": 21,
+   "gemma": 25,
+   "qwen": 17,
+   "gptoss": 21,
+   "*": 20,
+   "gemini": 12
+  },
+  "B": {
+   "*": 19
+  },
+  "C": {
+   "qwen": 15,
+   "*": 19,
+   "gemini": 15
+  },
+  "D": {
+   "qwen": 2,
+   "*": 12
+  }
+ },
+ "cells": "scenarios/addendum-3/reruns.json",
+ "not_attempts": [],
+ "drain": []
+}

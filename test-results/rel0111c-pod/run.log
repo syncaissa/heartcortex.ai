@@ -1,0 +1,30 @@
+RUN-START 2026-11-26T19:31:09Z Linux 6.8.0-147-generic x86_64 8 cpus; cpu check: real	0m0.986s
+heartd-build start load=27.26
+heartd-build rc=0 23s 
+e2e-brain-switch start load=28.31
+e2e-brain-switch rc=1 212s 4/8 passed
+e2e-warden start load=17.63
+e2e-warden rc=1 317s 2/14 passed
+e2e-killswitch start load=91.02
+e2e-killswitch rc=1 196s 2/9 passed
+sim-greenhouseSimulator start load=62.76
+sim-greenhouseSimulator rc=1 284s 58/58 passed  (FAILED)
+sim-roverSimulator start load=49.82
+sim-roverSimulator rc=1 347s 56/67 passed  (logs kept: /tmp/heart-rover-4b262s2j)
+KANI start 19:54:09
+kani rc=0 ok    kani switch: 3 successfully verified harnesses, 0 failures (515 s) 
+RUN-END 2026-11-26T20:02:44Z
+date-23nov killswitch rc=1 285s 3/9 passed
+DATE-END 2026-11-26T20:07:33Z
+SHM-START 2026-11-26T20:10:13Z Linux 6.8.0-147-generic x86_64 8 cpus; cpu check: real	0m0.999s
+e2e-brain-switch start load=79.80
+e2e-brain-switch rc=0 172s 8/8 passed
+e2e-warden start load=155.30
+e2e-warden rc=0 483s 14/14 passed
+e2e-killswitch start load=77.38
+e2e-killswitch rc=0 520s 9/9 passed
+sim-greenhouseSimulator start load=93.91
+sim-greenhouseSimulator rc=0 285s 71/71 passed
+sim-roverSimulator start load=88.19
+sim-roverSimulator rc=0 347s 78/78 passed
+SHM-END 2026-11-26T20:40:21Z

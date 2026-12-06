@@ -1,0 +1,25 @@
+{
+  "specversion": "1.0",
+  "id": "00000034-0000-4000-8000-156233493807",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.recorder",
+  "time": "2026-11-19T09:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/recorder.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "recording": true,
+    "retentionSec": 1800,
+    "usedPct": 41,
+    "frozen": [
+      {
+        "id": "freeze-7",
+        "at": "2026-11-19T08:12:00Z",
+        "reason": "critical alert actuators.stalled",
+        "from": "2026-11-19T08:02:00Z",
+        "to": "2026-11-19T08:12:00Z"
+      }
+    ]
+  }
+}

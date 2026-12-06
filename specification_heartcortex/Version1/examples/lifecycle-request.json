@@ -1,0 +1,8 @@
+{
+  "operation": "restart",
+  "mode": "graceful",
+  "target": "system",
+  "drainSec": 30,
+  "timeoutSec": 120,
+  "reason": "Apply the new network settings"
+}

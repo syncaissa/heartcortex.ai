@@ -1,0 +1,12 @@
+2026-11-23T04:24:28Z start run-all-tests.sh (all groups)
+2026-11-23T06:00:28Z end run-all-tests.sh rc=1 took 5760s
+2026-11-23T06:00:28Z start prop_sannata 20000
+2026-11-23T06:08:37Z end prop_sannata rc=0 took 489s
+2026-11-23T06:08:37Z start trace run.sh
+2026-11-23T06:08:40Z end trace run.sh rc=0 took 3s
+2026-11-23T06:08:40Z start hub killswitch.test.mjs
+2026-11-23T06:10:05Z end hub killswitch rc=0 took 85s
+2026-11-23T06:10:06Z ROUND DONE
+2026-11-23T06:1xZ after the round: site-tests rerun alone (node --test website/) after copying paper/HEART-Embedded-Systems-Paper.pdf to the pod (the pod's copy had no PDFs): 26/26, about 2 s (logs/site-tests-rerun.txt)
+2026-11-23T06:1xZ after the round: cargo test -p heart-core --test vectors -- --nocapture: 1113/1128 passed, 0 failed, 15 capacity, 38 s (extra/vectors-rust.txt)
+total: run-all-tests.sh 5760 s (1 h 36 min); whole round with extras 06:10:06 - 04:24:28 = 1 h 45 min 38 s; 8 cores (AMD EPYC 7713), 32 GB pod

@@ -1,0 +1,40 @@
+PASS  T the checked-in heart_signals.h is the export of signals.json; the export carries alert codes, and bad ones are refused
+PASS  F2 anonymous callers see only public signals
+PASS  F2 the owner sees internal and private signals, never never-share ones
+PASS  F4 a wrong key is refused
+PASS  F4 a non-physical write runs at once for the owner, inside its range
+PASS  F4 safety and read-only signals can never be written: 409 conflict
+PASS  F4 a physical write waits for the button; the key alone cannot approve
+PASS  F4 approve needs a proof the device can verify; deny and cancel need none
+PASS  F4 the digest is SHA-256 of the canonical action
+PASS  F4 only one action waits at a time, and an unanswered one expires
+PASS  F4 the control matches the Card: autonomy level 1, so current 1 and mode observe
+PASS  F4 Stop works at once and shows; a person's button-confirmed change still runs; starting again needs the button
+PASS  F4 control below Full: max 0 to 2 (2 or below, or the promised level 1); anything else is refused, and the other control operations are 501
+PASS  F4 a long press stops with no login and no network
+PASS  F3 an alert is analysed through the gateway; private data never leaves
+PASS  F3 the model's words reach the owner as a suggestion, escaped, and are never acted on
+PASS  F2 a signal outside its range raises the code and severity its signal table names, and clears
+PASS  L the Card lists lifecycle; restart and sleep, waking on a timer or the button, only to the owner
+PASS  L requests are checked: unknown, not offered, wrong fields, delaySec
+PASS  L Idempotency-Key and actionId: needed, repeats answer once, a chosen ID names the Action and its digest
+PASS  L a graceful restart waits for the product, fails at timeoutSec, and is never forced
+PASS  L a force restart waits for the button; afterwards the Action says it is done, and Stop still holds
+PASS  L deep sleep: unreachable, then wakes on the timer, and says so
+PASS  L the button wakes it early
+PASS  F4 repeated wrong keys pause logins
+PASS  B the brain needs the monitor site: without it the device refuses to start
+PASS  B renews a lease signed with the pinned site key; GET /heart/v1/brain shows it, the details to the owner only
+PASS  B auto mode: turning it off answers the brain view; turning it on is a conflict; other bodies are refused
+PASS  B an alert is explained through the Command Center under the lease; the signed answer is checked, then shown
+PASS  B a forged answer (changed after signing) is rejected, recorded and never shown
+PASS  B with the link blocked the lease runs out on the device's own clock: brainless, and nothing is asked
+PASS  B signals: forged, old and repeated ones are refused; brain-off makes it brainless at once
+PASS  B after a cut a new lease waits for the owner; the key alone cannot restore, the button can
+PASS  B three rejected answers in an hour cut the brain (self-cut); a brain-off in a renewal reply cuts it too
+PASS  B an autonomy-stop signal stops, like POST /heart/v1/tending/stop
+PASS  B clock not set: signals still act, by POST and in a renewal reply, a repeat is refused; no Hub approval, a Hub deny acts
+PASS  B a remote-site proof is checked, but the owner key never approves its own Action; the Hub's approval in the report reply does
+PASS  B the lease is never kept over a restart, but a cut that waits for the owner is; a force restart runs at once with a Hub proof
+
+38/38 passed

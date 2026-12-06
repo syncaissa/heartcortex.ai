@@ -1,0 +1,17 @@
+{
+  "kind": "rollout",
+  "at": "2026-11-19T11:02:00Z",
+  "cut": "0520000d-0000-4000-8000-00000000000d",
+  "key": "p1kC8vGLeiZQvGIRlBcf7pE_0CgJL5vDg-xt8rAUZdE",
+  "step": 3,
+  "reach": [
+    {
+      "g": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+      "n": 412
+    },
+    {
+      "g": "2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e",
+      "n": 9
+    }
+  ]
+}

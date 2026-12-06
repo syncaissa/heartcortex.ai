@@ -1,0 +1,2 @@
+FrontEnd/worker.js: 12256 KB (2720 KB gzipped; Cloudflare allows 3 MB gzipped on the free plan, 10 MB paid)
+  46 documents, 86 schemas, 34 problem types, 332 files; paper shown; downloads from B2

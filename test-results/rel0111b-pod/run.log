@@ -1,0 +1,26 @@
+RUN-START 2026-11-26T15:09:06Z Linux 6.8.0-147-generic x86_64 8 cpus; cpu check: real	0m1.077s
+heartd-build start load=63.04
+heartd-build rc=0 13s 
+e2e-brain-switch start load=60.31
+e2e-brain-switch rc=0 172s 8/8 passed
+e2e-warden start load=32.75
+e2e-warden rc=1 441s 12/14 passed
+e2e-killswitch start load=44.26
+e2e-killswitch rc=1 373s 7/9 passed
+sim-greenhouseSimulator start load=18.73
+sim-greenhouseSimulator rc=1 284s 52/52 passed  (FAILED)
+sim-roverSimulator start load=42.53
+sim-roverSimulator rc=0 347s 78/78 passed
+KANI start 15:36:17
+kani rc=1 WRONG kani switch: expected pass, got fail: aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs line 888 column 11 function alloc::raw_vec::handle_error thread 0 (348 s) 
+RUN-END 2026-11-26T15:42:05Z
+warden-alone start load=76.52
+warden-alone rc=1 294s 4/14 passed
+WARDEN-END 2026-11-26T15:47:19Z
+killswitch-alone rc=1 169s 7/9 passed
+KS-END 2026-11-26T15:50:14Z
+BISECT-START 2026-11-26T17:34:11Z
+bisect-build rc=0
+0.11.0-switch killswitch rc=1 202s 3/9 passed
+0.11.0-switch warden rc=1 360s 2/14 passed
+BISECT-END 2026-11-26T17:43:55Z

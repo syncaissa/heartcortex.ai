@@ -1,0 +1,9 @@
+{
+  "decision": "approve",
+  "note": "Checked with the on-call owner",
+  "presence": {
+    "method": "webauthn",
+    "digest": "9f2c4b1e7a6d3f0852c1e9b4a7d60f3e2b8c5a1d9e7f4b2c6a0d8e3f1b5c7a92",
+    "proof": "eyJhdXRoZW50aWNhdG9yRGF0YSI6Ii4uLiIsImNsaWVudERhdGFKU09OIjoiLi4uIiwic2lnbmF0dXJlIjoiLi4uIn0"
+  }
+}

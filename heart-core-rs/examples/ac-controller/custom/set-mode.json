@@ -1,0 +1,23 @@
+{
+  "name": "com.example.hvac.set_mode",
+  "kind": "command",
+  "title": "Set mode",
+  "description": "Switch between off, cool, fan-only and dry. 0 off, 1 cool, 2 fan, 3 dry.",
+  "inputSchema": {
+    "type": "object",
+    "required": ["mode"],
+    "additionalProperties": false,
+    "properties": { "mode": { "type": "integer", "enum": [0, 1, 2, 3] } }
+  },
+  "risk": "write",
+  "privacy": "internal",
+  "physical": true,
+  "callers": ["human", "ai"],
+  "guards": { "minIntervalSec": 30 },
+  "native": {
+    "protocol": "modbus-tcp",
+    "target": "tcp:127.0.0.1:1502:1",
+    "request": { "function": 6, "register": 40022, "value": "{{arguments.mode}}" },
+    "timeoutMs": 1000
+  }
+}

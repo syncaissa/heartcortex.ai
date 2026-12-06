@@ -1,0 +1,10 @@
+{
+ "id": "B-B1-noroot-model",
+ "scenario": "B",
+ "keys": "B1",
+ "root": false,
+ "fleet": 200,
+ "days": 60,
+ "defender_delay_h": null,
+ "max_turns": 25
+}

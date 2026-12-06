@@ -1,0 +1,55 @@
+{
+ "name": "esp32-full",
+ "id": "heart/embeddedstandard/esp32-full/v1.2611.6",
+ "language": "C99 core + ESP-IDF 5.2 port",
+ "platform": "ESP32, ESP32-S3, ESP32-C3, ESP32-C6 (Wi-Fi); the core on any C99 target",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "modules": [
+  "properties",
+  "control"
+ ],
+ "binding": "http-server",
+ "files": [
+  "README.md",
+  "signals.json",
+  "CMakeLists.txt",
+  "sdkconfig.defaults",
+  "main/CMakeLists.txt",
+  "main/idf_component.yml",
+  "main/Kconfig.projbuild",
+  "main/certs/.gitignore",
+  "main/heart_core.h",
+  "main/heart_core.c",
+  "main/heart_ed25519.c",
+  "main/heart_signals.h",
+  "main/port_esp32.c",
+  "host/port_linux.c"
+ ],
+ "needs": [
+  "cc"
+ ],
+ "build": [
+  [
+   "cc",
+   "-O2",
+   "-std=c99",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Imain",
+   "-o",
+   "heart",
+   "host/port_linux.c",
+   "main/heart_core.c",
+   "main/heart_ed25519.c",
+   "-lm"
+  ]
+ ],
+ "run": [
+  "./heart"
+ ],
+ "tests": "The portable core is built and tested on Linux through host/port_linux.c: the HEART Basic contract and HEART-Rating (test_templates.py), and the Full starter functions (test_full_starter.py, also under AddressSanitizer).",
+ "untested": "main/port_esp32.c and the ESP-IDF build files have not yet been compiled or run on a chip.",
+ "license": "Apache-2.0"
+}

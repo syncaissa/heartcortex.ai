@@ -1,0 +1,12 @@
+{
+  "type": "lift",
+  "subject": "0000f001-0000-4000-8000-00000000f001",
+  "scope": "device:com.acme.greenhouse",
+  "devices": [
+    "e3adba371d1b5f5f9842f61b224954b33c4209724e6e07f5407c66b8abfc03a0"
+  ],
+  "kind": "brain-off",
+  "wait": 3600,
+  "request": "09100752-0000-4000-8000-000009100752",
+  "proposer": "359e1c2b7303c40be0622395ab2d28521c7f766d4c463357fa9cced683e36543"
+}

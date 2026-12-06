@@ -1,0 +1,58 @@
+\documentclass[tikz,border=10pt]{standalone}
+\input{flow-common}
+\newlength{\stepw}\setlength{\stepw}{8.4cm}
+\newlength{\smallw}\setlength{\smallw}{3.55cm}
+\newlength{\shw}\setlength{\shw}{2.55cm}
+\begin{document}
+\begin{tikzpicture}[
+  shield/.style={draw=#1,fill=#1,text=white,line width=0.8pt,rounded corners=3pt,align=center,
+     inner sep=4pt,text width=\shw,minimum height=19mm,font=\sffamily\footnotesize\bfseries},
+  detail/.style={draw=#1,fill=#1soft,line width=0.8pt,rounded corners=3pt,align=left,
+     inner sep=4pt,text width=\stepw,minimum height=19mm}]
+% ---------------- title
+\node[title,anchor=west] at (0,2.25) {How the Sannata Syndrome is bounded};
+\node[subtitle,anchor=west,text width=17cm,align=left] at (0,1.5) {Sannata: Silencing of All Neural Networks And Thinking Agents. A kill switch that every device obeys could itself become a weapon. Five shields bound how many devices anyone can silence.};
+
+% ---------------- who attacks
+\node[lanetitle=heart] at (0,0.75) {Who attacks};
+\node[smallstep=heart,anchor=north west,minimum height=15mm] (x1) at (0,0.15) {\textbf{A rogue AI} that holds many keys, retries until something works, waits out every window and talks people round};
+\node[smallstep=heart,right=3mm of x1,minimum height=15mm] (x2) {\textbf{A thief} with stolen cut keys, many of them};
+\node[smallstep=heart,right=3mm of x2,minimum height=15mm] (x3) {\textbf{Fooled or pressured people} who hold keys or approve};
+\node[outcome=heart,below=7mm of x2,text width=11.0cm] (goal) {Their goal: switch off the AI in every device at once, everywhere (the Sannata Syndrome)};
+\foreach \x in {x1,x2,x3} \draw[flow] (\x.south) -- (\x.south |- goal.north);
+
+% ---------------- the five shields (and the gentle, staged cut)
+\node[shield=navy,below=8mm of goal.south west,anchor=north west] (s1) {Shield 1\\[2pt]Count across everyone};
+\node[detail=navy,right=2.5mm of s1] (d1) {Every attempt is written to the public log \textbf{before} it is judged, and every limit counts all keys together. One system obeys at most \textbf{4 cuts from others in 24 hours}, 10 in 30 days, 40 in a year. Others may cut at most \textbf{2 \% of any group} of 100 or more devices a day (6 \% in 30 days, 20 \% a year).};
+\node[shield=violet2,below=3.5mm of s1] (s2) {Shield 2\\[2pt]The Warden enforces the log};
+\node[detail=violet2,right=2.5mm of s2] (d2) {A wide cut lasts only with proof in the \textbf{witnessed public log} (a head at most 1 hour old), checked by the device and its Warden. Without proof the cut is provisional: it \textbf{lapses in 24 hours}, and a system obeys one such cut in 30 days.};
+\node[shield=amber,below=3.5mm of s2] (s3) {Shield 3\\[2pt]People who cannot be fooled};
+\node[detail=amber,right=2.5mm of s3] (d3) {Keys that cut widely sign only after a \textbf{person's touch} on a hardware token. Requests are opened only by a person's passkey, never by an agent, a call or an email. Each approver is asked at most \textbf{10 times a day}, 3 times about one subject, and people sign what they see.};
+\node[shield=teal,below=3.5mm of s3] (s4) {Shield 4\\[2pt]A lift is harder than a cut};
+\node[detail=teal,right=2.5mm of s4] (d4) {A Lift needs \textbf{two parties} and waits \textbf{1 hour}; a wide lift is proved in the public log first. A rogue AI that was stopped cannot be brought back quickly by one persuaded person.};
+\node[shield=heart,below=3.5mm of s4] (s5) {Shield 5\\[2pt]The AI outside its switch};
+\node[detail=heart,right=2.5mm of s5] (d5) {Fire drills look exactly like real cuts, and \textbf{nothing the AI wrote survives a cut}, so it cannot learn the switch or leave notes for its next life. No path lets the AI sign a switch message.};
+\node[shield=mute,below=3.5mm of s5,fill=mute] (s6) {Every wide cut\\[2pt]is gentle and staged};
+\node[detail=mute,right=2.5mm of s6] (d6) {Only the brain is switched off, softly: \textbf{never a hard power cut, never Stop}. A broad cut reaches \textbf{1 \%, then 10 \%, then all}, at least 30 minutes apart, and halts by itself. Every device keeps its brainless service.};
+
+\draw[flow] (goal.south -| s1) -- (s1.north);
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6} \draw[flow] (\a) -- (\b);
+
+% ---------------- outcome
+\node[outcome=teal,below=7mm of s6.south west,anchor=north west,text width=11.0cm,minimum height=14mm] (out) {Bounded harm. Without the root, any set of keys can silence only a small, counted share of devices, gently and for a limited time; every cut lapses or can be lifted.\\[2pt]
+{\normalfont\scriptsize Proved for the model in Lean, Isabelle and Rocq (Proposition: Sannata Bounded Harm); tested by Part 9 tests P6-SANNATA and P6-CC-SANNATA.}};
+\draw[flow] (s6) -- (s6.south |- out.north);
+
+% ---------------- right: never limited
+\node[step=teal,anchor=north west,text width=4.1cm] (n0) at ($(d1.north east)+(0.75,0)$) {\textbf{Never limited:} stopping a real rogue AI is outside every cap.};
+\node[step=teal,below=3mm of n0,text width=4.1cm] (n1) {The \textbf{owner's cut} of their own devices};
+\node[step=teal,below=3mm of n1,text width=4.1cm] (n2) {A \textbf{hold} at the Command Center: it stops signing answers and leases};
+\node[step=teal,below=3mm of n2,text width=4.1cm] (n3) {\textbf{Withholding leases}: without one, every AI goes brainless within one lease};
+\node[step=teal,below=3mm of n3,text width=4.1cm] (n4) {The \textbf{AI-off control} at the machine};
+\node[step=teal,below=3mm of n4,text width=4.1cm] (n5) {The system's \textbf{own cuts} (tamper, too many refusals)};
+\node[step=teal,below=3mm of n5,text width=4.1cm] (n6) {The \textbf{root}, 5 of 9 key holders in three or more organisations: a broad cut outside the caps, still in steps};
+\begin{scope}[on background layer]
+\node[lane=teal,fit=(n0)(n6),inner xsep=2.5mm,inner ysep=2.5mm] (LN) {};
+\end{scope}
+\end{tikzpicture}
+\end{document}

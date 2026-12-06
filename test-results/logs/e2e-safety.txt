@@ -1,0 +1,8 @@
+PASS  Safety: the Card offers it with an arm window; the public view shows only whether it is stopped  (0.0s)
+PASS  Hazardous: approval arms and sends nothing; a late fire lapses; only the second approver fires, in time (P6-HAZ-ARM, P6-TWO-PERSON)  (5.5s)
+PASS  Hazardous: a person in the zone refuses arming and firing; without the qualification nobody may ask or approve (P6-PRECOND)  (0.2s)
+PASS  Hazardous: nothing automatic reaches it: a rule is refused, and no allowlist entry or batch may name it (P6-HAZ-NOAUTO)  (0.0s)
+PASS  Safety: a stop request goes through at once with no approval and no control, while autonomy is stopped (P6-STOP-PASS)  (0.1s)
+PASS  Safety: an e-stop and the scanner's protective stop are never released through HEART; HEART's own stop is released by arm and fire (P6-STOP-NORELEASE)  (0.4s)
+
+6/6 passed

@@ -1,0 +1,32 @@
+# start 2026-11-30T01:10:58Z load 13.38 16.77 17.82
+# cwd /home/ubuntu/environment/heartpaper/heart-monitor; cmd: node --test test/vectors.test.mjs
+vectors: scratch: 12 listed (the device's own)
+vectors: relay: 11 listed (the device's own)
+✔ vectors: the file is format 2, and every kind is run here (3.819326ms)
+✔ vectors: every b64 vector, through the Command Center and the witness (2.396851ms)
+✔ vectors: every time vector, through the Command Center and the witness (2.284792ms)
+✔ vectors: every jcs vector, through the Command Center and the witness (1.743377ms)
+✔ vectors: every typed vector, through the Command Center and the witness (25.761582ms)
+✔ vectors: every merkle vector, through the Command Center and the witness (18.023853ms)
+✔ vectors: every bucket vector, through the Command Center and the witness (1.668136ms)
+✔ vectors: every approval-action vector, through the Command Center and the witness (5.744684ms)
+✔ vectors: every head vector, through the Command Center's and the witness's checks where they judge; the rest listed (106.317136ms)
+✔ vectors: every cut vector, through the Command Center's and the witness's checks where they judge; the rest listed (521.357186ms)
+✔ vectors: every lift vector, through the Command Center's and the witness's checks where they judge; the rest listed (138.602102ms)
+✔ vectors: every lease vector, through the Command Center's and the witness's checks where they judge; the rest listed (74.858129ms)
+vectors: head: 40 judged here, 0 listed (the device's own)
+vectors: cut: 438 judged here, 15 listed (the device's own)
+vectors: lift: 285 judged here, 70 listed (the device's own)
+vectors: lease: 170 judged here, 26 listed (the device's own)
+vectors: rotation: 31 judged here, 0 listed (the device's own)
+✔ vectors: every rotation vector, through the Command Center's and the witness's checks where they judge; the rest listed (14.447882ms)
+✔ vectors: the device-kind vectors no Command Center or witness check judges are listed (1.16343ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1090.928185
+# end rc=0 2026-11-30T01:10:59Z load 14.07 16.85 17.84

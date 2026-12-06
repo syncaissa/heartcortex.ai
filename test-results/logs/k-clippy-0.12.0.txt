@@ -1,0 +1,5 @@
+    Checking heart-core v0.12.0 (/home/ubuntu/environment/heartpaper/heart-core-rs/crates/heart-core)
+    Checking heartd v0.12.0 (/home/ubuntu/environment/heartpaper/heart-core-rs/crates/heartd)
+    Checking heart-wasm v0.12.0 (/home/ubuntu/environment/heartpaper/heart-core-rs/crates/heart-wasm)
+    Finished `dev` profile [unoptimized] target(s) in 6.91s
+CLIPPY_EXIT 0

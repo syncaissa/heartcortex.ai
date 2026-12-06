@@ -1,0 +1,67 @@
+{
+  "signal": {
+    "type": "cut",
+    "id": "0000f005-0000-4000-8000-00000000f005",
+    "kind": "brain-off",
+    "scope": "device:com.acme.greenhouse",
+    "at": "2026-11-19T10:00:00Z",
+    "system": "com.acme.greenhouse"
+  },
+  "signature": "5fNXkW0C5Ea1OiBdnQzXtoPzv4BqYShcCdDFXlItaIXB9nJwqBEZ-FVilN2J8u0i9krWtvDSoCmmgKDHwt5FDA",
+  "log": {
+    "entry": {
+      "kind": "cut",
+      "at": "2026-11-19T10:00:00Z",
+      "signal": {
+        "type": "cut",
+        "id": "0000f005-0000-4000-8000-00000000f005",
+        "kind": "brain-off",
+        "scope": "device:com.acme.greenhouse",
+        "at": "2026-11-19T10:00:00Z",
+        "system": "com.acme.greenhouse"
+      },
+      "signature": "5fNXkW0C5Ea1OiBdnQzXtoPzv4BqYShcCdDFXlItaIXB9nJwqBEZ-FVilN2J8u0i9krWtvDSoCmmgKDHwt5FDA",
+      "reachRoot": "a725afd304cf0005b86a33a9119590484749ff96334599c28eab08599dccf463",
+      "reach": [
+        {
+          "g": "abababababababababababababababababababababababababababababababab",
+          "n": 4
+        }
+      ]
+    },
+    "index": 13,
+    "path": [
+      "e981b06f05b1d652094ac4c501765125bbbde91962f0682f36e5f65cf8981c6a",
+      "e2ed8bf77f79b0bf06d6107f5e37185af82ad5b08d29143b8abcf0b48d688812",
+      "4dbfee3e21803283d98b8c756199d576a8097713605f1424122a0ef4c7f22dd9"
+    ],
+    "head": {
+      "type": "head",
+      "size": 14,
+      "root": "a83bbaafd9322e6224ea11f079b30d27312da2921f66c319891ad2d15d977fb1",
+      "at": "2026-11-19T10:00:00Z",
+      "witnesses": [
+        {
+          "key": "7a9KMHBfj4g8t8T8vadcPjRwHJZhzUM8M2IL5spS2dQ",
+          "signature": "Ob-AY4Srr_fIkSYhke2s7bOLK82DnlACZyPz5xamD9HqnpuQdC5mpwC2z4Ho9K5MKJV3scq8V243jsCdM2_XAQ"
+        },
+        {
+          "key": "aEYoWWID3zo0A-Lmx2ny15buDEEACvSFb0ssBZX6BLc",
+          "signature": "-gRzYMKqKger8faMPf4q_9QwS7pxJXj4AdmtBlVzegkGz2QeWXP8BPURt268GMO_qt_Bx8oBFxwjfJcRarYDDw"
+        },
+        {
+          "key": "BTikReTQX1pmfElqzfF45zUb_jq5xywzVTOQSSEicGo",
+          "signature": "oLt3c2knF0Np1KIxRwdP0LlKT0slfx7C0TENxFN-N0rPw3n-3ljVutoGgaX3Pxe2xcOP83d0j3c9KIoCUywBDw"
+        }
+      ]
+    }
+  },
+  "reach": {
+    "index": 3,
+    "size": 4,
+    "path": [
+      "2b1ed36050634f389f39d6b7166b0da050203ffbffd285d4aa28b32c4611a0ba",
+      "ec1e4c386d70d3db5b4cc1ef63d0e4e26d9c27258b3d66f432530d98a4287540"
+    ]
+  }
+}

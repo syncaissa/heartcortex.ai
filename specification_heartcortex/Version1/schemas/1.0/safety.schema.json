@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/safety.schema.json",
+  "title": "safety",
+  "description": "GET /heart/v1/safety (module safety, API Standard 13.2 rule 25; Part 6, Section 9.4): the state of the machine's own safety system, as the machine reports it, and HEART's stop request. HEART's stop request is not a safety function.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stopped"
+  ],
+  "properties": {
+    "stopped": {
+      "type": "boolean",
+      "x-heart-privacy": "public",
+      "description": "True while anything holds the machine stopped: an emergency stop, a protective stop, or a stop HEART asked for."
+    },
+    "estop": {
+      "type": "boolean",
+      "x-heart-privacy": "internal",
+      "description": "An emergency stop is pressed. Released only at the machine."
+    },
+    "protectiveStop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active"
+      ],
+      "x-heart-privacy": "internal",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "What raised it, such as the safety scanner or a light curtain."
+        }
+      },
+      "description": "A stop the safety system raised itself. Released only by the safety system or at the machine."
+    },
+    "limits": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "description": "Safety-rated limits in force, such as reduced speed in a zone."
+    },
+    "category": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "enum": [
+        0,
+        1,
+        2,
+        null
+      ],
+      "x-heart-privacy": "internal",
+      "description": "The stop category in force (IEC 60204-1), or null."
+    },
+    "heartStop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "x-heart-privacy": "internal",
+      "description": "The last stop HEART asked for.",
+      "properties": {
+        "state": {
+          "enum": [
+            "requested",
+            "stopped",
+            "refused",
+            "released"
+          ]
+        },
+        "category": {
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        },
+        "by": {
+          "type": "string"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "controller": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "What the controller answered."
+        }
+      }
+    },
+    "note": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "https://heartcortex.ai/problems/insufficient-clearance",
+  "title": "Insufficient clearance",
+  "status": 403,
+  "detail": "Reading rhythm requires internal clearance.",
+  "code": "insufficient-clearance"
+}

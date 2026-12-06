@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/aipolicy.schema.json",
+  "title": "aipolicy",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "public"
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "byok",
+          "org-proxy"
+        ]
+      },
+      "x-heart-privacy": "public"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-heart-privacy": "internal"
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-heart-privacy": "internal"
+    },
+    "uses": {
+      "description": "What a model may be used for. Missing allows every use.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "explain",
+          "serve",
+          "propose",
+          "plan",
+          "chat"
+        ]
+      },
+      "x-heart-privacy": "internal"
+    },
+    "currency": {
+      "description": "The currency of every amount in this policy and of the AI costs this system reports (the Pulse's costUsdToday and budgetUsdToday, GET /ai/usage): an ISO 4217 code such as USD or EUR. The amount fields end in Usd whatever the currency. Missing means USD.",
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "x-heart-privacy": "internal"
+    },
+    "timezone": {
+      "description": "The time zone that budget days and months are counted in: a day starts at local midnight. An IANA time zone name such as Europe/Berlin, UTC, or a fixed offset from UTC such as -08:00. A system without a time-zone database MAY accept only UTC and fixed offsets, and answers any other name with 400 invalid-request. Missing means UTC.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "x-heart-privacy": "internal"
+    },
+    "dailyBudgetUsd": {
+      "type": "number",
+      "minimum": 0,
+      "x-heart-privacy": "internal",
+      "description": "Model spending allowed per day, in currency. The day is counted in timezone. Missing means no daily limit."
+    },
+    "monthlyBudgetUsd": {
+      "type": "number",
+      "minimum": 0,
+      "x-heart-privacy": "internal",
+      "description": "Model spending allowed per calendar month, in currency. The month is counted in timezone. Missing means no monthly limit."
+    },
+    "maxCallUsd": {
+      "description": "Most one model call may cost, in currency.",
+      "type": "number",
+      "minimum": 0,
+      "x-heart-privacy": "internal"
+    },
+    "allowFallback": {
+      "type": "boolean",
+      "x-heart-privacy": "internal"
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    }
+  }
+}

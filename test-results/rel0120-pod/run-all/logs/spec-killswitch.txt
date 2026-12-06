@@ -1,0 +1,1 @@
+vectors: 1296/1296 passed  (approval-action=16 b64=27 bucket=12 cut=453 head=40 jcs=39 lease=196 lift=355 merkle=31 relay=11 rotation=31 scratch=12 time=49 typed=24)

@@ -1,0 +1,8 @@
+cargo-test                   PASS  (243s)  576 passed, 0 failed
+clippy                       PASS  (36s)  
+heartd-build                 PASS  (7s)  
+wasm-build                   PASS  (0s)  
+e2e-heartd                   PASS  (226s)  83/83 passed 
+e2e-gateway                  PASS  (86s)  26/26 passed 
+e2e-brain-switch             PASS  (177s)  8/8 passed 
+e2e-warden                   

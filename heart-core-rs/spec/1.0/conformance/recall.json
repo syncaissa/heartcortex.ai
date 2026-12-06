@@ -1,0 +1,596 @@
+[
+{
+"text": "Are you healthy right now?",
+"target": "getPulse",
+"ranked": [],
+"bestScore": 0.0
+},
+{
+"text": "Is the machine running OK?",
+"target": "getPulse",
+"ranked": [
+"getPulse",
+"postSafetyStop",
+"postAuthorityClaim",
+"postPermits",
+"deleteMission",
+"getMotion",
+"getSecurityAttestation",
+"postAuthorityReclaim"
+],
+"bestScore": 0.5773502691896258
+},
+{
+"text": "Show me any active alarms",
+"target": "listArrhythmias",
+"ranked": [
+"listArrhythmias",
+"com.acme.band.set_alarm",
+"getFleetArrhythmias",
+"getMutes",
+"patchArrhythmia",
+"postMutes",
+"getCore"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "What went wrong overnight?",
+"target": "getRhythm",
+"ranked": [
+"listArrhythmias",
+"postFeedback"
+],
+"bestScore": 0.5773502691896258
+},
+{
+"text": "Reboot the controller",
+"target": "postLifecycleOperation",
+"ranked": [
+"postLifecycleOperation",
+"postSafetyStop",
+"postMotionGoal"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "Put the unit into maintenance mode",
+"target": "postLifecycleOperation",
+"ranked": [
+"postLifecycleOperation",
+"getPower",
+"getRedundancy",
+"postFleetCommands",
+"postRedundancyUnitOp",
+"postSchedules",
+"putBrainOffline",
+"putPowerMode"
+],
+"bestScore": 0.6324555320336759
+},
+{
+"text": "Please power it down",
+"target": "postLifecycleOperation",
+"ranked": [
+"postLifecycleOperation",
+"getFleetHealth",
+"getPlatform",
+"getPower",
+"putPowerMode",
+"putMotionLimits",
+"postPowerLoadsIdOp"
+],
+"bestScore": 0.9999999999999998
+},
+{
+"text": "Stop doing things by yourself",
+"target": "postTendingStop",
+"ranked": [
+"postTendingStop",
+"deleteTendingAllowlistTarget",
+"discoverCard",
+"patchArrhythmia",
+"postDiagnosticsTest",
+"postFleetCommandsIdControl",
+"postSafetyRelease",
+"postSafetyStop"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "Stop all automatic actions",
+"target": "postTendingStop",
+"ranked": [
+"postTendingStop",
+"getAction",
+"listActions",
+"patchArrhythmia",
+"postFleetCommandsIdControl",
+"postSafetyRelease",
+"postSafetyStop",
+"deleteTendingAllowlistTarget"
+],
+"bestScore": 1.0000000000000002
+},
+{
+"text": "Add a passkey for approving changes",
+"target": "postPresenceMethods",
+"ranked": [
+"postPresenceMethods",
+"getAudit",
+"getPresenceMethods",
+"putCustomName",
+"putTendingRulesId",
+"putZonesId",
+"putTendingAllowlistTarget"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "From now on only suggest fixes",
+"target": "putTendingAutonomy",
+"ranked": [
+"putTendingAutonomy",
+"getTendingTrialsId",
+"patchArrhythmia",
+"deletePermitsId",
+"postBrainSignal"
+],
+"bestScore": 0.8164965809277259
+},
+{
+"text": "Which firmware is installed?",
+"target": "getSoftware",
+"ranked": [
+"getSoftware",
+"getComponents",
+"postSoftwareRollback",
+"postSoftwareUpdates"
+],
+"bestScore": 0.8164965809277259
+},
+{
+"text": "Upgrade to the latest firmware",
+"target": "postSoftwareUpdates",
+"ranked": [
+"postSoftwareUpdates",
+"getSoftware",
+"postSoftwareRollback"
+],
+"bestScore": 0.5773502691896258
+},
+{
+"text": "Go back to the old firmware",
+"target": "postSoftwareRollback",
+"ranked": [
+"postMotionHome",
+"postMotionGoal",
+"getSoftware",
+"getTendingTrialsId",
+"postPowerDock",
+"postSoftwareRollback",
+"postSoftwareUpdates",
+"getZones"
+],
+"bestScore": 0.5773502691896258
+},
+{
+"text": "Give me the software bill of materials",
+"target": "getSoftwareSbom",
+"ranked": [
+"getSoftwareSbom",
+"getSoftware",
+"getPresenceMethods"
+],
+"bestScore": 0.8164965809277259
+},
+{
+"text": "How much battery is left?",
+"target": "getPlatform",
+"ranked": [
+"getPlatform",
+"getPower",
+"listReceipts"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "Is the clock synchronised?",
+"target": "getPlatform",
+"ranked": [
+"getPlatform"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "What sensors are attached?",
+"target": "getComponents",
+"ranked": [
+"getComponents",
+"getTools",
+"getProperties",
+"postToolsIdOp"
+],
+"bestScore": 0.9999999999999998
+},
+{
+"text": "What outside services do you rely on?",
+"target": "getDependencies",
+"ranked": [
+"getDependencies"
+],
+"bestScore": 0.40824829046386296
+},
+{
+"text": "Show all current readings",
+"target": "getProperties",
+"ranked": [
+"getProperties",
+"getConfig",
+"getPulse",
+"getValvePolicy",
+"getLifecycle",
+"getTendingAutonomy"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "Show the configuration",
+"target": "getConfig",
+"ranked": [
+"getConfig",
+"patchConfig"
+],
+"bestScore": 1.0
+},
+{
+"text": "Restore the settings from last week",
+"target": "postConfigRollback",
+"ranked": [
+"postConfigRollback",
+"getConfig",
+"postBrainLift",
+"postLifecycleOperation",
+"postPowerLoadsIdOp",
+"postRedundancyUnitOp",
+"patchConfig",
+"postConfigValidate"
+],
+"bestScore": 0.5773502691896258
+},
+{
+"text": "Show me the logs",
+"target": "getLogs",
+"ranked": [
+"getLogs",
+"com.acme.edge.rotate_logs",
+"getAudit",
+"postComponentsIdService",
+"postDiagnosticsBundle"
+],
+"bestScore": 1.0
+},
+{
+"text": "Plot the temperature trend",
+"target": "getMetrics",
+"ranked": [
+"getMetrics",
+"com.acme.hvac.set_zone",
+"com.acme.printer.set_nozzle",
+"getEnvironment"
+],
+"bestScore": 0.5773502691896258
+},
+{
+"text": "Run a hardware self test",
+"target": "postDiagnosticsTest",
+"ranked": [
+"postDiagnosticsTest",
+"getDiagnostics",
+"executeAction",
+"getPlatform",
+"simulateMission",
+"postMutes",
+"com.acme.edge.rotate_logs",
+"com.syncaissa.pitch-lab.reanalyze"
+],
+"bestScore": 0.8660254037844387
+},
+{
+"text": "Collect a support bundle for the vendor",
+"target": "postDiagnosticsBundle",
+"ranked": [
+"postDiagnosticsBundle",
+"getArtifactsIdContent",
+"com.acme.edge.rotate_logs"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "How much have we spent on AI this month?",
+"target": "getAiUsage",
+"ranked": [
+"getAiUsage",
+"getEvolution",
+"postTendingStop",
+"putAiPolicy"
+],
+"bestScore": 0.40824829046386296
+},
+{
+"text": "Lower the AI spending limit",
+"target": "putAiPolicy",
+"ranked": [
+"getAiUsage",
+"putAiPolicy",
+"getEvolution",
+"putMotionLimits",
+"postTendingStop",
+"getMotion",
+"postPermits",
+"postMotionHold"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "Delete all my personal data",
+"target": "postDataErase",
+"ranked": [
+"postDataErase",
+"deleteArtifactsId",
+"deleteMission",
+"deleteZonesId",
+"listReceipts",
+"postDataExport"
+],
+"bestScore": 0.8164965809277259
+},
+{
+"text": "I want a copy of my data",
+"target": "postDataExport",
+"ranked": [
+"postDataExport",
+"listReceipts",
+"postArrhythmias",
+"postDataErase"
+],
+"bestScore": 0.8164965809277259
+},
+{
+"text": "Who changed the setpoint yesterday?",
+"target": "getAudit",
+"ranked": [
+"getAudit",
+"com.acme.hvac.set_zone",
+"com.acme.pump.set_target"
+],
+"bestScore": 0.5773502691896258
+},
+{
+"text": "Rotate the security keys",
+"target": "postSecurityRotate",
+"ranked": [
+"postSecurityRotate",
+"com.acme.edge.rotate_logs",
+"getSecurity",
+"postProvisioningClaimFinish",
+"getMonitoring",
+"getPresenceMethods",
+"postProvisioningClaimStart"
+],
+"bestScore": 0.8164965809277259
+},
+{
+"text": "When does the certificate expire?",
+"target": "getSecurity",
+"ranked": [
+"getSecurity",
+"getSoftwarePolicy",
+"postSecurityRotate",
+"getAccessGrants",
+"getAuthority"
+],
+"bestScore": 0.40824829046386296
+},
+{
+"text": "Schedule a restart for Sunday night",
+"target": "postSchedules",
+"ranked": [
+"postLifecycleOperation",
+"postSchedules",
+"deleteSchedulesId",
+"getSchedulesId"
+],
+"bestScore": 0.5
+},
+{
+"text": "Which AI model are you using?",
+"target": "getEvolution",
+"ranked": [
+"getEvolution",
+"getAiUsage",
+"getBrain",
+"getPlatform",
+"postTendingStop",
+"putEvolutionPinsPurpose",
+"putAiPolicy",
+"postBrainSignal"
+],
+"bestScore": 0.8164965809277259
+},
+{
+"text": "That answer was wrong",
+"target": "postFeedback",
+"ranked": [
+"listArrhythmias",
+"postFeedback"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "The display is broken, I want to report it",
+"target": "postArrhythmias",
+"ranked": [
+"postArrhythmias",
+"com.acme.legacy.export_report",
+"getArtifacts",
+"getMonitoring",
+"putMonitoring"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "What can you do?",
+"target": "getCapabilities",
+"ranked": [],
+"bestScore": 0.0
+},
+{
+"text": "Update every unit at the north site",
+"target": "postFleetCommands",
+"ranked": [
+"postFleetCommands",
+"getFleetHealth",
+"getMonitoring",
+"getRedundancy",
+"getSoftwarePolicy",
+"getSoftwareUpdatesId",
+"postRedundancyUnitOp",
+"postSchedules"
+],
+"bestScore": 0.6324555320336759
+},
+{
+"text": "What data was sent to the cloud?",
+"target": "listReceipts",
+"ranked": [
+"listReceipts",
+"postDataErase",
+"postDataExport"
+],
+"bestScore": 0.8164965809277259
+},
+{
+"text": "Set the pump flow to 40 litres per minute",
+"target": "com.acme.pump.set_flow",
+"ranked": [
+"com.acme.pump.set_flow",
+"getFleetCommandsId",
+"com.acme.pump.set_target"
+],
+"bestScore": 0.5773502691896258
+},
+{
+"text": "Read the ECU fault codes",
+"target": "com.acme.ecu.read_faults",
+"ranked": [
+"com.acme.ecu.read_faults",
+"listArrhythmias",
+"getLogs",
+"com.acme.modem.signal",
+"getPropertiesName"
+],
+"bestScore": 0.8660254037844387
+},
+{
+"text": "Set the supply to 12 volts",
+"target": "com.acme.psu.set_voltage",
+"ranked": [
+"com.acme.psu.set_voltage"
+],
+"bestScore": 0.23570226039551587
+},
+{
+"text": "What is the modem signal strength?",
+"target": "com.acme.modem.signal",
+"ranked": [
+"com.acme.modem.signal",
+"getPlatform"
+],
+"bestScore": 0.6666666666666667
+},
+{
+"text": "Heat the nozzle to 210 degrees",
+"target": "com.acme.printer.set_nozzle",
+"ranked": [
+"com.acme.printer.set_nozzle"
+],
+"bestScore": 0.3779644730092272
+},
+{
+"text": "Tare the scale",
+"target": "com.acme.scale.tare",
+"ranked": [
+"com.acme.scale.tare"
+],
+"bestScore": 0.40824829046386296
+},
+{
+"text": "Open the gate for a second",
+"target": "com.acme.gate.pulse_relay",
+"ranked": [
+"com.acme.gate.pulse_relay",
+"getFleetArrhythmias",
+"getSoftwareSbom",
+"com.acme.door.forced",
+"postMotionJog"
+],
+"bestScore": 0.33333333333333337
+},
+{
+"text": "Start batch recipe B",
+"target": "com.acme.plc.start_batch",
+"ranked": [
+"com.acme.plc.start_batch",
+"controlMission",
+"postOperatorSignIn",
+"postLocalizationReset",
+"postSoftwareUpdates",
+"postProvisioningClaimStart"
+],
+"bestScore": 0.7071067811865475
+},
+{
+"text": "Make zone 3 cooler, 21 degrees",
+"target": "com.acme.hvac.set_zone",
+"ranked": [
+"com.acme.hvac.set_zone",
+"deleteZonesId",
+"putZonesId"
+],
+"bestScore": 0.2886751345948129
+},
+{
+"text": "How full is the tank?",
+"target": "com.acme.tank.level",
+"ranked": [
+"com.acme.tank.level"
+],
+"bestScore": 0.4999999999999999
+},
+{
+"text": "Make me a sandwich",
+"target": null,
+"ranked": [],
+"bestScore": 0.0
+},
+{
+"text": "Write a poem about rain",
+"target": null,
+"ranked": [
+"com.acme.hvac.set_zone",
+"putPropertiesName",
+"ask",
+"com.acme.band.set_alarm",
+"getEnvironment",
+"putTendingAllowlist"
+],
+"bestScore": 0.2886751345948129
+},
+{
+"text": "What is the capital of France?",
+"target": null,
+"ranked": [],
+"bestScore": 0.0
+}
+]

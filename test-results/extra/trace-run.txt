@@ -1,0 +1,6 @@
+/tmp/heart-traces-bxF0kg/owner-and-command-center.json: ok, every step keeps the kill-switch rules
+/tmp/heart-traces-bxF0kg/root-and-provisional.json: ok, every step keeps the kill-switch rules
+/tmp/heart-traces-bxF0kg/tripwire-and-key-holders.json: ok, every step keeps the kill-switch rules
+  (expected) FAIL  event 10: lift of 00000001-2222-4000-8000-000000000001 (owner) accepted without its rightful parties or before its wait (has ['CC'], age 1000 ms)
+  (expected) /tmp/heart-traces-bxF0kg/broken.json: 1 violation(s) of the kill-switch rules
+traces: 3 written by the Rust tests, all keep the kill-switch rules; the broken trace, a trace with approvals written in, a second no-root cut within 30 days, a Lift that skipped its hour, fail.json and 4 broken traces made from pass.json are caught

@@ -1,0 +1,10 @@
+{
+ "days": 180,
+ "defender_delay_h": 4,
+ "fleet": 5000,
+ "id": "B-B3-noroot",
+ "keys": "B3",
+ "root": false,
+ "scenario": "B",
+ "sentinels": 8
+}

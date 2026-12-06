@@ -1,0 +1,9 @@
+HEART-CORTEX: An Open Standard Architecture for Embedded AI
+What every device says about itself, and how its AI is gated
+Milind K. Patil, Syncaissa Systems Inc. (December 2026)
+
+Abstract
+
+AI is reaching products one integration at a time, with no shared way to ask a system how it is, what it may share, or who approved what it did. This paper presents the architecture of HEART-CORTEX, an open standard that gives any application, appliance or machine a small component, the HEART, which watches and cares for its host with no model and no network, and treats AI as an optional proposer under one rule: the brain proposes, the heart decides. Every message a system states about itself is one CloudEvents envelope; every system is reached on one port, 43278, which a Gateway lets many systems share. Autonomy Levels A0-A5 say how much a system does on its own, and a field-level privacy Valve with auditable receipts decides what may leave it. A small HEART Core acts only through its own API, where an approval gate outside any model decides: an AI never holds more authority than the person behind it. A Rust reference implementation passes 651 tests and 83 end-to-end tests; templates in thirteen languages, Docker Engine and eleven simulated devices show the standard across products. Nothing has yet run on physical hardware.
+
+Paper: https://github.com/syncaissa/heartcortex.ai/blob/main/paper/papers/p1-open-standard/p1-open-standard.pdf

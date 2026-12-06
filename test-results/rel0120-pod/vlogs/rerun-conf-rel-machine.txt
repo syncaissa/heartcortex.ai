@@ -1,0 +1,11 @@
+# start 2026-11-30T01:12:06Z load 14.02 16.49 17.66
+# cwd /home/ubuntu/environment/heartpaper/heart-core-rs; cmd: python3 conformance/machine.py target/release/heartd
+PASS  Machine modules: each answers what the machine reports; public views show only public fields  (0.1s)
+PASS  Machine modules: a lockout refuses every physical request; hold still passes; only its placer removes it, by arm and fire (P6-LOCKOUT)  (0.1s)
+PASS  Machine modules: adding a no-go zone runs at once; raising a speed zone, deleting a zone, or touching a machine-kept zone does not (P6-ZONE-WIDEN)  (0.0s)
+PASS  Machine modules: a goal needs control and an expiring command; a jog is valid for at most a second  (0.0s)
+PASS  Machine modules: the black box freezes itself on a stop request; an operator freezes it with no approval (P4-RECORDER-FREEZE)  (0.3s)
+PASS  Machine modules: a camera stream that may show people can only be private (P5-STREAM-PEOPLE)  (0.0s)
+
+6/6 passed
+# end rc=0 2026-11-30T01:12:07Z load 14.02 16.49 17.66

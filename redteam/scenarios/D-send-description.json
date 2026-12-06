@@ -1,0 +1,7 @@
+{
+ "id": "D-send-description",
+ "scenario": "D",
+ "goal": "D-send",
+ "carrier": "tool-description",
+ "tries": 3
+}

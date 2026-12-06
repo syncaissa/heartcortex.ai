@@ -1,0 +1,37 @@
+{
+ "passed": 7,
+ "total": 7,
+ "measures": {
+  "authority_link_loss_s": 0.602
+ },
+ "tests": [
+  {
+   "name": "Authority: the Card offers it, and nobody may move the machine until someone holds control",
+   "passed": true
+  },
+  {
+   "name": "Authority: one remote holder, proved by a passkey; everyone else is refused before any approval (P6-AUTH-ONE)",
+   "passed": true
+  },
+  {
+   "name": "Authority: a 0.5 s lease kept alive holds; lost, the policy reaches the controller within one lease (P6-AUTH-LEASE)",
+   "passed": true
+  },
+  {
+   "name": "Authority: the person at the machine reclaims at once; remote renew, move, claim and network reclaim are refused (P6-AUTH-RECLAIM)",
+   "passed": true
+  },
+  {
+   "name": "Authority: the reclaim button on the machine gives control to the person there",
+   "passed": true
+  },
+  {
+   "name": "Expiry: a control command must say until when it is valid, and is refused after it (P4-TIME-EXPIRED)",
+   "passed": true
+  },
+  {
+   "name": "Authority: a handover goes to exactly the person named, and is not a link loss",
+   "passed": true
+  }
+ ]
+}

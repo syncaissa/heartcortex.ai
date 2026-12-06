@@ -1,0 +1,11 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc b1e7e26d3903e8ec1e7b9fced548b1e5105231d5983dfbc743c8ae1ec9eaf0c2 # shrinks to c = Case { risk: "read", physical: true, callers: ["ai"], kind: Ai, entry: None, previous: [None, None], args: [Some(3.0), None], mode: "suggest", level: 0, stop: false, adopted_physical: false }, a = Approval { kind: Human, same_principal: false, proof: Right, decision: "approve" }
+cc ad3386ef1a2901c5a61eb94ba810cfec71ddb80ad4dab3605b5c52cdaa35ed15 # shrinks to c = Case { risk: "read", physical: false, callers: ["human", "ai", "peer", "rule"], kind: Rule, entry: None, previous: [None, None], args: [None, None], mode: "observe", level: 0, stop: false, adopted_physical: false }
+cc ede8a82d0c13054456806fc4a4b155338a2fcc45ab3804029dd9a9b0c01fafa7 # shrinks to c = Case { risk: "read", physical: true, callers: ["human", "ai", "peer", "rule"], kind: Rule, entry: None, previous: [None, None], args: [None, None], mode: "observe", level: 0, stop: false, adopted_physical: false }
+cc 30affad88823aa5ae25e807396a0fd23bb9b200d1c50c21ec63c03ec571d6899 # shrinks to c = Case { risk: "read", physical: true, callers: ["ai"], kind: Ai, entry: None, previous: [None, None], args: [None, None], mode: "suggest", level: 0, stop: false, adopted_physical: false }, a = Approval { kind: Human, same_principal: true, proof: Right, decision: "approve" }
+cc 453d6bd2aa3350e0a81a7f92645d894a31a2e732a66ba800debd2c0790e5f526 # shrinks to c = Case { risk: "read", physical: true, callers: ["rule"], kind: Rule, entry: None, previous: [None, None], args: [None, None], mode: "observe", level: 0, stop: false, adopted_physical: true }

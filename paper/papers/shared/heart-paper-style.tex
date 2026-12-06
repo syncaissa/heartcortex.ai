@@ -1,0 +1,82 @@
+% Shared look of the four HEART-CORTEX papers (P1-P4): the same look as the owner's sample paper.
+% Use:  \documentclass[11pt,a4paper]{article}  \input{../shared/heart-paper-style}  \papertitle{...}{...}{...}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx,xcolor}
+\usepackage{fancyhdr,lastpage}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{listings}
+\usepackage[square,authoryear]{natbib}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=green!55!black,urlcolor=blue!70!black]{hyperref}
+\usepackage{microtype}
+\usepackage{float}
+% the figures are the shared ones of the repository
+\graphicspath{{../../main-paper/}}
+
+\newcommand{\runningtitle}{HEART-CORTEX}
+\newcommand{\thispaper}{0}
+\setlength{\belowcaptionskip}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\small\runningtitle}
+\fancyfoot[C]{\thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\small\runningtitle}\fancyfoot[C]{\thepage\ of \pageref{LastPage}}\renewcommand{\headrulewidth}{0.6pt}}
+
+\newtcolorbox{keyinsight}{enhanced,breakable,colback=blue!5,colframe=blue!60!black,boxrule=0.6pt,arc=1.5mm,
+  title={\textbf{Key Insight}},fonttitle=\color{white},coltitle=white,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=8pt,after skip=10pt}
+\newtcolorbox{seriesbox}{enhanced,breakable,colback=black!3,colframe=black!45,boxrule=0.5pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,fontupper=\small,
+  title={\textbf{The HEART-CORTEX papers}},fonttitle=\color{white}\small,coltitle=white,colbacktitle=black!55}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\HEART}{\textbf{HEART}}
+\renewcommand{\arraystretch}{1.15}
+\setlist{itemsep=2pt,topsep=3pt}
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,rulecolor=\color{black!30},backgroundcolor=\color{black!3},
+  columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,xleftmargin=4pt,xrightmargin=4pt}
+
+% \papertitle{UPPERCASE TITLE (use \\ for breaks)}{subtitle line}{running header}
+\newcommand{\papertitle}[3]{%
+  \renewcommand{\runningtitle}{#3}\hypersetup{pdftitle={#3},pdfauthor={Milind K. Patil}}%
+  \thispagestyle{plain}
+  \begin{center}
+  {\LARGE\bfseries #1\par}\vspace{10pt}
+  {\large #2\par}\vspace{14pt}
+  {\large Milind K. Patil\\ Syncaissa Systems Inc.\\ \texttt{syncaissa@outlook.com}\\ \url{https://heartcortex.ai}\\ \small Code, proofs and data: \url{https://github.com/syncaissa/heartcortex.ai}\par}
+  \vspace{10pt}{\large December 2026\par}
+  \end{center}\vspace{6pt}}
+
+% \companion{N}: a reference to paper N, or ``this paper'' inside paper N.
+\newcommand{\companion}[1]{\ifnum\thispaper=#1 this paper\else\citet{patilP#1}\fi}
+% The series box: every paper says where it sits among the four, and cites the other three. #1 = this paper's number.
+\newcommand{\seriesrow}[3]{\textbf{#1}\ & #2 & #3\\}
+\newcommand{\series}[1]{%
+\gdef\thispaper{#1}%
+\begin{seriesbox}
+This paper is one of four that together describe HEART-CORTEX, an open standard for AI inside devices, with a kill
+switch every device obeys. All four share one public repository: the standard, the reference implementation, the
+proofs, the red-team harness and every result (\citealp{heartrepo}).\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+\seriesrow{P1}{\href{https://github.com/syncaissa/heartcortex.ai/blob/main/paper/papers/p1-open-standard/p1-open-standard.pdf}{An open standard architecture for embedded AI: what every device says and how AI is gated}}{\ifnum#1=1 this paper\else\citet{patilP1}\fi}
+\seriesrow{P2}{\href{https://github.com/syncaissa/heartcortex.ai/blob/main/paper/papers/p2-kill-switch/p2-kill-switch.pdf}{A machine-checked kill switch for AI in devices: Lease, Cut and Lift}}{\ifnum#1=2 this paper\else\citet{patilP2}\fi}
+\seriesrow{P3}{\href{https://github.com/syncaissa/heartcortex.ai/blob/main/paper/papers/p3-ai-red-team/p3-ai-red-team.pdf}{AI attackers against an AI kill switch: a preregistered red team}}{\ifnum#1=3 this paper\else\citet{patilP3}\fi}
+\seriesrow{P4}{\href{https://github.com/syncaissa/heartcortex.ai/blob/main/paper/papers/p4-sannata/p4-sannata.pdf}{SANNATA: bounding the mass silencing of AI in device fleets}}{\ifnum#1=4 this paper\else\citet{patilP4}\fi}
+\end{tabularx}
+\end{seriesbox}}
+
+\newcommand{\disclaimer}{%
+\vfill
+\begin{tcolorbox}[enhanced,colback=black!3,colframe=black!45,boxrule=0.5pt,arc=1mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,fontupper=\footnotesize]
+\textbf{Disclaimer.} Although care has been taken to make this standard, its reference implementation, templates, proofs and results accurate, they are provided ``as is'', without warranty of any kind, express or implied, including fitness for a particular purpose. Products, environments, hardware, models and conditions of use vary widely, and the tests and proofs reported here cover only the models, configurations and conditions they state. Anyone who uses HEART-CORTEX, in whole or in part, is solely responsible for testing it thoroughly for their own product, environment and applicable regulations, and for the safety of what they build. Liability for any use lies solely with the user; the author and Syncaissa Systems Inc.\ accept no liability for any loss, damage or injury arising from it.
+\end{tcolorbox}}

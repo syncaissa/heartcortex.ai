@@ -1,0 +1,57 @@
+{
+  "system": {
+    "id": "com.example.cool-air.ac-controller",
+    "name": "CoolAir AC Controller",
+    "version": "0.1.0",
+    "alias": "ac-unit",
+    "owner": "Example Climate Ltd"
+  },
+  "featureSet": "full",
+  "bindings": [
+    "http-server",
+    "unix-socket"
+  ],
+  "pulse": {
+    "intervalSec": 30
+  },
+  "modules": [
+    "control",
+    "properties",
+    "custom",
+    "core"
+  ],
+  "profiles": [
+    "com.example.hvac"
+  ],
+  "shares": {
+    "pulse": "public",
+    "rhythm": "internal"
+  },
+  "valve": {
+    "llmCeiling": "internal",
+    "classifications": [
+      {
+        "path": "property:/value",
+        "level": "internal"
+      }
+    ]
+  },
+  "ai": {
+    "modes": [
+      "org-proxy"
+    ],
+    "providers": [
+      "any"
+    ],
+    "offline": "rules-only"
+  },
+  "ext": {
+    "org.heartcore.poll": {
+      "sec": 5
+    }
+  },
+  "capabilities": [],
+  "autonomy": {
+    "level": 3
+  }
+}

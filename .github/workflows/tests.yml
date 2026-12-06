@@ -1,0 +1,115 @@
+# Hosted CI for everything outside the Rust workspace (that one has heart-core-rs/.github/workflows/ci.yml):
+# the JavaScript suites (HEART Hub, the reference Command Center, its witness and the JS vector runner, the website),
+# the Python suites (the spec, the second kill-switch implementation and its vectors, the FROST root tool, your own
+# Hub server), the templates and their vector runners, and the small TLA+ configurations of the kill-switch models.
+# The same commands are in run-all-tests.sh and TESTING.md.
+# SPDX-License-Identifier: Apache-2.0
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: HEART Hub and the Command Center (built worker)
+        working-directory: heart-monitor
+        run: |
+          node tools/build-worker.mjs
+          node --test test/
+      - name: Each Hub test file on its own
+        working-directory: heart-monitor
+        run: for f in test/*.test.mjs; do node --test "$f"; done
+      - name: The website, and the Hub inside the site's worker
+        run: |
+          node website/build.mjs
+          node --test website/
+          (cd heart-monitor && HEART_WORKER=FrontEnd/worker.js node --test test/)
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update && sudo apt-get install -y libsodium23 openssl
+      - run: pip install cryptography jsonschema referencing pyyaml
+      - name: The specification's schemas, examples and OpenAPI
+        working-directory: specification_heartcortex/Version1
+        run: python3 tools/validate.py
+      - name: The second kill-switch implementation against the shared vectors
+        working-directory: specification_heartcortex/Version1/tools/killswitch
+        run: python3 test_vectors.py
+      - name: The root's FROST tool
+        working-directory: heart-monitor
+        run: python3 tools/frost.py selftest
+      - name: Your own Hub server
+        run: |
+          node website/build.mjs
+          python3 ownMonitorServer/test_e2e.py
+
+  templates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update && sudo apt-get install -y build-essential libsodium23 openssl
+      - run: pip install cryptography jsonschema referencing pyyaml
+      # The WebAssembly-text template builds with wabt (TESTING.md, Step 1).
+      - run: mkdir -p "$HOME/wabt" && npm install --prefix "$HOME/wabt" wabt@1.0.39
+      # Templates whose compiler is not installed are reported as untested, never as passed.
+      - name: Every template
+        working-directory: heart-templates
+        env:
+          WABT_DIR: /home/runner/wabt
+        run: python3 tools/test_templates.py
+      - name: The ESP32 Full starter on Linux
+        run: python3 heart-templates/tools/test_full_starter.py
+      - name: The template brain against a fake Command Center
+        working-directory: heart-templates
+        run: python3 tools/test_brain.py
+      - name: The shared kill-switch vectors against each template's judge
+        run: |
+          (cd heart-templates && python3 tools/run_vectors_python.py)
+          (cd heart-templates && python3 tools/run_vectors_esp32.py)
+          python3 greenhouseSimulator/run_vectors.py
+
+  tla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: TLA+ tools v1.7.4 (TLC 2.19), checked against its published digest
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/tla2tools.jar" https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+          echo "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88  $RUNNER_TEMP/tla2tools.jar" | sha256sum -c -
+      # The small configurations, each design and its mutations (the full run, about 35 minutes, is in REPRODUCE.md).
+      - name: Small kill-switch model configurations
+        working-directory: heart-core-rs/formal
+        env:
+          TLA2TOOLS: ${{ runner.temp }}/tla2tools.jar
+          METADIR: ${{ runner.temp }}
+        run: |
+          for f in CutIds- Warden- Scope- Rollback- Lift-Live Lift-Backdated Lift-PeerHeadOneSignature; do ./check.sh "$f"; done

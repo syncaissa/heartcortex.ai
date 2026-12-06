@@ -1,0 +1,26 @@
+{
+  "specversion": "1.0",
+  "id": "00000034-0000-4000-8000-107308084143",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.environment",
+  "time": "2026-11-19T09:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/environment.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "readings": [
+      {
+        "name": "temperature",
+        "value": 18.5,
+        "unit": "Cel",
+        "at": "2026-11-19T09:00:00Z"
+      },
+      {
+        "name": "floor.wet",
+        "value": false,
+        "at": "2026-11-19T09:00:00Z"
+      }
+    ]
+  }
+}

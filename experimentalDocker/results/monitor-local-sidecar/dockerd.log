@@ -1,0 +1,33 @@
+time="2026-11-12T20:43:23.925823936Z" level=info msg="Starting up"
+time="2026-11-12T20:43:23.926576185Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-11-12T20:43:23.926667310Z" level=info msg="CDI directory does not exist, skipping" dir=/var/run/cdi
+time="2026-11-12T20:43:23.926677581Z" level=info msg="CDI directory does not exist, skipping" dir=/etc/cdi
+time="2026-11-12T20:43:23.926940652Z" level=info msg="detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf"
+time="2026-11-12T20:43:23.935836143Z" level=info msg="loaded extension" extension=org.mobyproject.namesgenerator.legacy.v1 origin=builtin providers="[org.mobyproject.extension.containernamegenerator.v0 org.mobyproject.extension.servicenamegenerator.v0]"
+time="2026-11-12T20:43:23.935869516Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-11-12T20:43:23.935877142Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-11-12T20:43:23.999140829Z" level=info msg="Creating a containerd client" address=/run/containerd/containerd.sock timeout=1m0s
+time="2026-11-12T20:43:23.999815698Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/tmp/hd-demo/root/plugins/storage
+time="2026-11-12T20:43:24.015656857Z" level=info msg="Loading containers: start."
+time="2026-11-12T20:43:24.015690692Z" level=info msg="NRI is disabled"
+time="2026-11-12T20:43:24.015696289Z" level=info msg="Starting daemon with containerd snapshotter integration enabled"
+time="2026-11-12T20:43:24.026286025Z" level=info msg="Restoring containers: start."
+time="2026-11-12T20:43:24.044157200Z" level=info msg="Loading containers: done."
+time="2026-11-12T20:43:24.051086613Z" level=info msg="Docker daemon" commit=70efc0e containerd-snapshotter=true storage-driver=overlayfs version=29.9.3
+time="2026-11-12T20:43:24.051167616Z" level=info msg="Initializing buildkit"
+time="2026-11-12T20:43:24.186099097Z" level=info msg="Completed buildkit initialization"
+time="2026-11-12T20:43:24.190837047Z" level=info msg="Daemon has completed initialization"
+time="2026-11-12T20:43:24.190880776Z" level=info msg="API listen on /var/tmp/hd-demo/docker.sock"
+2026/11/12 20:43:24 HEART: owner key for private views (shown once, kept in /var/tmp/hd-demo/root/heart/owner.key): p76eIlacMs9VTcrCEpD3oKC6W8fuwd0wM9kwwiCHUhA
+2026/11/12 20:43:24 HEART: heart/embeddedstandard/moby-experimental/v1.2611.3 listening on 127.0.0.1:43278 (Card at /.well-known/heart-card.json)
+2026/11/12 20:43:24 HEART Monitor: register this device at http://127.0.0.1:8899/register?id=055bd28c23407e7e with claim code NJVZW-TBE5B-DDH16-85CZH
+2026/11/12 20:43:24 HEART: The disk under Docker's data root is nearly full (storage.nearly-full)
+time="2026-11-12T20:43:25.250740507Z" level=info msg="image pulled" digest="sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec" remote="docker.io/library/busybox:1.37"
+time="2026-11-12T20:43:25.493233191Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=dd5fa4272cf2 ep=web net=none nid=a94671e96378
+2026/11/12 20:43:45 HEART Monitor: owner request e29a0430-fcf2-4efb-9148-168e4548dffc web.cpus=2: applied 2 CPUs
+2026/11/12 20:44:11 HEART Monitor: owner request cd967c05-38bd-4d20-9113-83d9470173c9 web.memory=512: applied 512 MB
+time="2026-11-12T20:44:13.494765816Z" level=info msg="stopping restart-manager" container=7804d40bc743a75f29db692f17862bed6dfdf59e65d0e959432b1960ce42bd7b
+time="2026-11-12T20:44:13.542180072Z" level=info msg="received task-delete event from containerd" container=7804d40bc743a75f29db692f17862bed6dfdf59e65d0e959432b1960ce42bd7b module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-11-12T20:44:13.610860133Z" level=info msg="Processing signal 'terminated'"
+time="2026-11-12T20:44:13.612215431Z" level=info msg="stopping event stream following graceful shutdown" error="grpc: the client connection is closing: context canceled" module=libcontainerd namespace=moby
+time="2026-11-12T20:44:13.621089241Z" level=info msg="Daemon shutdown complete"

@@ -1,0 +1,21 @@
+vectors.json: 1128 vectors
+run against the C judge: 447; passed 447, failed 0 (built with AddressSanitizer and UBSan)
+  b64    passed   27  failed 0
+  cut    passed  128  failed 0
+  jcs    passed   39  failed 0
+  lease  passed   88  failed 0
+  lift   passed   73  failed 0
+  rotation passed   23  failed 0
+  time   passed   49  failed 0
+  typed  passed   20  failed 0
+not applicable to the template: 681
+   261  a root is pinned: the template pins no root  (cut 125, lease 46, lift 82, rotation 8)
+   226  judged by the Core 0.11 rules (protocol 2; this template's judge follows protocol 1)  (bucket 12, cut 95, lease 17, lift 94, scratch 8)
+    71  Merkle log and witnessed heads: the template keeps no log and pins no root  (head 40, merkle 31)
+    62  the input is a cut authority's: the template pins no cut authority but the owner  (cut 62)
+    20  a former Command Center: the template does not move to another Command Center  (lease 2, lift 18)
+    18  a Warden or a kill switch class above KS-0: the template has no Warden  (cut 2, lease 9, lift 7)
+    17  the state holds a cut authority's cut: the template pins no cut authority but the owner  (cut 6, lease 4, lift 7)
+     3  the state holds IDs of a signer the template cannot pin  (cut 3)
+     2  a nonce both pending and used: the template removes a nonce once a lease uses it  (lease 2)
+     1  the state holds a time floor: certificates only, which need a root  (lease 1)

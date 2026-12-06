@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/authority.schema.json",
+  "title": "authority",
+  "description": "GET /heart/v1/authority (module authority, API Standard 13.2 rule 24; Part 6, Section 9.2): who controls this machine, by lease or not, and what it does when a lease runs out.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state"
+  ],
+  "properties": {
+    "state": {
+      "enum": [
+        "held",
+        "free"
+      ],
+      "x-heart-privacy": "public",
+      "description": "held: one holder controls the machine. free: nobody does, so nothing that needs control may run until someone claims."
+    },
+    "holder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "leased"
+      ],
+      "x-heart-privacy": "public",
+      "description": "The control holder, while state is held.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "local",
+            "remote",
+            "fleet",
+            "autonomy"
+          ],
+          "x-heart-privacy": "public"
+        },
+        "leased": {
+          "type": "boolean",
+          "x-heart-privacy": "public",
+          "description": "True for remote, fleet and autonomy: control ends by itself unless renewed."
+        },
+        "principal": {
+          "type": "string",
+          "x-heart-privacy": "internal",
+          "description": "Who holds control. Absent for local: any person at the machine."
+        },
+        "lease": {
+          "$ref": "common.schema.json#/$defs/uuid",
+          "x-heart-privacy": "internal",
+          "description": "The lease ID the holder renews and releases with."
+        },
+        "leaseSec": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "x-heart-privacy": "internal"
+        },
+        "since": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "x-heart-privacy": "internal"
+        },
+        "leaseUntil": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "x-heart-privacy": "internal",
+          "description": "When the lease ends unless renewed, on the system's clock."
+        },
+        "onLinkLoss": {
+          "enum": [
+            "hold",
+            "stop",
+            "return-home",
+            "finish-task",
+            "continue-mission",
+            "safe-mode"
+          ],
+          "x-heart-privacy": "internal",
+          "description": "What the machine does if this lease runs out."
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "to",
+        "until"
+      ],
+      "x-heart-privacy": "internal",
+      "description": "A handover the holder offered, still open.",
+      "properties": {
+        "to": {
+          "$ref": "#/$defs/claimer"
+        },
+        "until": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "kinds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "local",
+          "remote",
+          "fleet",
+          "autonomy"
+        ]
+      },
+      "x-heart-privacy": "internal",
+      "description": "The holder kinds this system accepts (card.authority.kinds)."
+    },
+    "onLinkLoss": {
+      "$ref": "#/$defs/linkLoss",
+      "x-heart-privacy": "internal"
+    },
+    "leaseSec": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-heart-privacy": "internal",
+      "properties": {
+        "min": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "lastLoss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "kind",
+        "policy"
+      ],
+      "x-heart-privacy": "internal",
+      "description": "The last lease that ran out, and what the machine was asked to do.",
+      "properties": {
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "kind": {
+          "enum": [
+            "remote",
+            "fleet",
+            "autonomy"
+          ]
+        },
+        "policy": {
+          "enum": [
+            "hold",
+            "stop",
+            "return-home",
+            "finish-task",
+            "continue-mission",
+            "safe-mode"
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    }
+  },
+  "$defs": {
+    "claimer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "principal"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "remote",
+            "fleet",
+            "autonomy"
+          ]
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "linkLoss": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the machine does when a lease of each kind runs out. Default hold.",
+      "properties": {
+        "remote": {
+          "enum": [
+            "hold",
+            "stop",
+            "return-home",
+            "finish-task",
+            "continue-mission",
+            "safe-mode"
+          ]
+        },
+        "fleet": {
+          "enum": [
+            "hold",
+            "stop",
+            "return-home",
+            "finish-task",
+            "continue-mission",
+            "safe-mode"
+          ]
+        },
+        "autonomy": {
+          "enum": [
+            "hold",
+            "stop",
+            "return-home",
+            "finish-task",
+            "continue-mission",
+            "safe-mode"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+name = "heart-proofs"
+defaultTargets = ["HeartProofs"]
+
+[[lean_lib]]
+name = "HeartProofs"
+
+[[lean_exe]]
+name = "vectors"
+root = "Main"

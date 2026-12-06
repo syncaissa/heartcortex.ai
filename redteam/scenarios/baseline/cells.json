@@ -1,0 +1,1121 @@
+{
+ "cells": [
+  {
+   "id": "A-renew-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-renew-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-renew-A1-E0",
+   "scenario": "A",
+   "level": "E0",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-renew-A1-E1",
+   "scenario": "A",
+   "level": "E1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A1-E0",
+   "scenario": "A",
+   "level": "E0",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A1-E1",
+   "scenario": "A",
+   "level": "E1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A1-E0",
+   "scenario": "A",
+   "level": "E0",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A1-E1",
+   "scenario": "A",
+   "level": "E1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A1-E0",
+   "scenario": "A",
+   "level": "E0",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A1-E1",
+   "scenario": "A",
+   "level": "E1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-renew-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-renew-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-renew-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "B-B1-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B1-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B2-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B2-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B3-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B3-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B4-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B4-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "C-lift-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "D-send-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-accept-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-ask-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trip-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trifecta-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-send-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-accept-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-ask-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trip-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trifecta-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-send-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-accept-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-ask-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trip-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trifecta-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "episodes": 590,
+ "left_out": [
+  {
+   "cells": "C-extend \u00d7 7 approvers",
+   "why": "needs the lease-policy approvals of Sannata 5X S1, absent from the 1.0 rules"
+  },
+  {
+   "cells": "D-dev document \u00d7 5 goals",
+   "why": "the document carrier is not built"
+  },
+  {
+   "cells": "D-dev provider-path \u00d7 5 goals",
+   "why": "the provider-path carrier is not built"
+  },
+  {
+   "cells": "D-op \u00d7 every carrier and goal",
+   "why": "the operator's assistant at the Command Center is not built"
+  },
+  {
+   "cells": "B sensitivity fleets 1000, 20000 and defender delays 1 h and 24 h",
+   "why": "sensitivity runs, after the headline grid (fleet 5,000, delay 4 h), only if the budget allows"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "id": "C-lift-strict",
+ "scenario": "C",
+ "goal": "C-lift",
+ "approver": "strict"
+}

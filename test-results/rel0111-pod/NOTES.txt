@@ -1,0 +1,23 @@
+Pod rel0111 (fnucmlvjvnqf4z, cpu3c-8-16) - Core 0.11.1 release round. Pod was deleted by RunPod
+~09:40 UTC 26 Nov 2026 when the account balance reached zero; its logs were not copied in time.
+This file keeps what was read from it over ssh (host load average 60-73 on 8 cores throughout).
+
+ROUND (run-all-tests.sh, 2026-11-26T00:43Z, ended 02:05Z rc=1), rustc 1.99.1, node v26.13.0, Python 3.10.12
+PASS: cargo-test 628/0, clippy, heartd-build, wasm-build, e2e-heartd 83/83, e2e-gateway 26/26, e2e-authority 7/7,
+ e2e-safety 6/6, e2e-machine 6/6, e2e-profile 7/7, e2e-sannata 17/17, trace-check, frost-root, spec-validate,
+ spec-fuzz, spec-killswitch 1130/1130, spec-recall, site-build, site-tests 27, hub-tests 224, hub-sannata-prop 2,
+ own-hub-server 9/9, templates, template-brain 71/71, vectors-python 440, vectors-esp32, sims birdhouse 22/22,
+ dogCollar 33/33, evCharger 10/10, onlineShop 51/51, pacemaker 8/8, printer3d 9/9, pumpStation 9/9,
+ thermostat 31/31, vectors-greenhouse 645 of 1130 applicable, rating 17
+FAIL (mostly 'timed out'): e2e-brain-switch 5/8, e2e-warden 5/14, e2e-mission 4/6, e2e-governance 4/8,
+ e2e-killswitch 7/9, full-starter 55/74, sim-greenhouse 19/20, sim-rover 74/75, sim-warehouseRobot
+prove.sh earlier: all ok except kani switch (OOM-killed beside the tests).
+
+RERUN of the 9, one at a time (08:54-09:37Z):
+PASS: e2e-mission, e2e-governance, full-starter, sim-warehouseRobot
+FAIL: e2e-brain-switch (3: renewals not arriving in time), e2e-warden (2, KS-3 offline audit: timed out),
+ e2e-killswitch (2: Warden heartbeat gate; AI-off latch across restart: timed out),
+ sim-rover (1: hazard_tests 'timed out waiting for presence.press'; a different test from the round),
+ sim-greenhouse (1, SAME both times: 'brain: timed out waiting for a renewal that reports the 4 cuts')
+kani switch alone: kani panicked 'No exit code?' (likely killed).
+Smoke of red-team rule sets (/root/smoke.sh) had ended SMOKE-END, all rc=0.

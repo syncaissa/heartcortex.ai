@@ -1,0 +1,21 @@
+{
+ "name": "ruby",
+ "id": "heart/embeddedstandard/ruby/v1.2611.6",
+ "language": "Ruby 3.0+ (stdlib only)",
+ "platform": "Linux, macOS, web back ends",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "binding": "http-server",
+ "files": [
+  "heart.rb"
+ ],
+ "needs": [
+  "ruby"
+ ],
+ "build": [],
+ "run": [
+  "ruby",
+  "heart.rb"
+ ],
+ "license": "Apache-2.0"
+}

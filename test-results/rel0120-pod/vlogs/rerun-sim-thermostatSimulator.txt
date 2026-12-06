@@ -1,0 +1,36 @@
+# start 2026-11-30T01:24:34Z load 27.48 38.55 28.93
+# cwd /home/ubuntu/environment/heartpaper; cmd: python3 thermostatSimulator/test_e2e.py
+PASS  the owner registers the device with its claim code
+PASS  the owner lets the device ask for approvals on the site
+PASS  the identity file is readable only by its owner
+PASS  a setpoint above 28 °C or below 10 °C is refused 422 out-of-range
+PASS  an unknown mode is refused 422
+PASS  the firmware's limits are read-only (409 conflict)
+PASS  a change without the owner key is refused 401
+PASS  private views need the owner key
+PASS  a setpoint change answers 202 with an Action awaiting approval, physical
+PASS  approving it over the network with only the key is refused 403 presence-required
+PASS  without the button it stays waiting, and the setpoint is unchanged
+PASS  after a press of the thermostat's button it runs, recorded as device-button
+PASS  a second change too soon is refused 409 guard-failed
+PASS  a waiting mode change can be denied without the button, and nothing changes
+PASS  the mock AI suggests a lower night temperature as an ai Action, physical and destructive
+PASS  approving the AI's suggestion with only the key is refused 403 presence-required
+PASS  unanswered, the AI's suggestion expires and the night temperature is unchanged
+PASS  the suggestion appears on the owner's page, as a title and a change only
+PASS  the owner approves it on the site with an emailed code
+PASS  the device checks the site's signature and runs it, recorded as remote-site
+PASS  Stop works at once and cancels a waiting change
+PASS  a max above what it promises is refused: it never acts on its own (400)
+PASS  resuming after Stop waits for a person (destructive)
+PASS  after the button, the HEART suggests again
+PASS  every served message is valid against the official schemas (2548 checked)
+PASS  public views carry only public data
+PASS  the Card promises Autonomy Level A3, and the control offers the same level
+PASS  every alert gives a cause, a confidence and evidence that points to real Rhythm events (7 alerts)
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no temperature, occupancy or schedule reaches the site
+PASS  the device page is private until shared
+
+31/31 passed  (simulator log: /dev/shm/heart-thermostat-icp27y5f/simulator.log)
+# end rc=0 2026-11-30T01:29:35Z load 17.23 26.38 26.57

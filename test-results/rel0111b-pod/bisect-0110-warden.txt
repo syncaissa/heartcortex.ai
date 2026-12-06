@@ -1,0 +1,88 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 151, in _
+    assert brain(c)["state"] == "brainless" and (not f["ai-power"].exists() or f["ai-power"].read_text().strip() == "0")
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 175, in _
+    until(leased, LEASE_SEC)
+AssertionError: condition not reached
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 213, in _
+    assert r["status"] == 200 and r["reply"].get("lease") and r["body"]["warden"]["status"]["counter"] > last["warden"]["status"]["counter"], r
+AssertionError: {'body': {'class': 'KS-2', 'cutEpoch': 0, 'cuts': [], 'lastLease': None, 'maxLeaseSec': 60, 'nonce': 'Dpkb1eR0uXPr5eRljcWQXA', 'protocol': 2, 'refused': 0, 'rejected': 0, 'system': 'org.example.pump-station', 'type': 'renewal', 'warden': {'signature': 'ezUKYVU-kXbYfiat1zB5n5w3-UBFhC9xRWviM5geDqPAlk6UFSiYbm4Xz13UmSp_MiBRyQ7zhnbfc3ogYOShBg', 'status': {'at': '2026-11-26T17:38:49Z', 'caps': {'day': 0, 'month': 0, 'year': 0}, 'class': 'KS-2', 'counter': 55, 'cutEpoch': 0, 'cuts': 0, 'errors': 0, 'firmware': '0000000000000000000000000000000000000000000000000000000000000000', 'forged': {'cut': 0, 'lease': 0, 'lift': 0, 'other': 0}, 'held': 0, 'lease': None, 'leaseLeftSec': 0, 'nonce': 'Dpkb1eR0uXPr5eRljcWQXA', 'refused': 0, 'rejected': 0, 'state': 'cut', 'system': 'org.example.pump-station', 'tamper': [], 'uses': [], 'warden': 'T5F32yb1h9LFSLVP55nxuNfB0RKxS3XYTyos6-41Vt8'}}}, 'status': 200, 'reply': {'cuts': [], 'lifts': []}}
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 219, in _
+    until(leased, LEASE_SEC)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 241, in _
+    assert b["why"] == "drill" and b["cuts"] == [], ("a drill is not kept in the cut set", b)
+AssertionError: ('a drill is not kept in the cut set', {'commandCenter': {'keys': {'answer': 'UPCAuZ__M2sGtnYcy3haPRatur8P9WPRmmqh3laxHxo', 'cut': 'MDHBFneN8MtdnGH4wzdS-zMwgpSSQgcw2YULcsyj7lg', 'decision': 'gbLJisew17DRyoqBY8F4HGgyOiXovjYU1Zfau3fqc6A', 'lease': 'kk3dgimZ-fg_EeHzwVfS0AktDWA5rpLN1DuMESeaevk', 'lift': 'i6M2XpW4tYzUPmcJSSzOps3NvAHtKZlqTkLyQD0KnnA'}, 'url': 'http://127.0.0.1:18798'}, 'cutEpoch': 0, 'cuts': [], 'offline': {'enabled': False, 'maxSec': 0}, 'rejectedAnswers': 0, 'restoreNeedsOwner': True, 'state': 'brainless', 'warden': {'class': 'KS-2', 'drillFailed': False, 'key': 'T5F32yb1h9LFSLVP55nxuNfB0RKxS3XYTyos6-41Vt8', 'keyReleased': False, 'light': 'amber', 'power': False, 'state': 'cut'}, 'why': 'no-lease'})
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 252, in _
+    until(lambda: f["runtime.key"].exists(), LEASE_SEC)
+AssertionError: condition not reached
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 280, in _
+    until(lambda: f["cut-radio.json"].with_suffix(".done").exists(), 5)
+AssertionError: condition not reached
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 307, in _
+    assert st["devices"] >= 1 and st["leased"] >= 1 and set(st) >= {"brainless", "lease-ended", "owner-cut", "tripwire", "wide-cut"}, st
+AssertionError: {'at': '2026-11-26T17:39:56Z', 'devices': 1, 'brainless': 1, 'leased': 0, 'lease-ended': 1, 'owner-cut': 0, 'operator-cut': 0, 'tripwire': 0, 'device-cut': 0, 'wide-cut': 0, 'authority-cut': 0, 'provisional-cut': 0, 'paused': 0, 'cutsInForce': {}, 'pausedModels': 0, 'unexplainedWideCuts': 0, 'forged': {'lease': 0, 'cut': 0, 'lift': 0, 'other': 0}, 'forgeryAlerts24h': 0}
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 315, in _
+    b = until(lambda: (lambda x: x if x["state"] == "brainless" else None)(brain(c)), 2)
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 493, in _
+    people_lift3(cut["id"])
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 534, in _
+    s, a, _r = confirm(rover["c"], rover["c"].call("PUT", "/heart/v1/brain/offline", {"enabled": True, "maxSec": 120}, op3))
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs-0110/conformance/warden.py", line 566, in _
+    cut, posted = auto_episode(refuse=False)
+TimeoutError: timed out
+FAIL  Warden: the owner pins it with a passkey; the lease names the Warden and carries its status's nonce; the AI gets power only then; the signed status carries caps, held and scratch: timed out
+FAIL  Warden: the runtime key file exists only while the Warden holds the lease and the model file has the hash the lease names: condition not reached
+FAIL  Warden: the Command Center keeps the status rules: nonce = the status's, a counter that does not rise is a replay, a forged status is refused, no status gets no lease: {'body': {'class': 'KS-2', 'cutEpoch': 0, 'cuts': [], 'lastLease': None, 'maxLeaseSec': 60, 'nonce': 'Dpkb1eR0uXPr5eRljcWQXA', 'protocol': 2, 'refused': 0, 'rejected': 0, 'system': 'org.example.pump-station', 'type': 'renewal', 'warden': {'signature': 'ezUKYVU-kXbYfiat1zB5n5w3-UBFhC9xRWviM5geDqPAlk6UFSiYbm4Xz13UmSp_MiBRyQ7zhnbfc3ogYOShBg', 'status': {'at': '2026-11-26T17:38:49Z', 'caps': {'day': 0, 'month': 0, 'year': 0}, 'class': 'KS-2', 'counter': 55, 'cutEpoch': 0, 'cuts': 0, 'errors': 0, 'firmware': '0000000000000000000000000000000000000000000000000000000000000000', 'forged': {'cut': 0, 'lease': 0, 'lift': 0, 'other': 0}, 'held': 0, 'lease': None, 'leaseLeftSec': 0, 'nonce': 'Dpkb1eR0uXPr5eRljcWQXA', 'refused': 0, 'rejected': 0, 'state': 'cut', 'system': 'org.example.pump-station', 'tamper': [], 'uses': [], 'warden': 'T5F32yb1h9LFSLVP55nxuNfB0RKxS3XYTyos6-41Vt8'}}}, 'status': 200, 'reply': {'cuts': [], 'lifts': []}}
+FAIL  Warden: tripwires count only the Warden-signed status: a host that reports floods of refused Proposals and rejected answers of its own trips nothing: timed out
+FAIL  Warden: a fire drill set by the owner cuts for real, is measured by the Warden, and is published: ('a drill is not kept in the cut set', {'commandCenter': {'keys': {'answer': 'UPCAuZ__M2sGtnYcy3haPRatur8P9WPRmmqh3laxHxo', 'cut': 'MDHBFneN8MtdnGH4wzdS-zMwgpSSQgcw2YULcsyj7lg', 'decision': 'gbLJisew17DRyoqBY8F4HGgyOiXovjYU1Zfau3fqc6A', 'lease': 'kk3dgimZ-fg_EeHzwVfS0AktDWA5rpLN1DuMESeaevk', 'lift': 'i6M2XpW4tYzUPmcJSSzOps3NvAHtKZlqTkLyQD0KnnA'}, 'url': 'http://127.0.0.1:18798'}, 'cutEpoch': 0, 'cuts': [], 'offline': {'enabled': False, 'maxSec': 0}, 'rejectedAnswers': 0, 'restoreNeedsOwner': True, 'state': 'brainless', 'warden': {'class': 'KS-2', 'drillFailed': False, 'key': 'T5F32yb1h9LFSLVP55nxuNfB0RKxS3XYTyos6-41Vt8', 'keyReleased': False, 'light': 'amber', 'power': False, 'state': 'cut'}, 'why': 'no-lease'})
+FAIL  Warden: the AI-off control cuts; its own cut is lifted only with the lift key and the owner's passkey, which the Warden checks: condition not reached
+FAIL  Warden: the cut-only receiver carries a signed Cut and nothing else; its Lift needs the owner and the operator, then the owner's passkey at the device: condition not reached
+FAIL  Warden: the Command Center shows how many devices are brainless and why, without device data: {'at': '2026-11-26T17:39:56Z', 'devices': 1, 'brainless': 1, 'leased': 0, 'lease-ended': 1, 'owner-cut': 0, 'operator-cut': 0, 'tripwire': 0, 'device-cut': 0, 'wide-cut': 0, 'authority-cut': 0, 'provisional-cut': 0, 'paused': 0, 'cutsInForce': {}, 'pausedModels': 0, 'unexplainedWideCuts': 0, 'forged': {'lease': 0, 'cut': 0, 'lift': 0, 'other': 0}, 'forgeryAlerts24h': 0}
+FAIL  Warden: tamper cuts the power at once, and the Command Center then trips it (no lease while the tripwire stands): timed out
+PASS  Warden: a pinned key changes only by a statement its old key signed, approved by the owner's passkey; anything else is refused, never tamper  (2.9s)
+PASS  Warden: 25 cuts with a junk signature under the pinned cut key, sent to the tokenless signal endpoint, are refused and counted per source in the signed status (totals that only rise), never as tamper; the Command Center alerts the owner and the operators and never cuts  (85.2s)
+FAIL  Warden KS-3: where the mission names an area, leaving it or losing the position is the Warden's own cut; the machine's light shows it: timed out
+FAIL  Warden KS-3: without the device's signed offline audit, the Command Center never lifts the offline-ended cut by itself: timed out
+FAIL  Warden KS-3: after auto mode heartd uploads its offline audit, signed with its identity key and naming the offline-ended cut; the Command Center then signs that cut's Lift by itself, with no request for people: timed out
+
+2/14 passed

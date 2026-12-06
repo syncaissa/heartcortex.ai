@@ -1,0 +1,30 @@
+{
+  "specversion": "1.0",
+  "id": "00000032-0000-4000-8000-000000000001",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.mission",
+  "time": "2026-11-19T10:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/mission.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "id": "00000032-0000-4000-8000-0000000000aa",
+    "title": "Order 4471: tote from aisle 14 to dock 2",
+    "status": "running",
+    "steps": [
+      {"id": "go", "capability": "robot.goto", "arguments": {"place": "aisle-14"}, "validForSec": 600, "timeoutSec": 180, "status": "done"},
+      {"id": "lift", "capability": "robot.lift", "arguments": {"heightCm": 40}, "onFailure": "branch:home", "status": "armed"},
+      {"id": "dock", "capability": "robot.goto", "arguments": {"place": "dock-2"}, "timeoutSec": 240, "status": "waiting"},
+      {"id": "home", "capability": "robot.goto", "arguments": {"place": "charger"}, "after": "lift", "onFailure": "safe-mode", "status": "waiting"}
+    ],
+    "endsBy": "2026-11-19T10:30:00Z",
+    "resumeWithinSec": 300,
+    "simulateFirst": true,
+    "simulatedAt": "2026-11-19T09:58:10Z",
+    "actionId": "00000032-0000-4000-8000-0000000000bb",
+    "risk": "hazardous",
+    "current": "lift",
+    "startedAt": "2026-11-19T09:59:00Z"
+  }
+}

@@ -1,0 +1,9 @@
+PASS  Profiles: a missing required module or a looser lease refuses the start, naming requirement and value (P8-PROFILE-MODULES, P8-PROFILE-LIMITS)  (0.1s)
+PASS  Profiles: a standard name heartd does not know is reported by check (exit 1); run starts with the standard's rules  (0.1s)
+PASS  Profiles: a good mobile-robot configuration passes check and runs; its Card states the profile's defaults  (0.1s)
+PASS  Profiles: under mobile-robot a localization reset is hazardous: an AI's request waits; armed by proof, fired by fresh proof  (0.1s)
+PASS  Profiles: under space every physical request carries Heart-Valid-Until within maxValidSec; a stop request never needs one  (0.2s)
+PASS  Profiles: under space every physical mission step states validForSec, at most maxValidSec  (0.1s)
+PASS  Profiles: under space a hazardous step pre-approved by two people on its digest fires once at its time; one whose precondition fails is not sent (P6-MISSION-PREAPPROVED)  (14.8s)
+
+7/7 passed

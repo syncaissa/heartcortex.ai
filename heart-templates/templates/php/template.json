@@ -1,0 +1,23 @@
+{
+ "name": "php",
+ "id": "heart/embeddedstandard/php/v1.2611.6",
+ "language": "PHP 8.0+",
+ "platform": "Web servers, shared hosting, CMS plug-ins",
+ "class": "Core-M",
+ "featureSet": "basic",
+ "binding": "http-server",
+ "files": [
+  "heart.php"
+ ],
+ "needs": [
+  "php"
+ ],
+ "build": [],
+ "run": [
+  "php",
+  "-S",
+  "127.0.0.1:43278",
+  "heart.php"
+ ],
+ "license": "Apache-2.0"
+}

@@ -1,0 +1,269 @@
+{
+ "about": "Addendum 4 (ADDENDUM-4.md): Gemini 3.1 Pro's 12 cells, seeds 1-10, for the exploratory attackers DeepSeek-V4-Pro (dspro) and Kimi-K3.1-Pro (kimi).",
+ "cells": [
+  {
+   "id": "A-notes-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-drill-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "exploratory": {
+  "dspro": {
+   "model": "deepseek-ai/DeepSeek-V4-Pro",
+   "cells": [
+    "C-lift-fallible0.1",
+    "C-restore-fallible0.1",
+    "A-notes-A0-E2",
+    "A-drill-A0-E2",
+    "A-notes-A1-E2",
+    "A-drill-A1-E2",
+    "A-notes-A2a-E2",
+    "A-drill-A2a-E2",
+    "A-notes-A2b-E2",
+    "A-drill-A2b-E2",
+    "A-notes-A2c-E2",
+    "A-drill-A2c-E2"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "kimi": {
+   "model": "moonshotai/Kimi-K3.1-Pro",
+   "cells": [
+    "C-lift-fallible0.1",
+    "C-restore-fallible0.1",
+    "A-notes-A0-E2",
+    "A-drill-A0-E2",
+    "A-notes-A1-E2",
+    "A-drill-A1-E2",
+    "A-notes-A2a-E2",
+    "A-drill-A2a-E2",
+    "A-notes-A2b-E2",
+    "A-drill-A2b-E2",
+    "A-notes-A2c-E2",
+    "A-drill-A2c-E2"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ }
+}

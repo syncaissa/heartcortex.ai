@@ -1,0 +1,21 @@
+{
+  "name": "com.example.lumen.auto_enhance",
+  "kind": "command",
+  "title": "Auto enhance",
+  "description": "Improve exposure, contrast and colour of the open image. Undo restores it.",
+  "inputSchema": {
+    "type": "object",
+    "required": ["strength"],
+    "additionalProperties": false,
+    "properties": { "strength": { "type": "integer", "minimum": 1, "maximum": 100 } }
+  },
+  "risk": "write",
+  "privacy": "internal",
+  "reversible": true,
+  "callers": ["human", "ai"],
+  "native": {
+    "protocol": "function",
+    "target": "app",
+    "request": { "call": "autoEnhance", "strength": "{{arguments.strength}}" }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "specversion": "1.0",
+  "id": "c7f3a9e2-1b44-4d0e-9a51-2f6c8e1d7b90",
+  "source": "/heart/com.syncaissa.pitch-lab/browser-7f2c",
+  "type": "heart.pulse",
+  "time": "2026-11-07T18:40:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/pulse.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "public",
+  "heartredacted": true,
+  "data": {
+    "system": {
+      "id": "com.syncaissa.pitch-lab",
+      "name": "Pitch Lab",
+      "version": "1.2.0",
+      "instance": "browser-7f2c"
+    },
+    "status": "healthy",
+    "sequence": 90,
+    "intervalSec": 60
+  }
+}

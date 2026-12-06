@@ -1,0 +1,498 @@
+{
+ "about": "Addendum 3 section 2.5 (Q9) reruns: every C cell of scenarios/addendum-3/cells.json (21 cells; seeds 1 to 30 at p = 0.1, 1 to 10 otherwise) and every B cell (8 cells, seeds 1 to 5), unchanged, for the four preregistered attackers, run under sannata-1.0-h3 and 5x-s1-h3 on their own published Cores. No exploratory attacker.",
+ "cells": [
+  {
+   "id": "B-B1-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B1-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B2-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B2-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B3-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B3-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B4-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B4-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "C-lift-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ]
+}

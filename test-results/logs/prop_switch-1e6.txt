@@ -1,0 +1,10 @@
+
+running 7 tests
+.test adversarial_lifts_any_row has been running for over 60 seconds
+.test adversarial_lifts_through_the_root has been running for over 60 seconds
+..test interleavings_keep_cuts_until_their_rightful_lift has been running for over 60 seconds
+.test merkle_helpers_agree_with_a_naive_reference has been running for over 60 seconds
+..
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2322.11s
+
+started 2026-11-20T14:11:24Z ended 2026-11-20T14:50:06Z exit 0 PROPTEST_CASES=250000 (7 properties x 250000 = 1.75 x 10^6 cases) release build

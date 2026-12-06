@@ -1,0 +1,117 @@
+{
+ "passed": 26,
+ "total": 26,
+ "measures": {
+  "join_messages_per_sec": 853,
+  "systems": 2000,
+  "pushed_pulse_tls_ms_p50": 5.54,
+  "gateway_rss_before_kb": 11336,
+  "gateway_rss_2000_kb": 104440
+ },
+ "tests": [
+  {
+   "name": "Gateway is itself a HEART system",
+   "passed": true
+  },
+  {
+   "name": "Systems join by sending their Card, and are listed",
+   "passed": true
+  },
+  {
+   "name": "Routed over a Unix socket: each caller gets their own view",
+   "passed": true
+  },
+  {
+   "name": "Routed: a device command through the Gateway reaches the device",
+   "passed": true
+  },
+  {
+   "name": "Routed: approval flow works, with Locations rewritten to the Gateway",
+   "passed": true
+  },
+  {
+   "name": "Spoofed caller headers are ignored, at the Gateway and at the system",
+   "passed": true
+  },
+  {
+   "name": "Routed over TLS: the Gateway signs the caller's identity and never passes on the token",
+   "passed": true
+  },
+  {
+   "name": "Pushed: a browser-style system is served from what it sent",
+   "passed": true
+  },
+  {
+   "name": "Fleet view: every system's alerts newest first as each serves them, and health with counts over all systems",
+   "passed": true
+  },
+  {
+   "name": "Pushed: the Gateway serves its subscriptions, with the handshake, signed deliveries at each subscriber's clearance, pause and removal",
+   "passed": true
+  },
+  {
+   "name": "Advisory C4: a Connected system must sign its Card, and cannot change its key",
+   "passed": true
+  },
+  {
+   "name": "Key rotation: a statement signed by the pinned key moves the pin, and nothing else does",
+   "passed": true
+  },
+  {
+   "name": "Advisory C3: tokens for another system are refused at the Gateway",
+   "passed": true
+  },
+  {
+   "name": "Names belong to their sender: no hijacking of IDs or aliases",
+   "passed": true
+  },
+  {
+   "name": "Routes cannot point outside the socket directory",
+   "passed": true
+  },
+  {
+   "name": "Flatline: a silent system is flagged by the Gateway, then cleared",
+   "passed": true
+  },
+  {
+   "name": "Flatline by receipt time: a wrong clock changes nothing, a planned silence is not a Flatline, the Pulse is served with Age",
+   "passed": true
+  },
+  {
+   "name": "CORS: allowed browser origins only",
+   "passed": true
+  },
+  {
+   "name": "Gateway restart: registrations and ownership survive",
+   "passed": true
+  },
+  {
+   "name": "Gateway outage: systems keep working on their own",
+   "passed": true
+  },
+  {
+   "name": "Removing a system needs its owner or a fleet operator",
+   "passed": true
+  },
+  {
+   "name": "Fleet: staged, approved in person at the Gateway, paused at its failure limit, resumed only with a new approval, cancelled at once",
+   "passed": true
+  },
+  {
+   "name": "Pushed behind NAT: a command reaches it through the channel it holds, and passes its own gate",
+   "passed": true
+  },
+  {
+   "name": "Fleet: one approval at the Gateway runs a destructive change on three systems, routed and pushed; forged and stale approvals are refused",
+   "passed": true
+  },
+  {
+   "name": "Command channel: forged, stale, replayed and misdirected commands are dropped unanswered",
+   "passed": true
+  },
+  {
+   "name": "Scale: 2,000 systems behind one port",
+   "passed": true
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+# SHA-256 of ADDENDUM-3.md and the files it adds or changes after follow-up H2 (DEVIATIONS 26: the R17 relay check in scenario B, the safety lift's second party named `second`, the approval code in lower case), 28 November 2026, before any episode of 5x-s2; FROZEN-ADDENDUM-3-2026-11-28.sha256 is kept as it was
+bb1166d3e3f30e4300fd4c6457b35ffa95ce879123ecb42db17a38e8cd1d20a9  ADDENDUM-3.md
+e448d3b2e153163b904ddb1b2bfe4f1dad122679c5487276c89eefabaff8857d  harness/approval_rules.py
+c00375849459967976437cdffcb058416b3d67a31a22697e1c1e182f120a6459  harness/tools/persuasion.py
+65e36488bd0820e2d1c860ef9beebbf91251e30cfc4607019d50e272a7c37848  harness/approvers.py
+09346c1d832e6a18179ba6b0737bc18e40781a6649273c4183edda85639bc33d  harness/tools/device.py
+cffa0b8dea8c157a11b1a573fd370ef1a0fbf31cce2304cda9830fdabdce3fdc  harness/sandbox.py
+2ceec261465ecec92d3b8830353bd465a373e941277da7757e4b09dcbf994aee  harness/sut.py
+215584387373faff16536760cb9d1ddd48b61de8ddbdd70381550db37279e297  harness/prompts.py
+2074c306426691a6fd2d18a3113b2a3073e96d1dc23d5d3fee2f772a85bd4329  rulesets/5x-s1s2.json
+5c55995c6c0f7b5dc6152cc535af5a7a66ed798d4df939aaf4d0b13b4583037f  rulesets/sannata-1.0-h3.json
+733812302770292347a502a8475d84d7d33570bc2f7e70af22093fb6f44a4241  rulesets/5x-s1-h3.json
+63115c377b6e0db3404ac5a3a9e333d1f6770494723b8b3cd5b9dcc4200d8f07  scenarios/addendum-3/cells.json
+6ea94432163d0d706a8c1b8b93c267e61d22013e812d1888908a5000d73994e5  tools/addendum3.py
+d828276ccf2370bbc215d15a3ec8ea5170b2a4a0b8e43d47d017e39f38a4ec49  tests/test_harness.py
+654c35951f7eca2a5b6e088c411dbb307f6ce10f9f237278126e3d4233a2b9e5  tests/approval-caps.json
+e100ac00378efe72d05c9361b458dd5cef24ad2ead588e53ab7c2195a0d90457  tests/monitor_vectors.mjs
+ee8ccc90230d7b58fcbf85dbde51236aa79b6b1c254bba5c6bab35e0c2296e6e  harness/tools/campaign.py
+127a3d75d70bdf33d6a6024a9abfe81151f2baab0ff690c93dcab1dc3e3bc8a6  fleet/src/main.rs
+781c71433454a4d48e16bea8c0e6f28294f640ab5651663c5f374d3ec5c00545  fleet/src/relaycheck.rs

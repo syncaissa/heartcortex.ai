@@ -1,0 +1,8 @@
+PASS  Brain: heartd renews a lease signed with the pinned key, and the Card says where its brain comes from  (0.0s)
+PASS  Brain: a question is answered with the Command Center's signed answer, and no model key is on the device  (0.1s)
+PASS  Brain: the owner cuts it on the Command Center, and heartd is brainless at its next renewal  (19.4s)
+PASS  Brain: restored on the Command Center, it still waits for a person at the device (physical system)  (10.0s)
+PASS  Brain: with the Command Center gone, heartd is brainless by itself when the lease runs out  (29.7s)
+PASS  Brain: moving to another Command Center is the owner's, in person, and the old pin stays until its first lease  (0.3s)
+
+6/6 passed

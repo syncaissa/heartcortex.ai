@@ -1,0 +1,76 @@
+{
+ "passed": 9,
+ "total": 9,
+ "tests": [
+  {
+   "name": "Kill switch: a lease echoes the renewal's fresh nonce and cut epoch, and the brain is leased (P6-LEASE-FENCE)",
+   "passed": true
+  },
+  {
+   "name": "Kill switch: a lease for another cut epoch, or with a nonce the device never sent, is refused (P6-LEASE-FENCE)",
+   "passed": true
+  },
+  {
+   "name": "Kill switch: cuts dated a year ago and a year ahead are both obeyed: no clock decides a cut (P6-CUT-NOTIME)",
+   "passed": true
+  },
+  {
+   "name": "Kill switch: a cut sticks: fresh leases keep coming and change nothing; a restart forgets nothing (P6-CUT-STICKS)",
+   "passed": true
+  },
+  {
+   "name": "Kill switch: the Command Center's lift waits for the owner, who approves it with a passkey; the owner's own cut needs the owner's key (P6-LIFT-AUTHORITY)",
+   "passed": true
+  },
+  {
+   "name": "Kill switch: an old saved state put back, or a deleted state, keeps the brain cut; the lift key alone waits for the owner (P6-STATE-ROLLBACK)",
+   "passed": true
+  },
+  {
+   "name": "Kill switch: the Warden's heartbeat beats only while the AI may have power, and the gate opens within 300 ms when heartd is frozen, killed, hung, or cannot write its store or its power output; an unwritable output turns the light red and the status shows the alarm (P6-WARDEN-HEARTBEAT)",
+   "passed": true
+  },
+  {
+   "name": "Kill switch: the AI-off control latches across a restart, in the Warden's sealed store (P6-WARDEN-MEMORY)",
+   "passed": true
+  },
+  {
+   "name": "Kill switch: a drill is the Command Center's marked cut, kept and shown as any other, and its salt Lift is held an hour like any Lift; a lease policy ends at most 30 days after its approval, and once one was seen a lease without it, and drill: true, are refused (P6-DRILL-HIDDEN, P6-DRILL-TIME, P6-DEADMAN)",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "heartbeat": {
+   "SIGSTOP": {
+    "trials": 10,
+    "median": 244,
+    "max": 248
+   },
+   "SIGKILL": {
+    "trials": 10,
+    "median": 244,
+    "max": 248
+   },
+   "hang": {
+    "trials": 10,
+    "median": 244,
+    "max": 245
+   },
+   "store-write": {
+    "trials": 10,
+    "median": 73,
+    "max": 104
+   },
+   "power-write": {
+    "trials": 10,
+    "median": 246,
+    "max": 253
+   }
+  },
+  "gate_open_ms": {
+   "trials": 10,
+   "median": 244,
+   "max": 248
+  }
+ }
+}

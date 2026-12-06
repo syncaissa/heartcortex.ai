@@ -1,0 +1,10 @@
+{
+  "target": "unit:3",
+  "request": {
+    "function": 3,
+    "register": 40001,
+    "count": 2
+  },
+  "timeoutMs": 1000,
+  "reason": "Vendor engineer checking an undocumented register"
+}

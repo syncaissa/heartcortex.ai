@@ -1,0 +1,33 @@
+PASS  unit: RFC 8785 matches an independent implementation, for nested objects, arrays, numbers and text
+PASS  unit: a lease signed with the pinned key, for this system, is accepted and counted from receipt
+PASS  unit: leases with another key, for another system, too old, ended or unknown uses are refused
+PASS  unit: a lease longer than maxLeaseSec is cut to it, on the device's own clock
+PASS  unit: a signed answer for a request this device sent is used; a replay of it is not
+PASS  unit: forged answers are rejected: changed, other key, other request, model, lease, or unsigned
+PASS  unit: three rejected answers in an hour cut the brain (self-cut), and a new lease then waits for the owner
+PASS  unit: a lease that runs out is not a cut: the next one comes in without the owner
+PASS  unit: signals are checked (key, system, age, repeat) and only lower risk
+PASS  unit: one-call presence: a remote-site proof for the Action's digest restores the brain at once; others are refused
+PASS  unit: with approvals off at the HEART Hub, a restore or a force restart is refused at once, saying how to go on
+PASS  unit: decisions: deny and cancel need no proof; approve needs a proof and is never the asker's own; finished is 409
+PASS  unit: Idempotency-Key: the same key and body return the first answer and run nothing, also after a restart
+PASS  unit: PUT /heart/v1/brain/offline: off answers the brain view, on is a conflict (no auto mode), malformed is 400
+PASS  python: renews a lease from the Command Center and shows it at GET /heart/v1/brain
+PASS  python: the lease is used to explain an alert, and the signed answer is shown as a suggestion
+PASS  python: a forged answer is rejected, counted, and never shown
+PASS  python: with the link blocked the lease runs out on the device's clock: brainless, no requests
+PASS  python: a signed brain-off signal makes it brainless at once; forged, old and repeated ones are refused
+PASS  python: after a cut a new lease waits for the owner, who approves at the device
+PASS  python: the Action operations are served, and PUT /heart/v1/brain/offline answers as a device with no auto mode
+PASS  python: a brain-off in a renewal reply cuts it too, and the owner is needed again
+PASS  python: the lease is never kept over a restart, but a cut that waits for the owner is
+PASS  python + Command Center: registered, the owner turns the brain on, and the device gets a signed lease
+PASS  python + Command Center: an alert is explained by a cloud model, with the answer signed for this request
+PASS  python + Command Center: the owner cuts the brain; the device hears brain-off and is brainless
+PASS  python + Command Center: restored on the site with an emailed code, the lease still waits for the owner at the device
+PASS  esp32-full + Command Center: registered, the owner turns the brain on, and the device gets a signed lease
+PASS  esp32-full + Command Center: an alert is explained by a cloud model, with the answer signed for this request
+PASS  esp32-full + Command Center: the owner cuts the brain; the device hears brain-off and is brainless
+PASS  esp32-full + Command Center: restored on the site with an emailed code, the lease still waits for the owner at the device
+
+31/31 passed

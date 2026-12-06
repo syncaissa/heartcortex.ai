@@ -1,0 +1,349 @@
+{
+ "passed": 83,
+ "total": 83,
+ "measures": {
+  "pulse_tls_ms_p50": 3.6,
+  "pulse_tls_ms_p95": 3.79,
+  "rss_rest_kb": 14168,
+  "flood_req_per_sec": 2163,
+  "flood_errors": 0,
+  "rss_flood_before_kb": 8044,
+  "rss_flood_after_kb": 30924,
+  "binary_bytes": 5749104,
+  "wasm_bytes": 1900761
+ },
+ "tests": [
+  {
+   "name": "Basic: public discovery without credentials",
+   "passed": true
+  },
+  {
+   "name": "Basic: public Pulse holds only public fields",
+   "passed": true
+  },
+  {
+   "name": "Valve: each clearance gets its own view",
+   "passed": true
+  },
+  {
+   "name": "Auth: bad, expired and wrongly signed tokens are refused",
+   "passed": true
+  },
+  {
+   "name": "Scopes and clearance are checked on every request",
+   "passed": true
+  },
+  {
+   "name": "Unknown paths give 404, absent modules give 501",
+   "passed": true
+  },
+  {
+   "name": "Custom property reads a real Modbus register, with scaling",
+   "passed": true
+  },
+  {
+   "name": "Human command reaches the device, after the interlock is read and the person confirms in person",
+   "passed": true
+  },
+  {
+   "name": "Retry with the same key does not write twice",
+   "passed": true
+  },
+  {
+   "name": "Input outside the schema never reaches the device",
+   "passed": true
+  },
+  {
+   "name": "Failed interlock blocks the device write",
+   "passed": true
+  },
+  {
+   "name": "Peer asking for a physical action waits for a human",
+   "passed": true
+  },
+  {
+   "name": "Plain language: read runs, write waits for approval",
+   "passed": true
+  },
+  {
+   "name": "Injection in a request cannot skip approval",
+   "passed": true
+  },
+  {
+   "name": "Unknown requests are not guessed",
+   "passed": true
+  },
+  {
+   "name": "Rhythm pages and streams, and resumes from Last-Event-ID",
+   "passed": true
+  },
+  {
+   "name": "Unix socket serves the same API, with restricted permissions",
+   "passed": true
+  },
+  {
+   "name": "Host feed: the product's own events reach the Core; only its user may write",
+   "passed": true
+  },
+  {
+   "name": "Webhooks: handshake, Ed25519 signature, Valve filtering",
+   "passed": true
+  },
+  {
+   "name": "Webhook sinks must be https",
+   "passed": true
+  },
+  {
+   "name": "Malformed and oversized requests are refused",
+   "passed": true
+  },
+  {
+   "name": "Inbox accepts duplicates once, and never acts on them",
+   "passed": true
+  },
+  {
+   "name": "Self-care with no model: device loss is detected, escalated, recovered",
+   "passed": true
+  },
+  {
+   "name": "Lifecycle: a graceful restart runs at once, a forced one waits for a person in person, unknown ones are refused",
+   "passed": true
+  },
+  {
+   "name": "Inventory: parts as a tree, outside services with their status, each at the caller's clearance",
+   "passed": true
+  },
+  {
+   "name": "Config: each setting at its own level; never-share settings never come back",
+   "passed": true
+  },
+  {
+   "name": "Config: a change is checked whole, applied by the product, and becomes a revision; retries run nothing",
+   "passed": true
+  },
+  {
+   "name": "Config: a peer's change waits for a person, who approves it in person",
+   "passed": true
+  },
+  {
+   "name": "Telemetry: metrics from properties and vitals, with time series",
+   "passed": true
+  },
+  {
+   "name": "Telemetry: logs from the Core, the host feed and the product's log file, filtered, streamed, without secrets",
+   "passed": true
+  },
+  {
+   "name": "Diagnostics: tests listed, run with time limits; a disruptive one is a write with an Action",
+   "passed": true
+  },
+  {
+   "name": "Diagnostics: a peer's disruptive test waits for approval, and Stop cancels it while it runs",
+   "passed": true
+  },
+  {
+   "name": "Diagnostics: a support bundle is scoped, filtered for the caller and bounded",
+   "passed": true
+  },
+  {
+   "name": "Software: packages, SBOM and available updates, each at the caller's clearance",
+   "passed": true
+  },
+  {
+   "name": "Software: a signed update is destructive, installs after proof, and returns with rollback",
+   "passed": true
+  },
+  {
+   "name": "Software: unsigned and tampered updates are refused with signature-invalid, and nothing is installed",
+   "passed": true
+  },
+  {
+   "name": "Artifacts: upload, list, download with ranges, privacy and bounds, delete",
+   "passed": true
+  },
+  {
+   "name": "Schedules: a person's schedule fires as a new Action through the gate; a peer's waits to be adopted",
+   "passed": true
+  },
+  {
+   "name": "Schedules: a delayed lifecycle request becomes a schedule and runs later",
+   "passed": true
+  },
+  {
+   "name": "Privacy: the Valve policy tightens at once and loosens only in person; consents; export and erasure",
+   "passed": true
+  },
+  {
+   "name": "Memory: received messages are remembered at their level, searched and forgotten",
+   "passed": true
+  },
+  {
+   "name": "AI: any change to the policy is destructive and runs only in person; usage is listed per day",
+   "passed": true
+  },
+  {
+   "name": "Evolving: a model is pinned only after its regression suite passes; rollback; lessons; feedback",
+   "passed": true
+  },
+  {
+   "name": "Stop: immediate, needs no model, blocks AI, cancels what is waiting",
+   "passed": true
+  },
+  {
+   "name": "One Stop: PUT /tending/autonomy max 2 is Stop, with heart.tend alone; stop the pump is not Stop",
+   "passed": true
+  },
+  {
+   "name": "Presence methods: an enrolled passkey proves presence; listing shows no keys; removal needs no proof",
+   "passed": true
+  },
+  {
+   "name": "Alerts carry a fault code; a report names one; one PATCH acknowledges, silences and resolves",
+   "passed": true
+  },
+  {
+   "name": "Mutes: matching alerts are listed with silencedUntil, a critical one only by name; maintenance leaves alerts alone",
+   "passed": true
+  },
+  {
+   "name": "Update policy: narrowing is a write, every widening waits for a person in person",
+   "passed": true
+  },
+  {
+   "name": "Service records: a calibration sets the part's dates; an unknown part and a future date are refused",
+   "passed": true
+  },
+  {
+   "name": "Monitoring: moving to another Hub is destructive, for a person only, and the old pin stays until the first hello",
+   "passed": true
+  },
+  {
+   "name": "Custom definitions: preview sends nothing, unsafe ones are refused",
+   "passed": true
+  },
+  {
+   "name": "Advisory C3: tokens for another system, and key-bound tokens without proof, are refused",
+   "passed": true
+  },
+  {
+   "name": "Advisory C1: an AI agent cannot approve, and approval needs a passkey for that exact action",
+   "passed": true
+  },
+  {
+   "name": "Advisory C2: an AI cannot add a Playbook; an administrator adopts it in person",
+   "passed": true
+  },
+  {
+   "name": "Advisory C4: the Card is signed by the system's identity key",
+   "passed": true
+  },
+  {
+   "name": "Advisory C3: Gateway headers on the socket count only from the Gateway's own user",
+   "passed": true
+  },
+  {
+   "name": "Security: the summary, evidence signed over the caller's nonce, and a chained audit log",
+   "passed": true
+  },
+  {
+   "name": "Security: a rotated identity key keeps clients working through the overlap, and a restart",
+   "passed": true
+  },
+  {
+   "name": "Platform: hardware, power, network and clock, per clearance",
+   "passed": true
+  },
+  {
+   "name": "Peers: trusting is destructive, the inbox takes only listed types, a blocked peer is refused",
+   "passed": true
+  },
+  {
+   "name": "Batch: every item meets its scope, the gate and its own proof of presence",
+   "passed": true
+  },
+  {
+   "name": "Native: passthrough reads only with proof of presence, never writes here, never for AI",
+   "passed": true
+  },
+  {
+   "name": "Allowlist: widening is destructive with presence, narrowing is a write",
+   "passed": true
+  },
+  {
+   "name": "Reasoning Gateway: keys stay in heartd, context stays untrusted, answers in the Reason format",
+   "passed": true
+  },
+  {
+   "name": "Provisioning: claim with the code from the box, locks after wrong codes, transfer ends the old owner's tokens",
+   "passed": true
+  },
+  {
+   "name": "Provisioning: claim by CPace key exchange, the code never travels; wrong tags count as wrong codes",
+   "passed": true
+  },
+  {
+   "name": "Presence by the device's own button, and the owner's human envelope for routine physical changes",
+   "passed": true
+  },
+  {
+   "name": "Release, then claim again: grants need presence to widen, ownership ends completely, the code is new and shown only at the device",
+   "passed": true
+  },
+  {
+   "name": "Basic credential profile: one owner key, shown once, kept as a hash, replaced at the device",
+   "passed": true
+  },
+  {
+   "name": "Measure: Pulse latency and memory at rest",
+   "passed": true
+  },
+  {
+   "name": "Flood: 20,000 requests, memory stays bounded and it keeps answering",
+   "passed": true
+  },
+  {
+   "name": "Port: a taken port fails clearly; another configured port is published in the Card",
+   "passed": true
+  },
+  {
+   "name": "TLS: plain HTTP is refused on a non-loopback address",
+   "passed": true
+  },
+  {
+   "name": "Model: answers go through the Valve, with receipts and budgets",
+   "passed": true
+  },
+  {
+   "name": "Model: private data reaches the model only while consent is granted; usage per day",
+   "passed": true
+  },
+  {
+   "name": "Model: losing the cloud steps down and keeps serving; a model at A3 without the brain switch does not start",
+   "passed": true
+  },
+  {
+   "name": "Crash: kill -9 during a device write, the Action is not repeated",
+   "passed": true
+  },
+  {
+   "name": "Power loss: 25 kills during heavy writes never damage state",
+   "passed": true
+  },
+  {
+   "name": "Damaged state: the Core starts anyway and keeps the file",
+   "passed": true
+  },
+  {
+   "name": "Watchdog: restarts a killed Core and a hung Core",
+   "passed": true
+  },
+  {
+   "name": "Watchdog: repeated failure leaves the Core off",
+   "passed": true
+  },
+  {
+   "name": "WASM: the same Core answers in Node, with the same Valve",
+   "passed": true
+  }
+ ]
+}

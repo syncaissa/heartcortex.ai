@@ -1,0 +1,34 @@
+{
+  "specversion": "1.0",
+  "id": "5b0e3c7d-1a94-4f28-b6c3-8d2f7a1e9c44",
+  "source": "/heart/com.syncaissa.pitch-lab/browser-7f2c",
+  "type": "heart.receipt",
+  "time": "2026-11-07T18:30:02Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/receipt.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "id": "e93a6d10-4c5b-4b72-9f08-2c7d1b6a3e55",
+    "recipient": {
+      "kind": "model-provider",
+      "name": "anthropic"
+    },
+    "highestLevelSent": "internal",
+    "purpose": "ask: explain intonation drift",
+    "bytesSent": 1840,
+    "contentSha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "commitment": "sha256-salted",
+    "transforms": [
+      {
+        "path": "rhythm:/attributes/recordingPath",
+        "op": "drop"
+      },
+      {
+        "path": "rhythm:/attributes/pitchFrames",
+        "op": "summarize"
+      }
+    ],
+    "blocked": false
+  }
+}

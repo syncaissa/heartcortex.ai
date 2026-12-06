@@ -1,0 +1,22 @@
+{
+  "specversion": "1.0",
+  "id": "00000044-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.monitoring",
+  "time": "2026-11-13T08:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/monitoring.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "private",
+  "data": {
+    "url": "https://heartcortex.ai",
+    "siteKey": "Nw1w7cGJXAt0tYAx1V3B6x4y8sY8yAK1Zr0xH2mQ9aE",
+    "pinnedAt": "2026-10-01T09:00:00Z",
+    "next": {
+      "url": "https://hub.water.example",
+      "siteKey": "q8V3iOQ2vYk6N0wXb1fR9sLm4tZc7uJe5hGa2dPy0Ks",
+      "since": "2026-11-13T08:00:00Z",
+      "by": "owner@water.example"
+    }
+  }
+}

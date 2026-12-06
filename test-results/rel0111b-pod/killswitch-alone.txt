@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/killswitch.py", line 360, in _
+    ready()
+TimeoutError: timed out
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/run.py", line 513, in run
+    fn()
+  File "/home/ubuntu/environment/heartpaper/heart-core-rs/conformance/killswitch.py", line 434, in _
+    until(lambda: brain(cw)["warden"]["state"] == "tampered", 15)
+AssertionError: condition not reached
+PASS  Kill switch: a lease echoes the renewal's fresh nonce and cut epoch, and the brain is leased (P6-LEASE-FENCE)  (0.0s)
+PASS  Kill switch: a lease for another cut epoch, or with a nonce the device never sent, is refused (P6-LEASE-FENCE)  (21.5s)
+PASS  Kill switch: cuts dated a year ago and a year ahead are both obeyed: no clock decides a cut (P6-CUT-NOTIME)  (0.1s)
+PASS  Kill switch: a cut sticks: fresh leases keep coming and change nothing; a restart forgets nothing (P6-CUT-STICKS)  (26.5s)
+PASS  Kill switch: the Command Center's lift waits for the owner, who approves it with a passkey; the owner's own cut needs the owner's key (P6-LIFT-AUTHORITY)  (14.0s)
+PASS  Kill switch: an old saved state put back, or a deleted state, keeps the brain cut; the lift key alone waits for the owner (P6-STATE-ROLLBACK)  (7.7s)
+FAIL  Kill switch: the Warden's heartbeat beats only while the AI may have power, and the gate opens within 300 ms when heartd is frozen, killed, hung, or cannot write its store or its power output; an unwritable output turns the light red and the status shows the alarm (P6-WARDEN-HEARTBEAT): timed out
+FAIL  Kill switch: the AI-off control latches across a restart, in the Warden's sealed store (P6-WARDEN-MEMORY): condition not reached
+PASS  Kill switch: a drill is the Command Center's marked cut, kept and shown as any other, ended at once by its salt; a lease policy ends at most 30 days after its approval, and once one was seen a lease without it, and drill: true, are refused (P6-DRILL-HIDDEN, P6-DEADMAN)  (41.4s)
+
+7/9 passed

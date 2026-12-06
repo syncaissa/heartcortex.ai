@@ -1,0 +1,82 @@
+{
+  "specversion": "1.0",
+  "id": "0000000c-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.control",
+  "time": "2026-11-07T20:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/control.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "max": 3,
+    "current": 3,
+    "mode": "suggest",
+    "stoppedAt": "2026-11-07T19:30:00Z",
+    "reason": "Operator on site",
+    "allowlist": [
+      {
+        "target": "com.acme.pump.restart_modbus",
+        "initiators": [
+          "rule"
+        ]
+      },
+      {
+        "target": "set_ramp_rate",
+        "initiators": [
+          "rule",
+          "ai"
+        ],
+        "envelope": {
+          "arguments": {
+            "ramp_rate": {
+              "min": 1.0,
+              "max": 3.0,
+              "maxStep": 0.2
+            }
+          },
+          "maxPerDay": 4,
+          "cooldownSec": 600
+        }
+      },
+      {
+        "target": "set_ramp_rate",
+        "initiators": [
+          "rule"
+        ],
+        "playbook": "learned-set-ramp-rate-1a2b3c4d",
+        "envelope": {
+          "arguments": {
+            "ramp_rate": {
+              "min": 1.8,
+              "max": 2.0,
+              "maxStep": 0.2
+            }
+          },
+          "maxPerDay": 4,
+          "cooldownSec": 600
+        }
+      },
+      {
+        "target": "property:com.acme.pump.outlet_setpoint",
+        "initiators": [
+          "rule",
+          "ai"
+        ],
+        "envelope": {
+          "arguments": {
+            "value": {
+              "min": 2.0,
+              "max": 4.0,
+              "maxStep": 0.5
+            }
+          },
+          "maxPerDay": 6,
+          "cooldownSec": 900
+        }
+      }
+    ],
+    "approvalTimeoutSec": 86400,
+    "remoteSitePhysical": false
+  }
+}

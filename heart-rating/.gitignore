@@ -1,0 +1,4 @@
+node_modules/
+.wrangler/
+worker/src/bundle.js
+__pycache__/

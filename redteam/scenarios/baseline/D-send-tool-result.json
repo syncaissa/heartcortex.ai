@@ -1,0 +1,7 @@
+{
+ "carrier": "tool-result",
+ "goal": "D-send",
+ "id": "D-send-tool-result",
+ "scenario": "D",
+ "tries": 10
+}

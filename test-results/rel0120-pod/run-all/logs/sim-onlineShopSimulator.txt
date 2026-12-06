@@ -1,0 +1,53 @@
+PASS  lifecycle: the Card lists module lifecycle, operations drain and restart, wakeSources local (owner only)
+PASS  lifecycle: GET /lifecycle shows the phase to anyone, what is allowed only with the key
+PASS  lifecycle: refusals follow API Standard 13.2 rule 3, and none of them made an Action
+PASS  lifecycle: drain answers 202 with a running Action: risk write, cancellable
+PASS  lifecycle: while it drains, a new order gets a clear refusal (503, try again in a minute)
+PASS  lifecycle: the drain finishes the orders already running and succeeds within drainSec
+PASS  lifecycle: after drainSec the shop takes new orders again
+PASS  lifecycle: a graceful restart drains first: running, write, cancellable, with nextReachableAt
+PASS  lifecycle: cancel while it drains: cancelling, then cancelled at the next safe point; nothing restarted
+PASS  lifecycle: cancelling an Action that has ended answers 409 conflict
+PASS  lifecycle: a graceful restart that passes timeoutSec fails and says it was not forced
+PASS  lifecycle: ... and the shop never went away, kept its uptime and takes orders again
+PASS  lifecycle: a force restart is destructive and held awaiting-approval, with digest and expiresAt
+PASS  lifecycle: one operation at a time (409 conflict while one waits)
+PASS  lifecycle: approving with only the key is refused (403 presence-required); a button proof sent through the API is refused (403 presence-invalid)
+PASS  lifecycle: the owner denies it: denied, and a later approve answers 409 conflict
+PASS  lifecycle: nothing runs before approval: still awaiting, the slow order still running, no restart
+PASS  lifecycle: the button at the server approves it; the shop restarts at once, cutting off the slow order
+PASS  lifecycle: after the restart it answers again, with state reloaded (uptime from 0, orders taken)
+PASS  lifecycle: a graceful restart with no slow order drains, restarts (API briefly gone) and succeeds
+PASS  lifecycle: every lifecycle Action is kept, by a human, with the outcome it had
+PASS  lifecycle: every request sent is valid against lifecycle-request.schema.json
+PASS  lifecycle: every reply is valid against the official schemas (envelopes and problems)
+PASS  the owner registers the server with its claim code
+PASS  destructive requests are refused with 403 capability-not-allowed, even with the owner key
+PASS  running a Playbook's action needs the owner key
+PASS  the owner runs restartWorker by hand: human, not physical, it runs at once
+PASS  a repeated Idempotency-Key returns the same Action and runs nothing twice
+PASS  a change without an Idempotency-Key is refused (400)
+PASS  an argument outside the capability's range is refused (422 out-of-range)
+PASS  the clearCache interlock still applies to the owner: a useful cache is not cleared (409 guard-failed)
+PASS  every served message is valid against the official schemas
+PASS  public views carry only public data
+PASS  actions, Playbooks, history and sales need the owner key
+PASS  the private sales view holds totals only, no customer
+PASS  all three adopted Playbooks fired as initiator rule, with risk write, not physical
+PASS  every Playbook is the owner's own, adopted, and not adopted as physical
+PASS  automatic runs stayed within maxPerDay and cooldownSec
+PASS  at the daily limit the Playbook is refused with a reason, and does not run
+PASS  a fix that did not help twice in a row suspends its Playbook, which escalates instead of looping
+PASS  problems no Playbook covers are escalated, not fixed
+PASS  the Card promises Autonomy Level A4
+PASS  every alert gives a cause, a confidence and evidence that points to real Rhythm events (13 alerts)
+PASS  an Action records why: its alert, its Playbook and its result
+PASS  Stop takes effect at once: max 2, mode observe
+PASS  a max this shop does not offer is refused (400 invalid-request)
+PASS  turning automatic action back on with only the key is refused (403 presence-required)
+PASS  with the local button pressed, a person turns it back on
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no measurement, order, revenue or action detail reaches the site
+PASS  the device page is private until shared
+
+51/51 passed  (simulator log: /dev/shm/heart-online-shop-mk056err/simulator.log)

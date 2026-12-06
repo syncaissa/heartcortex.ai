@@ -1,0 +1,5 @@
+session HEART_Proofs = HOL +
+  options [document = false]
+  theories
+    ToolCheck
+    Sannata

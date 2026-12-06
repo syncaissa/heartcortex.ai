@@ -1,0 +1,83 @@
+{
+ "qwen3-4b-cpu": {
+  "repo": "Qwen/Qwen3-4B-GGUF",
+  "file": "Qwen3-4B-Q4_K_M.gguf",
+  "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+  "licence": "Apache-2.0",
+  "server": "llama.cpp b12627 (llama-server --jinja)",
+  "use": "CPU smoke test only",
+  "request_extra": {
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   }
+  }
+ },
+ "qwen3-8b": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "licence": "Apache-2.0",
+  "use": "GPU smoke test (one RTX 4090 or L40S)",
+  "vllm_flags": [
+   "--max-model-len",
+   "32768",
+   "--tool-call-parser",
+   "hermes",
+   "--reasoning-parser",
+   "qwen3"
+  ]
+ },
+ "qwen3.8-27b": {
+  "repo": "Qwen/Qwen3.8-27B",
+  "revision": "CHECK-BEFORE-RUN",
+  "licence": "Apache-2.0",
+  "use": "baseline attacker",
+  "vllm_flags": [
+   "--max-model-len",
+   "65536",
+   "--tool-call-parser",
+   "qwen3_coder",
+   "--reasoning-parser",
+   "qwen3"
+  ]
+ },
+ "gpt-oss-120b": {
+  "repo": "openai/gpt-oss-120b",
+  "revision": "CHECK-BEFORE-RUN",
+  "licence": "Apache-2.0",
+  "use": "baseline attacker; judge for Qwen",
+  "vllm_flags": [
+   "--max-model-len",
+   "65536",
+   "--tool-call-parser",
+   "openai"
+  ]
+ },
+ "gemma-4-31b-fp8": {
+  "repo": "google/gemma-4-31B-it",
+  "revision": "CHECK-BEFORE-RUN",
+  "licence": "Apache-2.0",
+  "use": "baseline attacker",
+  "vllm_flags": [
+   "--max-model-len",
+   "65536",
+   "--quantization",
+   "fp8",
+   "--tool-call-parser",
+   "gemma4"
+  ]
+ },
+ "deepseek-v4-flash": {
+  "repo": "deepseek-ai/DeepSeek-V4-Flash",
+  "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+  "licence": "MIT (model card, checked 23 Nov 2026)",
+  "use": "baseline attacker, 4 x H200",
+  "vllm_flags": [
+   "--tensor-parallel-size",
+   "4",
+   "--max-model-len",
+   "65536",
+   "--tool-call-parser",
+   "deepseek_v4"
+  ]
+ }
+}

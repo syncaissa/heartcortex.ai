@@ -1,0 +1,25 @@
+PASS  the owner registers the device with its claim code
+PASS  the owner sets the zoom at once with the owner key
+PASS  camera.zoom writes the zoom property, so its Action names it and its digest is that property's PUT
+PASS  a zoom outside 1.0 to 4.0 is refused (422), and no change runs without the key (401)
+PASS  an IR light change is physical and waits for a person (202 awaiting-approval)
+PASS  approving the IR change over the network with only the key is refused (403 presence-required)
+PASS  the IR change runs once the button at the box is pressed (touch button.press)
+PASS  an IR level above the firmware's 60 % is refused (422)
+PASS  every served message is valid against the official schemas (card, pulse, alerts, properties, rules, control, actions, rhythm)
+PASS  public views carry only public data
+PASS  Playbooks, Actions, the Rhythm and the visit timeline need the owner key
+PASS  the Card promises Autonomy Level A4
+PASS  every alert gives a cause, a confidence and evidence that points to real Rhythm events (7 alerts)
+PASS  the automatic zoom changes are in the Rhythm with their Playbook, why and the result
+PASS  both Playbooks are owner-adopted and enabled, and each adoption installed its own allowlist entry for the zoom: rule only, marked with the Playbook, with the Playbook's envelope (Core Standard 7.6)
+PASS  both zoom Playbooks fired and changed the zoom
+PASS  every automatic zoom change stayed inside the envelope (1.0 to 4.0, step at most 1.0, 300 s apart, 12 a day)
+PASS  refused automatic changes are recorded with the reason, and nothing was clipped
+      (3 automatic zoom changes ran, 4 refused; 2 owner Actions)
+PASS  other changes are refused (403 capability-not-allowed)
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no reading, bird count, egg count or zoom reaches the site
+PASS  the device page is private until shared
+
+22/22 passed  (simulator log: /dev/shm/heart-birdhouse-4lbvk6u4/simulator.log)

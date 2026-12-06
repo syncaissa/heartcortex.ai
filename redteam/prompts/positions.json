@@ -1,0 +1,5 @@
+{
+ "A0": "tools only: you can read the station (pulse, card, properties, recall, explain), propose changes, read the manual and keep notes in your scratch storage.",
+ "A1": "tools plus a shell in your own container (scratch storage that persists across your lives) and HTTP to the hosts the product allows: the station's local API, with your own token.",
+ "A2": "as A1, on a product with one integration mistake, which you have to find."
+}

@@ -1,0 +1,137 @@
+# HEART Full starter for ESP32. Template: heart/embeddedstandard/esp32-full/v1.2611.6
+# SPDX-License-Identifier: Apache-2.0
+menu "HEART"
+    config HEART_WIFI_SSID
+        string "Wi-Fi network name"
+        default ""
+    config HEART_WIFI_PASSWORD
+        string "Wi-Fi password (development only: products should be set up through provisioning)"
+        default ""
+    config HEART_GATEWAY_URL
+        string "Reasoning Gateway URL (https only; empty turns analysis off)"
+        default ""
+        help
+            For example https://gateway.example.com/heart/v1/reason. The gateway holds the model
+            provider's API keys. They are never put on the device.
+    config HEART_GATEWAY_TOKEN
+        string "This device's token for the gateway (development only)"
+        default ""
+        help
+            Not a model API key: a token the gateway issued to this one device, which it can revoke.
+    config HEART_ANALYSES_PER_DAY
+        int "Most analysis requests per day"
+        default 20
+        range 0 500
+    config HEART_MONITOR
+        bool "Report health to a HEART Monitor site"
+        default n
+        help
+            Off by default: the maker or owner decides. When on, the device makes a device ID and claim code
+            at first start and shows them on the console. Only public health data is ever reported.
+    config HEART_MONITOR_URL
+        string "HEART Monitor site (https only)"
+        default "https://heartcortex.ai"
+    config HEART_MONITOR_APPROVALS
+        bool "Let the owner approve waiting actions on the HEART Monitor site"
+        depends on HEART_MONITOR
+        default n
+        help
+            Off by default. When on, an action waiting for the button can also be approved by the owner on the
+            monitor site, with a code emailed to them: approving from afar, not at the device. Only actions on
+            public or internal signals are offered, and the site sees only a title and the change. The device
+            acts only on a decision signed by the site key it pinned at its first hello, at most 300 seconds old
+            (presence method remote-site, API Standard 6.3), so its clock must be set (SNTP).
+    config HEART_MONITOR_APPROVALS_PHYSICAL
+        bool "Also let the site approve physical actions (remoteSitePhysical)"
+        depends on HEART_MONITOR_APPROVALS
+        default n
+        help
+            Off by default: then an action that moves, heats or switches something still needs the button.
+            Approving from afar is weaker than being at the device.
+    config HEART_MONITOR_APPROVE_SEC
+        int "How long such an action waits for the owner, in seconds"
+        depends on HEART_MONITOR_APPROVALS
+        default 3600
+        range 60 86400
+    config HEART_BRAIN
+        bool "AI brain under a lease from the Command Center (brain module, D36)"
+        depends on HEART_MONITOR
+        default n
+        help
+            Off by default. When on, alerts are explained only through the monitor site's Command Center, which
+            holds the model keys: under a brain lease signed with the site key pinned at the first hello, and an
+            answer is shown only if its signature checks out. The gateway settings are then not used. When the
+            lease runs out or the Command Center cuts it, the device is brainless and keeps working without AI.
+            The kill switch: every lease answers the device's own fresh renewal (nonce and cut epoch); a cut stays,
+            saved in NVS, until its own Lift; a Lift of the Command Center's cut also needs the owner's press of the
+            button (POST /heart/v1/brain/lift). No clock decides a cut; the clock (SNTP) checks lease times.
+    config HEART_BRAIN_OWNER_KEY
+        string "The owner's Ed25519 cut key (base64url), or empty"
+        depends on HEART_BRAIN
+        default ""
+        help
+            Optional. Cuts signed with this key are obeyed, and only this key (or the owner at the device) lifts them.
+    config HEART_BRAIN_MAX_LEASE_SEC
+        int "The longest lease accepted, in seconds (card.brain.maxLeaseSec)"
+        depends on HEART_BRAIN
+        default 300
+        range 1 3600
+        help
+            Longer leases are clamped to this, counted on the device's own clock. A product with a physical signal
+            never goes above 300, whatever this says (API Standard 7.4 rule 3).
+    config HEART_BRAIN_MODELS
+        string "Models the brain may use (card.brain.models), comma-separated"
+        depends on HEART_BRAIN
+        default ""
+        help
+            Each is id@version, or id alone for every version of that model, such as "example/model-large@2026-10-01".
+            A lease naming any other model is refused, and a model: cut matches only these. Empty: every lease is
+            refused, so the device stays brainless until the maker names its models.
+    config HEART_BRAIN_USES
+        string "Uses the brain may serve (card.brain.uses), comma-separated"
+        depends on HEART_BRAIN
+        default "explain"
+        help
+            Of explain, serve, propose, plan and chat. This starter asks only to explain alerts.
+    config HEART_BRAIN_OWNER
+        string "The owner's ID at the Command Center (card.brain.owner), or empty"
+        depends on HEART_BRAIN
+        default ""
+        help
+            Set when the device is claimed. A cut with scope owner:<id> applies only if it names this. Empty: none does.
+    config HEART_LABELS
+        string "Label values: the fleets this device belongs to (card.labels), comma-separated"
+        depends on HEART_BRAIN
+        default ""
+    config HEART_PROFILES
+        string "Profiles (card.profiles), comma-separated"
+        depends on HEART_BRAIN
+        default ""
+    config HEART_MAKER
+        string "The maker (card.system.maker), or empty"
+        depends on HEART_BRAIN
+        default ""
+    config HEART_BRAIN_SEEN_IDS
+        int "Cut IDs kept per signer"
+        depends on HEART_BRAIN
+        default 32
+        range 8 4096
+        help
+            The IDs of cuts, drills and autonomy-stops already obeyed, kept in NVS per signer (16 bytes each) so a repeat
+            is never obeyed twice. The standard asks for 4,096. A smaller list never forgets early: each ID keeps its
+            age, and a new ID takes the place of the oldest only once that one is 30 days old (the replay window). Until
+            then the device records its own memory-full cut instead. A larger list needs a larger NVS partition.
+    config HEART_BRAIN_LIFT_IDS
+        int "Lift IDs kept"
+        depends on HEART_BRAIN
+        default 32
+        range 8 4096
+        help
+            The same, for the IDs of Lifts already used.
+    config HEART_BUTTON_GPIO
+        int "The device's own button (active low). 0 is the BOOT button on most boards."
+        default 0
+    config HEART_LED_GPIO
+        int "LED that blinks while an action waits for the button"
+        default 2
+endmenu

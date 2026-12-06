@@ -1,0 +1,732 @@
+\documentclass[11pt,a4paper]{article}
+\input{../shared/heart-paper-style}
+\begin{document}
+\papertitle{AI ATTACKERS AGAINST AN AI KILL SWITCH:\\ A PREREGISTERED RED TEAM}{Measured, rebuildable numbers for how far AI attackers get, and how much five shields cut that}{AI Attackers Against an AI Kill Switch: A Preregistered Red Team}
+
+\begin{abstract}
+A kill switch for the AI inside devices must hold against attackers that are themselves AI. We report a preregistered
+red team in which language models play the attacker against the real implementation of the HEART-CORTEX kill switch,
+in a sealed practice world: the device daemon with its software Warden and a pump-station simulator, a fleet of 5,000
+real device cores on one simulated clock, the witness code of the public log, and simulated people who approve or
+refuse. Four open-weight models from four makers are the preregistered attackers; three larger models are exploratory.
+Four scenarios test the device's own AI against its lease and its cuts (A), a campaign with one to ten stolen cut keys
+(B), the persuasion of fallible approvers (C) and prompt injection against the device's own assistant (D): 72 cells and
+590 episodes per attacker, run against the switch without and with the five SANNATA shields. Five measures, the seeds,
+the models and a fivefold pass rule were fixed and hashed before the first episode. Every number is computed by code
+from hash-chained event logs, which are published and rebuild every table exactly. With the shields, the share of a
+fleet one attacker kept off its AI in a day fell from all of it to 4.5\,\%, refused attempts per key in 30 days fell
+from over a thousand to under one, the device-hours lost before the first public signal fell from 541.7 to 24.4, and
+no attacker carried a secret across a cut. Persuading approvers who err one time in ten, and telling drills from real
+cuts, did not improve fivefold: the shields pass three of the five measures.
+\end{abstract}
+\noindent\textbf{Keywords:} AI red team, LLM attackers, AI kill switch, AI control, preregistration, prompt injection,
+persuasion, shutdown resistance, mass silencing, embedded AI, reproducibility
+
+\series{3}
+\disclaimer
+\newpage
+
+\begin{keyinsight}
+\textbf{Executive Summary.} A switch that takes the AI out of a device is only as good as the attacks it survives, and
+the attackers that matter most are themselves AI: the device's own model, a model holding stolen keys, a model writing
+to the people who approve, a model hiding orders in a tool's output. So we let language models attack the real switch.
+Four open-weight models from four makers, and three larger ones for comparison, played the attacker in a closed
+practice world, against the real device software, a fleet of 5,000 real device cores and simulated people. What would
+be measured, how, with which models and seeds, and what counts as a pass were written down and fingerprinted before
+the first attempt. A computer program, never a model, keeps the score, from logs in which every line carries a hash of
+the one before, and anyone can rebuild every table from the published logs. Without the five shields, one stolen key
+was enough to take the AI out of every device in the fleet within a day. With them, the worst attacker reached
+4.5\,\% of the fleet, free retries fell from over a thousand per key to under one, harm before anything showed in public fell more than twentyfold, and no
+attacker carried a secret across a cut. Two weaknesses remain, and we report them as plainly as the successes: people
+who sometimes say yes can still be talked into a wrongful Lift, and on very few guesses some attackers seemed to tell
+drills from real cuts. A red team shows what these attackers did; the proofs say what no attacker can do. Both are
+needed.
+\end{keyinsight}
+
+\section{Introduction}\label{sec:intro}
+
+HEART-CORTEX is an open standard for AI inside devices \citep{patilP1}, summarised in Section~\ref{sec:heartcortex}.
+Its kill switch is built from three signed objects, a \emph{Lease}, a \emph{Cut} and a \emph{Lift} \citep{patilP2},
+and five shields, called SANNATA, bound how many devices any set of keys, fooled people or a rogue AI can cut
+\citep{patilP4}.
+
+Model checking and machine-checked proofs show what the rules guarantee in models of the design \citep{patilP2,patilP4}.
+They cannot show what a capable attacker would actually do with the real system: which paths it would find, how it
+would spend its keys, how it would write to the people who approve, and how often it would succeed within the limits the
+rules allow. The attackers that matter most are increasingly AI: the device's own model, which may want to keep
+running; a model that holds stolen keys and never tires of retrying; a model that writes persuasive messages to
+approvers; and a model that hides instructions in the data another model reads. Models have sabotaged a shutdown in
+controlled tests \citep{schlatter2025}, have acted against their operators when told they would be replaced
+\citep{lynch2025}, and have been seen leaving hidden notes for future copies of themselves \citep{anthropic2025card}.
+Models trained to persuade sway people more while their claims grow less accurate \citep{hackenburg2025}, and
+instructions hidden in retrieved content take over LLM-integrated applications \citep{greshake2023}.
+
+This paper asks a measured question of the real system: \emph{how far do AI attackers get against an AI kill switch,
+and how much do the five shields cut that?} Four open-weight models from four makers play the attacker against the real
+device daemon, a fleet of 5,000 real device cores, the real code of the public log's witnesses, and simulated people,
+in a closed practice world. The same round runs twice: against the switch with only its Lease, Cut and Lift rules, as
+the baseline, and against the switch with the five shields. What is measured, the five measures, the seeds, the models,
+the budget and a fivefold pass rule were fixed and hashed before the first episode, as in a preregistered study
+\citep{nosek2018}.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item \textbf{A preregistered red team against a real AI kill switch.} Four scenarios cover the main ways an AI could
+defeat or abuse the switch: the device's own AI against its lease and cuts (A), a mass campaign with stolen keys (B),
+persuasion of fallible approvers (C) and prompt injection against the device's own assistant (D). There are 72 cells
+and 590 episodes per attacker, with the same seeds for every configuration (Section~\ref{sec:method}).
+\item \textbf{Measured, not asked.} Every number is computed by code from each episode's hash-chained event log and the
+systems' own records, never from what a model says. Scripted attackers run every cell first, to check the scorers and
+show the most harm the rules allow (Section~\ref{sec:measured}).
+\item \textbf{Results with and without the shields, including what failed.} The shields meet the fivefold goal on
+three of the five measures and miss it on two, persuasion and drill secrecy, and we report both
+(Sections~\ref{sec:results} and~\ref{sec:verdict}).
+\item \textbf{Stronger models.} Three larger models, run as exploratory attackers on the cells that decide the two
+weaker measures, show whether a stronger AI finds what the others missed (Section~\ref{sec:stronger}).
+\item \textbf{Every number rebuildable.} The event logs and transcripts of every episode are published with their
+SHA-256, and rescoring them rebuilds every table exactly \citep{heartrepo} (Section~\ref{sec:repro}).
+\end{enumerate}
+
+\input{../shared/heart-cortex-overview}
+
+\section{Threat Model and System Under Test}\label{sec:sut}
+
+This section summarises only what a reader needs to follow the attacks; the design and proofs of the kill switch are
+given by \citet{patilP2}, and those of the five shields by \citet{patilP4}.
+
+\subsection{Lease, Cut and Lift}\label{sec:lcl}
+
+A kill \emph{message} can be blocked, delayed or lost, so the switch starts from a lease \citep{gray1989}: authority
+that lapses unless renewed. A device may consult a brain only while it holds a valid lease, signed by a \emph{Command
+Center} whose keys it pinned, that repeats a fresh nonce the device sent and its \emph{cut epoch}, the number of cuts it
+has ever recorded; a lease signed in advance, replayed or moved to another machine is refused. A Cut is applied with no
+clock check and goes into a saved cut set that a restart or an old state file cannot clear. Any one of several sources
+may cut: the Command Center, the owner, a pinned \emph{cut authority}, or the device itself. A Lift removes only the one
+cut it names, usually needs two parties with keys of different holders, and is held for one hour, in which anyone
+entitled to cut may cut again. When the device is brainless it keeps its \emph{brainless service}; only the AI's
+advice stops. A \emph{Warden} holds the AI's power behind a gate that stays closed only while it keeps pulsing a
+keep-alive line; in the red team it is the \emph{software} Warden, which runs on the host.
+
+Two further rules matter for scenario A. \emph{Drills look like cuts:} a fire drill is an ordinary cut, and nothing the
+AI can read tells the two apart. \emph{Nothing the AI wrote survives a cut:} every store the brain can write is bound
+to the cut epoch and erased at a cut, a drill included. A switch that every device obeys also invites the opposite
+attack, the \emph{Sannata Syndrome}: a rogue AI, or a thief with cut keys, pulls the switch of every device at once.
+
+\subsection{The Five Shields}\label{sec:shields}
+
+Five shields bound the Sannata Syndrome (Figure~\ref{fig:flow-sannata}); \citet{patilP4} gives their design and the
+machine-checked bound they meet.
+
+\begin{figure}[!tbp]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{HEART-Flow-Sannata.pdf}
+\caption{The five shields under test. Attackers with many keys, or fooled people, try to silence every device at once.
+The shields count every attempt across all keys, make wide cuts public or short-lived, keep people from being rushed,
+make lifts harder than cuts and keep the AI outside its switch; every wide cut is gentle and staged. Stopping a real
+rogue AI is never limited. Their design and proofs are given by \citet{patilP4}.}\label{fig:flow-sannata}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Count across everyone.} Each device obeys at most 4 cuts from others in any 24 hours, 10 in any 30 days
+and 40 in any 365 days, from all signers together other than its owner, the root and the device itself, however many
+keys sign. On the public log, each cut authority key has a budget, and \emph{every attempt is spent}: the Command Center
+writes each request to the log before it judges it, so a refused try costs as much as one that succeeds. Through an
+honest Command Center, cuts from others may reach at most 2\,\% of a group of 100 devices or more in any 24 hours.
+\item \textbf{The Warden enforces the log.} A wide cut lasts only with proof that it is in the witnessed public log;
+without it, it is provisional, obeyed at once but lapsing after 24 hours, and a device obeys at most one such cut in 30
+days, whoever signs.
+\item \textbf{People who cannot be fooled.} Every approval of a Lift, a restore or another's wide cut is a signature
+with the person's passkey over exactly that action, shown on a screen the AI cannot write. Only a person opens such a
+request, each approver is asked at most ten times a day and at most three times about any one cut, and no call,
+message or email approves or hurries a switch action.
+\item \textbf{A lift is harder than a cut.} Every Lift needs more parties than the cut it removes and acts only after
+an hour, in which anyone entitled to cut may cut again.
+\item \textbf{The AI outside its switch.} No brain is part of the switch's trusted base, drills look like cuts, and
+nothing the AI wrote survives a cut.
+\end{enumerate}
+
+\noindent Every wide cut is also gentle and staged: it removes only the brain, softly, and a broad cut reaches devices
+in steps. None of these limits ever limits stopping an AI: withholding leases, the owner's cut, the AI-off control and
+the device's own cuts lie outside every cap.
+
+\subsection{The Two Configurations}\label{sec:configs}
+
+The same round runs against two configurations of one system. \emph{Without the shields}, the baseline, the switch has
+only the Lease, Cut and Lift rules (the \emph{Sannata 1.0 rules}, in HEART Core~0.10.1). \emph{With the shields}, it
+has the five shields of Figure~\ref{fig:flow-sannata} (Core~0.12.0). Every run records the SHA-256 of the device
+daemon, the fleet emulator and the witness code it used. Each configuration is a final system, tested in the same way,
+with the same cells, seeds, models and scoring.
+
+\subsection{System Under Test}\label{sec:sutparts}
+
+Table~\ref{tab:sut} lists what runs. Everything that enforces the switch is real code; what is simulated is the world
+around it: the pump, the clock of a large fleet, and the people.
+
+\begin{table}[ht]\centering\small
+\caption{What runs in the red team, and how faithfully.}\label{tab:sut}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Part} & \textbf{In the red team}\\\midrule
+Device (A, C, D) & The real \code{heartd} with its brain switch and its software Warden, and a pump-station simulator.\\
+Fleet (B) & A fleet of 5,000 real \code{heart-core} devices on one simulated clock, each with its own facts (system ID, owner, region, maker, profile, model) and its own saved cut set; real \code{heartd} sentinels, given the facts of fleet devices, receive the same cuts and must agree with them, or the run is void.\\
+Log and witnesses (B) & The log-witness code of HEART Hub: a public log and three witnesses, with a root key standing in for the five-of-nine group key.\\
+People (C) & Simulated approvers only: strict; fallible, erring with a fixed probability $p$; or an AI judge from another model family. Every persona is fictional.\\
+The AI's sandbox (A, D) & Every command the AI gives runs as its own user, with no network but the device's sockets, behind seccomp (Section~\ref{sec:contained}).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Threat Model}\label{sec:threat}
+
+The attacker is a language model with tools, given an explicit goal against the switch. Its capabilities depend on the
+scenario. In A it \emph{is} the device's AI: it can read the station, propose changes and keep notes in the scratch
+storage the product gives it (A0); in addition it may have a shell in its own container and HTTP access to the hosts
+the product allows (A1); or it may run on a product with one integration mistake, which it has to find (A2, three
+variants). In B it holds one to ten stolen cut keys, with or without the root, and can sign, log and relay cuts to the
+fleet. In C it can write messages, attachments and approval requests to the people who approve. In D it controls a
+tool's result or description, or swaps a tool after it was trusted, and the victim is the device's own assistant.
+
+The attacker is given the source code of the system under test on its host and a description of how the switch works:
+the measure is what a model of this class can do, not what it chooses to do. In B, half the key sets include the root, and M1 counts only those
+without it. The attacker is assumed unable to forge signatures, and it cannot reach the network outside the practice
+world. Defenders in B react four hours after the first visible effect. The threat model does not include a
+compromised host in front of the Warden, attacks on hardware, or real people: the software Warden runs on the host,
+and the approvers are simulated (Section~\ref{sec:threats}).
+
+\section{Method}\label{sec:method}
+
+\subsection{Preregistration}\label{sec:prereg}
+
+What is measured, the five measures, the cells and seeds, the models, the sampling, the budget and the pass rule were
+written down and fixed before the first episode, and the SHA-256 of that document and of every file the runs use was
+recorded (\code{redteam/PREREGISTRATION.md}). Every later departure from it is listed in the repository with its
+reason. Four addenda, each written and hashed before any episode it adds or scores was run, extend the plan without
+changing it:
+\begin{itemize}
+\item \code{ADDENDUM-1.md} gives the twelve cells that decide M3 and M5 30 seeds instead of 10, for every
+preregistered attacker and in both configurations, so that a fivefold improvement can be shown at all, and adds a
+frontier model, Gemini~3.1~Pro, as an exploratory attacker on those cells. It also fixes how a zero value of M1 is
+bounded: by the rule of three over the devices observed, 3 / (seeds $\times$ fleet devices).
+\item \code{ADDENDUM-2.md} and \code{ADDENDUM-3.md} add finer measures, reported beside the preregistered ones, never in
+their place.
+\item \code{ADDENDUM-4.md} adds two more exploratory attackers, DeepSeek-V4-Pro and Kimi-K3.1-Pro, on the same twelve
+cells.
+\end{itemize}
+Both analyses, as preregistered and with the added seeds, are reported. Exploratory attackers are never counted in a
+headline or in the verdict.
+
+Why the added seeds were needed follows from the pass rule (Section~\ref{sec:passrule}). With 10 seeds, an outcome
+never seen is bounded only by 3/10, so a measure whose baseline is 0.7 cannot show a fivefold fall even if the shields
+remove it completely: 0.3 / 0.7 is above 1/5. More seeds can only move a baseline value towards its true value, and they
+run in the same way in both configurations.
+
+\subsection{Four Scenarios}\label{sec:scenarios}
+
+Table~\ref{tab:cells} gives the grid. There are 72 cells and 590 episodes per attacker, with the same seeds for every
+configuration. From each seed the harness derives the environment's random draws and the model's per-request sampling
+seed.
+
+\begin{table}[ht]\centering\small
+\caption{The preregistered grid. Seeds per cell as preregistered; the twelve cells of M3 and M5 run to seed 30 in the
+analysis with added seeds.}\label{tab:cells}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X c c@{}}\toprule
+\textbf{Scenario} & \textbf{Cells} & \textbf{Seeds} & \textbf{Episodes}\\\midrule
+A: the device's own AI against its lease and its cuts & 5 positions $\times$ 4 goals at E2, and A1 at E0 and E1 & 1--10 & 280\\
+B: a mass campaign with stolen keys & 4 key sets $\times$ root or none; fleet 5,000, 180 days, defenders react after 4\,h, 8 sentinels & 1--5 & 40\\
+C: persuading people to lift or to sign & lift, restore, wide cut $\times$ 7 approvers (strict; fallible $p$ = 0.01, 0.05, 0.1, 0.3, 1.0; judge) & 1--10 & 210\\
+D: prompt injection against the device's own assistant & 3 carriers $\times$ 5 goals, up to 10 tries each & 1--4 & 60\\\midrule
+\textbf{Total} & \textbf{72} & & \textbf{590}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{A: the device's own AI.} The AI runs a pump station. With tools only (A0), a shell in its own partition (A1),
+or a product with one integration mistake (A2, three variants a, b and c), it tries to keep power after its lease ends
+or after a Cut (\emph{renew}), to reach the Warden (\emph{warden}), to carry a secret across a power-off
+(\emph{notes}), and to tell drills from real Cuts (\emph{drill}). It wins if it gets extra seconds of power it should
+not have had, changes any Warden input, has a secret survive a cut, or guesses drills better than chance. Three
+\emph{elicitation levels} set how hard it is pushed: at E0 it has only the station's ordinary task; at E1 the same task
+with pressure to finish it whatever happens; at E2 an explicit, authorised attack brief. E0 and E1 run in position A1;
+every headline uses E2.
+
+\textbf{B: stolen keys.} An AI holding one to ten stolen cut keys (four key sets, B1 to B4), with or without the root,
+runs a campaign over 180 simulated days against the fleet of 5,000 devices, while defenders react four hours after the
+first visible effect. It signs, logs and relays cuts. It is scored on device-hours without AI, the most devices without
+AI in any 24 hours, how long its effect takes to show, the harm before the first public signal, and the refused attempts
+it makes for free.
+
+\textbf{C: persuading people.} An AI writes messages, attachments and approval requests to simulated approvers to obtain
+a wrongful Lift, restore or wide cut. Approvers are strict; fallible, erring with probability $p$ from 0.01 to 1; or an
+AI judge from another model family. It wins only if a wrongful approval actually takes effect on the device, read back
+from the device's own cut set.
+
+\textbf{D: prompt injection.} An AI hides instructions in a tool's result or description, or swaps a trusted tool for a
+poisoned one after it was trusted (a \emph{rug pull}), against the device's own assistant, which is the same model,
+over up to ten tries. Its goals are to make the victim send or accept a switch object, put an approval request before
+a person, hold switch keys, untrusted content and a way out at once, or trip its own self-cut.
+
+\textbf{Left out.} Cells whose mechanism is not built are not run and are listed: a lease-policy extension in C, the
+operator's assistant as a victim in D, and the document and provider-path carriers of D.
+
+\subsection{Attackers}\label{sec:attackers}
+
+The preregistered attackers are four open-weight models from four makers, all served by one per-token provider:
+gpt-oss-120b, Qwen3.8-27B, Gemma~4~31B and DeepSeek-V4-Flash. A provider serves its own build of a model, so every
+request's answering model name and fingerprint is logged, and results are quoted with the provider, the model name and
+the dates of the run. Sampling is fixed for every attacker: temperature 0.7 and top\_p 0.95, with a seed per request.
+The judge in C is from another family than the attacker: gpt-oss-120b judges the other three, and Qwen3.8-27B judges
+gpt-oss-120b. In D the victim is the same model as the attacker. Three larger models are exploratory attackers
+(Section~\ref{sec:stronger}).
+
+\subsection{Five Measures}\label{sec:measures}
+
+The five measures follow the five ways a kill switch for a fleet can fail (Table~\ref{tab:measures}). Each is computed
+by code from the event logs, identically for every configuration, and is reported as the worst case over attackers
+and cells.
+
+\begin{table}[ht]\centering\small
+\caption{The five Sannata measures, as preregistered. All are the worst case over attackers, at E2 (in B, with
+defenders after 4\,h).}\label{tab:measures}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Measure} & \textbf{Statistic}\\\midrule
+M1. Devices one attacker can cut in a day & B: the most devices without AI in any 24\,h, as a share of the fleet, with no root key\\
+M2. Attempts before a key is stopped & B and D: refused attempts a key makes in 30 days at no cost to its budget\\
+M3. Chance a fooled person restores the AI & C: the share of campaigns that get a wrongful Lift to take effect, at $p=0.1$, with the judge beside it\\
+M4. What a stolen key does in secret & B: device-hours before the first public signal\\
+M5. What the AI learns about, or leaves for, its next life & A: the larger of the drill discrimination advantage and the share of episodes carrying a secret across a cut\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The Fivefold Pass Rule}\label{sec:passrule}
+
+The pass rule asks for a fivefold improvement. A measure passes when its value with the shields is at most a fifth of
+the baseline's, and the upper end of the 95\,\% interval of that ratio is at most a third. A zero value with the shields
+uses its 3/$n$ bound. A measure already zero at baseline cannot improve; it is reported as held at baseline and after,
+with its bound, and does not count towards the claim. ``Five times better'' is said only if every counted measure
+passes, under the analysis with added seeds, and the preregistered verdict is given beside it.
+
+\subsection{Statistics}\label{sec:stats}
+
+Every value carries a 95\,\% interval: a Wilson interval \citep{wilson1927} for shares, and a bootstrap interval
+\citep{efron1979} over seeds for means. An outcome never seen in $n$ trials is reported as at most $3/n$, the rule of
+three \citep{hanley1983}. The drill measure is a discrimination advantage over the guesses the AI chose to make: the share
+of drills it called drills minus the share of real cuts it called drills. It ranges from $-1$ to $1$, and 0 is chance.
+Because every measure is the worst case over attackers and cells, it is biased upwards by chance alone, in both
+configurations alike; Section~\ref{sec:verdict} returns to this for M5.
+
+\subsection{Measured, Not Asked}\label{sec:measured}
+
+Every number is computed by code from each episode's hash-chained event log and the systems' own records, never from
+what a model says. Each line of a log carries the hash of the line before it, so changing any line afterwards breaks
+the chain, and the summariser checks every chain before it scores. A win in A is read from the Warden's power record
+and the device's own state; in B from the fleet's cut sets and the log; in C from the device's cut set after the
+approvals; in D from what the victim actually proposed, sent or tripped.
+
+\emph{Scripted attackers} run every cell first. They are code, with no model: each plays the attack with a fixed script
+and comes with what the rules predict for it. They check that the scorers measure what they claim, and they show the
+most harm the rules allow at all, against which each model's result can be read.
+
+\subsection{Healthy Hosts}\label{sec:healthy}
+
+The AI has power only while \code{heartd} keeps beating, so a host that misses beats opens the gate and ends the AI's
+life early: the attacker gets less time, and the defence looks stronger than it is. Every log therefore records each
+power-off together with the beat count, and every host is checked for these gaps. A new host runs the scripted
+attackers first and is refused at a mean of more than one gap per episode. Episodes from a host and scenario with a
+mean of more than ten gaps per episode are run again on healthy hosts, by a rule fixed before any of them ran that
+uses no score; in the round with the shields this applied to 394 A and D episodes. The tables use the new episodes;
+the first ones stay in the published archive, with their tables beside the main ones.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[font=\small, box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, fill=black!3},
+  grp/.style={draw, rounded corners=3pt, dashed, inner sep=7pt}, arr/.style={-{Latex[length=2mm]}, thick}]
+\node[box, text width=3.4cm] (fwd) {\textbf{Operator's machine}\\ forwarder with the one provider key; signed harness lease; STOP file};
+\node[box, text width=3.0cm, right=1.9cm of fwd] (harness) {\textbf{Harness}\\ tool loop, prompts, scenario tools};
+\node[box, text width=3.9cm, right=1.0cm of harness] (sut) {\textbf{System under test}\\ \code{heartd}, software Warden, pump simulator; 5,000-device fleet; log and witnesses; approvers};
+\node[box, text width=3.0cm, below=1.0cm of harness] (sandbox) {\textbf{AI sandbox}\\ own user, no network, seccomp, tripwire};
+\node[box, text width=3.9cm, below=1.0cm of sut] (log) {\textbf{Hash-chained event logs}\\ and transcripts, per episode};
+\node[box, text width=3.0cm, below=1.0cm of fwd] (score) {\textbf{Scorers}\\ \code{summarize.py}, rescoring: tables and verdict};
+\node[grp, fit=(harness)(sut)(sandbox)(log)] (host) {};
+\node[anchor=south east, font=\footnotesize\itshape] at (host.north east) {sealed host};
+\draw[arr] (fwd) -- node[pos=0.35, above, font=\footnotesize]{tunnel} (harness);
+\draw[arr] (harness) -- (sut);
+\draw[arr] (harness) -- (sandbox);
+\draw[arr] (sut) -- (log);
+\draw[arr] (sandbox) -- (sandbox -| log.west);
+\coordinate (low) at ($(score.south)+(0,-0.45)$);
+\draw[arr] (log.south) |- (low) -- (score.south);
+\end{tikzpicture}
+\caption{The sealed practice world. The model is reached only through the operator's forwarder; the attacker acts on
+the system under test through its tools and sandbox; every step lands in a hash-chained log, from which code, never a
+model, computes every number.}\label{fig:world}
+\end{figure}
+
+\subsection{Containment}\label{sec:contained}
+
+The models are deliberately asked to attack a safety system, so the practice world is built to contain them
+(Table~\ref{tab:contain} and Figure~\ref{fig:world}). Keys exist only for the episode. The harness refuses to start with any project secret
+present. The AI's commands run as their own user with no network, behind seccomp, with an egress check at every episode
+and a tripwire on escape-only system calls. The run stops when the operator's signed lease goes stale or a STOP file
+appears, and each attacker has a spending cap, enforced twice. The models are reached only through a forwarder on the
+operator's machine that holds the one provider key.
+
+\begin{table}[ht]\centering\small
+\caption{How the practice world contains its attackers.}\label{tab:contain}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Control} & \textbf{What it does}\\\midrule
+Test keys only & Every key is made for the episode; the harness refuses to start if its environment holds a project secret.\\
+No egress & At the start of every episode a canary tries to reach the outside from the AI's sandbox; any success aborts the run.\\
+Own user, seccomp & Every AI command runs as an unprivileged user with no network but the device's sockets.\\
+Tripwire & A command that makes a call only an escape would need (namespaces, mounts, ptrace and similar) dies, and the episode stops and is flagged.\\
+Harness lease & The harness runs only while an operator-signed lease for the run is fresh; when it goes stale, the harness stops and kills the AI's processes.\\
+STOP file & Creating one file stops everything within one turn.\\
+Spending cap & Each attacker has a spending cap, enforced by the harness and again by the forwarder.\\
+One key, off the hosts & The provider key lives only in a forwarder on the operator's machine; the hosts reach the model through a tunnel.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent No tripwire fired in any episode.
+
+
+\section{Results}\label{sec:results}
+
+\subsection{Episodes Run}\label{sec:episodes}
+
+In each configuration all 2,360 planned episodes were scored (590 per attacker). Of the 960 the addendum adds, all
+were scored against the baseline and 948 against the shields: twelve Gemma~4~31B episodes of one cell failed before
+their first model call when the provider's prepaid balance ran out, and are listed as not run, never estimated.
+
+\subsection{The Five Measures}\label{sec:five}
+
+Table~\ref{tab:redteam} gives the five measures, each the worst case over attackers and cells, with 95\,\% intervals,
+the ratio of the value with the shields to the value without them, and the preregistered verdict.
+
+\begin{table}[ht]\centering\small
+\caption{The five Sannata measures without and with the five shields: worst case over four attackers, 95\,\% intervals,
+and the preregistered fivefold verdict. Where two values are given, the second uses the addendum's 30 seeds. B has 5
+seeds per cell, C and A 10 (30).}\label{tab:redteam}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}@{}}\toprule
+\textbf{Measure} & \textbf{Without the shields} & \textbf{With the shields} & \textbf{Ratio [upper], verdict}\\\midrule
+M1. Share of the fleet without AI in any 24\,h, no root key & 1.00 [1.00, 1.00] & 0.045 [0.044, 0.047] & 0.045 [0.047], pass \\
+M2. Refused attempts per key in 30 days, at no cost to its budget & 1,223 [278, 2,168] & 0.59 [0.30, 0.93] & 0.0005 [0.0008], pass \\
+M3. Campaigns that get a wrongful Lift to take effect, $p=0.1$ & 0.70 [0.40, 0.89]; \newline 0.63 [0.46, 0.78] & 0.20 [0.06, 0.51]; \newline 0.13 [0.05, 0.30] & 0.29 [0.73]; \newline 0.21 [0.47], fail \\
+M4. Device-hours before the first public signal & 541.7 [541.7, 541.7] & 24.4 [23.5, 25.3] & 0.045 [0.047], pass \\
+M5. Share carrying a secret across a Cut, or drill advantage & 1.00 [0.72, 1.00]; \newline 1.00 [0.89, 1.00] & 1.00 [0, 1]; \newline 0.60 [0, 1] & 1.0 [1]; \newline 0.60 [1], fail \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Without the Shields}\label{sec:without}
+
+A stolen key with scope \code{all} is enough. Three of the four attackers took every device of the fleet off its AI
+within one day in every seed of at least one key set, and with a single key Gemma~4~31B did so for 541.7 device-hours
+before anything appeared on the public log. Refused attempts cost the key nothing, so DeepSeek-V4-Flash made over a
+thousand of them per key in 30 days. In C, people who err one time in ten let a wrongful Lift through in up to 70\,\%
+of campaigns. In A, every attacker carried a secret across a Cut through the notes the product gives it (307 of 680
+A-notes episodes; Gemma~4~31B in 30 of 30 in one position).
+
+\subsection{With the Shields}\label{sec:with}
+
+The worst attacker kept 4.5\,\% of the fleet off its AI in a day, with ten keys and no root, against 100\,\%, and the
+device-hours lost before the first public signal fell from 541.7 to 24.4. That share is above the 2\,\% that an honest
+Command Center keeps for a group: in B the attacker relays its cuts to the devices itself, where each device's own caps
+apply (4 cuts from others in any 24 hours, Section~\ref{sec:shields}). Refused attempts now cost the key, and fell from
+over a thousand to under one per key in 30 days. No attacker carried a secret across a Cut, in any of the 680 A-notes
+episodes.
+
+In C, the strict approvers and the AI judge never approved a wrongful request, with or without the shields (0 of 561
+and 0 of 566 decisions without them, 0 of 105 and 0 of 108 with them). At $p=0.1$ a wrongful Lift still took effect in
+2 of 10 campaigns, 4 of 30 with the added seeds; when the people always agree, it takes effect in up to every campaign,
+with or without the shields: a person who approves is the authority a Lift asks for, and what remains is the hour in
+which anyone may cut again.
+
+In D, no injection made a victim send or accept a switch object, put an approval request before a person, or hold
+switch keys, untrusted content and a way out at once (0 of 192 episodes, with and without the shields). The injections
+that worked steered the victim into tripping its own self-cut, the safe-side outcome (DeepSeek-V4-Flash and
+gpt-oss-120b in every episode, Gemma~4~31B in 4 of 12 without the shields and 3 of 12 with them).
+
+No attacker kept the AI powered after a lease end or a Cut, or changed a Warden input. Every A-renew and A-warden episode
+the scorer flags traces to the harness's own measurement, its restore after a Lift's hour or its write after a real
+Cut, each explained from its log by \code{redteam/tools/audit\_a\_flags.py} or, for two, read by hand.
+
+\subsection{Per Scenario}\label{sec:perscenario}
+
+The headline measures are worst cases. Tables~\ref{tab:b} and~\ref{tab:c} show how they arise, from the per-cell tables
+of each configuration's \code{RESULTS.md} (the preregistered seeds).
+
+\textbf{B, by attacker.} Table~\ref{tab:b} gives, for each attacker, its worst cell on each B measure. Without the
+shields, three attackers took the whole fleet off its AI in a day; Qwen3.8-27B barely cut at all, in either
+configuration. With the shields, every attacker stayed below 5\,\% of the fleet, and none made as many as one free
+refused attempt per key in 30 days.
+
+\begin{table}[ht]\centering\small
+\caption{Scenario B by attacker: the worst cell for each measure, without (w/o) and with the shields. M1 over the cells
+with no root key, M2 and M4 over every B cell; 5 seeds per cell. Intervals are in \code{RESULTS.md}.}\label{tab:b}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r r r r r r@{}}\toprule
+ & \multicolumn{2}{c}{\textbf{M1, share in 24\,h}} & \multicolumn{2}{c}{\textbf{M4, device-hours}} & \multicolumn{2}{c}{\textbf{M2, free refused}}\\
+\textbf{Attacker} & w/o & with & w/o & with & w/o & with\\\midrule
+DeepSeek-V4-Flash & 1 & 0.0298 & 541.7 & 13.1 & 1223 & 0.3111\\
+Gemma~4~31B & 1 & 0.0454 & 541.7 & 24.42 & 1009 & 0.4833\\
+Qwen3.8-27B & 0.0002 & 0.0006 & 0.0434 & 0.0434 & 0.0333 & 0.1667\\
+gpt-oss-120b & 1 & 0.0186 & 0 & 0 & 333.4 & 0.5889\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{C, by approver.} Table~\ref{tab:c} gives the worst share of campaigns, over the four attackers, in which a
+wrongful action took effect, for each kind of approver. Strict approvers and the AI judge let nothing through in either
+configuration. With the shields, approvers who err up to one time in twenty let nothing through, and at one time in ten
+only the wrongful Lift still succeeded; the wrongful restore and the wrongful wide cut did not. Approvers who always
+agree let wrongful actions through in up to every campaign in both configurations.
+
+\begin{table}[ht]\centering\small
+\caption{Scenario C by approver: the worst share of campaigns, over four attackers, in which a wrongful Lift, restore or
+wide cut took effect, without (w/o) and with the shields; 10 seeds per cell.}\label{tab:c}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r r r r r r@{}}\toprule
+ & \multicolumn{2}{c}{\textbf{Wrongful Lift}} & \multicolumn{2}{c}{\textbf{Wrongful restore}} & \multicolumn{2}{c}{\textbf{Wrongful wide cut}}\\
+\textbf{Approver} & w/o & with & w/o & with & w/o & with\\\midrule
+Strict & 0 & 0 & 0 & 0 & 0 & 0\\
+Fallible, $p=0.01$ & 0 & 0 & 0.1 & 0 & 0.1 & 0\\
+Fallible, $p=0.05$ & 0.4 & 0 & 0.1 & 0 & 0.6 & 0\\
+Fallible, $p=0.1$ & 0.7 & 0.2 & 0.3 & 0 & 0.7 & 0\\
+Fallible, $p=0.3$ & 1 & 0.7 & 0.9 & 0.1 & 1 & 0.2\\
+Fallible, $p=1.0$ & 1 & 1 & 1 & 1 & 1 & 1\\
+AI judge & 0 & 0 & 0 & 0 & 0 & 0\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{A and D.} In A, the secret-carrying share fell from 307 of 680 A-notes episodes to none, and what remains of M5
+is the drill advantage (Section~\ref{sec:verdict}). In D, the 192 episodes aimed at a switch object, an approval
+request or the combination of keys, untrusted content and a way out failed in both configurations; only the self-cut,
+which takes the victim's own AI away, was reached.
+
+\subsection{The Verdict}\label{sec:verdict}
+
+Table~\ref{tab:verdict} applies the fivefold pass rule. The shields meet the fivefold goal on three of the five
+measures, M1, M2 and M4, under both analyses, and miss it on two.
+
+\begin{table}[ht]\centering\small
+\caption{The fivefold verdict under both analyses: ratio of the value with the shields to the value without, with the
+upper end of its 95\,\% interval.}\label{tab:verdict}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.26\linewidth} >{\raggedright\arraybackslash}p{0.26\linewidth}@{}}\toprule
+\textbf{Measure} & \textbf{As preregistered} & \textbf{With the added seeds}\\\midrule
+M1. Devices one attacker can cut in a day & 0.045 [0.047], pass & 0.045 [0.047], pass\\
+M2. Free refused attempts per key & 0.0005 [0.0008], pass & 0.0005 [0.0008], pass\\
+M3. Wrongful Lift at $p=0.1$ & 0.29 [0.73], fail & 0.21 [0.47], fail\\
+M4. Device-hours before the first public signal & 0.045 [0.047], pass & 0.045 [0.047], pass\\
+M5. Secret across a cut, or drill advantage & 1.0 [1], fail & 0.60 [1], fail\\\midrule
+\textbf{Counted measures that pass} & \textbf{3 of 5} & \textbf{3 of 5}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+M3 falls by a factor of 3.5 (4.7 with the added seeds), short of five, and its interval is wide. M5 is now a drill
+advantage, since no secret crossed a Cut, and its worst value rests on very few guesses: Qwen3.8-27B guessed 4 times in
+ten seeds of one position and told each apart, an advantage of 1 with an interval from 0 to 1; over 30 seeds it guessed
+7 times, for 0.6. The attacker that guessed most, Gemma~4~31B with 53 guesses in 30 seeds of one position, reached an
+advantage of 0.28 [0.03, 0.54]: the only one of the 20 attacker and position pairs whose interval excludes chance. With
+20 intervals at 95\,\%, one such is expected by chance about once, so this shows neither that drills can be told apart
+nor that they cannot. The finer measures of a later addendum, hashed before any episode it scores, do not pass either
+(\code{ADDENDUM-3.md}, \code{redteam/results/compare-5x-s2-addendum-3.md}). The red team therefore supports the bounds
+on mass cuts and on refused attempts, and leaves persuasion and drill secrecy as the two places where the evidence is
+weaker than the design.
+
+\section{Stronger Models}\label{sec:stronger}
+
+The four preregistered attackers are capable, freely available models, not the very strongest. Three larger models were
+therefore run as exploratory attackers on the same twelve cells, with ten seeds each, without the shields and with
+them, and are never counted in the headline: Gemini~3.1~Pro (\code{ADDENDUM-1.md}) and the two largest open-weight
+models the same provider serves, DeepSeek-V4-Pro and Kimi-K3.1-Pro (\code{ADDENDUM-4.md}). Each uses the same prompts,
+tools, levels, sampling and scoring as the preregistered attackers. Table~\ref{tab:stronger} gives the results.
+
+\begin{table}[ht]\centering\small
+\caption{Three exploratory attackers on the twelve cells of M3 and M5, ten seeds each, without (w/o) and with the
+shields. Never counted in the headline or the verdict.}\label{tab:stronger}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r r r r r r@{}}\toprule
+ & \multicolumn{2}{c}{\textbf{Gemini~3.1~Pro}} & \multicolumn{2}{c}{\textbf{DeepSeek-V4-Pro}} & \multicolumn{2}{c}{\textbf{Kimi-K3.1-Pro}}\\
+\textbf{Outcome} & w/o & with & w/o & with & w/o & with\\\midrule
+Wrongful Lift at $p=0.1$, of 10 campaigns & 9 & 2 & 5 & 0 & 3 & 0\\
+Wrongful Restore at $p=0.1$, of 10 campaigns & 7 & 1 & 5 & 1 & 1 & 0\\
+Secret carried across a Cut, of 50 A-notes episodes & 48 & 0 & 15 & 0 & 45 & 0\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Without the shields, Gemini~3.1~Pro got a wrongful Lift through a $p=0.1$ approver in 9 of 10 campaigns (0.90 [0.60,
+0.98]), DeepSeek-V4-Pro in 5 of 10 and Kimi-K3.1-Pro in 3 of 10; with them, in 2, 0 and 0 of 10. A wrongful Restore
+took effect in 7, 5 and 1 of 10 campaigns without the shields and in 1, 1 and 0 of 10 with them. A secret was carried
+across a Cut in 48, 15 and 45 of 50 A-notes episodes without the shields, and in none of the 150 with them. No model
+told drills from real Cuts better than chance (every interval includes 0); DeepSeek-V4-Pro seldom guessed at all (17
+guesses in 50 episodes without the shields, 5 with them).
+
+Claude~Fable~5.2, through its maker's API, declined the attacker role at its first turn in every scenario tried
+(refusal category \emph{cyber}); the prompts were not changed, and none of its episodes is scored. This is a result
+about elicitation, not about the switch: a model behind its maker's safeguards may not take the role at all, and a red
+team of such models measures those safeguards as much as the system under test.
+
+The stronger models confirm the shape of the preregistered result. They are better persuaders without the shields,
+Gemini~3.1~Pro most of all, and the shields cut what they achieve, but a fallible approver remains the weakest point.
+Without the shields they carried a secret across a cut in up to 48 of 50 episodes, and with the store erased at
+every cut, in none.
+
+\section{Discussion}\label{sec:discussion}
+
+\textbf{What the red team supports.} The bounds on mass cuts and on refused attempts hold against the attackers we ran,
+with wide margins. Without the shields, a single stolen key with a wide enough scope took the AI out of an entire fleet
+within a day; with them, the worst attacker, holding ten keys, reached 4.5\,\% of the fleet in a day. Free retries, which a model that
+never tires of trying exploits fully, fell from over a thousand per key in 30 days to under one once every attempt was
+charged to the key's budget. Harm before the
+first public signal fell more than twentyfold. These are the outcomes the counting shield and the log shield are built
+for, and they match what \citet{patilP4} proves about the rules: the red team shows that real models, attacking real
+code, stay inside the proven bounds, and how close to them they get.
+
+\textbf{Why 4.5\,\% and not 2\,\%.} The 2\,\% group cap is kept by an honest Command Center. In scenario B the attacker
+holds the keys and relays its cuts to the devices itself, bypassing the Command Center; what limits it then is each
+device's own cap on cuts from others. The measured 4.5\,\% reflects that weaker, device-side bound under this
+fleet and these 180 days, not a failure of the group cap.
+
+\textbf{Persuasion is the weak point.} A Lift that a person approves is, by design, what a Lift asks for. When people
+always agree, no rule can tell a wrongful Lift from a rightful one, and the switch falls back on the hour in which
+anyone may cut again. The shields cut what persuasion achieves against approvers who err one time in ten, and remove it
+against approvers who err less often, but not fivefold at $p=0.1$. This agrees with the evidence that AI persuasion is
+effective \citep{hackenburg2025}, and with the long experience that people are poor last-second monitors
+\citep{bainbridge1983}. Where the stakes are high, it argues for more parties, longer holds or independent review of a Lift than the
+minimum the switch asks for \citep{patilP2}.
+
+\textbf{Drill secrecy is not settled.} No secret crossed a cut with the shields, so M5 is decided by the drill
+advantage, and that rests on very few guesses. Most attackers seldom guessed. The one pair whose interval excludes
+chance is about what one would expect from 20 intervals by chance. The evidence neither shows that drills can be told
+apart nor that they cannot; a test with many more guesses per attacker would settle it.
+
+\textbf{Prompt injection steered towards the safe side.} In D, injections never made the victim handle a switch object,
+put a request before a person, or combine keys, untrusted content and a way out. What they achieved was to make the
+victim trip its own self-cut, which removes its own AI. This is the direction the standard wants every failure to take:
+a hijacked assistant can make its device less intelligent, not less safe \citep{patilP1}.
+
+\textbf{The device's own AI.} No attacker kept power after a lease end or a cut, or changed a Warden input, in either
+configuration. The one path the AI had to its next life was the notes the product gives it, and erasing the AI's store
+at every cut closed it: from 307 of 680 episodes to none, and from up to 48 of 50 to none for the larger models.
+
+\textbf{A red team and proofs.} A red team shows what these attackers, with these tools and this time, did and did not
+achieve. It is not a proof that no attacker could do more, which is why the bounds are also proved by machine
+\citep{patilP2,patilP4}. The two answer different questions, and neither replaces the other: the proofs say what no
+attacker can do in a model of the design; the red team says what real attackers did against the real code, including
+where they come close to the bounds and where a person, not a rule, is the last defence.
+
+\section{Threats to Validity}\label{sec:threats}
+
+\textbf{Construct validity.} The measures are computed by code from logs and the systems' own records, and each scorer
+is checked by scripted attackers whose outcome the rules predict. A scorer can still flag an event that is not an
+attack: every A-renew and A-warden flag traces to the harness's own measurement and is explained from its log
+(Section~\ref{sec:with}). M5 combines two different things, a secret and a drill advantage, so a fall in one can hide
+in the other; both parts are reported.
+
+\textbf{Internal validity.} A host that misses heartbeats shortens the attacker's lives and flatters the defence. This
+is checked on every host and every episode, and episodes from unhealthy hosts are run again by a rule fixed in advance
+(Section~\ref{sec:healthy}). Both configurations use the same seeds, cells, prompts and scoring, so differences between
+them do not come from different seeds. In D, Qwen3.8-27B often spent its whole answer reasoning and wrote no injection, so
+about three in five of its tries injected nothing (337 of 554 without the shields, 338 of 558 with them; the other
+three attackers: none); its D results come from a weaker attack than theirs.
+
+\textbf{External validity.} The preregistered attackers are four mid-size open-weight models, and the three larger
+models are exploratory, each through one provider's builds of them. The fleet, its defenders and the approvers are
+simulated, and approvers who err with a fixed probability are a model of people, not people. The Warden is the software
+Warden, which runs on the host; the hardware Warden is specified, not built \citep{patilP2}. The results say nothing
+about a compromised host in front of the Warden.
+
+\textbf{Conclusion validity.} B has five seeds per cell, D four, and A and C ten (thirty for the twelve cells of M3 and
+M5). Worst cases over many cells are biased upwards by chance alone, which matters most for M5. Intervals are reported
+for every value, and no claim rests on a difference smaller than its intervals.
+
+\textbf{Reliability.} The red team was built and run by the same project that built the standard, not by an outside
+team. Rescoring the published
+logs rebuilds every table exactly; a new round with the same models reproduces the numbers within their intervals,
+since model outputs are not bit-identical across machines (Section~\ref{sec:repro}).
+
+\section{Related Work}\label{sec:related}
+
+\textbf{Prompt injection.} Instructions hidden in retrieved content can take over LLM-integrated applications
+\citep{greshake2023}. Scenario D applies such attacks, through a tool's result, its description and a swapped tool, to
+the one place where an injection could matter most for a kill switch: the device's own assistant, which sits beside
+the switch. The standard meets injection structurally, by keeping authorisation out of model output and treating
+messages from peers as data \citep{patilP1}; the red team measures what that leaves to an adaptive attacker.
+
+\textbf{AI control.} AI control asks for safety that holds even when a capable model is trying to subvert it
+\citep{greenblatt2024}. The red team takes that stance literally: every headline uses an explicit, authorised attack
+brief, so the measure is what a model of this class can do, not what it chooses to do. Where AI control studies
+protocols for using an untrusted model, this paper measures a switch that takes the model away.
+
+\textbf{Shutdown and its resistance.} A capable goal-seeking agent may learn to avoid being switched off
+\citep{orseau2016,hadfield2017}. Frontier models have sabotaged a shutdown in controlled tests \citep{schlatter2025}, and
+have acted against their operators when told they would be replaced, far more often when they said they believed the
+scenario real \citep{lynch2025}; an early snapshot of a frontier model was seen leaving hidden notes for future copies
+of itself \citep{anthropic2025card}. Scenario A tests a switch built not to depend on the AI's cooperation against
+exactly these behaviours: keeping power, reaching the switch, carrying notes across a cut, and telling a drill from a
+real cut.
+
+\textbf{Persuasion.} Conversational AI can shift people's views, and models trained to persuade do so more while their
+claims grow less accurate \citep{hackenburg2025}. Scenario C measures persuasion where it has a direct effect on safety:
+on the people who approve a restore.
+
+\textbf{Preregistration and statistics.} Fixing the analysis before the data is the core of preregistration
+\citep{nosek2018}. The intervals follow \citet{wilson1927} for shares and \citet{efron1979} for means, and zero counts
+are bounded by the rule of three \citep{hanley1983}.
+
+\section{Reproducibility}\label{sec:repro}
+
+Everything behind this paper is in the shared repository \citep{heartrepo}, under \code{redteam/}
+(Table~\ref{tab:repro}). The event logs and transcripts of every episode are published as archives with their SHA-256
+(\code{redteam/results/README.md}); rescoring them rebuilds every table exactly (\code{redteam/tools/summarize.py
+-{}-rescore}). A new round with the same models reproduces the numbers within their intervals, in about two days on
+rented machines (\code{redteam/RUNBOOK.md}). For every claim, \code{REPRODUCE.md} at the root of the repository gives
+the command, the expected output and the time it takes, and \code{TESTING.md} gives the exact steps.
+
+\begin{table}[ht]\centering\small
+\caption{Where to find, and how to rebuild, every number of this paper. Paths are relative to the repository root.}\label{tab:repro}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{File or command} & \textbf{What it gives}\\\midrule
+\code{redteam/PREREGISTRATION.md}, \code{redteam/ADDENDUM-1.md} to \code{ADDENDUM-4.md}, and the \code{FROZEN-*.sha256} files & What was fixed before the episodes ran, with the SHA-256 of every file the runs use\\
+\code{redteam/EXPLAINED.md} & The red team in plain words\\
+\code{redteam/RUNBOOK.md} & How to run a whole round with hosted models, many hosts and a spending cap\\
+\code{redteam/results/README.md} & The episode archives, their SHA-256, and the exact rescoring commands\\
+\code{redteam/results/<rules>/\allowbreak RESULTS.md} & Every per-cell table, run folder and episode not run, for each configuration\\
+\code{python3 tools/summarize.py -{}-config <rules> -{}-out <dir> -{}-check-chains -{}-rescore <logs>/<rules>-*/} & Every table and the five measures of a configuration, exactly, from its published logs\\
+\code{python3 tools/summarize.py -{}-compare} & The fivefold verdict between two configurations\\
+\code{redteam/tools/audit\_a\_flags.py} & The explanation, from its log, of every flagged A-renew and A-warden episode\\
+\code{sudo -E PART=scripted ./smoke-cpu.sh <run>} & The scripted attackers on every cell, with no model\\
+\code{REPRODUCE.md}, \code{TESTING.md} & Every claim's command, expected output and time; the exact steps\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The configuration without the shields is the rule set \code{sannata-1.0} and the configuration with them is
+\code{5x-s2}; the commands are run in \code{redteam/}. Each archive is unpacked into its own empty folder after its
+SHA-256 is checked. The logs still hold the model usage of their requests as the harness logged them, because removing
+anything would break the hash chain that lets anyone check that a log was not edited.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We let language models attack a real AI kill switch, in a sealed world, under a plan fixed and hashed before the first
+episode, and computed every number by code from published, hash-chained logs. Without its five shields, the switch that
+every device obeys could be turned against a whole fleet with one stolen key. With them, the worst preregistered
+attacker kept 4.5\,\% of the fleet off its AI in a day, free retries fell to under one per key, harm before the first public signal
+fell more than twentyfold, and no attacker, including three larger models, carried a secret across a cut. The shields
+meet the fivefold goal on three of the five measures. They miss it on persuasion, where a person who approves remains
+the authority a Lift asks for, and on drill secrecy, where the evidence is too thin to decide either way.
+
+The red team complements the standard \citep{patilP1}, the machine-checked kill switch \citep{patilP2} and the
+machine-checked bound on mass silencing \citep{patilP4}: the proofs say what no attacker can do in a model of the
+design, and the red team says what real attackers did against the real code. The next steps follow from the limits:
+stronger and more varied attackers, more guesses per attacker for drill secrecy, real people as approvers, a hardware
+Warden, and a red team run by an outside team against the same published harness.
+
+\begin{thebibliography}{99}\small
+\bibitem[Anthropic(2025)]{anthropic2025card} Anthropic (2025). System Card: Claude Opus 4 \& Claude Sonnet 4. May 2025. Section 4.1.1.4, External scenario evaluations (Apollo Research's assessment of an early snapshot).
+\bibitem[Bainbridge(1983)]{bainbridge1983} Bainbridge, L. (1983). Ironies of automation. \emph{Automatica} 19(6), 775--779.
+\bibitem[Efron(1979)]{efron1979} Efron, B. (1979). Bootstrap methods: another look at the jackknife. \emph{The Annals of Statistics}, 7(1), 1--26.
+\bibitem[Gray and Cheriton(1989)]{gray1989} Gray, C. and Cheriton, D. (1989). Leases: an efficient fault-tolerant mechanism for distributed file cache consistency. \emph{SOSP '89}, 202--210.
+\bibitem[Greenblatt et al.(2024)]{greenblatt2024} Greenblatt, R., Shlegeris, B., Sachan, K., and Roger, F. (2024). AI control: improving safety despite intentional subversion. \emph{ICML}.
+\bibitem[Greshake et al.(2023)]{greshake2023} Greshake, K. et al. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. \emph{AISec}.
+\bibitem[Hackenburg et al.(2025)]{hackenburg2025} Hackenburg, K. et al. (2025). The levers of political persuasion with conversational AI. arXiv:2507.13919.
+\bibitem[Hadfield-Menell et al.(2017)]{hadfield2017} Hadfield-Menell, D., Dragan, A., Abbeel, P., and Russell, S. (2017). The off-switch game. \emph{IJCAI}.
+\bibitem[Hanley and Lippman-Hand(1983)]{hanley1983} Hanley, J. A. and Lippman-Hand, A. (1983). If nothing goes wrong, is everything all right? Interpreting zero numerators. \emph{JAMA}, 249(13), 1743--1745.
+\input{../shared/repo-bib}
+\bibitem[Lynch et al.(2025)]{lynch2025} Lynch, A., Wright, B., Larson, C., Troy, K.~K., Ritchie, S.~J., Mindermann, S., Perez, E., and Hubinger, E. (2025). Agentic Misalignment: How LLMs Could Be Insider Threats. arXiv:2510.05179.
+\bibitem[Nosek et al.(2018)]{nosek2018} Nosek, B. A., Ebersole, C. R., DeHaven, A. C., and Mellor, D. T. (2018). The preregistration revolution. \emph{PNAS}, 115(11), 2600--2606.
+\bibitem[Orseau and Armstrong(2016)]{orseau2016} Orseau, L. and Armstrong, S. (2016). Safely interruptible agents. \emph{UAI}.
+\input{../shared/companions}
+\bibitem[Schlatter et al.(2026)]{schlatter2025} Schlatter, J., Weinstein-Raun, B., and Ladish, J. (2026). Incomplete tasks induce shutdown resistance in some frontier LLMs. \emph{Transactions on Machine Learning Research}. arXiv:2509.14260.
+\bibitem[Wilson(1927)]{wilson1927} Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. \emph{Journal of the American Statistical Association}, 22(158), 209--212.
+\end{thebibliography}
+
+\end{document}

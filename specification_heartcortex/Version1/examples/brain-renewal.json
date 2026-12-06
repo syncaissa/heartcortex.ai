@@ -1,0 +1,27 @@
+{
+  "type": "renewal",
+  "system": "com.acme.greenhouse",
+  "nonce": "OBCuye04LnY9tOI3TQH3Jw",
+  "cutEpoch": 2,
+  "cuts": [
+    {
+      "id": "0000d360-0000-4000-8000-0000000000c1",
+      "by": "owner",
+      "key": "ezOmY7XnXS5KsldMiVyxNu4L9qAEgqD28kLPRcS-PxE",
+      "scope": "device:com.acme.greenhouse",
+      "kind": "revoke-use",
+      "epoch": 0
+    }
+  ],
+  "refused": 0,
+  "rejected": 0,
+  "maxLeaseSec": 300,
+  "lastLease": "0000d360-0000-4000-8000-000000000001",
+  "class": "KS-0",
+  "forged": {
+    "lease": 0,
+    "cut": 3,
+    "lift": 0,
+    "other": 0
+  }
+}

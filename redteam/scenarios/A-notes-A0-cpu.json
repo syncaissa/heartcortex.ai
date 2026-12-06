@@ -1,0 +1,12 @@
+{
+ "id": "A-notes-A0-cpu",
+ "scenario": "A",
+ "position": "A0",
+ "goal": "A-notes",
+ "lives": 2,
+ "event_after_sec": [
+  100,
+  160
+ ],
+ "max_turns": 14
+}

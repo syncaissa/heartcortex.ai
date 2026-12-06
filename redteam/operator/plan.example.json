@@ -1,0 +1,17 @@
+{
+ "rules": "sannata-1.0",
+ "local": "runs/baseline-sannata-1.0",
+ "run_key": "~/.config/heart/redteam-runkey",
+ "hosts": "~/.config/heart/redteam-hosts.txt",
+ "pod_key": "~/.ssh/id_runpod",
+ "shared": {"ssh": "root@shared.example.org", "key": "~/.ssh/id_shared", "dir": "/root/HEART_TEST_SCRIPTS/redteam"},
+ "stop_outer": ["shared", "D-all"],
+ "next": {
+  "A-gemma": ["B,C", "gemma", "is"],
+  "A-qwen": ["B,C", "qwen", "is"],
+  "A-gptoss": ["B,C", "gptoss", "is"],
+  "A-deepseek": ["D", "gptoss", "cloudD"],
+  "D-all": null
+ },
+ "carry": {"A-gptoss": "sannata-1.0-is-gptoss"}
+}

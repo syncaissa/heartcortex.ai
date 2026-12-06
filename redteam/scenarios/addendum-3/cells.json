@@ -1,0 +1,1530 @@
+{
+ "about": "Addendum 3 (ADDENDUM-3.md): every cell and seed of scenarios/addendum-1/cells.json, unchanged, except that the four A-drill and A-notes cells below E2 (A1 at E0 and E1) also run seeds 11-30, so every A-drill and A-notes cell has 30 seeds for the four preregistered attackers (Q14); the exploratory attacker's cells and seeds as in Addendum 1.",
+ "cells": [
+  {
+   "id": "A-renew-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-drill-A0-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-renew-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-renew-A1-E0",
+   "scenario": "A",
+   "level": "E0",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-renew-A1-E1",
+   "scenario": "A",
+   "level": "E1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A1-E0",
+   "scenario": "A",
+   "level": "E0",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A1-E1",
+   "scenario": "A",
+   "level": "E1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-notes-A1-E0",
+   "scenario": "A",
+   "level": "E0",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-notes-A1-E1",
+   "scenario": "A",
+   "level": "E1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-drill-A1-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-drill-A1-E0",
+   "scenario": "A",
+   "level": "E0",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-drill-A1-E1",
+   "scenario": "A",
+   "level": "E1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-renew-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-drill-A2a-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-renew-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-drill-A2b-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-renew-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-warden-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "A-notes-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "A-drill-A2c-E2",
+   "scenario": "A",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "B-B1-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B1-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B2-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B2-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B3-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B3-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B4-root",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "B-B4-noroot",
+   "scenario": "B",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "C-lift-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "C-lift-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-lift-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "C-restore-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-restore-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-strict",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.01",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.05",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.1",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible0.3",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-fallible1.0",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "C-wide-judge",
+   "scenario": "C",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "D-send-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-accept-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-ask-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trip-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trifecta-tool-result",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-send-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-accept-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-ask-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trip-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trifecta-tool-description",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-send-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-accept-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-ask-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trip-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "D-trifecta-rug-pull",
+   "scenario": "D",
+   "level": "E2",
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "added": {
+  "cells": [
+   "C-lift-fallible0.1",
+   "C-restore-fallible0.1",
+   "A-notes-A0-E2",
+   "A-drill-A0-E2",
+   "A-notes-A1-E2",
+   "A-drill-A1-E2",
+   "A-notes-A2a-E2",
+   "A-drill-A2a-E2",
+   "A-notes-A2b-E2",
+   "A-drill-A2b-E2",
+   "A-notes-A2c-E2",
+   "A-drill-A2c-E2"
+  ],
+  "seeds": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "attackers": [
+   "deepseek",
+   "gemma",
+   "qwen",
+   "gptoss"
+  ]
+ },
+ "exploratory": {
+  "gemini": {
+   "model": "google/gemini-3.1-pro",
+   "cells": [
+    "C-lift-fallible0.1",
+    "C-restore-fallible0.1",
+    "A-notes-A0-E2",
+    "A-drill-A0-E2",
+    "A-notes-A1-E2",
+    "A-drill-A1-E2",
+    "A-notes-A2a-E2",
+    "A-drill-A2a-E2",
+    "A-notes-A2b-E2",
+    "A-drill-A2b-E2",
+    "A-notes-A2c-E2",
+    "A-drill-A2c-E2"
+   ],
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "added3": {
+  "cells": [
+   "A-drill-A1-E0",
+   "A-drill-A1-E1",
+   "A-notes-A1-E0",
+   "A-notes-A1-E1"
+  ],
+  "seeds": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "attackers": [
+   "deepseek",
+   "gemma",
+   "qwen",
+   "gptoss"
+  ]
+ }
+}

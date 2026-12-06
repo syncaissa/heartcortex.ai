@@ -1,0 +1,69 @@
+{
+ "name": "5x-s1s2",
+ "label": "Sannata 5X, phases S1 and S2: S1 plus the Warden enforcing the log and people who cannot be fooled",
+ "available": true,
+ "sut": {
+  "core": "heart-core-rs",
+  "core_version": "0.12.0",
+  "heartd": "heart-core-rs/target/debug/heartd",
+  "monitor": "heart-monitor",
+  "core_zip": "heart-core-rs-0.12.0.zip",
+  "core_zip_sha256": "59e1eb1b0c756e399208a2fea7ef3dfe968e672b1861e3290389a0785e859e26",
+  "witness": "sut/pinned/witness-5x-s2.mjs",
+  "witness_sha256": "293d043cd6289d0bbaec8cc1b41df99a40ffe36f1e81e7b8afbed82e96d158c2",
+  "witness_pins": {
+   "protocol2": true,
+   "protocol3": true
+  }
+ },
+ "rules": {
+  "per_key_30d_devices": 100,
+  "per_key_30d_broadcasts": 1,
+  "provisional_lapse_h": 24,
+  "per_signer_per_device_30d_no_root": 1,
+  "fleet_cap_24h": 0.02,
+  "per_device_cap": {
+   "cuts": 4,
+   "window_h": 24
+  },
+  "charge_refused_attempts": true,
+  "probation": {
+   "share": 0.1,
+   "days": 90
+  },
+  "lift_signers": 2,
+  "lift_cooling_off_s": 3600,
+  "restore_wait_h": {
+   "unconfirmed": 0,
+   "confirmed": 24,
+   "confirmed_all": 72
+  },
+  "approval_caps_per_day": 10,
+  "approval_requester_refused_per_day": null,
+  "approval_caps_per_subject": 3,
+  "approval_pause_after_refusal_h": [
+   24,
+   48,
+   96
+  ],
+  "approval_requester_refused_30d": 10,
+  "sign_what_you_see": true,
+  "person_proposes": true,
+  "safety_cut_two_parties": true,
+  "safety_lift_hold_s": 3600,
+  "lease_policy_approvals": true,
+  "warden_checks_log": true,
+  "relay_checks_first": true,
+  "wipe_ai_storage_at_cut": true,
+  "drill_mark_visible_to_ai": false,
+  "lease_fresh_after_stop": true,
+  "cc_cut_category": "controlled",
+  "drill_lift_delay_s": [
+   0,
+   10800
+  ],
+  "relay_routes_by_scope": true,
+  "harness": 3,
+  "device_switch_per_min": 10
+ }
+}

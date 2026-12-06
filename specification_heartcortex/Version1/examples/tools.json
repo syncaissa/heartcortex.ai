@@ -1,0 +1,23 @@
+{
+  "specversion": "1.0",
+  "id": "00000034-0000-4000-8000-505945254068",
+  "source": "/heart/com.example.warehouse-robot/amr-12",
+  "type": "heart.tools",
+  "time": "2026-11-19T09:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.0/tools.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "tools": [
+      {
+        "id": "forks",
+        "kind": "pallet-forks",
+        "attached": true,
+        "enabled": true,
+        "loaded": false,
+        "status": "healthy"
+      }
+    ]
+  }
+}

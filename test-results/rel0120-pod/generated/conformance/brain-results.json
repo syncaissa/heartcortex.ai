@@ -1,0 +1,38 @@
+{
+ "passed": 8,
+ "total": 8,
+ "tests": [
+  {
+   "name": "Brain: heartd renews a lease that echoes its fresh nonce and cut epoch, signed with the lease key it pinned from the hello reply",
+   "passed": true
+  },
+  {
+   "name": "Brain: a question is answered with the Command Center's signed answer (the answer key), and no model key is on the device",
+   "passed": true
+  },
+  {
+   "name": "Brain: the owner cuts on the Command Center; heartd hears the Cut at its next renewal, reports it in every renewal, and gets no lease or answer under it",
+   "passed": true
+  },
+  {
+   "name": "Brain: the owner lifts it on the Command Center with a passkey; the Lift arrives at renewal and waits (physical system) until the owner approves POST /brain/lift with a passkey",
+   "passed": true
+  },
+  {
+   "name": "Brain: a Lift used before is refused; without a root the Command Center's second cut within 30 days is refused by the device (409), and the Command Center keeps it brainless by withholding leases until the owner lifts it",
+   "passed": true
+  },
+  {
+   "name": "Brain: a cut the device heard by itself is reported at renewal, and the Command Center sends no lease while it stands",
+   "passed": true
+  },
+  {
+   "name": "Brain: moving to a second Command Center is the owner's, in person; brainless until its Lift, approved by the owner; the old pin stays until its first lease",
+   "passed": true
+  },
+  {
+   "name": "Brain: with every Command Center gone, heartd is brainless by itself when the lease runs out",
+   "passed": true
+  }
+ ]
+}

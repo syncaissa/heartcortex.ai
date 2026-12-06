@@ -1,0 +1,9 @@
+total 230184
+-rwxr-xr-x 1 1001 1001  39473314 Nov  3 21:52 containerd
+-rwxr-xr-x 1 1001 1001   8138914 Nov  3 21:52 containerd-shim-runc-v2
+-rwxr-xr-x 1 1001 1001  23195810 Nov  3 21:52 ctr
+-rwxr-xr-x 1 1001 1001  44320016 Nov  3 21:52 docker
+-rwxr-xr-x 1 1001 1001    743016 Nov  3 21:52 docker-init
+-rwxr-xr-x 1 1001 1001   2696190 Nov  3 21:52 docker-proxy
+-rwxr-xr-x 1 1001 1001 102985168 Nov  3 21:52 dockerd
+-rwxr-xr-x 1 1001 1001  14131248 Nov  3 21:52 runc

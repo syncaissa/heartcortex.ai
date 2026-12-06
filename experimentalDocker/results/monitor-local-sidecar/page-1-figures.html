@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Docker on the test server · HEART Monitor</title><style>
+:root{--bg:#fff;--subtle:#f6f8fa;--inset:#eef1f4;--border:#d1d9e0;--fg:#1f2328;--muted:#59636e;--link:#0969da;--brand:#e11d48;--brand2:#7c3aed;
+--ok-bg:#dafbe1;--ok:#1a7f37;--warn-bg:#fff8c5;--warn:#9a6700;--bad-bg:#ffebe9;--bad:#cf222e;--shadow:0 1px 0 rgba(31,35,40,.04),0 10px 30px rgba(66,74,83,.14);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--subtle:#151b23;--inset:#0a0e14;--border:#3d444d;--fg:#e6edf3;--muted:#9198a1;--link:#4493f8;
+--ok-bg:#12261e;--ok:#3fb950;--warn-bg:#272115;--warn:#d29922;--bad-bg:#2d1418;--bad:#f85149;--shadow:0 10px 30px rgba(1,4,9,.7)}}
+*{box-sizing:border-box} html{scroll-padding-top:5rem}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+.top{background:linear-gradient(90deg,#0b1020,#1a1440 55%,#2b0f2f);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.top .in{max-width:80rem;margin:0 auto;padding:.65rem 1.25rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:700;font-size:1.12rem;letter-spacing:.03em}
+.brand:hover{text-decoration:none;opacity:.92}
+.links{display:flex;gap:.2rem;margin-left:.8rem}
+.links a{color:#e6edf3;padding:.35rem .75rem;border-radius:.5rem;font-weight:500;font-size:.92rem}
+.links a:hover{background:rgba(255,255,255,.1);text-decoration:none}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.top .right>a{color:#fff;border:1px solid rgba(255,255,255,.35);padding:.28rem .85rem;border-radius:.5rem;font-weight:500;font-size:.9rem}
+.top .right>a:hover{background:rgba(255,255,255,.1);text-decoration:none}
+@media (max-width:760px){.links{display:none}}
+.brand img{width:38px;height:38px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.16)}
+main.wrap{max-width:52rem;margin:0 auto;padding:2.2rem 1.25rem 3.5rem} main.wrap.wide{max-width:80rem}
+h1{font-size:2rem;line-height:1.25;margin:.2rem 0 1.1rem;font-weight:650;letter-spacing:-.015em}
+h2{font-size:1.35rem;margin:2.4rem 0 .9rem;padding-bottom:.4rem;border-bottom:1px solid var(--border);font-weight:600}
+h3{font-size:1.08rem;margin:1.7rem 0 .6rem;font-weight:600}
+p,ul,ol{margin:.6rem 0 1rem} li{margin:.25rem 0}
+code{font:.86em ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;background:var(--inset);padding:.12rem .38rem;border-radius:.35rem}
+.inline{display:inline}
+button,.btn{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-size:.9rem;font-weight:500;padding:.4rem 1rem;border-radius:.5rem;
+border:1px solid var(--border);background:var(--subtle);color:var(--fg);cursor:pointer;line-height:1.4;transition:background .12s,border-color .12s,transform .12s}
+button:hover,.btn:hover{background:var(--inset);border-color:var(--muted);text-decoration:none}
+.btn.primary,form>p>button:first-child{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(225,29,72,.25)}
+.btn.primary:hover,form>p>button:first-child:hover{transform:translateY(-1px);background:linear-gradient(135deg,#be123c,#6d28d9)}
+input[type=text],input[type=email]{font:inherit;padding:.55rem .75rem;width:100%;max-width:26rem;border:1px solid var(--border);border-radius:.5rem;background:var(--bg);color:var(--fg)}
+input:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+input.code{font:600 1.5rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.35rem;max-width:11rem;text-align:center}
+label{font-weight:600;font-size:.92rem}
+table{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--border);border-radius:.65rem;overflow:hidden;font-size:.93rem;margin:.8rem 0 1.2rem}
+th{background:var(--subtle);font-weight:600;text-align:left} td,th{padding:.6rem .85rem;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child>td,tbody tr:last-child td{border-bottom:0} tbody tr:hover td{background:color-mix(in srgb,var(--subtle) 60%,transparent)}
+.box{background:var(--subtle);border:1px solid var(--border);padding:.95rem 1.1rem;border-radius:.65rem;word-break:break-word}
+.box.error{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.note{color:var(--muted);font-size:.88rem}
+.badge{display:inline-block;padding:.18rem .75rem;border-radius:2rem;font-weight:600;font-size:.84rem;border:1px solid transparent}
+.healthy{background:var(--ok-bg);color:var(--ok)}.degraded{background:var(--warn-bg);color:var(--warn)}.failing{background:var(--bad-bg);color:var(--bad)}
+.flatline,.unknown,.waiting,.primary{background:var(--subtle);color:var(--muted);border-color:var(--border)}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;padding:.5rem .45rem;border:1px solid rgba(255,255,255,.35);border-radius:.5rem;display:flex;flex-direction:column;gap:4px;width:1.35rem;box-sizing:content-box}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary span{display:block;height:2px;background:#fff;border-radius:1px}
+.menu[open] summary,.menu summary:hover{background:rgba(255,255,255,.12)}
+.menu nav{position:absolute;right:0;top:2.8rem;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:.75rem;box-shadow:var(--shadow);min-width:17rem;padding:.4rem;z-index:30}
+.menu nav a,.menu nav button{display:block;width:100%;text-align:left;padding:.5rem .75rem;border:0;border-radius:.45rem;background:none;color:var(--fg);font:inherit;font-size:.93rem;cursor:pointer;box-shadow:none}
+.menu nav a:hover,.menu nav button:hover{background:var(--subtle);text-decoration:none;transform:none}
+.menu nav form{margin:.3rem 0 0;padding-top:.3rem;border-top:1px solid var(--border)}
+.menu nav hr{border:0;border-top:1px solid var(--border);margin:.35rem 0}
+.menu .who{padding:.45rem .75rem .6rem;color:var(--muted);font-size:.84rem;border-bottom:1px solid var(--border);margin:0 0 .35rem;word-break:break-all}
+.menu .who strong{color:var(--fg)}
+footer.foot{border-top:1px solid var(--border);background:var(--subtle)}
+footer.foot .in{max-width:80rem;margin:0 auto;padding:1.6rem 1.25rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.88rem}
+footer.foot .in a{color:var(--muted)} footer.foot .sp{flex:1}
+</style></head><body>
+<header class="top"><div class="in"><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hm" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient></defs>
+<path fill="url(#hm)" d="M16 28C5 21 2.5 14.5 5.5 9.8 8.5 5.3 13.6 6 16 10c2.4-4 7.5-4.7 10.5-.2C29.5 14.5 27 21 16 28z"/>
+<path d="M6 16.5h5.2l2-3.8 3 7.6 2.2-3.8H26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>HEART Monitor</span></a>
+<div class="right"><details class="menu"><summary aria-label="Menu" title="Menu"><span></span><span></span><span></span></summary><nav><p class="who">Signed in as<br><strong>owner@example.com</strong></p>
+<a href="/devices">My devices</a><a href="/register">Register a device</a><a href="/account">Account: emails and sign-ins</a><a href="/account/ai">AI models and API keys</a><a href="/monitor">About HEART Monitor</a>
+<form method="post" action="/logout"><button>Sign out</button></form></nav></details></div></div></header>
+<main class="wrap"><h1>Docker on the test server</h1>
+<p><span class="badge degraded">Degraded</span></p>
+<table><tr><th>Device ID</th><td>055bd28c23407e7e</td></tr>
+<tr><th>Last heard from</th><td>1 seconds ago (2026-11-12T20:43:31Z)</td></tr>
+<tr><th>Reports every</th><td>10 seconds</td></tr>
+<tr><th>Started from</th><td>heart/embeddedstandard/moby-experimental/v1.2611.3</td></tr></table>
+
+<h2>Figures</h2><p class="note">Numbers the device chose to share.</p><table><tr><th>Containers running</th><td>0 </td></tr><tr><th>Containers stopped</th><td>0 </td></tr><tr><th>Containers unhealthy</th><td>0 </td></tr><tr><th>Disk used under Docker&#39;s data root</th><td>93.3 %</td></tr><tr><th>Images</th><td>1 </td></tr><tr><th>CPU limit of web</th><td>0.5 CPUs</td></tr><tr><th>Memory limit of web</th><td>128 MB</td></tr><tr><th>CPU use of web</th><td>0.52 CPUs</td></tr><tr><th>Memory use of web</th><td>101.1 MB</td></tr></table>
+<h2>Open problems</h2><table><tr><th>Problem</th><th>Severity</th><th>Status</th><th>When (UTC)</th></tr><tr><td><strong>storage.nearly-full</strong><br>Storage is almost full (the system states the threshold).</td>
+<td>warning</td><td>open</td><td>2026-11-12T20:43:24Z</td></tr></table>
+<h2>Recent history</h2><table><tr><th>Problem</th><th>Severity</th><th>Status</th><th>When (UTC)</th></tr><tr><td><strong>storage.nearly-full</strong><br>Storage is almost full (the system states the threshold).</td>
+<td>warning</td><td>open</td><td>2026-11-12T20:43:24Z</td></tr></table><h2>Settings</h2><p>The device offers these settings, within the ranges it set. A change is made by the device itself, after it checks this site's signature; it may refuse.</p>
+<table><tr><th>Setting</th><th>Now</th><th>Allowed</th><th></th></tr><tr><td>CPUs for web</td><td><strong>0.5 CPUs</strong></td><td>0.5 to 4 CPUs</td><td></td></tr><tr><td>Memory for web</td><td><strong>128 MB</strong></td><td>64 to 1024 MB</td><td></td></tr></table><form method="post" action="/device/055bd28c23407e7e/requests"><button name="mode" value="on">Let me change settings from this site</button></form>
+
+<h2>Ask AI</h2><p><a href="/account/ai">Connect an AI model</a> with your own API key, such as Claude, to ask questions about this device, such as "Does Docker need more CPU?".</p>
+<h2 id="approvals">Approvals</h2><p>Off. When it is on, this device can ask you here to approve a change it wants to make,
+such as a new setting its HEART worked out. You approve with a code we email you. Nothing changes unless you approve.</p>
+<form method="post" action="/device/055bd28c23407e7e/approvals"><button name="mode" value="on">Let this device ask me</button></form>
+<h2>Sharing</h2><p>This page is <strong>private</strong>: only you can see it.</p>
+<form method="post" action="/device/055bd28c23407e7e/share"><button name="mode" value="private">Make private</button>
+<button name="mode" value="link">Make a new secret link</button> <button name="mode" value="public">Make public</button></form>
+<h2>Forget this device</h2><form method="post" action="/device/055bd28c23407e7e/forget"><label><input type="checkbox" name="confirm" value="yes" required>
+Delete its page and everything stored about it</label> <button>Forget</button></form></main>
+<footer class="foot"><div class="in"><span>Open code (Apache-2.0). Run your own: see the HEART Monitor profile.</span></div></footer></body></html>

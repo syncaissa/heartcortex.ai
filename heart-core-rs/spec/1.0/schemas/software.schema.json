@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/software.schema.json",
+  "title": "software",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "version"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "firmware",
+              "os",
+              "application",
+              "model",
+              "library"
+            ]
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "channel": {
+      "type": "string",
+      "maxLength": 64,
+      "x-heart-privacy": "internal",
+      "description": "The update channel followed now. Only updates for it are offered."
+    },
+    "bootSlot": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "lastUpdate": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal"
+    },
+    "available": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "description": "Updates offered to this system (GET /heart/v1/software/updates).",
+      "items": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "package": {
+            "type": "string",
+            "description": "The package it updates."
+          },
+          "version": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "firmware",
+              "os",
+              "application",
+              "model",
+              "library"
+            ]
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Digest of the payload, from the signed manifest."
+          },
+          "signed": {
+            "type": "boolean",
+            "description": "True only if the manifest is signed by a key the system trusts. An update that is not is never installed."
+          },
+          "notes": {
+            "type": "string"
+          },
+          "security": {
+            "type": "boolean",
+            "description": "True if it fixes a security problem."
+          }
+        }
+      }
+    },
+    "updatePolicy": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "additionalProperties": false,
+      "required": [
+        "auto"
+      ],
+      "description": "Read with GET /heart/v1/software/updates or /software/policy, and set with PUT /heart/v1/software/policy (API Standard 13.2 rule 4.7).",
+      "properties": {
+        "auto": {
+          "enum": [
+            "none",
+            "download",
+            "install"
+          ],
+          "description": "none: only on request. download: fetch and verify, then wait for a person. install: install by itself inside the window."
+        },
+        "window": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "When automatic installs may start, as local HH:MM-HH:MM in timezone. An end before the start runs past midnight. Missing: at any time."
+        },
+        "timezone": {
+          "type": "string",
+          "pattern": "^(UTC|[+-](0[0-9]|1[0-4]):[0-5][0-9])$",
+          "default": "UTC",
+          "description": "UTC, or a fixed offset from UTC such as -08:00, as for the AI policy (API Standard 13.2 rule 18.1)."
+        },
+        "changedBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "readOnly": true,
+          "x-heart-privacy": "private"
+        },
+        "changedAt": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "readOnly": true
+        }
+      }
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    },
+    "channels": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "items": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "minItems": 1,
+      "description": "The channels this system offers, the most stable first. PUT /heart/v1/software/policy moves between them; a channel later in the list is less stable."
+    }
+  }
+}

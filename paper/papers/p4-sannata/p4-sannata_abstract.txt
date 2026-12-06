@@ -1,0 +1,9 @@
+SANNATA: Bounding the Mass Silencing of AI in Device Fleets
+Silencing of All Neural Networks And Thinking Agents: five shields and a proved bound
+Milind K. Patil, Syncaissa Systems Inc. (December 2026)
+
+Abstract
+
+A kill switch every device obeys is itself a weapon: a rogue AI, a thief with stolen keys, or fooled people could switch off every device's AI at once. We call this the Sannata Syndrome, after SANNATA, Silencing of All Neural Networks And Thinking Agents, and the Hindi and Urdu word for the eerie total silence when everything stops. The HEART-CORTEX kill switch has five shields: counting across everyone, a Warden that enforces the public log, people who cannot be fooled, a lift harder than a cut, and an AI outside its switch. With gentle, staged broad cuts, they bound how many devices any keys short of the root, fooled people or a rogue AI can silence. Each device obeys at most 4 cuts from others a day, and no group of 100 devices or more loses more than 2 % of its brains in a day through an honest Command Center. The bound, one proposition of 24 parts, is proved in Lean, most of it again in Isabelle/HOL and Rocq, and tested against the real daemon. In a preregistered AI red team, the shields cut what one attacker silenced in a day from a whole fleet to 4.5 %. Stopping a real rogue AI is never limited.
+
+Paper: https://github.com/syncaissa/heartcortex.ai/blob/main/paper/papers/p4-sannata/p4-sannata.pdf

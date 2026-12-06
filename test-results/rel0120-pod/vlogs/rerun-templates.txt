@@ -1,0 +1,16 @@
+# start 2026-11-30T01:15:37Z load 34.88 24.08 20.24
+# cwd /home/ubuntu/environment/heartpaper/heart-templates; cmd: env TMPDIR=/home/ubuntu/tmp python3 tools/test_templates.py
+PASS  heart/embeddedstandard/asm-x86-64-linux/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/c-baremetal/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/c-posix/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/esp32-full/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/go/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/java/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/javascript-node/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE  lifecycle: pass
+PASS  heart/embeddedstandard/micropython/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/php/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/python/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE  lifecycle: pass
+PASS  heart/embeddedstandard/ruby/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/rust/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+PASS  heart/embeddedstandard/wasm-wat/v1.2611.6  HEART-Rating 8.9 Good (provisional)  failed: P4-CACHE
+# end rc=0 2026-11-30T01:16:16Z load 30.66 24.34 20.49

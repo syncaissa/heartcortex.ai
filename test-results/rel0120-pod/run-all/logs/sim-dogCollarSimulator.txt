@@ -1,0 +1,35 @@
+PASS  the Card lists the lifecycle module: sleep and restart, woken by timer or button, and no wake (rule 3.3)
+PASS  GET /heart/v1/lifecycle: running; the public view holds only the phase
+PASS  lifecycle refusals per rule 3: unknown operation 404, wake and shutdown 501, unknown field, delaySec, both or neither of durationSec and wakeAt, depth other than deep: 400
+PASS  sleep answers 202 with a running write Action that says when it answers again (nextReachableAt)
+PASS  asleep, the collar does not answer at all: the connection is refused
+PASS  it wakes by its timer at the stated time, and the Action says succeeded
+PASS  while asleep the simulated sensor work stops (the console says so)
+PASS  sleep until wakeAt: the button wakes it early, and the Action says so
+PASS  a graceful restart: 202 with nextReachableAt, unreachable for a moment, then succeeded
+PASS  every lifecycle message is valid against the official schemas (card, lifecycle, actions)
+PASS  the owner registers the device with its claim code
+PASS  the owner turns lost mode on at once with the owner key (not physical): reports every 30 s
+PASS  collar.lost_mode writes the lost_mode property: its one argument is value, and the Action names the property
+PASS  the lost-mode Action shows the battery it costs
+PASS  safety: the collar refuses to sleep while lost mode is on (409 conflict), and stays awake
+PASS  the owner turns lost mode off again: back to every 10 minutes
+PASS  no change runs without the key (401), and a malformed one is refused (400)
+PASS  an LED change is physical and waits for a person (202 awaiting-approval)
+PASS  approving the LED change over the network with only the key is refused (403 presence-required)
+PASS  the LED change runs once the owner confirms (touch button.press)
+PASS  the buzzer guard refuses above 50 % or 5 s (409 guard-failed), and the hardware range is enforced (422)
+PASS  a safe buzz is physical too: it waits, and the key alone cannot approve it (403 presence-required)
+PASS  the buzz runs after the owner confirms, and another within 60 s is refused (409 guard-failed)
+PASS  other changes are refused (403 capability-not-allowed)
+PASS  safety: the collar refuses to sleep while the dog is outside the safe zone (409 conflict)
+PASS  every served message is valid against the official schemas (card, pulse, lifecycle, alerts, properties, rhythm, actions)
+PASS  public views carry only public data, and no location of any kind
+PASS  the track, the safe-zone events and the Actions need the owner key
+PASS  the dog wandering off alone is a private event (zone.left, then zone.returned), never an alert
+PASS  the hot car is two things: a private warning about the dog (heat.risk) and the collar's own fault (performance.too-hot)
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no position, coordinate, safe-zone event, activity or lost mode reaches the site
+PASS  the device page is private until shared
+
+33/33 passed  (simulator log: /dev/shm/heart-dog-collar-6ts0jxoe/simulator.log)

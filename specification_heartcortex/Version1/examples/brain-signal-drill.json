@@ -1,0 +1,14 @@
+{
+  "signal": {
+    "type": "cut",
+    "system": "com.acme.greenhouse",
+    "id": "0000d360-0000-4000-8000-0000000000d1",
+    "kind": "brain-off",
+    "scope": "device:com.acme.greenhouse",
+    "at": "2026-12-03T14:12:40Z",
+    "by": "command-center",
+    "key": "A5wK6l0F-iKkfC9kf64hVJ3Q6UlWLR2RxLvLYGln7uU",
+    "mark": "0DekeugP0TeEH3uPWq0oGv0dVm-otCtgeF3aXBMw1fE"
+  },
+  "signature": "YSyn0WL0uxtSLV37Gi0kM9ATMX7Q6eCV9eiMxI6wMQ3qgFr2jwYC5NRp-S3X_p0ixNMq4w1xI4uu33TDyXzFAg"
+}

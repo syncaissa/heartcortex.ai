@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/recorder.schema.json",
+  "title": "recorder",
+  "description": "GET /heart/v1/recorder (Module recorder: the black box. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recording"
+  ],
+  "properties": {
+    "recording": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "retentionSec": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "internal"
+    },
+    "usedPct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "x-heart-privacy": "internal"
+    },
+    "frozen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "at",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "from": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "to": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "com.example.hvac.set_setpoint",
+  "kind": "command",
+  "title": "Set temperature",
+  "description": "Set the target room temperature in degrees Celsius.",
+  "inputSchema": {
+    "type": "object",
+    "required": ["celsius"],
+    "additionalProperties": false,
+    "properties": { "celsius": { "type": "integer", "minimum": 16, "maximum": 30 } }
+  },
+  "risk": "write",
+  "privacy": "internal",
+  "physical": true,
+  "callers": ["human", "ai"],
+  "guards": { "minIntervalSec": 10, "maxPerHour": 30 },
+  "native": {
+    "protocol": "modbus-tcp",
+    "target": "tcp:127.0.0.1:1502:1",
+    "request": { "function": 6, "register": 40021, "value": "{{arguments.celsius}}" },
+    "timeoutMs": 1000
+  }
+}

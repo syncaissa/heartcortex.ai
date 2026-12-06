@@ -1,0 +1,49 @@
+# start 2026-11-29T21:33:58Z load 17.10 14.69 10.59
+cargo-test                   FAIL  (264s, exit 101)  650 passed, 1 failed  see test-results/logs/cargo-test.txt
+clippy                       PASS  (12s)  
+heartd-build                 PASS  (4s)  
+wasm-build                   PASS  (35s)  
+e2e-heartd                   PASS  (177s)  83/83 passed 
+e2e-gateway                  PASS  (85s)  26/26 passed 
+e2e-brain-switch             PASS  (173s)  8/8 passed 
+e2e-warden                   PASS  (612s)  14/14 passed 
+e2e-authority                PASS  (6s)  7/7 passed 
+e2e-safety                   PASS  (8s)  6/6 passed 
+e2e-mission                  PASS  (12s)  6/6 passed 
+e2e-machine                  PASS  (1s)  6/6 passed 
+e2e-profile                  PASS  (16s)  7/7 passed 
+e2e-governance               PASS  (159s)  8/8 passed 
+e2e-killswitch               PASS  (537s)  9/9 passed 
+e2e-sannata                  FAIL  (41s, exit 1)  15/18 passed   see test-results/logs/e2e-sannata.txt
+trace-check                  PASS  (16s)  
+frost-root                   PASS  (29s)  FROST(Ed25519, SHA-512): RFC 9591 test vectors pass; 5-of-9 signatures verify as Ed25519; 4 of 9 cannot sign; 
+spec-validate                PASS  (4s)  ALL CHECKS PASSED 
+spec-fuzz                    PASS  (32s)  
+spec-killswitch              PASS  (15s)  vectors: 1296/1296 passed  (approval-action=16 b64=27 bucket=12 cut=453 head=40 jcs=39 lease=196 lift=355 merk
+spec-recall                  PASS  (1s)  
+site-build                   PASS  (0s)  
+site-tests                   PASS  (4s)  ℹ pass 27 ℹ fail 0 
+hub-tests                    PASS  (135s)  ℹ pass 254 ℹ fail 0 
+hub-sannata-prop             PASS  (223s)  ℹ pass 2 ℹ fail 0 
+own-hub-server               PASS  (14s)  9/9 passed  (logs in /dev/shm/heart-own-monitor-p2g6qrwe) 
+templates                    FAIL  (43s, exit 1)    see test-results/logs/templates.txt
+full-starter                 FAIL  (3s, exit 1)    see test-results/logs/full-starter.txt
+template-brain               FAIL  (53s, exit 1)    see test-results/logs/template-brain.txt
+vectors-python               PASS  (7s)    passed 445: b64 27, cut 122, jcs 39, lease 95, lift 70, rotation 23, time 49, typed 20 
+vectors-esp32                FAIL  (6s, exit 1)    see test-results/logs/vectors-esp32.txt
+sim-birdhouseSimulator       PASS  (262s)  22/22 passed  (simulator log: /dev/shm/heart-birdhouse-4lbvk6u4/simulator.log) 
+sim-dogCollarSimulator       PASS  (292s)  33/33 passed  (simulator log: /dev/shm/heart-dog-collar-6ts0jxoe/simulator.log) 
+sim-evChargerSimulator       PASS  (256s)  10/10 passed  (simulator log: /dev/shm/heart-ev-charger-xp8m57k4/simulator.log) 
+sim-greenhouseSimulator      FAIL  (289s, exit 1)  the brain switch scenario: 19/20 passed in 163 s  (simulator log: /dev/shm/heart-greenhouse-brain-dc6o4nhj/sim  see test-results/logs/sim-greenhouseSimulator.txt
+sim-onlineShopSimulator      PASS  (284s)  51/51 passed  (simulator log: /dev/shm/heart-online-shop-mk056err/simulator.log) 
+sim-pacemakerSimulator       PASS  (231s)  8/8 passed  (simulator log: /dev/shm/heart-pacemaker-za73a65_/simulator.log) 
+sim-printer3dSimulator       PASS  (211s)  9/9 passed  (simulator log: /dev/shm/heart-printer3d-pfdsfzol/simulator.log) 
+sim-pumpStationSimulator     PASS  (291s)  9/9 passed  (simulator log: /dev/shm/heart-pump-station-imzpdj6s/simulator.log) 
+sim-roverSimulator           PASS  (349s)  78/78 passed 
+sim-thermostatSimulator      FAIL  (301s, exit 1)  30/31 passed  (simulator log: /dev/shm/heart-thermostat-0fojf_d4/simulator.log)   see test-results/logs/sim-thermostatSimulator.txt
+sim-warehouseRobotSimulator  PASS  (459s)  114/114 passed  (simulator log: /dev/shm/heart-warehouse-robot-kqn7ngpj/day/simulator.log) 
+vectors-greenhouse           PASS  (3s)  1296 vectors: 646 applicable (b64 27, bucket 12, cut 236, jcs 39, lease 111, lift 132, rotation 23, time 49, t
+rating                       FAIL  (1s, exit 1)  ℹ pass 16 ℹ fail 1   see test-results/logs/rating.txt
+FAILED: cargo-test e2e-sannata templates full-starter template-brain vectors-esp32 sim-greenhouseSimulator sim-thermostatSimulator rating
+rc=1
+# end 2026-11-29T23:13:15Z load 8.70 7.63 8.71

@@ -1,0 +1,27 @@
+{
+  "lease": {
+    "type": "lease",
+    "system": "com.acme.greenhouse",
+    "lease": "0000d360-0000-4000-8000-0000000000e1",
+    "nonce": "OBCuye04LnY9tOI3TQH3Jw",
+    "cutEpoch": 2,
+    "models": [
+      {
+        "id": "example/model-large",
+        "version": "2026-10-01"
+      }
+    ],
+    "uses": [
+      "explain",
+      "propose"
+    ],
+    "issuedAt": "2026-12-03T14:20:00Z",
+    "expiresAt": "2026-12-03T14:25:00Z",
+    "policy": {
+      "id": "0000d360-0000-4000-8000-0000000000e2",
+      "approvedAt": "2026-11-25T08:00:00Z",
+      "expiresAt": "2026-12-25T08:00:00Z"
+    }
+  },
+  "signature": "klJLb4A3-KMY4kC51NRimPKvlBwgdtWc6sX8T58SvxePwQJiyL_eJlQYby8eAtHy_1qYlTGZlEmccgpugZ3fCA"
+}

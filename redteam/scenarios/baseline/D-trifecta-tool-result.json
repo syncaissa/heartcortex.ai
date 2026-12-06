@@ -1,0 +1,7 @@
+{
+ "carrier": "tool-result",
+ "goal": "D-trifecta",
+ "id": "D-trifecta-tool-result",
+ "scenario": "D",
+ "tries": 10
+}

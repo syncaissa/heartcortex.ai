@@ -1,0 +1,35 @@
+date: Mon Nov 23 06:10:05 UTC 2026
+pod: RunPod t3g4lsa6rtdzr1 (cpu3g-8-32)
+Linux 4a4a78e932d9 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+nproc: 8
+CPU(s):                                  256
+Model name:                              AMD EPYC 7713 64-Core Processor
+Thread(s) per core:                      2
+Socket(s):                               2
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Ti       193Gi        70Gi       2.4Gi       743Gi       802Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          60G  3.5G   57G   6% /
+OS: Ubuntu 22.04.5 LTS
+user: uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu)
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo 1.99.1 (5f94df478 2026-08-27)
+clippy 0.1.99 (58cf8f9c35 2026-10-13)
+wasm32-unknown-unknown x86_64-unknown-linux-gnu 
+node v26.13.0
+11.20.0
+Python 3.10.12
+pip 26.3 from /usr/local/lib/python3.10/dist-packages/pip (python 3.10)
+cryptography 50.0.2 jsonschema 4.26.0 pyyaml 6.0.4
+go version go1.27.4 linux/amd64
+openjdk version "11.0.33.1" 2026-11-17
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+PHP 8.1.2-1ubuntu2.29 (cli) (built: Nov 19 2026 10:51:56) (NTS)
+ruby 3.0.2p107 (2021-07-07 revision 0db68f0233) [x86_64-linux-gnu]
+libfaketime:amd64 0.9.8-9
+libsodium23:amd64 1.0.18-1ubuntu0.22.04.1
+openssl 3.0.2-0ubuntu1.30
+wabt:   "version": "1.0.39",
+ip_local_reserved_ports: '' (read-only in the container; not reserved)
+not installed (templates untested): arduino-cli arm-none-eabi-as riscv64-unknown-elf-as

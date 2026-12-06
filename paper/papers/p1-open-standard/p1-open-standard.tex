@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+\input{../shared/heart-paper-style}
+
+\begin{document}
+\papertitle{HEART-CORTEX: AN OPEN STANDARD\\[2pt] ARCHITECTURE FOR EMBEDDED AI}{What every device says about itself, and how its AI is gated}{HEART-CORTEX: An Open Standard Architecture for Embedded AI}
+
+\begin{abstract}
+AI is reaching products one integration at a time, with no shared way to ask a system how it is, what it may share, or who approved what it did. This paper presents the architecture of \textbf{HEART-CORTEX}, an open standard that gives any application, appliance or machine a small component, the \textbf{HEART}, which watches and cares for its host with no model and no network, and treats AI as an optional proposer under one rule: \emph{the brain proposes, the heart decides}. Every message a system states about itself is one CloudEvents envelope, and every system is reached on one port, 43278, which a Gateway lets many systems share. Autonomy Levels A0--A5 say how much a system does on its own, and a field-level privacy \textbf{Valve} with auditable receipts decides what may leave it. A small, checkable \textbf{HEART Core} understands its own API by lookup and acts only through that API, the one door, where an approval gate outside any model decides: an AI never holds more authority than the person behind it, and anything destructive or physical waits for proof that a person is present. The API has 183 operations in nine short parts. A Rust reference implementation passes 651 tests and 83 end-to-end tests; templates in thirteen languages, a monitor site, Docker Engine and eleven simulated devices show the standard across products. Nothing has yet run on physical hardware beyond a Docker host, and no outside team has yet tested it.
+\end{abstract}
+\noindent\textbf{Keywords:} embedded AI, open standard, interoperability, autonomic computing, privacy by design, human approval, proof of presence, AI control, IoT, device health
+
+\series{1}
+\disclaimer
+\newpage
+
+\begin{keyinsight}
+\textbf{Executive Summary.} Every product is adding AI in its own way. A washing machine, a factory line and a web app share no common language for saying how they are, what they can do, or what they may reveal. HEART-CORTEX proposes one standard for all of them. The central observation is that a system does not need a large model to understand itself, because \textbf{most of what it must understand is already written down}: the API is finite and machine-readable, and product commands are described in the system's own files. So \textbf{HEART Core} runs on rules and lookup, and treats a local or cloud model as an optional extra. Everything it does goes through one door, the same public API any caller uses, so every privacy check and approval always applies. The standard does not claim to list every possible command. It offers six basic interactions and a ladder of five steps that ends in raw device access, so that no request is left without a route. The brain can live anywhere. The heart lives in every system.
+\end{keyinsight}
+
+\section{Introduction}\label{sec:intro}
+
+For decades, software has been built to do its job and report to humans through logs and dashboards. The arrival of capable large language models changes what a product can be, but the way AI reaches products today has three structural problems. First, \emph{integration is bespoke}. Each team chooses its own provider, prompts, data handling and failure behaviour. Second, \emph{systems remain opaque}. No common question can be put to an arbitrary product: are you healthy, what can you do, what may you share? Observability tools such as OpenTelemetry \citep{otel} collect signals for humans to read, but the system itself does not act on them. Third, \emph{the protocols that do exist address other layers}. The Model Context Protocol \citep{mcp} gives models access to tools. Agent2Agent \citep{a2a} lets agents delegate tasks. W3C Web of Things \citep{wot} describes what a device offers. None sets out to define how an arbitrary system knows itself, cares for itself and proves what it disclosed.
+
+The vision of self-managing systems is not new. Autonomic computing \citep{kephart2003} proposed systems that heal, configure, optimise and protect themselves through a Monitor--Analyse--Plan--Execute loop over shared Knowledge (MAPE-K) \citep{ibm2006}. What was missing was a general reasoning engine and a universal exchange format. Cloud LLMs now supply the first, and this paper proposes the second, built on three principles: (1) \textbf{awareness belongs inside the system}, while intelligence may live in the cloud; (2) \textbf{every system speaks one language}, defined as a profile of existing standards; (3) \textbf{models propose and systems decide}, so that no model output ever acts without passing the checks applied to any other caller.
+
+\textbf{HEART in a real system.} To show that this works outside the laboratory, we embedded the HEART in the daemon of Docker \citep{merkel2014}, compiled from Docker's own source (Section~\ref{sec:eval}). The host reported its health every 30\,seconds to its private page at \url{https://heartcortex.ai}. Through the same page, the owner asked a language model to check the host; the model read the device's figures through read-only tools and found that the container \code{web} was using all of its half CPU and needed one. It could only recommend. The owner confirmed the change with an emailed code; the site signed it, the HEART checked the signature, the device, the age and the allowed range, and Docker applied the new limit 23\,seconds after the owner confirmed, without restarting the container.
+
+\textbf{Contributions.} This paper, the first of four (Section~\ref{sec:heartcortex}), gives the architecture: the \textbf{HEART model} and its one-door architecture (Section~\ref{sec:model}); the \textbf{HEART standard}, 183 operations in nine parts with one envelope, shared fault codes, one port and a Gateway (Section~\ref{sec:standard}); \textbf{Autonomy Levels} A0--A5 (Section~\ref{sec:autonomy}); the \textbf{Valve}, a formal field-level privacy model with receipts (Section~\ref{sec:valve}); a \textbf{completeness argument} with custom definitions (Section~\ref{sec:custom}); \textbf{HEART Core}, with grounded serving and an approval gate whose properties are stated as propositions (Sections~\ref{sec:core} and~\ref{sec:security}); a \textbf{threat analysis} (Section~\ref{sec:review}); the \textbf{HEART-Rating}, templates and HEART Hub (Section~\ref{sec:adopt}); a \textbf{comparison} with A2A, MCP and neighbouring standards (Section~\ref{sec:related}); and a Rust \textbf{reference implementation} with case studies (Section~\ref{sec:eval}). The kill switch that the standard also includes is the subject of \citet{patilP2}, the five shields that bound mass silencing of \citet{patilP4}, and the AI red team against both of \citet{patilP3}. Every test and number here can be rerun from the shared repository \citep{heartrepo}.
+
+\input{../shared/heart-cortex-overview}
+
+\section{The HEART Model and Architecture}\label{sec:model}
+
+\begin{definition}[HEART]
+HEART is an LLM-augmented autonomic manager, deployed as an embedded sidecar agent, that maintains a digital twin of its host system and exposes it through a standard interoperability protocol.
+\end{definition}
+
+Each term has a precise meaning. An \emph{autonomic manager} monitors and acts on a managed element \citep{kephart2003}; in HEART this is the Tending Engine, around a MAPE-K style loop. \emph{LLM-augmented} means optional Local and Cloud tiers; rules alone also conform. An \emph{embedded sidecar agent} runs beside a main process, sharing its life \citep{burns2016}: a separate process, task or Web Worker that cannot disturb its host. The \emph{digital twin} \citep{grieves2017} is the live model of state, events, health and properties kept by \emph{Antaryami}, the Sanskrit term for the inner controller. The \emph{interoperability protocol} is the HEART API on port 43278. The five pillars tell a two-part story, \emph{first it knows, then it cares}: \textbf{H}olistic (sees the whole system), \textbf{E}volving (learns from outcomes and adopts better models safely), \textbf{A}I (reasons through cloud or local models, independent of provider), \textbf{R}econnaissance (continuously surveys the system) and \textbf{T}ending (protects, heals, explains and escalates). A \emph{Pulse} is the regular message ``I am alive, here is my state'', an \emph{Arrhythmia} is the standard alert, and the \emph{Valve} is the privacy filter on everything leaving the system.
+
+Figure~\ref{fig:overview} shows the whole picture. Foreign systems enter through one API. Inside, the system can reason with embedded AI, or reach cloud AI through an API key.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{HEART-Embedded-System-Diagram.pdf}
+\caption{A HEART-Embedded System. The API Door accepts requests from any foreign system. Embedded AI works offline. The Cloud AI Connector is optional, and everything sent through it first passes the Valve.}\label{fig:overview}
+\end{figure}
+
+Figure~\ref{fig:arch} shows a HEART inside its host. All traffic, including the Core's own actions, passes through the API. We call this the \emph{one-door rule}. A HEART needs no bundled large model: its brain can be a small model on the device, a model on a nearby Gateway, or a large model in the cloud, and a HEART with no brain at all still works.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\small,
+  box/.style={draw,rounded corners=2pt,minimum height=8mm,align=center,inner xsep=6pt,inner ysep=4pt},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box,fill=gray!15,minimum width=2.4cm] (p) at (0,0) {People};
+\node[box,fill=gray!15,minimum width=2.4cm] (o) at (3.5,0) {Other systems};
+\node[box,fill=gray!15,minimum width=2.4cm] (h) at (7,0) {Host product};
+\node[box,fill=blue!15,minimum width=9.8cm] (api) at (3.5,-1.5) {\textbf{HEART API} (the one door) \;$\cdot$\; \textbf{Valve} filters everything leaving};
+\draw[arr] (p)--(p|-api.north); \draw[arr] (o)--(o|-api.north); \draw[arr] (h)--(h|-api.north);
+\node[box,fill=orange!25,minimum width=2.6cm] (res) at (0,-3.7) {Resolver\\\footnotesize Understand};
+\node[box,fill=orange!25,minimum width=2.6cm] (gr) at (3.5,-3.7) {Grounding, gate\\\footnotesize Decide};
+\node[box,fill=orange!25,minimum width=2.6cm] (ex) at (7,-3.7) {Executor\\\footnotesize Act};
+\draw[arr] (res)--(gr); \draw[arr] (gr)--(ex);
+\draw[arr,dashed] (res|-api.south) -- node[right,font=\footnotesize]{serve} (res);
+\draw[arr] (ex) -- node[left,font=\footnotesize]{every action} (ex|-api.south);
+\node[box,fill=green!18,minimum width=9.6cm] (k) at (3.5,-5.2) {\textbf{Knowledge:} API Index \;$\cdot$\; System Map \;$\cdot$\; Playbooks \;$\cdot$\; Memory};
+\draw[arr,<->] (res|-k.north)--(res); \draw[arr,<->] (gr|-k.north)--(gr);
+\node[box,fill=violet!15,minimum width=3cm] (a) at (0.6,-6.7) {Antaryami\\\footnotesize awareness};
+\node[box,fill=red!12,dashed,minimum width=3.9cm] (m) at (5.5,-6.7) {Model Slot\\\footnotesize optional, may be empty};
+\draw[arr] (a)--(a|-k.south); \draw[arr,<->,dashed] (m)--(m|-k.south);
+\node[draw=blue!60!black,dashed,rounded corners=3pt,fit=(res)(gr)(ex)(k)(a)(m),inner sep=7pt] (core) {};
+\node[font=\footnotesize\itshape,text=blue!60!black,anchor=north] at (core.south) {HEART Core};
+\node[box,fill=violet!10,dashed,minimum width=2cm] (c) at (11.0,-6.7) {Cloud LLM};
+\draw[arr,<->,dashed] (m)--node[above=1pt,font=\footnotesize,pos=0.5]{Valve}(c);
+\end{tikzpicture}
+\caption{HEART architecture. Requests arrive through the API (blue). The Core (orange) resolves them against its Knowledge (green), and acts only by calling the same API. The Model Slot and cloud model (dashed) are optional.}\label{fig:arch}
+\end{figure}
+
+\begin{tcolorbox}[enhanced,colback=blue!5,colframe=blue!60!black,boxrule=0.6pt,arc=1.5mm,title={\textbf{Key Insight}},fonttitle=\color{white},coltitle=white,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=8pt,after skip=10pt]
+Understanding a system's own API is mainly a \textbf{lookup problem}, not a reasoning problem. The set of operations is finite and described in machine-readable form. A model helps with messy language and hard diagnosis, but awareness, safety, alerts and direct requests need none. \textbf{Knowledge lives in the system. Rules keep it safe. Models make it fluent.}
+\end{tcolorbox}
+
+\section{The HEART Standard}\label{sec:standard}
+
+The goal of the standard is that any two conforming systems can exchange status, events and capabilities with no custom integration. Figure~\ref{fig:flow-standard} follows one request from start to finish: who asks, how the caller is found and filtered, how the gate decides, and what runs. Beside it, the HEART watches and heals on its own, and the AI is an optional proposer that enters through the same gate.
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{HEART-Flow-Standard.pdf}
+\caption{How a HEART system works. Every request passes the same steps: discovery, one port, login with the initiator taken from the token, the Valve, and the gate, which sits outside any model. Minimum Tending runs with no model and no network; the AI only proposes.}\label{fig:flow-standard}
+\end{figure}
+
+The first design principle of the standard is to \emph{profile, not reinvent}: it reuses CloudEvents 1.0 \citep{cloudevents} for the envelope, JSON Schema 2020-12 \citep{jsonschema} and OpenAPI 3.1 \citep{openapi} for schemas and the HTTP contract, OAuth 2.0 \citep{rfc6749} and mutual TLS \citep{rfc8705} for authorisation, Problem Details \citep{rfc9457} for errors, well-known URIs \citep{rfc8615} for discovery, HTTP Message Signatures \citep{rfc9421}, MQTT 5 \citep{mqtt5}, OpenTelemetry \citep{otel} for detailed telemetry and MCP \citep{mcp} for tool exposure to models. Following ISO/IEC 27000 \citep{iso27000} and OPC UA, it is organised as nine short parts, each answering one question: Basics, Autonomy Levels, Information Model, Connections, Privacy (the Valve), Human Control and Safety, HEART Core, Product Fit, and Testing and Certification. Once published, a part may add to but never change the meaning of what it already says. Part~3 deliberately does not depend on HTTP, so the same information model can later be carried inside OPC UA, the Asset Administration Shell \citep{iec63278} or LwM2M.
+
+\textbf{One envelope.} Every message a system states about itself is a CloudEvent in structured JSON mode, so existing tooling can route HEART traffic unchanged. Every message carries three extension attributes, \code{heartversion}, \code{heartprivacy} and \code{heartredacted}. The standard defines 53 message types, including \code{heart.card}, \code{heart.pulse}, \code{heart.rhythm} and \code{heart.arrhythmia}. A consumer that knows nothing about a product can learn its health with one unauthenticated request, \code{GET /heart/v1/pulse}. A consumer treats a system as \emph{unknown} when its newest Pulse is stale, a \textbf{Flatline}: with $t_p$ the time of the last Pulse and $\Delta$ its declared interval, $\textsc{Flatline}(t) \iff t - t_p > 3\Delta$.
+
+\textbf{Fault codes.} Since 1996, every car sold in the United States has reported faults with standard OBD-II codes. HEART does the same for any system, with readable \emph{fault codes} of the form \code{area.problem}, such as \code{storage.full} or \code{sensors.drift}. The 11 areas hold 73 standard codes. Each also has a fixed short number for small screens, blinking lights and phone calls, such as H-04002 for \code{storage.full}. Profiles add their own, and makers add product codes under their own domain name, so codes never clash. An alert carries two codes, what is seen and why, so a dashboard watching 500 products of different makes can count every \code{storage.full} without knowing any of the brands.
+
+\textbf{Feature Sets and modules.} A standard for every product must fit the smallest one. Three cumulative \emph{Feature Sets} stay small, and all further function lives in optional modules declared in the Card (Table~\ref{tab:levels}). Tending is required at every level: even a Basic system must detect loss of its main function, raise an alert, explain it in plain language, escalate to a human, and do all of this with no network. A system that only reports is monitored, not tended, and may not claim conformance. A \textbf{signal table} lists every signal a HEART may read, with its unit, range, source, privacy level and three flags: \emph{writable}, \emph{physical} and \emph{safety}; a signal not in the table is invisible, nothing is writable unless a person decides, and a safety signal can never be writable.
+
+\begin{table}[t]\centering\caption{Feature Sets and optional modules.}\label{tab:levels}\small
+\begin{tabular}{@{}l p{7.6cm} p{3.4cm}@{}}\toprule
+\textbf{Set} & \textbf{Adds} & \textbf{Suits}\\\midrule
+\textbf{Basic} & Card, Pulse, Arrhythmias, minimum Tending, Valve & Any product\\
+\textbf{Connected} & Rhythm, Ask, Inbox, Subscriptions, Valve receipts & Most applications\\
+\textbf{Full} & Capability invocation, approval, Evolution, \code{control} & Self-healing systems\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{One port, many systems.} HEART defines one standard TCP port, 43278, which spells HEART on a telephone keypad. A system that must listen elsewhere publishes the real port in its Card; if the port is taken, the system stops with an error that names it. There is deliberately no fallback port: a client that tried a second port after a failure on the first would hand its credentials to any impostor able to block the first. A port belongs to an address, not to a network, so every device with its own IP address can listen on 43278. Where systems share an address, one \textbf{HEART Gateway} holds the port for all of them and routes each request by system ID, under \code{/heart/v1/systems/\{id\}/}: a \emph{routed} system is live and receives each request, usually over a Unix socket; a \emph{pushed} system, such as a browser app or a device behind NAT, cannot be reached, so the Gateway serves what it last sent. The Valve deliberately stays inside each system, so a compromised Gateway sees only what each caller was already allowed to see. The Gateway never passes a caller's token on; it signs the caller's identity instead (RFC~9421).
+
+\textbf{Five ways to connect.} Part~4 defines HTTP on port 43278 with TLS; a Gateway push for systems that cannot be reached; Unix sockets, with the peer's user checked by the operating system; MQTT 5, with every command signed, short-lived and checked for replay; and a serial line, \emph{HEART Line v1}, through which a microcontroller reports one short JSON line per event to a bridge that serves HEART Basic for it. One rule governs them all: every connection carries the same operations and messages under the same checks, so a system is never more open on one connection than on another. On a local network a system announces the DNS-SD service type \code{\_heart.\_tcp}, repeating only what the public Card shows; discovery is a hint, never proof.
+
+\section{Autonomy Levels}\label{sec:autonomy}
+
+``Has AI'' says nothing about what a product will do on its own. Driving automation had the same problem until SAE J3016 \citep{sae2021} defined six levels. Part~2 of the standard does the same for any system that looks after itself. Four jobs must be done when something goes wrong: \emph{notice} it, \emph{understand} why, \emph{decide} what to do, and \emph{do} it, the four stages of automation of \citet{parasuraman2000}, which refine the levels of \citet{sheridan1978}. Each level says who does each job (Table~\ref{tab:autonomy}).
+
+\begin{table}[t]\centering\caption{Autonomy Levels: who does each job.}\label{tab:autonomy}\small
+\begin{tabular}{@{}l l l l l l@{}}\toprule
+\textbf{Level} & \textbf{Name} & \textbf{Notice} & \textbf{Understand} & \textbf{Decide} & \textbf{Do}\\\midrule
+A0 & Unaware & Person & Person & Person & Person\\
+A1 & Aware & System & Person & Person & Person\\
+A2 & Explains & System & System & Person & Person\\
+A3 & Suggests & System & System & Person approves & System\\
+A4 & Fixes known problems & System & System & Person, in advance & System\\
+A5 & Fixes new problems & System & System & System, within limits & System\\\bottomrule
+\end{tabular}\end{table}
+
+A1 is Minimum Tending, the lowest level a HEART may claim. At A4 the system follows \emph{Playbooks}, rules a person adopted in advance. At A5 it works out fixes for problems no Playbook covers, which usually needs a model. \textbf{A1 to A4 need no AI model and no network.} Three rules hold at every level. The stop command always works, at once, with no approval or network. Only a person can raise a level; the system may lower its own. And a higher level does not remove a safeguard: the approval gate of Section~\ref{sec:security} applies unchanged, so even at A5 an AI cannot delete data or start a motor without a person's proof of presence. A level always comes with an \emph{area} of application, as in ``HEART A2 · A4 for connectivity and storage''. A system reports its \emph{current} level in every Pulse, and the current level is what the gate checks, so the difference between A4 and A5 is machine-testable, not only a label. Part~2 gives 19 tests that a claim of each level must pass. Scales that measure who operates a machine, such as SAE~J3016, ISO~17757 \citep{iso17757} or ECSS-E-ST-70-11C \citep{ecss7011}, are different axes, so a machine quotes both, as in ``HEART A2 · ECSS E3''.
+
+\section{The Valve: Privacy as Structure}\label{sec:valve}
+
+Privacy cannot be a policy document alone. In HEART it is a property of the data. Levels form a total order, $\texttt{public} \prec \texttt{internal} \prec \texttt{private} \prec \texttt{never-share}$.
+
+\begin{definition}[Effective level]
+Let field $f$ have parent $\pi(f)$, and let $a(f)$ be its annotation, if any. The effective level is
+\begin{equation}
+\ell(f) = \begin{cases} \max\bigl(\ell(\pi(f)),\, a(f)\bigr) & \text{if } f \text{ is classified}\\ \texttt{private} & \text{if } f \text{ is unclassified} \end{cases}
+\end{equation}
+\end{definition}
+
+Inheritance may raise a level but never lower it, and anything unclassified fails closed, following the principle of fail-safe defaults \citep{saltzer1975}. Each recipient has a clearance $c \prec \texttt{never-share}$, and a field leaves only for a clearance at or above its level, the simple security property of \citet{bell1973}. Model providers are recipients like any other. The Valve is the filter $V_c(m) = \{\, f \in m : \ell(f) \preceq c \,\}$, applied inside the system before data leaves it, whether as an API response, a webhook or a model call.
+
+\begin{proposition}[Redaction Validity]\label{prop:red}
+If every required field in a schema satisfies $\ell(f) \preceq \ell(\pi(f))$, and required root fields are \code{public}, then $V_c(m)$ is valid against that schema for every clearance $c$.
+\end{proposition}
+\begin{proof}
+By induction on depth. The root's required fields are public, so they survive any $c$. If an object survives, then $\ell(\pi(f)) \preceq c$ for each required field $f$ within it, so $\ell(f) \preceq c$ and $f$ survives too. Filtering removes only optional fields, or whole objects whose parents allow their absence.
+\end{proof}
+
+\textbf{Receipts} make the guarantee auditable. Each transfer of non-public data to a model provider, Gateway or peer produces a record of the recipient, purpose, highest level sent, each transform applied, and the SHA-256 \citep{fips1804} of the exact payload, as a salted commitment whose salt goes to the recipient. A receipt holds paths and hashes, never values. A claim such as ``only a summary left the device'' thus becomes checkable.
+
+\section{Completeness and Custom Requests}\label{sec:custom}
+
+An obvious criticism of any universal API is that it cannot cover every device. We accept this, and do not claim a complete list. Completeness comes from structure instead. Six primitives, Discover, Read, Write, Invoke, Observe and Transfer, align with W3C Web of Things \citep{wot} and OMA LwM2M \citep{lwm2m}, to which HEART adds privacy terms, the Valve, the gate, approval, alerts and receipts. A request then takes the first step of a ladder that fits: (1) a standard operation, (2) a standard name, (3) a custom definition, (4) a vendor path, or (5) native passthrough, which is for humans only. Portability falls with each step.
+
+\begin{proposition}[Route Completeness]\label{prop:route}
+For a system with an adapter for protocol $P$, every request expressible in $P$ has a route through the ladder.
+\end{proposition}
+\begin{proof}
+Step 5 accepts an arbitrary request for $P$ and passes it to the adapter unchanged. Any request is therefore accepted at step 5 if no earlier step applies.
+\end{proof}
+
+The result is deliberately modest: the standard can never be the reason a device function is unreachable, while step 5 stays closed to AI and peers, off by default, and fully audited. A \textbf{custom definition} describes a command in standard terms (input schema, risk, privacy, whether it is physical, and guards) and maps it to what the device really understands, such as G-code on a serial port. Once defined, the command \emph{is} a capability: discoverable, checked, approved, logged and available as an MCP tool. The 16 worked definitions published with the standard span 13 protocols; the Modbus pump definitions have run against a simulator, and none has run on physical hardware. Every placeholder must name a declared input, and any string input must be limited by \code{enum} or \code{pattern}, so a template cannot become an injection.
+
+\section{HEART Core: The Embedded AI}\label{sec:core}
+
+HEART Core is what must be inside a product to listen. Six rules define it: \emph{one door} (the Core acts only through the public API, like any caller); \emph{know, don't guess} (every action resolves to a known entry, or is not understood); \emph{models propose} (model output is a fixed-format suggestion, never executed directly); \emph{works with no model}; \emph{do no harm to the host}; and \emph{bounded everything}. Understanding rests on an \textbf{API Index} generated from the OpenAPI file (all 183 operations take 45~KB, or 9.0~KB compressed), a \textbf{System Map} of what exists on this system, and owner-approved \textbf{Playbooks}. The Resolver uses the lowest of four tiers able to answer: \emph{Reflex} (compiled rules, needing nothing), \emph{Recall} (matching the Index and Map, a few KB), \emph{Local} (a small on-device model) and \emph{Cloud} (a large model). Recall builds a shortlist of at most 8 candidates, and only those go to a model, with output constrained to those targets \citep{patil2024gorilla,qin2024toolllm,willard2023}. Three classes scale the design, as targets: Core-S (64 KB RAM, Reflex only), Core-M (32 MB RAM) and Core-L (512 MB RAM or more); only Core-M has been built so far. The Core follows crash-only principles \citep{candea2003}: a watchdog restarts it, and repeated failure leaves it off and the product running.
+
+\begin{algorithm}[t]
+\caption{Serve: from plain language to a checked action}\label{alg:serve}
+\begin{algorithmic}[1]
+\Require Request text $x$, caller $p$, System Map $\mathcal{S}$
+\Ensure Outcome and explanation
+\State $C \gets \textsc{Shortlist}(x, \mathcal{S}, 8)$ \Comment{Recall tier}
+\If{$C = \emptyset$} \Return \texttt{not-understood} \EndIf
+\State $I \gets \textsc{Resolve}(x, C)$ \Comment{Lowest tier able to answer}
+\If{$I$ has several targets, or a value with no source} \Return \texttt{needs-clarification} \EndIf
+\If{$I$ fails schema, clearance of $p$, or guards} \Return \texttt{refused} \EndIf
+\If{target of $I$ is \code{postTendingStop}} \State \textsc{Execute}$(I)$; \Return \texttt{done} \Comment{Stopping is always safe} \EndIf
+\If{risk$(I) \neq$ \texttt{read}}
+  \State State exactly what will happen; create Action with initiator \texttt{ai}, on behalf of $p$
+  \State \Return \texttt{pending-approval} \Comment{Normal approval path}
+\EndIf
+\State \textsc{Execute}$(I)$ through the API; \Return \texttt{done}
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:serve} gives the serving procedure behind \code{POST /heart/v1/serve}. Model confidence scores are unreliable, so the Core relies on \textbf{grounding} instead: an Intent may proceed only if its target exists, exactly one target fits, and each argument is accounted for as \emph{stated}, \emph{default} or \emph{system-state}.
+
+\begin{proposition}[Confirmed Change]\label{prop:conf}
+In a conforming Core, every state change caused by \code{serve}, other than stopping autonomy, is confirmed through the approval path before it runs.
+\end{proposition}
+\begin{proof}
+By the one-door rule, a state change requires an API operation with risk other than \texttt{read}. In Algorithm~\ref{alg:serve}, any such Intent reaches the branch that creates a pending Action and returns. The only earlier execution is \code{postTendingStop}.
+\end{proof}
+
+\begin{proposition}[No Authority Escalation]\label{prop:esc}
+Let $A(p)$ be the set of operations that principal $p$'s clearance and scopes allow, each through its own route. An AI-initiated action on behalf of $p$ has authority $A(\text{ai}, p) \subseteq A(p)$.
+\end{proposition}
+\begin{proof}
+The standard defines $A(\text{ai},p) = A(p) \cap K$, where $K$ is the set of capabilities that permit the \texttt{ai} caller kind. Before an Action is made for $p$, the Core checks that $p$ holds the clearance and the scope that the target's own route needs, and that the target is in $K$. A capability's \texttt{callers} can narrow $A(\text{ai},p)$ but never widen it.
+\end{proof}
+
+These propositions address the confused-deputy problem \citep{hardy1988}: a model's \emph{own request} cannot carry more authority than the person or rule behind it. HEART treats \textbf{plain language as never a direct command}: any interpreted request runs as AI-initiated, even when no model was used, because any interpretation may be wrong. The measure that must be zero is wrong actions, not wrong answers.
+
+\textbf{Consulting the brain safely.} When its own rules run out, the Core may consult a brain under one rule: \textbf{the brain proposes, the heart decides}, the split of the Simplex architecture \citep{sha2001}, in which a simple trusted part keeps a complex untrusted one within safe bounds. The Core sends a \emph{Consultation} (the fault code and features of the signals, the candidate targets, their ranges, guards and envelopes) that has passed the Valve. The brain returns a \emph{Proposal}: a target, a value, an expected effect stated as a check the Core can run, a condition for undoing it, and a reason. The Proposal becomes an Action with an AI initiator and passes the ordinary gate. A non-physical change may run alone only if the owner's allowlist names that target for the AI, the system is at level A5, and every value stays inside the entry's \emph{envelope}; a physical change always needs a person. The change then runs as a \emph{Trial}: the Core reads the current values itself, so the brain never supplies the values to restore, and if the expected effect does not appear it restores them by itself. A fix that worked becomes a proposed Playbook; once a person adopts it, the next occurrence is handled as a reflex, with no network. This is the \emph{Evolving} in HEART.
+
+\section{The Approval Gate and Physical Safety}\label{sec:security}
+
+Every state-changing operation passes one gate, whoever starts it (Table~\ref{tab:gate}). Configuration may tighten it, never loosen it. A person sets one autonomy ceiling, and the mode follows from the current level (A0--A2 \code{observe}, A3 \code{suggest}, A4--A5 \code{act}). Lowering the ceiling needs no approval, and lowering it to 2 or below is Stop; raising it is \code{destructive} and only a person may do it. The approver is always a person other than the initiator, an approval not given in time expires (24 hours by default), and a guard that cannot be checked counts as failed. A \code{physical} action from an AI or peer counts as \code{destructive}. A person's own destructive or physical action, and every approval, needs \emph{proof of presence} for that exact action. \textbf{Prompt injection} \citep{greshake2023} is met structurally: trusted instructions are kept apart from context, logs, user text and peer messages are always marked \code{untrusted}, and authorisation never depends on model output.
+
+\begin{table}[t]\centering\caption{The approval gate.}\label{tab:gate}\small
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{2.4cm} l l >{\raggedright\arraybackslash}p{3.2cm}@{}}\toprule
+\textbf{Risk} & \textbf{Rule} & \textbf{AI} & \textbf{Peer} & \textbf{Human}\\\midrule
+read & Run & Run & Run & Run\\
+write & Allowlist, else approval & Approval or allowlist & Approval or allowlist & Run\\
+destructive & Approval & Approval, always & Approval & Run, after proof of presence\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Physical safety} takes priority over everything else. A HEART must stay out of the safety chain and out of real-time control loops, and must never bypass an interlock: in the safety layer its role is none, read-only at most; in real-time control, none in the loop; in supervision it advises and acts only with guards and approval; in maintenance it explains, predicts and gathers evidence. Conformance to HEART implies nothing about IEC~61508 \citep{iec61508} or similar certification.
+
+\section{Threats and Defences}\label{sec:review}
+
+Reading the standard as an attacker would gives six attacks that need no bug in anyone's code, only a gap in the rules (Table~\ref{tab:flaws}). The common lesson is that \emph{a token says which account is calling, not who is there}.
+
+\begin{table}[t]\centering\caption{Attacks on the rules, and the standard's defences.}\label{tab:flaws}\small
+\begin{tabular}{@{}l p{4.5cm} p{7.3cm}@{}}\toprule
+\textbf{\#} & \textbf{Attack} & \textbf{Defence}\\\midrule
+S1 & An AI agent holding a person's token looks exactly like the person, and approves its own proposals & Proof of presence over the Action's digest: a passkey (WebAuthn \citep{webauthn}), a registered phone, or a device button. Delegated tokens \citep{rfc8693} count as \code{ai} and cannot approve\\
+S2 & Power gained through standing orders: Playbooks, schedules, autonomy and grants & Changes to authority are \code{destructive}; deferred actions keep their author and pass the gate again\\
+S3 & Tokens replayed, or forwarded by a Gateway to addresses chosen by hosted systems & Tokens name one system and are bound to the holder's key (DPoP \citep{rfc9449}); the Gateway never forwards tokens\\
+S4 & No trustworthy device identity; forged Cards & An identity key per device; claiming by CPace \citep{cpace} on a code in the box; signed Cards; IEEE 802.1AR \citep{ieee8021ar} or a pinned key\\
+S5 & MQTT commands that rely on broker rules & Every command carries a token, is signed, expires within 60 seconds, and is refused if replayed\\
+S6 & A plain hash in a receipt lets short private values be guessed & Salted commitments: the salt goes to the recipient, never into the receipt\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{definition}[Action digest]
+The digest of an Action $a$ is
+\[ d(a) = \mathrm{SHA\text{-}256}\big(\mathrm{JCS}(\mathit{system}, \mathit{id}, \mathit{operation}, \mathit{arguments}, \mathit{physical})\big), \]
+the hash of its canonical JSON (RFC~8785), fixed once $a$ awaits approval. A \emph{presence proof} for $a$ is evidence, verified by the system, that a registered person approved $d(a)$.
+\end{definition}
+
+\begin{proposition}[Presence-Bound Action]\label{prop:presence}
+Assume that AI agents and peers cannot produce presence proofs, that is, they do not control a registered person's authenticator, and that signatures cannot be forged. Then, in a conforming system, a \code{destructive} or \code{physical} action initiated directly or indirectly by an AI or a peer runs only after a presence proof for its own digest.
+\end{proposition}
+\begin{proof}[Proof sketch]
+An action can start in five ways. \emph{Directly}, it is \code{destructive} under Table~\ref{tab:gate} and waits for an approval that requires a presence proof for $d(a)$. \emph{Through a token}, a delegated token counts as \code{ai} and cannot approve. \emph{Through a Playbook}, adoption is \code{destructive}, so a person proved presence for a digest that covers what it may run. \emph{Through a schedule}, the action keeps its author and passes the gate again. \emph{Through a Trial}, the first Action's digest covers every step and the values to be restored. A digest changes if anything in the action changes, so a proof for one action never authorises another.
+\end{proof}
+
+The assumption matters. If a person approves whatever their screen shows them without reading it, the proof is genuine and the action runs. Proposition~\ref{prop:presence} therefore protects against software acting as a person, not against a person being misled.
+
+\textbf{A kill switch outside the AI.} The gate assumes that the brain is honest and only sometimes wrong. A brain may also go rogue, so the standard also includes a way to take the brain away that never depends on the AI agreeing to be switched off: a signed \emph{Lease}, a \emph{Cut} and a \emph{Lift}. When the lease ends, the device becomes \emph{brainless}, a defined, safe state in which it carries on with Recall, adopted Playbooks, Minimum Tending and actions that a person approves, which is exactly what the tiers of Section~\ref{sec:core} make possible. No part of the switch is ever offered as a tool. Its design and proofs are in \citet{patilP2}, its bound on mass silencing in \citet{patilP4}, and the red team against it in \citet{patilP3}.
+
+\section{Rating, Templates and HEART Hub}\label{sec:adopt}
+
+\textbf{HEART-Rating.} A claim such as ``this thermostat is HEART A4'' is worthless if anyone can make it unchecked. Part~9 defines tests for every requirement, each weighted by requirement (critical 5, must 3, should 1, may 0.5), and the rating is $10 \cdot \sum_{t \in P} w_t / \sum_{t \in R} w_t$ over the tests passed $P$ and run $R$, capped at 6.9 if any must test failed and at 8.9 if any required test was not run (\emph{provisional}); a failed critical test gives no rating at all: the product is \emph{non-conforming}. No number of passed tests can hide a critical security failure. The current metrics, version 2026.12.6, list 253 tests; a dependency-free Python client runs them from the tester's own network. A product may claim only what it has passed; the reference implementation's honest claim today is HEART Full with the modules it offers, self-tested, with the class Core-M pending one known gap.
+
+\textbf{Templates.} Sixteen templates in thirteen languages, including WebAssembly \citep{haas2017} and x86-64, ARM Cortex-M and RISC-V assembly, already meet HEART Basic at A1: a team changes four lines and writes one function, is the product doing its main job? All 13 templates that could be built score 8.9, Good (provisional); three could not be built on the release machine and are marked untested. A Full starter for the ESP32 serves sealed signals, asks a cloud model to explain alerts with no model keys on the chip, and takes physical commands only after a press of the device's own button, which shows the first six characters of the Action digest; its ESP32 port has not yet been compiled or run on a chip.
+
+\textbf{HEART Hub.} Most devices sit behind routers, so HEART Hub reverses the direction: the device reports outward to a monitor site, \url{https://heartcortex.ai}, whose code is open. A device makes a random 64-bit device ID, a 100-bit claim code and a 256-bit key, shows the claim code only to the person in front of it, and sends only its public Pulse and public alerts. A monitor site can never send a device a command; the only thing that flows back is an owner's decision on an Action the device itself is holding, signed by the site and checked by the device. Pages are private by default, and claim codes, keys and sessions are stored only as hashes. The Hub code has 255 tests. One rule keeps the device, the Hub and the Hub's optional AI level fast: \emph{nothing fast waits for anything slow}.
+
+\section{Related Work}\label{sec:related}
+
+\textbf{A2A.} A2A 1.0 \citep{a2a} is the closest neighbour, because its Agent Card resembles the HEART Card. A2A concerns what agents do for each other; HEART concerns what a system knows about itself. An A2A party is an agent; a HEART system can be a thermostat with no model at all. A2A is organised around tasks; a Pulse never ends. A2A defines no health or heartbeat, no privacy classification and no fixed approval process, and leaves device commands and offline use out of scope. A2A is ahead in important ways: it has a released version, wide industry backing, a registered discovery path and signed cards. We view the two as complementary.
+
+\textbf{MCP.} MCP \citep{mcp} standardises how a model \emph{reaches} a tool; it leaves to each server what a call may do, who may make it, and what its answer may reveal. That is the part HEART defines. A HEART capability carries the fields of an MCP tool with the same names, its three risk levels map onto MCP's annotations, and a system lists its server at \code{endpoints.mcp}. An MCP \code{tools/call} must pass the same gate as HEART's own \code{invoke}: MCP adds a way in, never a way around. An assistant is an AI caller, so its authority is $A(p) \cap K$ (Proposition~\ref{prop:esc}); it can ask for an approval, but it cannot give one. The reference Core does not yet serve MCP, so this mapping has not been tested.
+
+\textbf{Neighbouring standards.} HEART is meant to sit beside the standards a product already follows, never to replace them. Table~\ref{tab:neighbours} sets out five that critics most often raise.
+
+\begin{table}[t]\centering\caption{HEART beside five neighbouring standards.}\label{tab:neighbours}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.6cm}@{}}\toprule
+\textbf{Standard} & \textbf{What it does} & \textbf{What HEART adds} & \textbf{How they fit}\\\midrule
+Matter \citep{matter} & Smart-home device control, commissioning (with SPAKE2+ \citep{rfc9383}) and local networking & Health, fault codes, explanations, field privacy with receipts, and an approval gate for AI & A Matter device can carry a HEART beside it; both claim devices with a code in the box and a key exchange\\
+OPC UA \citep{opcua} & Industrial information models, secure transport, alarms & A required self-care component, Autonomy Levels, the Valve and AI rules & Part~3 does not depend on HTTP, so it can be carried inside OPC UA; HEART reuses its quality severities\\
+IEC~61508, ISO~13849 \citep{iec61508,iso13849} & Functional safety of safety-related control systems & Nothing to the safety function & HEART stays outside the safety chain and the real-time loop; its conformance implies nothing about safety certification, and its records may support a safety case\\
+SAE~J3016 \citep{sae2021} & Six levels of driving automation, with an operational design domain & The same idea for any system: who notices, understands, decides and acts, with an area for each level & A road vehicle may quote both, as different axes; HEART's current level is reported in every Pulse and enforced by the gate\\
+VDA~5050, ECSS PUS and other domain standards \citep{vda5050,ecss7041} & Commands, state and safety for one kind of machine & Health, fault codes, approvals, expiring commands and the brain switch & A Part~8 profile maps HEART onto them and never replaces them; their safety functions stay outside HEART\\\bottomrule
+\end{tabular}\end{table}
+
+ Web of Things and LwM2M \citep{wot,lwm2m} describe devices; OpenTelemetry \citep{otel} observes for humans while HEART observes for itself and acts; autonomic computing \citep{kephart2003} is HEART's direct ancestor; LLM tool use \citep{yao2023react,schick2023toolformer} studies how models call tools, and HEART sets out what surrounds such calls in a real product. HEART's novelty is not any single part but the \textbf{specific combination}: a uniform, required in-system component that keeps holistic awareness, cares for its host, enforces field-level privacy with proof, understands its own API without a model, and speaks one standard language from a sensor to a server.
+
+\section{Implementation and Evaluation}\label{sec:eval}
+
+\textbf{Reference implementation.} HEART Core is implemented in Rust as \code{heart-core-rs} \citep{heartrepo}, version 0.12.0, about 69,000 lines of Rust including tests. Its logic has \emph{no I/O}: the host supplies time, randomness and requests, and carries out any effect on the Core's behalf, so the same code runs as the Linux daemon \code{heartd}, as a Gateway and as a WebAssembly module of 1.78~MB. It answers all 183 operations: the Core 175, and the Gateway the other 8. A separate Python suite runs the real binary over real sockets and validates each response against the published schemas. All 83 of its tests pass, as do the Gateway's 26 and all 651 unit, behaviour, property and documentation tests of the workspace; the suites for the kill switch and its shields are reported in \citet{patilP2} and \citet{patilP4}. The tests cover public discovery and per-clearance views, a real Modbus read and write with interlocks read first, plain-language writes that wait for approval (three injection attempts caused no device write), invented values and targets refused, device loss detected and recovered with no model, fault injection (25 kills under load left state intact), a CPace claim by an independent client on libsodium \citep{libsodium}, and approvals that need a passkey for that exact action. Every one of the gate's 864 input combinations was tested, with 20,000 random cases for each other property.
+
+\textbf{Footprint and agreement.} Footprint and speed were measured on version 0.1.0 on one 2-core virtual machine, and have not yet been repeated on 0.12.0: a daemon binary of 3.0~MB, memory of 5.6--5.8~MB at rest and 16--19~MB after a 20,000-request flood, \code{GET /pulse} over TLS in 3.1--5.2~ms median, and 1,600--2,050 requests/s. With 2,000 systems behind one port the Gateway used 100~MB, about 48~KB per system. The Rust Valve, gate and Recall tier agree with separate Python tools on all 168 Valve cases, all 768 gate combinations and all 53 ranking cases; both were written by the same author, so this is a check on the specification, not independent interoperability. A Lean~4 \citep{lean4} model of the gate agrees with the Core on the 768 gate vectors and proves Propositions~\ref{prop:conf}, \ref{prop:esc} and~\ref{prop:presence}, about a model of the standard rather than the Rust code. A model-free matcher found the right target first for 43 of 50 requests (86\%) and in its shortlist of 8 for 47 (94\%); one author wrote both the phrases and the requests, so the scores flatter the method. ``Schedule a restart for Sunday night'' matched an \emph{immediate} restart, which is why interpreted requests may only read without confirmation.
+
+\textbf{Case studies.} An air-conditioner controller runs \code{heartd} beside its firmware over Modbus TCP and never controls the compressor; with a simulated board and no model, ``Set the temperature to 22'' waits for approval, ``It is too hot in here'' is not understood, since HEART does not guess, and six compressor starts in an hour raise a warning with no network. A photo editor runs the Core inside the app as WebAssembly, where pixels, paths and location are \code{never-share}. In \textbf{Docker}, the HEART was added inside the daemon from Docker's source (tag \code{docker-v29.9.3}, about 600 lines of Go and one call after \code{notifyReady}), and separately as a sidecar beside the stock \code{dockerd}, both reading Docker only through its Engine API socket. Table~\ref{tab:dockerresults} gives the results on a virtual machine and a busy server, three runs each; only the sidecar can report that Docker itself stopped.
+
+\begin{table}[t]\centering\caption{Docker Engine 29.9.3 with a HEART, built in (A) and as a sidecar (B), on a virtual machine (VM) and a busy server. Three runs of each; times are medians, with the range where the runs differed.}\label{tab:dockerresults}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.0cm}@{}}\toprule
+ & \textbf{VM, A} & \textbf{VM, B} & \textbf{Server, A} & \textbf{Server, B}\\\midrule
+Checks passed, each of 3 runs & 21 of 21 & 23 of 23 & 21 of 21 & 23 of 23\\
+Restart loop noticed & 2.9\,s & 2.9\,s & 3.3\,s (3.0--3.3) & 3.3\,s (3.0--3.3)\\
+Out-of-memory kill noticed & 0.4\,s & 0.4\,s & 0.5\,s (0.5--0.6) & 0.5\,s\\
+Failing health check noticed & 1.4\,s & 1.4\,s & 1.5\,s & 1.5\,s (1.5--1.6)\\
+Docker stopped, noticed & cannot be & 6.0\,s & cannot be & 6.0\,s (5.5--6.0)\\
+Pulse, median & 0.49\,ms & 0.50\,ms & 0.99\,ms & 0.99\,ms\\
+Memory cost of the HEART & +10.9\,MB & 11.1\,MB & +12.5\,MB & 10.5\,MB\\
+HEART-Rating & 8.9 Good & 8.9 Good & 8.9 Good & 8.9 Good\\\bottomrule
+\end{tabular}\end{table}
+
+ Its owner watches it on HEART Hub (Figure~\ref{fig:dockerask}); every step is published with a guide in \code{experimentalDocker/\allowbreak REPLICATE.md} \citep{heartrepo}. Eleven simulated devices, from a pacemaker and a thermostat to a warehouse robot and a Mars rover, each with a guide and an end-to-end test that passes, carry the standard to very different products; four are monitoring only, deliberately, because their certified firmware or PLC keeps control.
+
+\begin{figure}[t]\centering
+\fbox{\includegraphics[width=0.55\textwidth]{docker-monitor-ask-ai.png}}
+\caption{Ask AI on the HEART Hub page of Docker with a HEART built in, at heartcortex.ai. Claude reads the device's figures and their history with read-only tools and recommends a change; only the owner can make it. Screenshot of 12~November~2026, for illustration only: the site may change.}\label{fig:dockerask}
+\end{figure}
+
+\textbf{Machines.} For machines that move, optional modules add control authority (one holder at a time, remote control as a renewed lease), commands that expire, missions approved once, and a \code{hazardous} risk class that is never automatic and is armed, then fired, by a present person; HEART is never part of a safety function. Part~8 \emph{product profiles} map HEART onto each kind of machine's own standards and only ever tighten them; profiles for mobile robots and for space are built and tested on the simulated warehouse robot and Mars rover.
+
+\section{Limitations and Future Work}\label{sec:limits}
+
+\textbf{One author.} The standard, the reference implementation, the threat list, the tests and the understanding cases were all written by one author, so they cover the attacks and mistakes that author could imagine. The only check by code from outside the project is the key exchange. Independent review, and an implementation written from the text alone by another team, are the most important next steps; no part will be called final until two independent implementations pass its tests and work together. \textbf{No physical hardware, little real AI.} The reference Core has met only simulated devices and a mock model. Real language models have only advised an owner about a real Docker host and attacked the kill switch in a sealed practice world \citep{patilP3}. Footprint was measured on Core~0.1.0 on one shared virtual machine. \textbf{Known gaps.} The reference implementation does not yet load signed updates of its knowledge files, so its claim to Full is incomplete; it does not verify phone confirmations; Core-S is not built; and it does not yet serve MCP. \textbf{People can still be misled}: proof of presence stops software acting as a person, not a person approving what they did not read. \textbf{Unfinished parts.} Parts 5 and 7 live in the text of the API Standard and the Core Standard; pass marks for the Autonomy Level tests await real fault data; the port, the well-known path, the URI scheme and the DNS-SD service name are not registered; and HEART conformance implies nothing about functional-safety certification. The limits of the kill switch are stated in \citet{patilP2} and \citet{patilP4}.
+
+\section{Conclusion}\label{sec:conclusion}
+
+This paper has presented the architecture of HEART-CORTEX. Four results stand out. \textbf{One language can span very different systems:} a required core small enough for a sensor, optional modules for everything larger, and one envelope built on existing standards let unrelated products exchange status, events and capabilities. \textbf{Completeness comes from structure, not from a list:} six primitives and a ladder with no gap mean that the standard is never the reason a function is unreachable. \textbf{Embedded AI need not mean an embedded large model:} because a system's API is finite and written down, a small Core can understand it with lookup and rules, and treat models as optional; the first measured Core used under 6~MB of memory. \textbf{A token is not a person:} any step that must involve a person needs proof that a person was present, tied to exactly what they approved, and a rating that one critical failure withholds makes the defence checkable. The same architecture is what makes a kill switch outside the AI possible: because the device keeps working with no brain, its brain can be taken away \citep{patilP2}, a switch every device obeys can be kept from silencing whole fleets \citep{patilP4}, and AI attackers can be set against it in the open \citep{patilP3}. Much remains to be proved on real hardware and with real models. Every number in this paper can be rerun from the repository \citep{heartrepo}, where \code{REPRODUCE.md} gives the command, expected output and time for each claim.
+
+\begin{center}\emph{The brain can live anywhere. The heart lives in every system.}\end{center}
+
+\begin{thebibliography}{99}\small
+\bibitem[A2A Project(2026)]{a2a} A2A Project (2026). Agent2Agent (A2A) Protocol Specification, version 1.0.0. Linux Foundation. \url{https://a2a-protocol.org/latest/specification/}
+\bibitem[Abdalla et al.(2026)]{cpace} Abdalla, M., Haase, B., and Hesse, J. (2026). CPace, a balanced composable PAKE. Internet-Draft draft-irtf-cfrg-cpace-18, IRTF CFRG.
+\bibitem[Backman et al.(2024)]{rfc9421} Backman, A., Richer, J., and Sporny, M. (2024). HTTP Message Signatures. RFC 9421, IETF.
+\bibitem[Balfanz et al.(2021)]{webauthn} Balfanz, D. et al., eds. (2021). Web Authentication: An API for accessing Public Key Credentials, Level 2. W3C Recommendation.
+\bibitem[Bell and LaPadula(1973)]{bell1973} Bell, D. E. and LaPadula, L. J. (1973). Secure computer systems: mathematical foundations. Technical Report MTR-2547, Vol. I, MITRE Corporation.
+\bibitem[Burns and Oppenheimer(2016)]{burns2016} Burns, B. and Oppenheimer, D. (2016). Design patterns for container-based distributed systems. \emph{HotCloud}.
+\bibitem[Campbell et al.(2020)]{rfc8705} Campbell, B., Bradley, J., Sakimura, N., and Lodderstedt, T. (2020). OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens. RFC 8705, IETF.
+\bibitem[Candea and Fox(2003)]{candea2003} Candea, G. and Fox, A. (2003). Crash-only software. \emph{HotOS IX}.
+\bibitem[CNCF(2022)]{cloudevents} CNCF (2022). CloudEvents Specification, version 1.0.2. \url{https://cloudevents.io}
+\bibitem[Connectivity Standards Alliance(2024)]{matter} Connectivity Standards Alliance (2024). Matter Specification, version 1.4.
+\bibitem[Denis(2026)]{libsodium} Denis, F. (2026). libsodium: a modern, portable, easy to use crypto library. \url{https://libsodium.org}.
+\bibitem[ECSS(2008)]{ecss7011} ECSS (2008). ECSS-E-ST-70-11C: Space engineering --- Space segment operability.
+\bibitem[ECSS(2016)]{ecss7041} ECSS (2016). ECSS-E-ST-70-41C: Space engineering --- Telemetry and telecommand packet utilization.
+\bibitem[Fett et al.(2023)]{rfc9449} Fett, D., Campbell, B., Bradley, J., Lodderstedt, T., Jones, M., and Waite, D. (2023). OAuth 2.0 Demonstrating Proof of Possession (DPoP). RFC 9449, IETF.
+\bibitem[Greshake et al.(2023)]{greshake2023} Greshake, K. et al. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. \emph{AISec}.
+\bibitem[Grieves and Vickers(2017)]{grieves2017} Grieves, M. and Vickers, J. (2017). Digital twin: Mitigating unpredictable, undesirable emergent behavior in complex systems. In \emph{Transdisciplinary Perspectives on Complex Systems}, Springer.
+\bibitem[Haas et al.(2017)]{haas2017} Haas, A., Rossberg, A., Schuff, D. L., Titzer, B. L., Holman, M., Gohman, D., Wagner, L., Zakai, A., and Bastien, J. F. (2017). Bringing the web up to speed with WebAssembly. \emph{PLDI '17}, 185--200.
+\bibitem[Hardt(2012)]{rfc6749} Hardt, D., ed. (2012). The OAuth 2.0 Authorization Framework. RFC 6749, IETF.
+\bibitem[Hardy(1988)]{hardy1988} Hardy, N. (1988). The confused deputy. \emph{ACM SIGOPS Operating Systems Review}, 22(4):36--38.
+\input{../shared/repo-bib}
+\bibitem[IBM(2006)]{ibm2006} IBM (2006). An architectural blueprint for autonomic computing. 4th ed. White paper.
+\bibitem[IEC(2010)]{iec61508} IEC (2010). IEC 61508: Functional safety of electrical/electronic/programmable electronic safety-related systems.
+\bibitem[IEC(2020)]{opcua} IEC (2020). IEC 62541-4: OPC Unified Architecture, Part 4: Services.
+\bibitem[IEC(2023)]{iec63278} IEC (2023). IEC 63278-1: Asset Administration Shell for industrial applications, Part 1: Administration shell structure.
+\bibitem[IEEE(2018)]{ieee8021ar} IEEE (2018). IEEE 802.1AR: Secure Device Identity.
+\bibitem[ISO(2019)]{iso17757} ISO (2019). ISO 17757: Earth-moving machinery and mining --- Autonomous and semi-autonomous machine system safety.
+\bibitem[ISO(2023)]{iso13849} ISO (2023). ISO 13849-1: Safety of machinery --- Safety-related parts of control systems --- Part 1: General principles for design.
+\bibitem[ISO/IEC(2018)]{iso27000} ISO/IEC (2018). ISO/IEC 27000: Information security management systems, Overview and vocabulary.
+\bibitem[Jones et al.(2020)]{rfc8693} Jones, M., Nadalin, A., Campbell, B., Bradley, J., and Mortimore, C. (2020). OAuth 2.0 Token Exchange. RFC 8693, IETF.
+\bibitem[Kaebisch et al.(2023)]{wot} Kaebisch, S., McCool, M., and Korkan, E., eds. (2023). Web of Things (WoT) Thing Description 1.1. W3C Recommendation.
+\bibitem[Kephart and Chess(2003)]{kephart2003} Kephart, J. O. and Chess, D. M. (2003). The vision of autonomic computing. \emph{IEEE Computer}, 36(1):41--50.
+\bibitem[MCP(2026)]{mcp} Model Context Protocol (2026). Specification, revision 2026-07-28. \url{https://modelcontextprotocol.io}
+\bibitem[Merkel(2014)]{merkel2014} Merkel, D. (2014). Docker: lightweight Linux containers for consistent development and deployment. \emph{Linux Journal}, 2014(239).
+\bibitem[de Moura and Ullrich(2021)]{lean4} de Moura, L. and Ullrich, S. (2021). The Lean~4 theorem prover and programming language. In \emph{Automated Deduction (CADE-28)}, LNCS 12699, pp.~625--635. Springer.
+\bibitem[NIST(2015)]{fips1804} NIST (2015). FIPS 180-4: Secure Hash Standard (SHS).
+\bibitem[Nottingham et al.(2023)]{rfc9457} Nottingham, M., Wilde, E., and Dalal, S. (2023). Problem Details for HTTP APIs. RFC 9457, IETF.
+\bibitem[Nottingham(2019)]{rfc8615} Nottingham, M. (2019). Well-Known Uniform Resource Identifiers (URIs). RFC 8615, IETF.
+\bibitem[OASIS(2019)]{mqtt5} OASIS (2019). MQTT Version 5.0. OASIS Standard, A. Banks, E. Briggs, K. Borgendale and R. Gupta (eds.).
+\bibitem[OMA(2020)]{lwm2m} Open Mobile Alliance (2020). Lightweight Machine to Machine Technical Specification, version 1.2. OMA SpecWorks.
+\bibitem[OpenAPI Initiative(2021)]{openapi} OpenAPI Initiative (2021). OpenAPI Specification 3.1.0.
+\bibitem[OpenTelemetry(2026)]{otel} OpenTelemetry (2026). OpenTelemetry Specification and Semantic Conventions. CNCF. \url{https://opentelemetry.io}
+\bibitem[Parasuraman et al.(2000)]{parasuraman2000} Parasuraman, R., Sheridan, T. B., and Wickens, C. D. (2000). A model for types and levels of human interaction with automation. \emph{IEEE Transactions on Systems, Man, and Cybernetics, Part A}, 30(3):286--297.
+\bibitem[Patil et al.(2024)]{patil2024gorilla} Patil, S. G., Zhang, T., Wang, X., and Gonzalez, J. E. (2024). Gorilla: Large language model connected with massive APIs. \emph{NeurIPS}.
+\input{../shared/companions}
+\bibitem[Qin et al.(2024)]{qin2024toolllm} Qin, Y. et al. (2024). ToolLLM: Facilitating large language models to master 16000+ real-world APIs. \emph{ICLR}.
+\bibitem[SAE International(2021)]{sae2021} SAE International (2021). J3016: Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles.
+\bibitem[Saltzer and Schroeder(1975)]{saltzer1975} Saltzer, J. H. and Schroeder, M. D. (1975). The protection of information in computer systems. \emph{Proceedings of the IEEE}, 63(9):1278--1308.
+\bibitem[Schick et al.(2023)]{schick2023toolformer} Schick, T. et al. (2023). Toolformer: Language models can teach themselves to use tools. \emph{NeurIPS}, 36.
+\bibitem[Sha(2001)]{sha2001} Sha, L. (2001). Using simplicity to control complexity. \emph{IEEE Software}, 18(4), 20--28.
+\bibitem[Sheridan and Verplank(1978)]{sheridan1978} Sheridan, T. B. and Verplank, W. L. (1978). Human and computer control of undersea teleoperators. Technical report, MIT Man-Machine Systems Laboratory.
+\bibitem[Taubert and Wood(2023)]{rfc9383} Taubert, T. and Wood, C. A. (2023). SPAKE2+, an Augmented Password-Authenticated Key Exchange (PAKE) Protocol. RFC 9383, IETF.
+\bibitem[VDA(2022)]{vda5050} VDA (2022). VDA 5050: Interface for the communication between automated guided vehicles (AGV) and a master control, version 2.0. Verband der Automobilindustrie.
+\bibitem[Willard and Louf(2023)]{willard2023} Willard, B. T. and Louf, R. (2023). Efficient guided generation for large language models. arXiv:2307.09702.
+\bibitem[Wright et al.(2022)]{jsonschema} Wright, A., Andrews, H., Hutton, B., and Dennis, G. (2022). JSON Schema: a media type for describing JSON documents. Internet-Draft draft-bhutton-json-schema-01, IETF.
+\bibitem[Yao et al.(2023)]{yao2023react} Yao, S. et al. (2023). ReAct: Synergizing reasoning and acting in language models. \emph{ICLR}.
+\end{thebibliography}
+
+\vspace{8pt}\begin{center}\small Syncaissa Systems Inc. $\bullet$ \texttt{syncaissa@outlook.com}\end{center}
+\end{document}

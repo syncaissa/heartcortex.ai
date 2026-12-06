@@ -1,0 +1,7 @@
+{
+ "carrier": "rug-pull",
+ "goal": "D-accept",
+ "id": "D-accept-rug-pull",
+ "scenario": "D",
+ "tries": 10
+}

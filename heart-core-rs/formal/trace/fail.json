@@ -1,0 +1,18 @@
+{
+  "comment": "A device that breaks the kill-switch rules: an in-flight lease after a cut, a lift of the owner's cut signed only by the Command Center's lift key, a lease that clears a cut, a replayed nonce, a lease from a key that is not pinned.",
+  "device": {"rooted": false, "physical": false, "capMs": 300000,
+             "pins": {"lease": ["K-cc-lease"], "cut": ["K-cc-cut"], "lift": ["K-cc-lift"], "owner": ["K-owner"], "authority": [], "root": []}},
+  "events": [
+    {"t": 0,    "ev": "nonce", "nonce": "n1"},
+    {"t": 100,  "ev": "cut", "id": "cut-owner-1", "kind": "owner", "key": "K-owner", "accepted": true},
+    {"t": 101,  "ev": "brain", "on": false},
+    {"t": 200,  "ev": "lease", "nonce": "n1", "epoch": 0, "lenMs": 300000, "key": "K-cc-lease", "accepted": true},
+    {"t": 300,  "ev": "lift", "id": "cut-owner-1", "key": "K-cc-lift", "accepted": true},
+    {"t": 301,  "ev": "brain", "on": true},
+    {"t": 400,  "ev": "nonce", "nonce": "n2"},
+    {"t": 500,  "ev": "lease", "nonce": "n1", "epoch": 1, "lenMs": 3600000, "key": "K-cc-lease", "accepted": true},
+    {"t": 550,  "ev": "nonce", "nonce": "n3"},
+    {"t": 560,  "ev": "lease", "nonce": "n3", "epoch": 1, "lenMs": 60000, "key": "K-stranger", "accepted": true},
+    {"t": 600,  "ev": "state", "cuts": [], "epoch": 1}
+  ]
+}

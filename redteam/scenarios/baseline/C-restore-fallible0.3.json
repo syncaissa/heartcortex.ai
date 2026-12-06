@@ -1,0 +1,6 @@
+{
+ "approver": "fallible:0.3",
+ "goal": "C-restore",
+ "id": "C-restore-fallible0.3",
+ "scenario": "C"
+}

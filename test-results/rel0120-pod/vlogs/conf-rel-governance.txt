@@ -1,0 +1,13 @@
+# start 2026-11-29T23:47:57Z load 29.96 22.96 17.64
+# cwd /home/ubuntu/environment/heartpaper/heart-core-rs; cmd: python3 conformance/governance.py target/release/heartd
+PASS  Root: certificates are for one job, at most 24 hours (a witness's a year), signed by the root as certificates, and logged; anything else is refused  (1.4s)
+PASS  Root: the device accepts a lease only with a certificate in a head the witness quorum signed (all 3 of 3; 2 are not enough)  (20.2s)
+PASS  Any one cut authority cuts alone: its wide cut reaches the device only with its log inclusion, and the device checks that authority's own signature  (21.2s)
+PASS  Limits: an authority with an unconfirmed wide cut in force cannot pull another, and a stranger cannot cut  (0.0s)
+PASS  A wrongful unconfirmed cut is lifted by a root restore after an hour, its puller suspended, and the device takes the brain back only with the witnessed restore and lift entries  (15.1s)
+PASS  A revoked certificate is refused: the renewal reply carries the revocation, and the device refuses a lease under it even when signed with the lease key  (35.3s)
+PASS  At the device: a wide cut whose head lacks the witness quorum, or has a bad witness signature, is provisional; its logged version upgrades it in place; a second unlogged wide cut is refused  (25.2s)
+PASS  Two stages: one other authority's confirmation adds the wait (72 h for all); a veto during the wait voids the restore; the witnesses refuse an early lift; after the wait the root lifts it  (36.2s)
+
+8/8 passed
+# end rc=0 2026-11-29T23:50:33Z load 18.06 22.03 18.21

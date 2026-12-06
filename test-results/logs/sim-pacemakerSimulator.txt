@@ -1,0 +1,10 @@
+PASS  the owner registers the device with its claim code
+PASS  every served message is valid against the official schemas
+PASS  public views carry only public data
+PASS  private rhythm episodes need the owner key
+PASS  nothing can change pacing through the API
+PASS  every staged fault shows on the owner's page with its fault code
+PASS  no measurement or rhythm data reaches the site
+PASS  the device page is private until shared
+
+8/8 passed  (simulator log: /tmp/heart-pacemaker-ufj7ax8w/simulator.log)

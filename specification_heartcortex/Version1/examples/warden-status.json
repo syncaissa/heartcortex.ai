@@ -1,0 +1,38 @@
+{
+  "status": {
+    "warden": "ezOmY7XnXS5KsldMiVyxNu4L9qAEgqD28kLPRcS-PxE",
+    "system": "com.acme.greenhouse",
+    "class": "KS-2",
+    "firmware": "3d0560f78e29dfdf66a29870e7d2a120c55f3917dc78b9eee7e51efb682182ff",
+    "state": "on-lease",
+    "lease": "0000d360-0000-4000-8000-000000000001",
+    "leaseLeftSec": 212,
+    "uses": [
+      "explain",
+      "propose",
+      "plan"
+    ],
+    "counter": 31536000,
+    "nonce": "OBCuye04LnY9tOI3TQH3Jw",
+    "lastCut": {
+      "at": 31449600,
+      "by": "drill",
+      "msToPowerOff": 780
+    },
+    "drill": {
+      "at": 31449600,
+      "msToPowerOff": 780,
+      "passed": true
+    },
+    "tamper": [],
+    "errors": 0,
+    "forged": {
+      "lease": 0,
+      "cut": 3,
+      "lift": 0,
+      "other": 0
+    },
+    "at": "2026-11-12T20:01:28Z"
+  },
+  "signature": "RN2m3lxfxZkcS-Q_ar_nhgXUtZSlSMrYLdip0OdFkru4ZbOb9JWIwHJu5C_Ibvn-alCKrweI4x7oDPbL_lqj-A"
+}

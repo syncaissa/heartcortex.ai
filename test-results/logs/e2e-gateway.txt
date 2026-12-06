@@ -1,0 +1,35 @@
+PASS  Gateway is itself a HEART system  (0.0s)
+PASS  Systems join by sending their Card, and are listed  (0.0s)
+PASS  Routed over a Unix socket: each caller gets their own view  (0.0s)
+PASS  Routed: a device command through the Gateway reaches the device  (0.1s)
+PASS  Routed: approval flow works, with Locations rewritten to the Gateway  (0.1s)
+PASS  Spoofed caller headers are ignored, at the Gateway and at the system  (0.0s)
+PASS  Routed over TLS: the Gateway signs the caller's identity and never passes on the token  (0.1s)
+PASS  Pushed: a browser-style system is served from what it sent  (0.1s)
+PASS  Fleet view: every system's alerts newest first as each serves them, and health with counts over all systems  (1.4s)
+PASS  Pushed: the Gateway serves its subscriptions, with the handshake, signed deliveries at each subscriber's clearance, pause and removal  (2.4s)
+PASS  Advisory C4: a Connected system must sign its Card, and cannot change its key  (0.1s)
+PASS  Key rotation: a statement signed by the pinned key moves the pin, and nothing else does  (0.2s)
+PASS  Advisory C3: tokens for another system are refused at the Gateway  (0.0s)
+PASS  Names belong to their sender: no hijacking of IDs or aliases  (0.1s)
+PASS  Routes cannot point outside the socket directory  (0.0s)
+PASS  Flatline: a silent system is flagged by the Gateway, then cleared  (1.3s)
+PASS  Flatline by receipt time: a wrong clock changes nothing, a planned silence is not a Flatline, the Pulse is served with Age  (10.1s)
+PASS  CORS: allowed browser origins only  (0.0s)
+PASS  Gateway restart: registrations and ownership survive  (0.1s)
+PASS  Gateway outage: systems keep working on their own  (1.6s)
+PASS  Removing a system needs its owner or a fleet operator  (0.0s)
+PASS  Fleet: staged, approved in person at the Gateway, paused at its failure limit, resumed only with a new approval, cancelled at once  (6.8s)
+PASS  Pushed behind NAT: a command reaches it through the channel it holds, and passes its own gate  (0.3s)
+PASS  Fleet: one approval at the Gateway runs a destructive change on three systems, routed and pushed; forged and stale approvals are refused  (1.7s)
+PASS  Command channel: forged, stale, replayed and misdirected commands are dropped unanswered  (2.7s)
+PASS  Scale: 2,000 systems behind one port  (23.0s)
+
+26/26 passed
+{
+ "join_messages_per_sec": 185,
+ "systems": 2000,
+ "pushed_pulse_tls_ms_p50": 4.12,
+ "gateway_rss_before_kb": 22104,
+ "gateway_rss_2000_kb": 114808
+}

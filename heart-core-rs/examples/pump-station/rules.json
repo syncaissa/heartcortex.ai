@@ -1,0 +1,21 @@
+[
+  {
+    "id": "pump-link-lost",
+    "enabled": true,
+    "origin": "owner",
+    "description": "Raise an alert when the pump controller stops answering",
+    "status": "adopted",
+    "when": {
+      "event": "component.failed",
+      "count": 3,
+      "windowSec": 30
+    },
+    "then": {
+      "raise": {
+        "code": "connectivity.dependency-unreachable",
+        "severity": "error",
+        "summary": "Pump controller is not answering"
+      }
+    }
+  }
+]

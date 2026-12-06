@@ -1,0 +1,47 @@
+An open standard and code for AI-enabled embedded systems: health, a standard API, and AI that explains and proposes while people decide. It detects faults offline and reports them with standard codes. Only a person or the owner’s rules can approve a fix, and a built-in kill switch can remove the AI at any time. Apache-2.0. Check out heartcortex.ai
+
+
+
+HEART-CORTEX: descriptions for the GitHub repository
+====================================================
+
+GitHub "About" (350 characters at most), about 300 characters:
+
+HEART-CORTEX gives any device or app its own health, its own API and a safe place for AI. It notices faults offline, reports them with standard codes, and lets an AI model explain and propose fixes that only a person or the owner's rules can approve. Its kill switch can take the AI away at any time. Open standard and code, Apache-2.0.
+
+Shorter alternative, 150 characters:
+
+An open standard and code for AI-enabled embedded systems: health, a standard API, and AI that explains and proposes while people decide. Apache-2.0.
+
+Website field:
+
+https://heartcortex.ai   (until heartcortex.ai is live)
+
+Topics:
+
+embedded-systems, iot, ai-safety, edge-ai, open-standard, observability, self-healing, llm, kill-switch, docker, esp32, rust, api-specification, human-in-the-loop, apache2
+
+
+README opening
+--------------
+
+# HEART-CORTEX
+
+**HEART: Holistic Evolving AI for Reconnaissance & Tending**  
+**CORTEX: Control and Oversight of Reasoning, Trust and EXecution**
+
+Every product with software in it, from a dog collar to a factory robot, can carry a **HEART**: a small, standard part that notices when the product stops doing its job, says so in plain words and standard fault codes, and works with no network and no AI at all. **CORTEX** is how AI joins safely:
+
+- **The model proposes, the HEART decides.** Changes go through a gate with approvals, limits and automatic undo.
+- **The brain is on a lease.** A Command Center can cut any model, on any device, at once.
+- **The owner holds the keys.** Model keys stay with the owner, never on the device.
+
+This repository holds:
+
+- **The standard:** the specification, schemas and OpenAPI.
+- **The reference implementation:** a Rust Core and daemon with a Gateway.
+- **Starter templates** in 17 languages and for platforms such as the ESP32, and nine device simulators.
+- **The HEART Monitor and Command Center site.**
+- **Docker Engine with a HEART built in**, rebuilt from source and tested with real containers.
+
+Choose your track (Basic, Intermediate or Advanced) in [Start Here](specification_heartcortex/Version1/HEART-Start-Here.md).

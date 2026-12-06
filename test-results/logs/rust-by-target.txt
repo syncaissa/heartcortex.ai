@@ -1,0 +1,35 @@
+PASS heart_core 53
+PASS authority 13
+PASS behaviour 36
+PASS brain 98
+PASS consistency 2
+PASS hazard 10
+PASS lifecycle 10
+PASS machine 9
+PASS manage 21
+PASS mission 7
+PASS modules 22
+PASS ownership 7
+PASS presence 5
+PASS prop_authority 1
+PASS prop_brain 4
+PASS prop_gate 9
+PASS prop_hazard 1
+PASS prop_lifecycle 5
+PASS prop_parsers 19
+PASS prop_robust 7
+PASS prop_switch 7
+PASS prop_trials 7
+PASS prop_valve 6
+PASS property_routes 8
+PASS rights 23
+PASS trace 4
+PASS trials 25
+PASS trust 20
+PASS upkeep 5
+PASS vectors 1
+PASS warden 77
+PASS heartd 31
+PASS doc 1
+TOTAL tests passed: 554
+PASS clippy

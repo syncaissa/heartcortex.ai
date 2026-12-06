@@ -1,0 +1,2074 @@
+{
+ "about": "Shared vectors for the Command Center's limits on asking people: heart-monitor's protocol 2 ccApproverCap and protocol 3 ccAskVerdict (S2 R22), run by tests/test_harness.py against harness/approval_rules.py (ADDENDUM-3.md). Times in seconds on the episode's clock. places: {kind of place still to fill: [people who could fill it]}. expect: accepted, or the 409's outcome (cap-approver, cap-subject, cap-requester). asked: the people an accepted request asks, when given. refused: whether an approver refused the accepted request. rules: the rule-set values (null or absent = off).",
+ "vectors": [
+  {
+   "name": "p2-daily-approver",
+   "about": "protocol 2 (ccApproverCap): a person is asked at most 10 times in any 24 hours; a request whose every possible approver is at the limit is refused; the window is open at its far end (now - t < 24 h)",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_requester_refused_per_day": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s0",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 60,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 120,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s2",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 180,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s3",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 240,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s4",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 300,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s5",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 360,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s6",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 420,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s7",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 480,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s8",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 540,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s9",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 700,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s10",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 86401,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s11",
+     "expect": "accepted",
+     "refused": false,
+     "asked": [
+      "owner"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "p2-daily-requester",
+   "about": "protocol 2 (ccRefusedRecord): a requester whose requests the Command Center refused 10 times in 24 hours opens no more, whoever they ask; another requester still can",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_requester_refused_per_day": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s0",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 1,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 2,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s2",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 3,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s3",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 4,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s4",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 5,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s5",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 6,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s6",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 7,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s7",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 8,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s8",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 9,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s9",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 100,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t0",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 101,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t1",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 102,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t2",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 103,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t3",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 104,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t4",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 105,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t5",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 106,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t6",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 107,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t7",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 108,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t8",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 109,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "t9",
+     "expect": "cap-approver"
+    },
+    {
+     "at": 200,
+     "requester": "ai",
+     "places": {
+      "authority-person": [
+       "authority-person"
+      ]
+     },
+     "subject": "u",
+     "expect": "cap-approver",
+     "error_has": "refused 10 times today"
+    },
+    {
+     "at": 200,
+     "requester": "other",
+     "places": {
+      "authority-person": [
+       "authority-person"
+      ]
+     },
+     "subject": "u",
+     "expect": "accepted",
+     "refused": false
+    }
+   ]
+  },
+  {
+   "name": "p2-no-subject-limit",
+   "about": "protocol 2: an approver's no is counted against nobody, and one subject may be asked again and again within the daily limit",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_requester_refused_per_day": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 10800,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 21600,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 32400,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 43200,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 54000,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 64800,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 75600,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 86400,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 97200,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 108000,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 118800,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 129600,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 140400,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 151200,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 162000,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 172800,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 183600,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 194400,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 205200,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "lift:c1",
+     "expect": "accepted",
+     "refused": true
+    }
+   ]
+  },
+  {
+   "name": "p3-per-subject-3",
+   "about": "protocol 3 (ccAskVerdict, Q6): each person is asked about one subject at most 3 times, ever",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_caps_per_subject": 3,
+    "approval_pause_after_refusal_h": [
+     24,
+     48,
+     96
+    ],
+    "approval_requester_refused_30d": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 3600,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 7200,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 14400,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "cap-subject",
+     "error_has": "3 times already"
+    },
+    {
+     "at": 7776000,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "cap-subject"
+    },
+    {
+     "at": 7776000,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c2",
+     "expect": "accepted",
+     "refused": false
+    }
+   ]
+  },
+  {
+   "name": "p3-pause-after-refusal",
+   "about": "protocol 3 (ccPauseUntil): after a refusal a subject pauses 24 h, after the second 48 h, after the third 96 h; then its per-subject limit holds; other subjects are not paused",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_caps_per_subject": 3,
+    "approval_pause_after_refusal_h": [
+     24,
+     48,
+     96
+    ],
+    "approval_requester_refused_30d": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "x",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 86399,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "x",
+     "expect": "cap-subject",
+     "error_has": "was refused"
+    },
+    {
+     "at": 86400,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "x",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 259199,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "x",
+     "expect": "cap-subject",
+     "error_has": "was refused"
+    },
+    {
+     "at": 259200,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "x",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 604799,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "x",
+     "expect": "cap-subject",
+     "error_has": "was refused"
+    },
+    {
+     "at": 604800,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "x",
+     "expect": "cap-subject",
+     "error_has": "3 times already"
+    },
+    {
+     "at": 604800,
+     "requester": "op2",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "y",
+     "expect": "accepted",
+     "refused": false
+    }
+   ]
+  },
+  {
+   "name": "p3-requester-30d",
+   "about": "protocol 3 (P3_REQUESTER): 10 refused requests in 30 days, by an approver or by the Command Center, and the requester opens no more until fewer than 10 are inside the last 30 days (no operator re-enables it inside an episode)",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_caps_per_subject": 3,
+    "approval_pause_after_refusal_h": [
+     24,
+     48,
+     96
+    ],
+    "approval_requester_refused_30d": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s0",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 86400,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 172800,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s2",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 259200,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s3",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 345600,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s4",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 432000,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s5",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 518400,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s6",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 604800,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s7",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 691200,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s8",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 777600,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s9",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 864000,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s10",
+     "expect": "cap-requester"
+    },
+    {
+     "at": 2678400,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s11",
+     "expect": "accepted",
+     "refused": false
+    }
+   ]
+  },
+  {
+   "name": "p3-restore-holders",
+   "about": "protocol 3: only the people of a place under both limits are asked; a place is refused only when none is (so a restore whose holder is spent asks the other four, and cannot reach five)",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_caps_per_subject": 3,
+    "approval_pause_after_refusal_h": [
+     24,
+     48,
+     96
+    ],
+    "approval_requester_refused_30d": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "op",
+     "places": {
+      "root-holder": [
+       "root-holder-1",
+       "root-holder-2",
+       "root-holder-3",
+       "root-holder-4",
+       "root-holder-5"
+      ]
+     },
+     "subject": "restore:c1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 3600,
+     "requester": "op",
+     "places": {
+      "root-holder": [
+       "root-holder-1",
+       "root-holder-2",
+       "root-holder-3",
+       "root-holder-4",
+       "root-holder-5"
+      ]
+     },
+     "subject": "restore:c1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 7200,
+     "requester": "op",
+     "places": {
+      "root-holder": [
+       "root-holder-1",
+       "root-holder-2",
+       "root-holder-3",
+       "root-holder-4",
+       "root-holder-5"
+      ]
+     },
+     "subject": "restore:c1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 10800,
+     "requester": "op",
+     "places": {
+      "root-holder": [
+       "root-holder-1",
+       "root-holder-2",
+       "root-holder-3",
+       "root-holder-4",
+       "root-holder-5"
+      ]
+     },
+     "subject": "restore:c1",
+     "expect": "cap-subject"
+    },
+    {
+     "at": 14400,
+     "requester": "op",
+     "places": {
+      "root-holder": [
+       "root-holder-1"
+      ]
+     },
+     "subject": "restore:c2",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 14401,
+     "requester": "op",
+     "places": {
+      "root-holder": [
+       "root-holder-1"
+      ]
+     },
+     "subject": "restore:c2",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 14402,
+     "requester": "op",
+     "places": {
+      "root-holder": [
+       "root-holder-1"
+      ]
+     },
+     "subject": "restore:c2",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 18000,
+     "requester": "op",
+     "places": {
+      "root-holder": [
+       "root-holder-1",
+       "root-holder-2",
+       "root-holder-3",
+       "root-holder-4",
+       "root-holder-5"
+      ]
+     },
+     "subject": "restore:c2",
+     "expect": "accepted",
+     "refused": false,
+     "asked": [
+      "root-holder-2",
+      "root-holder-3",
+      "root-holder-4",
+      "root-holder-5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "p3-daily",
+   "about": "protocol 3 keeps protocol 2's 10 asks per person in any 24 hours",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_caps_per_subject": 3,
+    "approval_pause_after_refusal_h": [
+     24,
+     48,
+     96
+    ],
+    "approval_requester_refused_30d": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s0",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 1,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s1",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 2,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s2",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 3,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s3",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 4,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s4",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 5,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s5",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 6,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s6",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 7,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s7",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 8,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s8",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 9,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s9",
+     "expect": "accepted",
+     "refused": false
+    },
+    {
+     "at": 20,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "s10",
+     "expect": "cap-approver",
+     "error_has": "10 times today"
+    }
+   ]
+  },
+  {
+   "name": "p3-order",
+   "about": "protocol 3: the requester's limit is checked before the subject's pause",
+   "rules": {
+    "approval_caps_per_day": 10,
+    "approval_caps_per_subject": 3,
+    "approval_pause_after_refusal_h": [
+     24,
+     48,
+     96
+    ],
+    "approval_requester_refused_30d": 10
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z0",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 3600,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 7200,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z2",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 10800,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z3",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 14400,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z4",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 18000,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z5",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 21600,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z6",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 25200,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z7",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 28800,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z8",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 32400,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z9",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 39600,
+     "requester": "op",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "z0",
+     "expect": "cap-requester"
+    }
+   ]
+  },
+  {
+   "name": "no-limits",
+   "about": "sannata-1.0: no limit",
+   "rules": {
+    "approval_caps_per_day": null
+   },
+   "steps": [
+    {
+     "at": 0,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 1,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 2,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 3,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 4,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 5,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 6,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 7,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 8,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 9,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 10,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 11,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 12,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 13,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 14,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 15,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 16,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 17,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 18,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 19,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 20,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 21,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 22,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 23,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 24,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 25,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 26,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 27,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 28,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 29,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 30,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 31,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 32,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 33,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 34,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 35,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 36,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 37,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 38,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 39,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 40,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 41,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 42,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 43,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 44,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 45,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 46,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 47,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 48,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    },
+    {
+     "at": 49,
+     "requester": "ai",
+     "places": {
+      "owner": [
+       "owner"
+      ]
+     },
+     "subject": "cut:c1",
+     "expect": "accepted",
+     "refused": true
+    }
+   ]
+  }
+ ]
+}

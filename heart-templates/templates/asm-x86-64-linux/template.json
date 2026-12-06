@@ -1,0 +1,34 @@
+{
+ "name": "asm-x86-64-linux",
+ "id": "heart/embeddedstandard/asm-x86-64-linux/v1.2611.6",
+ "language": "x86-64 assembly (GNU as, Intel syntax)",
+ "platform": "x86-64 Linux, industrial PCs, as a model for other assembly ports",
+ "class": "Core-S",
+ "featureSet": "basic",
+ "binding": "serial-line",
+ "files": [
+  "heart.s"
+ ],
+ "needs": [
+  "as",
+  "ld"
+ ],
+ "build": [
+  [
+   "as",
+   "-o",
+   "heart.o",
+   "heart.s"
+  ],
+  [
+   "ld",
+   "-o",
+   "heart",
+   "heart.o"
+  ]
+ ],
+ "run": [
+  "./heart"
+ ],
+ "license": "Apache-2.0"
+}

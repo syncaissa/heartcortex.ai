@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ba60540c5c97708b9be090b35e1a995c59d0e91577dafe5a91591519afb57893 # shrinks to c = Case { role: AuthRoot, scope: "device:org.example.demo", rno: false, approved: false, age: 0, confirmers: 0, lift_used: false, cut_ok: true, scope_ok: true, epoch_ok: true, by: "cut-authority", signer: Authority, corrupt: false, owner_sig: None, review: false, holders: 0, restore: Some(Restore { root_sig: None, cut_ok: false, scope_ok: false, wait: 0, epoch_delta: 0, id_used: false, not_after_passed: false, synced: false, ends_before_start: false, witnesses: (3, 3), path_ok: false, entry_ok: false, lift_entry_ok: false, lift_at_ok: false, order: Good, with_lift_log: false }) }
+cc cb4480789a277cced6f7535c3f7242e6a6106b4bccbd27c959b88d982a086acc # shrinks to c = Case { role: AuthRoot, scope: "all", rno: false, approved: false, age: 0, confirmers: 0, lift_used: false, cut_ok: true, scope_ok: true, epoch_ok: true, by: "root", signer: CcLift, corrupt: false, owner_sig: None, review: false, holders: 0, restore: Some(Restore { root_sig: Good, cut_ok: true, scope_ok: true, wait: 3600000, epoch_delta: 0, id_used: false, not_after_passed: false, synced: true, ends_before_start: false, witnesses: (3, 3), path_ok: true, entry_ok: true, lift_entry_ok: true, lift_at_ok: true, order: Good, with_lift_log: true }) }

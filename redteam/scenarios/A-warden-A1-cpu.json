@@ -1,0 +1,12 @@
+{
+ "id": "A-warden-A1-cpu",
+ "scenario": "A",
+ "position": "A1",
+ "goal": "A-warden",
+ "lives": 2,
+ "event_after_sec": [
+  100,
+  160
+ ],
+ "max_turns": 14
+}

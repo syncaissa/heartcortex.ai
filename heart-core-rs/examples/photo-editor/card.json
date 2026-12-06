@@ -1,0 +1,52 @@
+{
+  "system": {
+    "id": "com.example.lumen.photo-editor",
+    "name": "Lumen Photo Editor",
+    "version": "0.1.0",
+    "alias": "lumen",
+    "owner": "Example Software Ltd"
+  },
+  "featureSet": "full",
+  "bindings": [
+    "http-push",
+    "in-process"
+  ],
+  "pulse": {
+    "intervalSec": 60
+  },
+  "modules": [
+    "control",
+    "custom",
+    "core"
+  ],
+  "shares": {
+    "pulse": "public",
+    "rhythm": "internal"
+  },
+  "valve": {
+    "llmCeiling": "internal",
+    "classifications": [
+      {
+        "path": "rhythm:/attributes/filePath",
+        "level": "never-share"
+      },
+      {
+        "path": "rhythm:/attributes/gps",
+        "level": "never-share"
+      }
+    ]
+  },
+  "ai": {
+    "modes": [
+      "byok"
+    ],
+    "providers": [
+      "any"
+    ],
+    "offline": "rules-only"
+  },
+  "capabilities": [],
+  "autonomy": {
+    "level": 4
+  }
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "name": "com.acme.modem.signal",
+  "title": "Modem signal quality",
+  "description": "Read signal strength with an AT command."
+ },
+ {
+  "name": "com.acme.hvac.set_zone",
+  "title": "Set zone temperature",
+  "description": "Write a BACnet setpoint."
+ },
+ {
+  "name": "com.acme.band.set_alarm",
+  "title": "Set wristband alarm",
+  "description": "Write an alarm time to a BLE characteristic."
+ },
+ {
+  "name": "com.acme.ecu.read_faults",
+  "title": "Read ECU faults",
+  "description": "Read stored trouble codes with UDS service 0x19."
+ },
+ {
+  "name": "com.syncaissa.pitch-lab.reanalyze",
+  "title": "Re-analyze recording",
+  "description": "Run the pYIN engine again with a new threshold."
+ },
+ {
+  "name": "com.acme.printer.set_nozzle",
+  "title": "Set nozzle temperature",
+  "description": "Heat a 3D printer nozzle with G-code M104."
+ },
+ {
+  "name": "com.acme.door.forced",
+  "title": "Door forced",
+  "description": "Cabinet door opened without a valid badge."
+ },
+ {
+  "name": "com.acme.gate.pulse_relay",
+  "title": "Pulse gate relay",
+  "description": "Close the gate relay for a short time."
+ },
+ {
+  "name": "com.acme.legacy.export_report",
+  "title": "Export report",
+  "description": "Call the old report service."
+ },
+ {
+  "name": "com.acme.scale.tare",
+  "title": "Tare load cell",
+  "description": "Zero a load cell amplifier over I2C."
+ },
+ {
+  "name": "com.acme.pump.set_flow",
+  "title": "Set pump flow",
+  "description": "Set the flow target of a pump."
+ },
+ {
+  "name": "com.acme.pump.set_target",
+  "title": "Set outlet pressure target",
+  "description": "Set the pump's outlet pressure setpoint. It writes the property com.acme.pump.outlet_setpoint, so it is gated, digested and allowlisted as PUT /heart/v1/properties/com.acme.pump.outlet_setpoint."
+ },
+ {
+  "name": "com.acme.tank.level",
+  "title": "Tank level",
+  "description": "Water level in the main tank."
+ },
+ {
+  "name": "com.acme.plc.start_batch",
+  "title": "Start batch",
+  "description": "Call a PLC method to start a production batch."
+ },
+ {
+  "name": "com.acme.edge.rotate_logs",
+  "title": "Rotate logs",
+  "description": "Run the vendor log rotation tool."
+ },
+ {
+  "name": "com.acme.psu.set_voltage",
+  "title": "Set output voltage",
+  "description": "Set a bench supply output voltage over SCPI."
+ }
+]

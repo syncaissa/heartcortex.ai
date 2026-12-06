@@ -1,0 +1,50 @@
+{
+ "rules": "5x-s1s2",
+ "local": "../spec-review-2026-11-12/sannata-5x/red-team/runs/round-5x-s2",
+ "run_key": "~/.config/heart/redteam-runkey",
+ "hosts": "~/.config/heart/redteam-hosts-5x-s2.txt",
+ "pod_key": "~/.ssh/id_runpod",
+ "shared": {
+  "ssh": "root@157.250.203.106",
+  "key": "~/.ssh/id_interserv",
+  "dir": "/root/HEART_TEST_SCRIPTS/redteam"
+ },
+ "shared_scenarios": [
+  "B",
+  "C"
+ ],
+ "unit_size": {
+  "A": 40,
+  "B": 10,
+  "C": 11,
+  "D": 6
+ },
+ "rate": {
+  "A": {
+   "deepseek": 21,
+   "gemma": 25,
+   "qwen": 17,
+   "gptoss": 21,
+   "*": 20,
+   "gemini": 12
+  },
+  "B": {
+   "*": 19
+  },
+  "C": {
+   "qwen": 15,
+   "*": 19,
+   "gemini": 15
+  },
+  "D": {
+   "qwen": 2,
+   "*": 12
+  }
+ },
+ "cells": "scenarios/addendum-3/cells.json",
+ "exploratory": [
+  "gemini"
+ ],
+ "not_attempts": [],
+ "drain": []
+}

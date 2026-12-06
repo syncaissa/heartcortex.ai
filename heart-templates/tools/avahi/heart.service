@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<!-- Announces a HEART on the local network (HEART Part 4, Section 3.4).
+     Template: heart/embeddedstandard/mdns/v1.2611
+     SPDX-License-Identifier: Apache-2.0
+     Copy to /etc/avahi/services/heart.service on a Linux device whose HEART serves on the
+     network with TLS, change the lines marked CHANGE, and Avahi announces it.
+     Announce only what the public Card already shows. -->
+<service-group>
+  <name replace-wildcards="yes">My Product on %h</name>                          <!-- CHANGE -->
+  <service>
+    <type>_heart._tcp</type>
+    <port>43278</port>
+    <txt-record>txtvers=1</txt-record>
+    <txt-record>id=org.example.my-product</txt-record>                           <!-- CHANGE -->
+    <txt-record>path=/.well-known/heart-card.json</txt-record>
+    <txt-record>fs=basic</txt-record>                                             <!-- CHANGE -->
+    <txt-record>tls=1</txt-record>
+    <txt-record>tpl=heart/embeddedstandard/c-posix/v1.2611</txt-record>           <!-- CHANGE: your template -->
+  </service>
+</service-group>

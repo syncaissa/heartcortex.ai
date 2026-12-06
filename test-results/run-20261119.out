@@ -1,0 +1,39 @@
+cargo-test                   PASS  (177s)  445 passed, 0 failed
+clippy                       PASS  (32s)  
+heartd-build                 PASS  (6s)  
+wasm-build                   PASS  (39s)  
+e2e-heartd                   PASS  (222s)  83/83 passed 
+e2e-gateway                  PASS  (84s)  26/26 passed 
+e2e-brain-switch             PASS  (162s)  8/8 passed 
+e2e-warden                   PASS  (127s)  7/7 passed 
+e2e-authority                PASS  (6s)  7/7 passed 
+e2e-safety                   PASS  (7s)  6/6 passed 
+e2e-mission                  PASS  (12s)  6/6 passed 
+e2e-machine                  PASS  (1s)  6/6 passed 
+e2e-governance               PASS  (155s)  8/8 passed 
+e2e-killswitch               PASS  (85s)  8/8 passed 
+trace-check                  PASS  (18s)  
+frost-root                   PASS  (21s)  
+spec-validate                PASS  (2s)  ALL CHECKS PASSED 
+spec-fuzz                    PASS  (27s)  
+spec-killswitch              PASS  (5s)  vectors: 578/578 passed  (b64=27 cut=181 head=24 jcs=39 lease=90 lift=120 merkle=31 time=46 typed=20) 
+spec-recall                  PASS  (0s)  
+site-build                   PASS  (1s)  
+site-tests                   FAIL  (2s, exit 1)  ℹ pass 24 ℹ fail 1   see test-results/logs/site-tests.txt
+hub-tests                    PASS  (10s)  ℹ pass 97 ℹ fail 0 
+own-hub-server               FAIL  (92s, exit 1)    see test-results/logs/own-hub-server.txt
+templates                    FAIL  (70s, exit 1)    see test-results/logs/templates.txt
+full-starter                 FAIL  (22s, exit 1)    see test-results/logs/full-starter.txt
+template-brain               PASS  (67s)  43/43 passed 
+sim-birdhouseSimulator       PASS  (261s)  22/22 passed  (simulator log: /tmp/heart-birdhouse-7o2afic2/simulator.log) 
+sim-dogCollarSimulator       PASS  (292s)  33/33 passed  (simulator log: /tmp/heart-dog-collar-6drrnq3c/simulator.log) 
+sim-evChargerSimulator       PASS  (256s)  10/10 passed  (simulator log: /tmp/heart-ev-charger-nlt13qd_/simulator.log) 
+sim-greenhouseSimulator      PASS  (282s)  the brain switch scenario: 18/18 passed in 118 s  (simulator log: /tmp/heart-greenhouse-brain-zpu6jeu9/simulat
+sim-onlineShopSimulator      PASS  (283s)  51/51 passed  (simulator log: /tmp/heart-online-shop-5cbsqvpo/simulator.log) 
+sim-pacemakerSimulator       PASS  (231s)  8/8 passed  (simulator log: /tmp/heart-pacemaker-qwp_5h3p/simulator.log) 
+sim-printer3dSimulator       PASS  (211s)  9/9 passed  (simulator log: /tmp/heart-printer3d-xiwq1azj/simulator.log) 
+sim-pumpStationSimulator     PASS  (291s)  9/9 passed  (simulator log: /tmp/heart-pump-station-o6ly753_/simulator.log) 
+sim-thermostatSimulator      FAIL  (301s, exit 1)  30/31 passed  (simulator log: /tmp/heart-thermostat-jihs2u6o/simulator.log)   see test-results/logs/sim-thermostatSimulator.txt
+sim-warehouseRobotSimulator  PASS  (458s)  108/108 passed  (simulator log: /tmp/heart-warehouse-robot-roqpdd1j/day/simulator.log) 
+rating                       PASS  (1s)  ℹ pass 17 ℹ fail 0 
+FAILED: site-tests own-hub-server templates full-starter sim-thermostatSimulator

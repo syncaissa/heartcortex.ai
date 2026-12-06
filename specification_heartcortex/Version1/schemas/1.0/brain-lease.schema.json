@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.0/brain-lease.schema.json",
+  "title": "brain lease",
+  "description": "A brain lease (API Standard 7.4 rule 3): permission to consult the named models for the named uses, for a short time. A lease answers one renewal (its nonce) under the system's current cut epoch, and it never removes a cut: only a Lift does. The system counts it on its monotonic clock. The Command Center pulls the switch by not renewing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lease",
+    "signature"
+  ],
+  "properties": {
+    "lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "system",
+        "lease",
+        "nonce",
+        "cutEpoch",
+        "models",
+        "uses",
+        "issuedAt",
+        "expiresAt"
+      ],
+      "properties": {
+        "type": {
+          "const": "lease",
+          "description": "Signed as \"HEART-v1/lease\", a zero byte, and the RFC 8785 JSON of this object (API Standard 7.4 rule 17)."
+        },
+        "system": {
+          "$ref": "common.schema.json#/$defs/systemId",
+          "description": "The one system this lease is for."
+        },
+        "lease": {
+          "$ref": "common.schema.json#/$defs/uuid",
+          "description": "The lease ID. A renewal has a new ID."
+        },
+        "models": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "common.schema.json#/$defs/brainModel"
+          },
+          "description": "The only models it may consult, each with its exact version. Each must be among the models in the system's configuration (card.brain.models), and each use among card.brain.uses, or the lease is refused (API Standard 7.4 rule 3.4)."
+        },
+        "uses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/brainUse"
+          }
+        },
+        "issuedAt": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "expiresAt": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "description": "At most card.brain.maxLeaseSec (default 300) after issuedAt. The device counts the lease's length on its own monotonic clock from when it accepted it, so a wall clock that jumps can never lengthen a lease."
+        },
+        "countersign": {
+          "type": "object",
+          "description": "Per use: answer (the Command Center checks and signs each answer, so a cut takes effect at the next answer) or lease (a local model's answers are used without a round trip while the lease lasts). Default: answer for propose and plan, lease for the others. A cloud model's answers are always signed one by one.",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/brainUse"
+          },
+          "additionalProperties": {
+            "enum": [
+              "answer",
+              "lease"
+            ]
+          }
+        },
+        "offline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxSec",
+            "uses"
+          ],
+          "description": "Auto mode (D36): what a local model may still do after the link to the Command Center is lost. Used only if the owner turned auto mode on (PUT /heart/v1/brain/offline), only after the link is lost, and only for maxSec counted from the loss. Never longer than card.brain.offline.maxSec. The first contact after the link returns ends it: the system renews before it consults the brain again.",
+          "properties": {
+            "maxSec": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400
+            },
+            "uses": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "common.schema.json#/$defs/brainUse"
+              },
+              "description": "At most the lease's uses. Answers are used without countersigning."
+            },
+            "stepDown": {
+              "type": "array",
+              "maxItems": 8,
+              "description": "The uses narrow with time offline: from afterSec on, only these. Each step's uses are within the one before; after the last step, or maxSec, the system is brainless.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "afterSec",
+                  "uses"
+                ],
+                "properties": {
+                  "afterSec": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "uses": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/brainUse"
+                    }
+                  }
+                }
+              }
+            },
+            "envelope": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$",
+              "description": "The name of the tighter offline envelopes the Core applies to offline Proposals, defined in the Card (card.brain.offline.envelopes, API Standard 7.4 rule 19.4). A name the Card does not define runs nothing by itself offline: every allowlisted Proposal waits for a person. hazardous targets (D33) are never proposed offline."
+            }
+          }
+        },
+        "warden": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The Ed25519 key of the one Warden this lease is for (HEART Warden 1.0). Required for a system of class KS-1 to KS-3: a Warden accepts no lease that names another."
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{22,86}$",
+          "description": "The fresh random value (at least 128 bits) the system sent in its renewal, or its Warden issued, within the last 600 seconds. Used once (API Standard 7.4 rule 3.1)."
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The scope of the signer certificate this lease is signed under, such as owner:<id>, fleet:<label> or profile:heavy-machine. Required under a root, where it must lie within one of the certificate's scopes (equal, under all, or model:<id>@<version> under model:<id>) and match the system's facts; a lease under a root without it is refused (API Standard 7.4 rule 3.4)."
+        },
+        "cutEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The number of cuts the system has recorded, as it reported in its renewal. A lease naming another epoch is refused, so a lease signed before a cut is useless after it (API Standard 7.4 rule 3.2)."
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "approvedAt",
+            "expiresAt"
+          ],
+          "description": "The lease policy a person approved (HEART Command Center 1.0, Section 4.8): expiresAt at most 30 days after approvedAt, and not passed on the system's trusted time (not checked while it has none). Once a system has accepted a lease with policy from its Command Center, it refuses that Command Center's leases without one, for good (API Standard 7.4 rule 3.5).",
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/uuid"
+            },
+            "approvedAt": {
+              "$ref": "common.schema.json#/$defs/timestamp"
+            },
+            "expiresAt": {
+              "$ref": "common.schema.json#/$defs/timestamp"
+            }
+          }
+        },
+        "fresh": {
+          "const": true,
+          "description": "The lapse before this lease was the Command Center's choice (a hold, a policy that ended, a stop of leasing, a model change): the system erases the brain's store by raising its scratch epoch, with no cut recorded and no cap spent (API Standard 7.4 rule 24). Never set after a lapse the Command Center did not choose."
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "base64url Ed25519 signature over \"HEART-v1/lease\", a zero byte, and the RFC 8785 JSON of lease: with the Command Center key the system pinned, or, when card.brain.root is set, with the key named in certificate."
+    },
+    "certificate": {
+      "$ref": "signer-certificate.schema.json",
+      "description": "The signer certificate of the key that signed this lease, rooted in the threshold root key the system pinned (card.brain.root). Required when card.brain.root is set: the lease is then valid only if signed by a key that certificate names, within its validity and scopes (API Standard 7.4 rule 16)."
+    },
+    "answerCertificate": {
+      "$ref": "signer-certificate.schema.json",
+      "description": "Under a root: the logged signer certificate for the Command Center's answer key (for: answer). The system verifies answers under this lease with it (API Standard 7.4 rule 5). Under a root, for the answer key the system pinned; every answer under a lease without it is rejected."
+    },
+    "policyProof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "approvals",
+        "action"
+      ],
+      "description": "With the first lease under a new policy.id (API Standard 7.4 rule 3.5): the policy, its policy entry's inclusion under a fresh head, and the people's signed approvals of its action. The approvals come from the system's owner or from two persons of different accounts. The system keeps only the policy.id as proven; once it has accepted one, it refuses that Command Center's leases that name a new policy.id without one.",
+      "properties": {
+        "policy": {
+          "type": "object",
+          "description": "The policy itself, as the Command Center hashes it: the entry's policy is the lower-case hex SHA-256 of its RFC 8785 JSON."
+        },
+        "log": {
+          "$ref": "common.schema.json#/$defs/logInclusion",
+          "description": "Required under a root: the entry {kind: \"policy\", at, id, policy, approvedAt, expiresAt, ...} naming this lease's policy."
+        },
+        "approvals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "common.schema.json#/$defs/approval"
+          }
+        },
+        "action": {
+          "$ref": "approval-action.schema.json",
+          "description": "type policy, subject the policy's id, policy the digest."
+        }
+      }
+    }
+  }
+}

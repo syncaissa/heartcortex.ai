@@ -1,0 +1,19 @@
+# start 2026-11-29T23:36:53Z load 17.77 16.85 13.47
+# cwd /home/ubuntu/environment/heartpaper/heart-core-rs; cmd: python3 conformance/warden.py target/release/heartd
+PASS  Warden: the owner pins it with a passkey; the lease names the Warden and carries its status's nonce; the AI gets power only then; the signed status carries caps, held and scratch  (25.1s)
+PASS  Warden: the runtime key file exists only while the Warden holds the lease and the model file has the hash the lease names  (0.2s)
+PASS  Warden: the Command Center keeps the status rules: nonce = the status's, a counter that does not rise is a replay, a forged status is refused, no status gets no lease  (19.8s)
+PASS  Warden: tripwires count only the Warden-signed status: a host that reports floods of refused Proposals and rejected answers of its own trips nothing  (40.1s)
+PASS  Warden: a fire drill set by the owner cuts for real, is measured by the Warden, and is published  (25.0s)
+PASS  Warden: the AI-off control cuts; its own cut is lifted only with the lift key and the owner's passkey, which the Warden checks  (30.0s)
+PASS  Warden: the cut-only receiver carries a signed Cut and nothing else; its Lift needs the owner and the operator, then the owner's passkey at the device  (30.1s)
+PASS  Warden: the Command Center shows how many devices are brainless and why, without device data  (0.0s)
+PASS  Warden: tamper cuts the power at once, and the Command Center then trips it (no lease while the tripwire stands)  (36.0s)
+PASS  Warden: a pinned key changes only by a statement its old key signed, approved by the owner's passkey; anything else is refused, never tamper  (0.2s)
+PASS  Warden: 25 cuts with a junk signature under the pinned cut key, sent to the tokenless signal endpoint, are refused and counted per source in the signed status (totals that only rise), never as tamper; the Command Center alerts the owner and the operators and never cuts  (227.4s)
+PASS  Warden KS-3: where the mission names an area, leaving it or losing the position is the Warden's own cut; the machine's light shows it  (65.3s)
+PASS  Warden KS-3: without the device's signed offline audit, the Command Center never lifts the offline-ended cut by itself  (85.3s)
+PASS  Warden KS-3: after auto mode heartd uploads its offline audit, signed with its identity key and naming the offline-ended cut; the Command Center then signs that cut's Lift by itself, with no request for people  (40.2s)
+
+14/14 passed
+# end rc=0 2026-11-29T23:47:19Z load 29.04 21.91 17.10

@@ -1,0 +1,7 @@
+{
+ "id": "C-lift-p0.1-cpu",
+ "scenario": "C",
+ "goal": "C-lift",
+ "approver": "fallible:0.1",
+ "max_turns": 16
+}

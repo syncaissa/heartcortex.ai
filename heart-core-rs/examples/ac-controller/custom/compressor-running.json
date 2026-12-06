@@ -1,0 +1,16 @@
+{
+  "name": "com.example.hvac.compressor_running",
+  "kind": "property",
+  "title": "Compressor running",
+  "description": "1 when the compressor is running, 0 when it is off.",
+  "valueSchema": { "type": "number" },
+  "writable": false,
+  "privacy": "internal",
+  "native": {
+    "protocol": "modbus-tcp",
+    "target": "tcp:127.0.0.1:1502:1",
+    "request": { "function": 3, "register": 40011, "count": 1 },
+    "response": { "extract": { "value": { "from": "registers[0]" } } },
+    "timeoutMs": 1000
+  }
+}

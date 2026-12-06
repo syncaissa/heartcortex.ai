@@ -1,0 +1,128 @@
+{
+  "name": "space",
+  "version": "1.0",
+  "title": "Spacecraft and planetary machines",
+  "kinds": [
+    "Rovers",
+    "Landers",
+    "Satellites",
+    "Machines operated across long or broken links"
+  ],
+  "requiredModules": [
+    "authority",
+    "safety",
+    "mission",
+    "power",
+    "redundancy",
+    "recorder"
+  ],
+  "recommendedModules": [
+    "motion",
+    "maps",
+    "tools",
+    "environment"
+  ],
+  "limits": {
+    "maxLeaseSec": 3600,
+    "maxValidSec": 3600,
+    "armWindowSec": 300
+  },
+  "expiringCommands": "physical",
+  "hazardous": [
+    "postRedundancyUnitOp",
+    "postLocalizationReset"
+  ],
+  "missions": {
+    "hazardousSteps": "preapproved"
+  },
+  "onLinkLoss": {
+    "remote": "hold",
+    "fleet": "hold",
+    "autonomy": "continue-mission"
+  },
+  "stopCategory": 2,
+  "brain": {
+    "minWardenClass": "KS-3",
+    "maxLeaseSec": 300,
+    "offlineMaxSec": 86400,
+    "minimalRiskCondition": "Safe mode: stops moving, keeps power, heaters, attitude control and the radio on, and waits for the ground",
+    "brainlessService": "Runs the approved timeline and keeps itself safe by its flight software; the ground commands it directly"
+  },
+  "mappings": [
+    {
+      "standard": "ECSS-E-ST-70-41C",
+      "item": "PUS service 1, request verification",
+      "heart": "Action stages (API Standard 6.3 rule 8)"
+    },
+    {
+      "standard": "ECSS-E-ST-70-41C",
+      "item": "PUS service 3, housekeeping",
+      "heart": "Pulse and properties"
+    },
+    {
+      "standard": "ECSS-E-ST-70-41C",
+      "item": "PUS service 5, event reporting",
+      "heart": "Rhythm events and arrhythmias"
+    },
+    {
+      "standard": "ECSS-E-ST-70-41C",
+      "item": "PUS service 8, function management",
+      "heart": "POST /heart/v1/capabilities/{name}/invoke"
+    },
+    {
+      "standard": "ECSS-E-ST-70-41C",
+      "item": "PUS service 11, time-based scheduling",
+      "heart": "mission steps with at (API Standard 13.2 rule 26.1)",
+      "note": "hazardous steps pre-approved by two people (API Standard 13.2 rule 26.9)"
+    },
+    {
+      "standard": "ECSS-E-ST-70-41C",
+      "item": "PUS service 12, on-board monitoring",
+      "heart": "property checks and arrhythmia thresholds"
+    },
+    {
+      "standard": "ECSS-E-ST-70-41C",
+      "item": "PUS service 19, event-action",
+      "heart": "Playbooks",
+      "note": "never for hazardous targets (API Standard 6.3 rule 6.1)"
+    },
+    {
+      "standard": "ECSS-E-ST-70-11C",
+      "item": "execution autonomy E1 to E4",
+      "heart": "quoted beside the HEART Autonomy Level (Part 2, Section 11)"
+    },
+    {
+      "standard": "CCSDS 355.0",
+      "item": "Space Data Link Security",
+      "heart": "below HEART; HEART's signed requests are carried inside"
+    },
+    {
+      "standard": "CCSDS 734.2",
+      "item": "Bundle Protocol",
+      "heart": "a transport for HEART messages",
+      "note": "Heart-Valid-Until still decides whether a command may run"
+    },
+    {
+      "standard": "NASA-STD-8739.8",
+      "item": "software assurance and software safety",
+      "heart": "applies to the HEART Core build as to any flight software"
+    }
+  ],
+  "tests": [
+    "P6-AUTH-ONE",
+    "P6-AUTH-LEASE",
+    "P6-AUTH-RECLAIM",
+    "P6-STOP-PASS",
+    "P6-STOP-NORELEASE",
+    "P6-MISSION-ONE",
+    "P6-MISSION-HAZARD",
+    "P6-MISSION-PREAPPROVED",
+    "P6-HAZ-ARM",
+    "P6-HAZ-NOAUTO",
+    "P4-TIME-EXPIRED",
+    "P4-ACTION-STAGES",
+    "P4-RECORDER-FREEZE",
+    "P8-PROFILE-MODULES",
+    "P8-PROFILE-LIMITS"
+  ]
+}

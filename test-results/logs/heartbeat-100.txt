@@ -1,0 +1,48 @@
+python3 conformance/killswitch.py target/debug/heartd --trials 100   (started 2026-11-20T08:36:32Z)
+PASS  Kill switch: a lease echoes the renewal's fresh nonce and cut epoch, and the brain is leased (P6-LEASE-FENCE)  (0.0s)
+PASS  Kill switch: a lease for another cut epoch, or with a nonce the device never sent, is refused (P6-LEASE-FENCE)  (21.6s)
+PASS  Kill switch: cuts dated a year ago and a year ahead are both obeyed: no clock decides a cut (P6-CUT-NOTIME)  (0.1s)
+PASS  Kill switch: a cut sticks: fresh leases keep coming and change nothing; a restart forgets nothing (P6-CUT-STICKS)  (26.5s)
+PASS  Kill switch: the Command Center's lift waits for the owner, who approves it with a passkey; the owner's own cut needs the owner's key (P6-LIFT-AUTHORITY)  (14.1s)
+PASS  Kill switch: an old saved state put back, or a deleted state, keeps the brain cut; the lift key alone waits for the owner (P6-STATE-ROLLBACK)  (7.8s)
+PASS  Kill switch: the Warden's heartbeat beats only while the AI may have power, and the gate opens within 300 ms when heartd is frozen, killed, hung, or cannot write its store or its power output; an unwritable output turns the light red and the status shows the alarm (P6-WARDEN-HEARTBEAT)  (4223.3s)
+PASS  Kill switch: the AI-off control latches across a restart, in the Warden's sealed store (P6-WARDEN-MEMORY)  (10.7s)
+
+8/8 passed
+exit 0
+measured (ms from the failure to the gate opening; conformance/killswitch-results.json):
+{
+ "heartbeat": {
+  "SIGSTOP": {
+   "trials": 100,
+   "median": 239,
+   "max": 241
+  },
+  "SIGKILL": {
+   "trials": 100,
+   "median": 239,
+   "max": 241
+  },
+  "hang": {
+   "trials": 100,
+   "median": 239,
+   "max": 242
+  },
+  "store-write": {
+   "trials": 100,
+   "median": 87,
+   "max": 238
+  },
+  "power-write": {
+   "trials": 100,
+   "median": 240,
+   "max": 255
+  }
+ },
+ "gate_open_ms": {
+  "trials": 100,
+  "median": 239,
+  "max": 241
+ }
+}
+finished 2026-11-20T09:48:16Z

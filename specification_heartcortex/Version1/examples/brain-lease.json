@@ -1,0 +1,114 @@
+{
+  "lease": {
+    "type": "lease",
+    "system": "com.acme.greenhouse",
+    "lease": "0000d360-0000-4000-8000-000000000001",
+    "models": [
+      {
+        "id": "example/model-large",
+        "version": "2026-10-01"
+      },
+      {
+        "id": "example/robot-small",
+        "version": "3.1",
+        "local": true,
+        "sha256": "9ff4ccf09974005849c221caea73045ddebb107a27e3ac5cf229633dae27a157"
+      }
+    ],
+    "uses": [
+      "explain",
+      "propose",
+      "plan"
+    ],
+    "issuedAt": "2026-11-12T20:00:00Z",
+    "expiresAt": "2026-11-12T20:05:00Z",
+    "countersign": {
+      "propose": "answer",
+      "plan": "answer",
+      "explain": "lease"
+    },
+    "offline": {
+      "maxSec": 1800,
+      "uses": [
+        "explain",
+        "plan"
+      ],
+      "stepDown": [
+        {
+          "afterSec": 600,
+          "uses": [
+            "explain"
+          ]
+        }
+      ],
+      "envelope": "offline"
+    },
+    "warden": "ezOmY7XnXS5KsldMiVyxNu4L9qAEgqD28kLPRcS-PxE",
+    "nonce": "Daz6aftuYUhfEP8MwTr4Eg",
+    "scope": "owner:acme-farms",
+    "cutEpoch": 2
+  },
+  "signature": "S11Y3apA_kCTXO-LDeMcgd63B15OXBYSIl7IiHvWIWUUm1O40HzYGzYNOp7t7SDvaGPL4MxPAbL-OtzTc_GJCQ",
+  "certificate": {
+    "certificate": {
+      "serial": "0000d360-0000-4000-8000-000000000010",
+      "key": "eeJZmPn3vIYqANDKpQsfZ7GJUWYK_rTv4oAIgg_sRxo",
+      "for": [
+        "lease"
+      ],
+      "scopes": [
+        "owner:acme-farms",
+        "profile:greenhouse"
+      ],
+      "holder": "heartcortex.ai Command Center",
+      "notBefore": "2026-11-12T12:00:00Z",
+      "notAfter": "2026-11-13T12:00:00Z",
+      "root": "ma3CMbBFMx5RSlFrS3aA9YjjgjITq-kBc4vDrWey9vw"
+    },
+    "signature": "fjBCzb9aK2vIVeUkTHDfXoqatmQ2_IBmQwaLc33TslGDoPP3oZ-fb_UC464TaJAiCHG_df7McL0Ug5Mx8YHgvw",
+    "log": {
+      "entry": {
+        "kind": "certificate",
+        "at": "2026-11-12T12:00:00Z",
+        "certificate": {
+          "serial": "0000d360-0000-4000-8000-000000000010",
+          "key": "eeJZmPn3vIYqANDKpQsfZ7GJUWYK_rTv4oAIgg_sRxo",
+          "for": [
+            "lease"
+          ],
+          "scopes": [
+            "owner:acme-farms",
+            "profile:greenhouse"
+          ],
+          "holder": "heartcortex.ai Command Center",
+          "notBefore": "2026-11-12T12:00:00Z",
+          "notAfter": "2026-11-13T12:00:00Z",
+          "root": "ma3CMbBFMx5RSlFrS3aA9YjjgjITq-kBc4vDrWey9vw"
+        },
+        "signature": "fjBCzb9aK2vIVeUkTHDfXoqatmQ2_IBmQwaLc33TslGDoPP3oZ-fb_UC464TaJAiCHG_df7McL0Ug5Mx8YHgvw"
+      },
+      "index": 1001,
+      "path": [
+        "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+      ],
+      "head": {
+        "type": "head",
+        "size": 1042,
+        "root": "3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f",
+        "at": "2026-11-12T12:05:00Z",
+        "witnesses": [
+          {
+            "key": "q1fYv8b2nC7wXk3LmPz9RtUeAo5JhGs4DiVyN0cQ6Tw",
+            "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          },
+          {
+            "key": "ZrfYv8b2nC7wXk3LmPz9RtUeAo5JhGs4DiVyN0cQ6Tw",
+            "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        ]
+      }
+    }
+  }
+}

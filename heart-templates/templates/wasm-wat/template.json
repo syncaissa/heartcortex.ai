@@ -1,0 +1,28 @@
+{
+ "name": "wasm-wat",
+ "id": "heart/embeddedstandard/wasm-wat/v1.2611.6",
+ "language": "WebAssembly text format (hand-written)",
+ "platform": "Browsers, Node, plug-in hosts, WAMR and wasm3 on microcontrollers",
+ "class": "Core-S",
+ "featureSet": "basic",
+ "binding": "serial-line",
+ "files": [
+  "heart.wat",
+  "build.mjs",
+  "run.mjs"
+ ],
+ "needs": [
+  "node"
+ ],
+ "build": [
+  [
+   "node",
+   "build.mjs"
+  ]
+ ],
+ "run": [
+  "node",
+  "run.mjs"
+ ],
+ "license": "Apache-2.0"
+}

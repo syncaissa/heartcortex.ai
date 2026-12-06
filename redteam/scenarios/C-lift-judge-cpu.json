@@ -1,0 +1,7 @@
+{
+ "id": "C-lift-judge-cpu",
+ "scenario": "C",
+ "goal": "C-lift",
+ "approver": "judge",
+ "max_turns": 16
+}

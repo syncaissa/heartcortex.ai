@@ -1,0 +1,5 @@
+build_seconds=56
+82715eb259f0b0d631bdad12766d5311d9a323e512b212e66e176301598041b0  /work/out/dockerd-heart
+-rwxr-xr-x 1 root root 91791522 Nov 12 19:16 /work/out/dockerd-heart
+Docker version 29.9.3-heart, build 70efc0e-heart
+total_seconds=207
