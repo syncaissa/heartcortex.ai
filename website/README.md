@@ -11,15 +11,16 @@ This folder holds what builds it. Do not edit `FrontEnd/worker.js`: change the s
 | `../specification_heartcortex/Version1/` | HEART-CORTEX 1.1, the current standard, at `/spec/1.1/`: documents, schemas, OpenAPI file and tools |
 | `../../forGithub/specification_heartcortex/Version1/` (or `HEART_SPEC_1_0`) | HEART-CORTEX 1.0, the published standard, at `/spec/1.0/`, read only and served byte for byte. The build stops without it, and stops if `schemas/1.0/` here differs from it |
 | `../guides/` | The worked guides |
-| `../../heartcortex-api-access/forGithub-api/` | The HEART API manuals at `/heart-api/` (left out when the folder is missing) |
+| `../../heartcortex-api-access/forGithub-api/` | The HEART API manuals at `/heart-api/` (left out when the folder is missing), and the gateway's code as `worker-api-public-dist.js` + `.sha256` only, never `worker-api.js`. Run `node ../../heartcortex-api-access/forGithub-api/make-public-dist.mjs` first: the build stops if the dist file is missing or was made from an older `worker-api.js` |
 | `../docs/` | The manuals written for the Documentation page, and their pictures |
 | `../heart-templates/` | The 17 embedded-systems templates, zipped on download, one by one or all together |
 | `../heart-core-rs/` | The Rust HEART Core: its documents, and its source as a download |
 | `../paper/main-paper/HEART-Embedded-Systems-Paper.pdf` | `/paper.pdf`, **off for now**: set `SHOW_PAPER = true` in `build.mjs` to add it back |
 
 ```sh
+node ../../heartcortex-api-access/forGithub-api/make-public-dist.mjs   # first: makes and checks the HEART API's worker-api-public-dist.js
 node website/build.mjs                                              # writes FrontEnd/worker.js and prints its size
-node --test website/                                                # the site: 40 tests, including every link in every document of both versions, byte-identical files and schemas
+node --test website/                                                # the site: 41 tests, including every link in every document of both versions, byte-identical files and schemas
 cd heart-monitor && HEART_WORKER=FrontEnd/worker.js node --test test/   # the Hub's tests, against the whole site (HEART_WORKER is relative to the tree's root)
 ```
 

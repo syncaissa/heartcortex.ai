@@ -766,6 +766,14 @@ test("/heart-api and /heart-api/ open the HEART API's README", async () => {
   const readme = await get("/heart-api/README.md");
   assert.equal(readme.status, 200);
   assert.match(readme.text, /<article class="md">/);
+  // The gateway is published only as worker-api-public-dist.js (worker-api.js after make-public-dist.mjs's check).
+  const dist = await get("/heart-api/worker-api-public-dist.js");
+  assert.equal(dist.status, 200);
+  assert.match(dist.text, /^\/\/ ==== worker-api-public-dist\.js/);
+  const sum = await get("/heart-api/worker-api-public-dist.js.sha256");
+  assert.equal(sum.status, 200);
+  assert.equal(sum.text.split(/\s+/)[0], createHash("sha256").update(dist.text).digest("hex"));
+  assert.notEqual((await get("/heart-api/worker-api.js")).status, 200);
 });
 
 // ---- HEART-CORTEX 1.0 and 1.1 side by side (release of 1.1, 9 Dec 2026)

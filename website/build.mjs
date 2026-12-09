@@ -87,11 +87,28 @@ for (const f of walk("guides")) add(f);
 const API_DIR = [join(ROOT, "..", "heartcortex-api-access", "forGithub-api"), join(ROOT, "..", "..", "heartcortex-api-access", "forGithub-api")].find(existsSync) || join(ROOT, "..", "heartcortex-api-access", "forGithub-api");
 // What is published: the README, the manuals (docs/), the OpenAPI file, the gateway itself, the clients and the
 // product recipes' requests and recorded answers (examples/). Not the tests or package files.
+// The gateway is published ONLY as worker-api-public-dist.js (and its .sha256): worker-api.js after the sanity check of
+// forGithub-api/make-public-dist.mjs. Never worker-api.js itself, and never a dist file made from an older worker-api.js.
+const API_DIST = "worker-api-public-dist.js";
+function checkApiDist() {
+  const again = `run: node ${join(API_DIR, "make-public-dist.mjs")}`;
+  const distPath = join(API_DIR, API_DIST), sumPath = `${distPath}.sha256`;
+  if (!existsSync(distPath) || !existsSync(sumPath)) throw new Error(`build: ${API_DIST} or its .sha256 is missing; ${again}`);
+  const dist = readFileSync(distPath), src = readFileSync(join(API_DIR, "worker-api.js"));
+  const hex = (b) => createHash("sha256").update(b).digest("hex");
+  const m = /^\/\/ source worker-api\.js sha256 ([0-9a-f]{64})$/m.exec(utf8.decode(dist.subarray(0, 2000)));
+  if (!m) throw new Error(`build: ${API_DIST} has no "source worker-api.js sha256" header line; ${again}`);
+  if (m[1] !== hex(src)) throw new Error(`build: ${API_DIST} is stale (its header SHA-256 is not worker-api.js's); ${again}`);
+  if (!dist.subarray(dist.length - src.length).equals(src)) throw new Error(`build: ${API_DIST} is not worker-api.js after its header; ${again}`);
+  if (readFileSync(sumPath, "utf8").split(/\s+/)[0] !== hex(dist)) throw new Error(`build: ${API_DIST}.sha256 does not match ${API_DIST}; ${again}`);
+}
 if (existsSync(API_DIR)) {
+  checkApiDist();
   const apiWalk = (d) => readdirSync(join(API_DIR, d)).flatMap((n) => statSync(join(API_DIR, d, n)).isDirectory() ? apiWalk(`${d}/${n}`) : [`${d}/${n}`]);
-  const apiFiles = ["README.md", "openapi.yaml", "worker-api.js",
+  const apiFiles = ["README.md", "openapi.yaml", API_DIST, `${API_DIST}.sha256`,
     ...["docs", "clients", "examples"].filter((d) => existsSync(join(API_DIR, d))).flatMap(apiWalk)]
-    .filter((f) => existsSync(join(API_DIR, f)) && !SKIP.test(f) && /\.(md|ya?ml|js|mjs|py|json)$/.test(f));
+    .filter((f) => existsSync(join(API_DIR, f)) && !SKIP.test(f) && /\.(md|ya?ml|js|mjs|py|json|sha256)$/.test(f));
+  if (apiFiles.some((f) => /(^|\/)worker-api\.js$/.test(f))) throw new Error("build: worker-api.js must not be published; only " + API_DIST);
   for (const f of apiFiles) { const t = utf8.decode(readFileSync(join(API_DIR, f))); files[`heart-api/${f}`] = f.endsWith(".md") ? toCurrentSpec(t) : t; }
 }
 // The demo simulators: each <name>Simulator/ folder (shown and downloadable under /monitor/demos).
