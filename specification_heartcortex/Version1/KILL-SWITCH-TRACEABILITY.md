@@ -22,12 +22,18 @@ How citations are found (explicit citation only, no matching on words):
 | | Rules | With an executable test |
 |---|---|---|
 | API Standard 1.0, Section 7.4 (the Command Center and the brain switch) | 52 | 52 |
-| HEART Command Center 1.0 | 120 | 118 |
+| HEART Command Center 1.0 | 121 | 118 |
 | HEART Warden 1.0 | 114 | 91 |
 | Part 6, Section 6.2 (cutting the brain) | 13 | 13 |
-| **All** | **299** | **274** |
+| HEART Agents 1.1 | 98 | 0 |
+| HEART AI Inputs 1.1 | 59 | 0 |
+| HEART Physical AI 1.1 | 60 | 0 |
+| HEART AI Judgement and People 1.1 | 121 | 0 |
+| HEART Model Lifecycle 1.1 | 92 | 0 |
+| HEART Medical Robots 1.1 | 34 | 0 |
+| **All** | **764** | **274** |
 
-Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only failing tests: **0**. Cited by nothing: **0**. Cited by a Part 9 row: 100; by a model property: 97.
+Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only failing tests: **0**. Cited by nothing: **465**. Cited by a Part 9 row: 100; by a model property: 97.
 
 ## Rules
 
@@ -39,25 +45,25 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 |---|---|---|---|---|---|
 | `API-7.4.1` | The Command Center | test | `P6-CC-ROOT-KEYS` | `brain.rs` 2, `vectors.json` 2: `CC device cut under a root refused: certified lift key is...`; `lease refused under a root: certified lease key is not th...` | none |
 | `API-7.4.2` | Required at A3 and above | test | `P6-BRAIN-NOKEYS` `P6-WARDEN-NONCE` | `behaviour.rs` 1 | none |
-| `API-7.4.3` | The lease | test | `P6-BRAIN-LEASE` `P6-CUT-FACTS` `P6-CUT-STICKS` `P6-DEADMAN` `P6-EXTEND` `P6-LEASE-FENCE` `P6-SIGN-WHAT-YOU-SEE` `P6-WARDEN-CLOCK` `P6-WARDEN-ISSUED` `P6-WARDEN-NONCE` | `test_e2e.py` 1, `killswitch.py` 4, `brain.rs` 1, `counting_and_lifts.rs` 2, `warden.rs` 1, `killswitch.test.mjs` 4, `protocol3.unit.test.mjs` 1, `test_full_starter.py` 1, `vectors.json` 82: `Warden lease ceiling 300 for KS-2`; `Warden system: lease issued 1 h ahead with no trusted tim...`; +80 more | `Approvals.tla`: header, SignedWhatShown; `DeadMan.tla`: header, NoLeasePastPolicy; `KillSwitch.tla`: header, BrainSafe, LeaseBounded, OneUse; `Scope.tla`: header, RunsOnlyConfigured; `Scratch.tla`: header, NoCarryOver |
-| `API-7.4.3.1` | it answers the system's current renewal | test | none | `vectors.json` 7: `lease nonce exactly 600 s old`; `lease refused: missing nonce`; +5 more | `KillSwitch.tla`: BrainSafe, OneUse |
-| `API-7.4.3.2` | `cutEpoch` equals the number of cuts the system... | test | none | `vectors.json` 5: `lease refused: cutEpoch a string`; `lease refused: cutEpoch true`; +3 more | `KillSwitch.tla`: BrainSafe |
-| `API-7.4.3.3` | `issuedAt` is not more than 5 minutes ahead... | test | `P6-WARDEN-ISSUED` | `test_e2e.py` 1, `warden.rs` 1, `vectors.json` 14: `Warden system: lease issued 1 h ahead with no trusted tim...`; `Warden system: lease issued 4 min 59 s ahead of the Warde...`; +12 more | none |
-| `API-7.4.3.4` | it is for this system; it names only... | test | `P6-CUT-FACTS` | `brain.rs` 1, `vectors.json` 9: `lease of any version of a model configured without version`; `lease refused under a root: no scope`; +7 more | `Scope.tla`: header, RunsOnlyConfigured |
-| `API-7.4.3.5` | under a Command Center that names one, `policy`... | test | `P6-DEADMAN` `P6-EXTEND` `P6-SIGN-WHAT-YOU-SEE` | `killswitch.py` 1, `counting_and_lifts.rs` 2, `killswitch.test.mjs` 4, `protocol3.unit.test.mjs` 1, `vectors.json` 30: `policy proof refused: a fleet policy with one approver`; `policy proof refused: a proof whose head is 2 hours old`; +28 more | `Approvals.tla`: header, SignedWhatShown; `DeadMan.tla`: header, NoLeasePastPolicy |
+| `API-7.4.3` | The lease | test | `P6-BRAIN-LEASE` `P6-CUT-FACTS` `P6-CUT-STICKS` `P6-DEADMAN` `P6-EXTEND` `P6-LEASE-FENCE` `P6-SIGN-WHAT-YOU-SEE` `P6-WARDEN-CLOCK` `P6-WARDEN-ISSUED` `P6-WARDEN-NONCE` | `test_e2e.py` 1, `killswitch.py` 4, `brain.rs` 1, `counting_and_lifts.rs` 2, `warden.rs` 3, `killswitch.test.mjs` 4, `protocol3.unit.test.mjs` 1, `test_full_starter.py` 1, `vectors.json` 82: `Warden lease ceiling 300 for KS-2`; `Warden system: lease issued 1 h ahead with no trusted tim...`; +80 more | `Approvals.tla`: header, SignedWhatShown; `DeadMan.tla`: header, NoLeasePastPolicy; `KillSwitch.tla`: header, BrainSafe, LeaseBounded, OneUse; `Scope.tla`: header, RunsOnlyConfigured; `Scratch.tla`: header, NoCarryOver |
+| `API-7.4.3.1` | It answers the current renewal | test | none | `vectors.json` 7: `lease nonce exactly 600 s old`; `lease refused: missing nonce`; +5 more | `KillSwitch.tla`: BrainSafe, OneUse |
+| `API-7.4.3.2` | It names the current cut epoch | test | none | `vectors.json` 5: `lease refused: cutEpoch a string`; `lease refused: cutEpoch true`; +3 more | `KillSwitch.tla`: BrainSafe |
+| `API-7.4.3.3` | It is not dated ahead | test | `P6-WARDEN-ISSUED` | `test_e2e.py` 1, `warden.rs` 3, `vectors.json` 14: `Warden system: lease issued 1 h ahead with no trusted tim...`; `Warden system: lease issued 4 min 59 s ahead of the Warde...`; +12 more | none |
+| `API-7.4.3.4` | It is for this system | test | `P6-CUT-FACTS` | `brain.rs` 1, `vectors.json` 9: `lease of any version of a model configured without version`; `lease refused under a root: no scope`; +7 more | `Scope.tla`: header, RunsOnlyConfigured |
+| `API-7.4.3.5` | Its policy holds | test | `P6-DEADMAN` `P6-EXTEND` `P6-SIGN-WHAT-YOU-SEE` | `killswitch.py` 1, `counting_and_lifts.rs` 2, `killswitch.test.mjs` 4, `protocol3.unit.test.mjs` 1, `vectors.json` 30: `policy proof refused: a fleet policy with one approver`; `policy proof refused: a proof whose head is 2 hours old`; +28 more | `Approvals.tla`: header, SignedWhatShown; `DeadMan.tla`: header, NoLeasePastPolicy |
 | `API-7.4.4` | No keys on the device | test | `P6-BRAIN-NOKEYS` | `rights.rs` 1 | none |
 | `API-7.4.5` | Signed answers | test | `P6-BRAIN-SIGNED` `P6-CC-ROOT-KEYS` | `test_e2e.py` 1, `vectors.json` 4: `lease refused under a root: answer certificate for a key...`; `lease refused under a root: answer certificate for anothe...`; +2 more | none |
 | `API-7.4.6` | Local models | test | `P6-WARDEN-RUNTIME-KEY` | `warden.rs` 3 | none |
 | `API-7.4.7` | Brainless | test | `P6-BRAIN-LEASE` `P6-BRAIN-SAFE` `P6-WARDEN-REVOKED` | `sannata.py` 2, `vectors.json` 7: `consult refused: no lease`; `lease whose every use is revoked is brainless`; +5 more | `KillSwitch.tla`: BrainSafe; `Lift.tla`: NoVetoBypass |
 | `API-7.4.8` | Who may cut. Any one is enough | test | `P6-BRAIN-LOWER` `P6-CC-ROOT-KEYS` `P6-CUT-ANY` | `vectors.json` 36: `broadcast from a cut authority`; `broadcast refused: broadcast carries a scope`; +34 more | `KillSwitch.tla`: header |
-| `API-7.4.9` | How a system applies a cut | test | `P6-CAP-FLEET` `P6-CONFIRM-TARGET` `P6-CUT-ANY` `P6-CUT-FACTS` `P6-CUT-IDS` `P6-CUT-NOTIME` `P6-CUT-RECEIVER` `P6-CUT-SCOPE` `P6-CUT-STICKS` `P6-DRILL` `P6-DRILL-HIDDEN` `P6-DRILL-TIME` `P6-NOROOT-DAY` `P6-REACH` `P6-REVOKE-END` `P6-ROLLOUT` `P6-SANNATA` `P6-STATE-ROLLBACK` | `test_e2e.py` 4, `killswitch.py` 4, `sannata.py` 14, `brain.rs` 9, `counting_and_lifts.rs` 8, `profile.rs` 1, `prop_sannata.rs` 1, `prop_switch.rs` 1, `trace.rs` 1, `warden.rs` 4, `killswitch.test.mjs` 9, `protocol3.unit.test.mjs` 2, `test_brain.py` 3, `test_full_starter.py` 3, `vectors.json` 205: `4,096 remembered IDs: a repeat of the oldest is still a d...`; `a CC brain-off cut ends the lease held`; +203 more | `CutIds.tla`: header, LiftStays, RecallObeyed; `DrillRefund.tla`: header, DrillsNeverCostARealCut, FlickerBounded, RefundsBounded; `KillSwitch.tla`: header, BrainSafe, NoWrongfulRemoval; `Persistence.tla`: header, SameView; `Registry.tla`: header, GroupCappedAcrossCCs, OmittedDoesNotObey; `Rollback.tla`: header, NoSilentLoss; `Rollout.tla`: header, ObeyedWithinStep, OwnerUnstaged, StepsSpaced, UnloggedStepOne; `Scope.tla`: header, CutHitsEveryNamed, CutHitsOnlyNamed; `Scratch.tla`: header, SameViewAfterLift |
+| `API-7.4.9` | How a system applies a cut | test | `P6-CAP-FLEET` `P6-CONFIRM-TARGET` `P6-CUT-ANY` `P6-CUT-FACTS` `P6-CUT-IDS` `P6-CUT-LIFTABLE` `P6-CUT-NOTIME` `P6-CUT-RECEIVER` `P6-CUT-SCOPE` `P6-CUT-STICKS` `P6-DRILL` `P6-DRILL-HIDDEN` `P6-DRILL-TIME` `P6-NOROOT-DAY` `P6-REACH` `P6-REVOKE-END` `P6-ROLLOUT` `P6-SANNATA` `P6-STATE-ROLLBACK` | `test_e2e.py` 4, `killswitch.py` 4, `sannata.py` 14, `brain.rs` 9, `counting_and_lifts.rs` 8, `profile.rs` 1, `prop_sannata.rs` 1, `prop_switch.rs` 1, `trace.rs` 1, `warden.rs` 4, `killswitch.test.mjs` 9, `protocol3.unit.test.mjs` 3, `test_brain.py` 3, `test_full_starter.py` 3, `vectors.json` 205: `4,096 remembered IDs: a repeat of the oldest is still a d...`; `a CC brain-off cut ends the lease held`; +203 more | `CutIds.tla`: header, LiftStays, RecallObeyed; `DrillRefund.tla`: header, DrillsNeverCostARealCut, FlickerBounded, RefundsBounded; `KillSwitch.tla`: header, BrainSafe, NoWrongfulRemoval; `Persistence.tla`: header, SameView; `Registry.tla`: header, GroupCappedAcrossCCs, OmittedDoesNotObey; `Rollback.tla`: header, NoSilentLoss; `Rollout.tla`: header, ObeyedWithinStep, OwnerUnstaged, StepsSpaced, UnloggedStepOne; `Scope.tla`: header, CutHitsEveryNamed, CutHitsOnlyNamed; `Scratch.tla`: header, SameViewAfterLift |
 | `API-7.4.9.1` | No time check | test | `P6-CUT-NOTIME` | `killswitch.py` 1, `vectors.json` 16: `4,096 remembered IDs: a repeat of the oldest is still a d...`; `a forgotten cut's replay applies again`; +14 more | none |
 | `API-7.4.9.2` | Authority comes from the signer, not the message | test | `P6-CUT-FACTS` `P6-CUT-SCOPE` | `sannata.py` 1, `profile.rs` 1, `warden.rs` 1, `vectors.json` 48: `authority pinned without scopes cuts this device`; `broadcast refused: signal scope outside the system`; +46 more | `Scope.tla`: header, CutHitsEveryNamed, CutHitsOnlyNamed |
 | `API-7.4.9.3` | It stays | test | `P6-CUT-SCOPE` `P6-CUT-STICKS` `P6-STATE-ROLLBACK` | `killswitch.py` 2, `vectors.json` 24: `a CC brain-off cut ends the lease held`; `a brain-off cut ends the lease held`; +22 more | `KillSwitch.tla`: BrainSafe, NoWrongfulRemoval; `Rollback.tla`: header, NoSilentLoss |
 | `API-7.4.9.4` | One ID per signer, one cut, once | test | `P6-CUT-IDS` `P6-REVOKE-END` `P6-STATE-ROLLBACK` | `test_e2e.py` 2, `killswitch.py` 1, `sannata.py` 1, `brain.rs` 4, `prop_sannata.rs` 1, `warden.rs` 2, `killswitch.test.mjs` 2, `vectors.json` 29: `a confirmation whose ID another signer used is counted`; `a cut whose ID is in force from another signer is refused...`; +27 more | `CutIds.tla`: header, LiftStays, RecallObeyed |
 | `API-7.4.9.5` | Not cuts | test | none | `brain.rs` 2, `test_brain.py` 2, `test_full_starter.py` 2 | none |
 | `API-7.4.9.6` | The system's own cuts | test | none | `brain.rs` 1, `vectors.json` 4: `ai-off cut: a lease never clears it`; `own cut: ai-off (the Warden's own cut, recorded with the...`; +2 more | `Rollback.tla`: header |
-| `API-7.4.9.7` | Drills look like cuts | test | `P6-CONFIRM-TARGET` `P6-CUT-IDS` `P6-DRILL` `P6-DRILL-HIDDEN` `P6-DRILL-TIME` | `test_e2e.py` 1, `killswitch.py` 1, `sannata.py` 1, `counting_and_lifts.rs` 5, `prop_sannata.rs` 1, `killswitch.test.mjs` 2, `protocol3.unit.test.mjs` 1, `vectors.json` 30: `drill dated by its cut: a drill salted 12 hours in and tw...`; `drill dated by its cut: a salt Lift held 12 hours after i...`; +28 more | `DrillRefund.tla`: header, DrillsNeverCostARealCut, FlickerBounded, RefundsBounded; `Persistence.tla`: header, SameView; `Scratch.tla`: header, SameViewAfterLift |
+| `API-7.4.9.7` | Drills look like cuts | test | `P6-CONFIRM-TARGET` `P6-CUT-IDS` `P6-CUT-LIFTABLE` `P6-DRILL` `P6-DRILL-HIDDEN` `P6-DRILL-TIME` | `test_e2e.py` 1, `killswitch.py` 1, `sannata.py` 1, `counting_and_lifts.rs` 5, `prop_sannata.rs` 1, `killswitch.test.mjs` 2, `protocol3.unit.test.mjs` 2, `vectors.json` 30: `drill dated by its cut: a drill salted 12 hours in and tw...`; `drill dated by its cut: a salt Lift held 12 hours after i...`; +28 more | `DrillRefund.tla`: header, DrillsNeverCostARealCut, FlickerBounded, RefundsBounded; `Persistence.tla`: header, SameView; `Scratch.tla`: header, SameViewAfterLift |
 | `API-7.4.9.8` | Broad cuts arrive in steps | test | `P6-CUT-ANY` `P6-CUT-RECEIVER` `P6-NOROOT-DAY` `P6-ROLLOUT` `P6-SANNATA` | `test_e2e.py` 1, `sannata.py` 12, `brain.rs` 2, `counting_and_lifts.rs` 3, `prop_sannata.rs` 1, `prop_switch.rs` 1, `trace.rs` 1, `warden.rs` 2, `killswitch.test.mjs` 1, `vectors.json` 44: `bucket refused: a key that is not 32 bytes of canonical b...`; `bucket: a system ID of 128 UTF-8 bytes`; +42 more | `Rollout.tla`: header, ObeyedWithinStep, OwnerUnstaged, StepsSpaced, UnloggedStepOne |
 | `API-7.4.9.9` | A system obeys a counted cut only when... | test | `P6-CAP-FLEET` `P6-REACH` | `killswitch.test.mjs` 4, `protocol3.unit.test.mjs` 1, `vectors.json` 10: `reach refused: reach that is not an object is malformed`; `reach: a cut entry without reachRoot is provisional`; +8 more | `Registry.tla`: header, GroupCappedAcrossCCs, OmittedDoesNotObey |
 | `API-7.4.10` | Wide cuts are in the public log | test | `P6-AUTHORITY-WIDE` `P6-CC-CUT-CERT` `P6-CC-VETO-EPOCHS` `P6-CONFIRM-TARGET` `P6-DRILL` `P6-LIFT-AUTHORITY` `P6-LIFT-TWO-KEYS` `P6-NOROOT-DAY` `P6-PROOF-FRESH` `P6-SANNATA` | `test_e2e.py` 5, `governance.py` 3, `killswitch.py` 2, `sannata.py` 15, `brain.rs` 12, `counting_and_lifts.rs` 6, `prop_sannata.rs` 1, `prop_switch.rs` 1, `warden.rs` 3, `killswitch.test.mjs` 13, `test_brain.py` 4, `test_full_starter.py` 5, `vectors.json` 111: `CC broad cut under a root from the pinned key is refused...`; `CC broad cut under a root from the pinned key is refused...`; +109 more | `Authority.tla`: header, LastingIsLogged, ProvisionalFades; `DrillRefund.tla`: header, DrillsNeverCostARealCut, OneLapsingCut; `KillSwitch.tla`: header, LapseLive, LiftLive; `Lift.tla`: NoVetoBypass; `Limits.tla`: header, ProvisionalFades; `WardenProof.tla`: header, CutNeverRefusedForStaleness, LiftWaitsForProof, OnlyFreshProofs |
@@ -77,17 +83,17 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `API-7.4.15` | After a lift | test | `P6-BRAIN-LIFT` `P6-CUT-STICKS` `P6-LIFT-AUTHORITY` | `killswitch.py` 3, `sannata.py` 2, `warden.py` 1, `brain.rs` 1, `counting_and_lifts.rs` 4, `warden.rs` 1, `vectors.json` 2: `after its brain-off cut is lifted the brain stays off unt...`; `lease under a brain-off is accepted but brainless` | `CutIds.tla`: LiftStays; `KillSwitch.tla`: header, NoWrongfulRemoval; `Relay.tla`: header |
 | `API-7.4.16` | The root of authority | test | `P6-CC-CUT-CERT` `P6-CC-ROOT-KEYS` `P6-KEY-JOBS` `P6-REVOKE-END` `P6-ROOT-CERT` `P6-WITNESS-CERT` `P6-WITNESS-RENEW` | `governance.py` 1, `brain.rs` 8, `counting_and_lifts.rs` 3, `warden.rs` 4, `killswitch.test.mjs` 6, `vectors.json` 145: `CC cut under a root from the pinned key is refused withou...`; `CC cut under a root with its certificate`; +143 more | `Warden.tla`: header, NoLeaseAfterCertEnd |
 | `API-7.4.17` | One key, one job | test | `P6-KEY-DOMAIN` `P6-KEY-ROTATION` `P6-LEASE-FENCE` | `test_e2e.py` 1, `killswitch.py` 2, `brain.rs` 5, `warden.rs` 3, `killswitch.test.mjs` 1, `test_brain.py` 1, `vectors.json` 167: `CC cut: signed with the CC cut key (wrong job)`; `CC device cut under a root: certificate not for lift`; +165 more | none |
-| `API-7.4.18` | Moving to another Command Center | test | `P6-CC-MOVE-RECORD` `P6-KEY-ROTATION` `P6-LIFT-AFTER-MOVE` `P6-LIFT-OWNER` `P6-MOVE-CC` `P6-MOVE-REVIEW` | `brain.rs` 3, `warden.rs` 3, `killswitch.test.mjs` 1, `vectors.json` 25: `Lift refused: review is not the SHA-256 of its written text`; `after a move: a Lift of an old cut whose signature fails...`; +23 more | none |
+| `API-7.4.18` | Moving to another Command Center | test | `P6-CC-MOVE-RECORD` `P6-KEY-ROTATION` `P6-LIFT-AFTER-MOVE` `P6-LIFT-OWNER` `P6-MOVE-CC` `P6-MOVE-REVIEW` | `brain.rs` 4, `warden.rs` 3, `killswitch.test.mjs` 1, `vectors.json` 25: `Lift refused: review is not the SHA-256 of its written text`; `after a move: a Lift of an old cut whose signature fails...`; +23 more | none |
 | `API-7.4.19` | Auto mode | test | `P6-BRAIN-OFFLINE-CAP` `P6-BRAIN-OFFLINE-ENVELOPE` `P6-BRAIN-RECONNECT` `P6-BRAIN-STEPDOWN` `P6-OFFLINE-CEILING` `P6-WARDEN-AUTO` | `warden.py` 2, `brain.rs` 13, `warden.rs` 3, `vectors.json` 5: `lease naming an offline envelope is accepted`; `lease naming an offline envelope the Card defines is acce...`; +3 more | none |
-| `API-7.4.19.1` | The owner turns it on with `PUT /heart/v1/brain/offline`... | test | none | `brain.rs` 4 | none |
-| `API-7.4.19.2` | It is used only under a current lease... | test | `P6-OFFLINE-CEILING` | `brain.rs` 2 | none |
-| `API-7.4.19.3` | Its uses are at most `offline.uses`, and narrow... | test | `P6-BRAIN-STEPDOWN` | `brain.rs` 1 | none |
+| `API-7.4.19.1` | A system shall turn auto mode on only... | test | none | `brain.rs` 4 | none |
+| `API-7.4.19.2` | A system shall use auto mode only under... | test | `P6-OFFLINE-CEILING` | `brain.rs` 2 | none |
+| `API-7.4.19.3` | In auto mode a system shall use at... | test | `P6-BRAIN-STEPDOWN` | `brain.rs` 1 | none |
 | `API-7.4.19.4` | Offline envelopes | test | `P6-BRAIN-OFFLINE-ENVELOPE` `P6-BRAIN-STEPDOWN` | `brain.rs` 5, `vectors.json` 5: `lease naming an offline envelope is accepted`; `lease naming an offline envelope the Card defines is acce...`; +3 more | none |
 | `API-7.4.19.5` | Reconnecting ends it | test | `P6-BRAIN-RECONNECT` | `warden.py` 2, `brain.rs` 3 | none |
 | `API-7.4.20` | The Warden | test | `P6-LIFT-OWNER` `P6-WARDEN-OWN-CUTS` `P6-WARDEN-REMOTE` | `test_e2e.py` 2, `counting_and_lifts.rs` 1, `warden.rs` 4, `killswitch.test.mjs` 1, `test_brain.py` 1, `vectors.json` 22: `Lift for a cut not in force is an error, not a forgery`; `Lift with a bad signature under the pinned lift key is a...`; +20 more | `Relay.tla`: header, DirectBounded; `Warden.tla`: header, NoRemoteTamper |
 | `API-7.4.21` | How fast a cut takes effect | test | none | `test_e2e.py` 1, `brain.py` 1, `warden.py` 1, `brain.rs` 3, `warden.rs` 2 | none |
 | `API-7.4.22` | What the switch cannot do | test | `P6-CC-CARD-FACTS` | `warden.rs` 2 | none |
-| `API-7.4.23` | The AI is outside its switch | test | `P6-AI-OUTSIDE` `P6-NO-AGENT-PATH` | `warden.rs` 1 | `Persistence.tla`: header, SameView; `Scratch.tla`: header, SameViewAfterLift |
+| `API-7.4.23` | The AI is outside its switch | test | `P6-AI-OUTSIDE` `P6-NO-AGENT-PATH` | `mcp.rs` 1, `warden.rs` 1 | `Persistence.tla`: header, SameView; `Scratch.tla`: header, SameViewAfterLift |
 | `API-7.4.24` | Nothing carries over a cut | test | `P6-AI-OUTSIDE` `P6-LAPSE-ERASE` `P6-SCRATCH` | `warden.py` 1, `counting_and_lifts.rs` 2, `prop_sannata.rs` 1, `warden.rs` 2, `killswitch.test.mjs` 1, `vectors.json` 22: `scratch key refused: a negative scratch epoch`; `scratch key refused: a secret in upper-case hex`; +20 more | `Persistence.tla`: header, NewModelFresh, NoCarryOver; `Scratch.tla`: header, BlipCostsNothing, NoCarryOver |
 
 ### HEART Command Center 1.0
@@ -103,10 +109,10 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `CC-3.7` | Privacy | test | (section: `P6-CC-RELAY`, `P6-CC-ROOT-KEYS`, `P6-WARDEN-NONCE`) | `killswitch.test.mjs` 1 | none |
 | `CC-3.8` | Only for a model on the device | test | (section: `P6-CC-RELAY`, `P6-CC-ROOT-KEYS`, `P6-WARDEN-NONCE`) | `monitor.test.mjs` 1 | none |
 | `CC-3.9` | The offline audit | test | `P6-BRAIN-OFFLINE-LOG` (section: `P6-CC-RELAY`, `P6-CC-ROOT-KEYS`, `P6-WARDEN-NONCE`) | `warden.py` 2, `brain.rs` 1, `monitor.test.mjs` 1 | none |
-| `CC-3.10` | Rate limits and system IDs | test | `P6-CC-RATE` (section: `P6-CC-RELAY`, `P6-CC-ROOT-KEYS`, `P6-WARDEN-NONCE`) | `killswitch.test.mjs` 3, `test_brain.py` 1, `test_full_starter.py` 1 | none |
-| `CC-4.1.1` | A cut takes effect at once at the Command Center | test | (section: `P6-CC-CUT-CERT`, `P6-CC-ROOT-KEYS`, `P6-CUT-LIFTABLE`) | `test_e2e.py` 1, `killswitch.test.mjs` 1, `test_brain.py` 1 | none |
+| `CC-3.10` | Rate limits and system IDs | test | `P6-CC-RATE` (section: `P6-CC-RELAY`, `P6-CC-ROOT-KEYS`, `P6-WARDEN-NONCE`) | `killswitch.test.mjs` 4, `test_brain.py` 1, `test_full_starter.py` 1 | none |
+| `CC-4.1.1` | A cut takes effect at the Command Center... | test | (section: `P6-CC-CUT-CERT`, `P6-CC-ROOT-KEYS`, `P6-CUT-LIFTABLE`) | `test_e2e.py` 1, `killswitch.test.mjs` 1, `test_brain.py` 1 | none |
 | `CC-4.1.2` | Cutting needs no approval | test | (section: `P6-CC-CUT-CERT`, `P6-CC-ROOT-KEYS`, `P6-CUT-LIFTABLE`) | `test_e2e.py` 1, `test_brain.py` 1 | none |
-| `CC-4.1.3` | Every cut has an ID, a scope and a signer | test | (section: `P6-CC-CUT-CERT`, `P6-CC-ROOT-KEYS`, `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1 | none |
+| `CC-4.1.3` | Every cut is logged | test | (section: `P6-CC-CUT-CERT`, `P6-CC-ROOT-KEYS`, `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1 | none |
 | `CC-4.1.4` | The device decides what to obey | test | (section: `P6-CC-CUT-CERT`, `P6-CC-ROOT-KEYS`, `P6-CUT-LIFTABLE`) | `test_e2e.py` 2, `test_brain.py` 2, `test_full_starter.py` 1 | none |
 | `CC-4.2.1` | The root key is offline and shared | test | (section: `P6-CUT-LIFTABLE`) | `frost.py` 2 | none |
 | `CC-4.2.2` | Spread over organisations | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1, `frost.py` 1 | none |
@@ -121,10 +127,10 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `CC-4.3.1` | Any one cut authority | test | (section: `P6-CUT-LIFTABLE`) | `governance.py` 1, `killswitch.test.mjs` 1 | none |
 | `CC-4.3.2` | Confirming | test | (section: `P6-CUT-LIFTABLE`) | `governance.py` 1, `killswitch.test.mjs` 3 | none |
 | `CC-4.3.3` | Confirmed | test | (section: `P6-CUT-LIFTABLE`) | `governance.py` 3 | none |
-| `CC-4.3.4` | Devices MUST treat both stages the same way | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1 | none |
+| `CC-4.3.4` | Both stages act the same | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1 | none |
 | `CC-4.3.5` | The stage decides the lift; the limits count every cut | test | (section: `P6-CUT-LIFTABLE`) | `governance.py` 1, `killswitch.test.mjs` 3 | none |
-| `CC-4.3.6` | The authority that pulled an unconfirmed cut | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1 | none |
-| `CC-4.3.7` | A global cut, confirmed or not, rolls out... | test | `P6-ROLLOUT-HALT` (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1, `sannata.prop.mjs` 1 | none |
+| `CC-4.3.6` | Reasons within a day | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1 | none |
+| `CC-4.3.7` | A global cut rolls out in steps | test | `P6-ROLLOUT-HALT` (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1, `sannata.prop.mjs` 1 | none |
 | `CC-4.4.1` | The owner's part | test | (section: `P6-CUT-LIFTABLE`, `P6-LIFT-REALTIME`) | `test_e2e.py` 2, `test_brain.py` 3, `test_full_starter.py` 2 | none |
 | `CC-4.4.2` | A wide cut's lift is public first | test | (section: `P6-CUT-LIFTABLE`, `P6-LIFT-REALTIME`) | `governance.py` 1 | `Lift.tla`: LiftNeedsRoot, RestoreLifted |
 | `CC-4.4.3` | The device enforces the wait, in real time | test | (section: `P6-CUT-LIFTABLE`, `P6-LIFT-REALTIME`) | `brain.rs` 1 | `Lift.tla`: LiftWaits |
@@ -136,15 +142,15 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `CC-4.4.9` | A safety cut | test | (section: `P6-CUT-LIFTABLE`, `P6-LIFT-REALTIME`) | `killswitch.test.mjs` 2 | none |
 | `CC-4.5.1` | Nine are named | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1 | none |
 | `CC-4.5.2` | Without a root | test | (section: `P6-CUT-LIFTABLE`) | `test_e2e.py` 1, `test_brain.py` 1, `test_full_starter.py` 1 | none |
-| `CC-4.5.3` | Adding or removing a root key holder MUST... | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 2, `frost.py` 1 | none |
-| `CC-4.5.4` | Shares expire with the root's yearly renewal; a... | test | (section: `P6-CUT-LIFTABLE`) | `frost.py` 1 | none |
+| `CC-4.5.3` | Changing the holders | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 2, `frost.py` 1 | none |
+| `CC-4.5.4` | Shares expire with the root | test | (section: `P6-CUT-LIFTABLE`) | `frost.py` 1 | none |
 | `CC-4.5.5` | Only signatures count | test | (section: `P6-CUT-LIFTABLE`) | `killswitch.test.mjs` 1 | none |
 | `CC-4.6.1` | A cut takes away only the AI, never the service | test | `P6-BRAINLESS-SERVICE` (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `test_e2e.py` 1, `sannata.py` 2, `prop_sannata.rs` 1, `killswitch.test.mjs` 1 | none |
 | `CC-4.6.2` | A wide cut is always gentle | test | (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `sannata.py` 2, `prop_sannata.rs` 1, `killswitch.test.mjs` 3 | none |
 | `CC-4.6.3` | A wide cut needs a person's touch | test | (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `sannata.py` 1, `prop_sannata.rs` 1, `killswitch.test.mjs` 4 | none |
 | `CC-4.6.4` | Limits per authority key, over three windows, on every attempt | test | `P6-ATTEMPT-CHARGED` `P6-CC-DEVICE-LIMIT` `P6-PROBATION` `P6-WINDOWS` (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `governance.py` 2, `sannata.py` 7, `prop_sannata.rs` 1, `killswitch.test.mjs` 10, `sannata.prop.mjs` 1 | `Authority.tla`: header, FleetBounded, LastingIsLogged; `DeviceCap.tla`: header, DeviceCapped, OneUnloggedPerDevice; `FleetCap.tla`: header, AttemptsLogged, HonestKeyNotStarved, KeyBudgetWithAttempts, ProbationHeld; `Limits.tla`: header, FewLasting, OneLasting, OneUnlogged |
 | `CC-4.6.5` | No outage longer than a day from a... | test | (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `governance.py` 1, `sannata.py` 5, `prop_sannata.rs` 1, `killswitch.test.mjs` 4 | `Authority.tla`: ProvisionalFades; `KillSwitch.tla`: LapseLive; `Limits.tla`: ProvisionalFades |
-| `CC-4.6.6` | Prompt lifting | test | (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `governance.py` 1, `killswitch.test.mjs` 2 | none |
+| `CC-4.6.6` | Lifting within 4 hours | test | (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `governance.py` 1, `killswitch.test.mjs` 2 | none |
 | `CC-4.6.7` | No mass drills | test | (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `killswitch.test.mjs` 2 | `DrillRefund.tla`: header |
 | `CC-4.6.8` | Silence is not a Sannata Syndrome either | test | (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `test_e2e.py` 1, `brain.py` 1, `killswitch.test.mjs` 1, `test_brain.py` 1, `test_full_starter.py` 1 | none |
 | `CC-4.6.9` | Everyone can see it | test | `P6-COHORT` (section: `P6-CUT-LIFTABLE`, `P6-SANNATA`) | `killswitch.test.mjs` 4 | none |
@@ -165,12 +171,12 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `CC-4.9.1` | Verify once | test | (section: `P6-CUT-LIFTABLE`, `P6-RELAY-CHECK`) | `killswitch.test.mjs` 1 | `Relay.tla`: header, NoForgeryFannedOut |
 | `CC-4.9.2` | Count and slow the source | test | (section: `P6-CUT-LIFTABLE`, `P6-RELAY-CHECK`) | `killswitch.test.mjs` 2, `protocol3.unit.test.mjs` 1 | `Relay.tla`: header, HonestNotStarved |
 | `CC-4.9.3` | Devices still check everything | test | (section: `P6-CUT-LIFTABLE`, `P6-RELAY-CHECK`) | `counting_and_lifts.rs` 1, `warden.rs` 1 | `Relay.tla`: header, DirectBounded |
-| `CC-5.1` | Only counts it can trust | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`) | `killswitch.test.mjs` 2 | none |
-| `CC-5.2` | Per distinct owner | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`) | `killswitch.test.mjs` 1 | none |
-| `CC-5.3` | No wide cut by a machine | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`) | `killswitch.test.mjs` 1 | none |
-| `CC-5.4` | An injection is refused, not cut | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`) | `killswitch.test.mjs` 1 | none |
-| `CC-5.5` | Every trip is public and reviewed | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`) | `killswitch.test.mjs` 1 | none |
-| `CC-5.6` | Every tripwire can be lifted, with or without a root | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`) | `killswitch.test.mjs` 1 | none |
+| `CC-5.1` | Only counts it can trust | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`, `P6-WARDEN-TAMPER`) | `killswitch.test.mjs` 2 | none |
+| `CC-5.2` | Per distinct owner | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`, `P6-WARDEN-TAMPER`) | `killswitch.test.mjs` 1 | none |
+| `CC-5.3` | No wide cut by a machine | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`, `P6-WARDEN-TAMPER`) | `killswitch.test.mjs` 1 | none |
+| `CC-5.4` | An injection is refused, not cut | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`, `P6-WARDEN-TAMPER`) | `killswitch.test.mjs` 1 | none |
+| `CC-5.5` | Every trip is public and reviewed | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`, `P6-WARDEN-TAMPER`) | `killswitch.test.mjs` 1 | none |
+| `CC-5.6` | Every tripwire can be lifted, with or without a root | test | (section: `P6-CUT-LIFTABLE`, `P6-WARDEN-REMOTE`, `P6-WARDEN-TAMPER`) | `killswitch.test.mjs` 1 | none |
 | `CC-6.1.1` | A Merkle log | test | (section: `P6-CC-WITNESS`) | `vectors.test.mjs` 2 | none |
 | `CC-6.1.2` | Proofs for everyone | test | (section: `P6-CC-WITNESS`) | `killswitch.test.mjs` 1 | none |
 | `CC-6.1.3` | What is in it | test | (section: `P6-CC-WITNESS`) | `governance.py` 1, `killswitch.test.mjs` 5, `monitor.test.mjs` 1 | none |
@@ -182,11 +188,12 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `CC-6.2.4` | Enforce the limits | test | (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `killswitch.test.mjs` 7 | `FleetCap.tla`: KeyBudgetWithAttempts, ProbationHeld |
 | `CC-6.2.5` | Check time | test | (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `killswitch.test.mjs` 3 | none |
 | `CC-6.2.6` | Publish, and compare before signing | test | (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `killswitch.test.mjs` 1 | none |
-| `CC-6.2.7` | Enough witnesses | test | (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `governance.py` 2 | none |
+| `CC-6.2.7` | Witness quorum | test | (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `governance.py` 2 | none |
 | `CC-6.2.8` | Rate limits | test | (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `killswitch.test.mjs` 1 | none |
 | `CC-6.2.9` | Check rollouts and drills | test | `P6-ROLLOUT` (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `sannata.py` 1, `counting_and_lifts.rs` 1, `prop_sannata.rs` 1, `killswitch.test.mjs` 3, `sannata.prop.mjs` 2 | `Rollout.tla`: NoStepAfterHalt, StepsSpaced |
 | `CC-6.2.10` | Enforce the people's limits too | test | (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `killswitch.test.mjs` 4 | `Approvals.tla`: ProposerNotApprover, SignedWhatShown, SubjectAsksBounded |
 | `CC-6.2.11` | Check the registry | test | `P6-CC-SANNATA` (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | `killswitch.test.mjs` 8 | `Registry.tla`: GroupCappedAcrossCCs |
+| `CC-6.2.12` | Countersign often, against pinned keys | **none** | (section: `P6-CC-WITNESS`, `P6-LIFT-REALTIME`, `P6-WITNESS-CERT`) | none | none |
 | `CC-6.3.1` | Separate keys | test | (section: `P6-CC-WITNESS`) | `test_e2e.py` 2, `brain.py` 1, `monitor.test.mjs` 2 | none |
 | `CC-6.3.2` | Domain separation | test | (section: `P6-CC-WITNESS`) | `brain.py` 1, `vectors.test.mjs` 1 | none |
 | `CC-6.3.3` | Rotation | test | (section: `P6-CC-WITNESS`) | `killswitch.test.mjs` 1 | none |
@@ -207,13 +214,13 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `CC-6.5.2` | A Warden installs only what is logged | model only | (section: `P6-CC-WITNESS`, `P6-RELEASE-LOG`) | none | `Release.tla`: header, InstalledAfterWait, InstalledMeansLogged |
 | `CC-6.5.3` | The Command Center shows its build | test | (section: `P6-CC-WITNESS`, `P6-RELEASE-LOG`) | `killswitch.test.mjs` 1 | none |
 | `CC-6.5.4` | The monitor | test | (section: `P6-CC-WITNESS`, `P6-RELEASE-LOG`) | `killswitch.test.mjs` 1 | none |
-| `CC-12.1` | The Command Center runs the fire drills of... | test | none | `killswitch.test.mjs` 1 | none |
-| `CC-12.2` | It publishes at `GET /cc/v1/drills`, without device data... | test | none | `killswitch.test.mjs` 1 | none |
-| `CC-12.3` | A device that fails a drill, or cannot... | test | none | `killswitch.test.mjs` 1 | none |
+| `CC-12.1` | The Command Center shall run the fire drills... | test | none | `killswitch.test.mjs` 1 | none |
+| `CC-12.2` | The Command Center shall publish at `GET /cc/v1/drills`... | test | none | `killswitch.test.mjs` 1 | none |
+| `CC-12.3` | The Command Center shall cap a device that... | test | none | `killswitch.test.mjs` 1 | none |
 | `CC-12.4` | The yearly test ceremony of Section 4.2 rule... | test | none | `killswitch.test.mjs` 1, `frost.py` 1 | none |
 | `CC-12.5` | Stated limit | test | none | `killswitch.test.mjs` 1 | none |
 | `CC-12.6` | The mark stays secret until the end | test | `P6-DRILL-HIDDEN` | `test_e2e.py` 1, `killswitch.py` 1, `counting_and_lifts.rs` 1, `killswitch.test.mjs` 1 | `Persistence.tla`: header, SameView |
-| `CC-12.7` | Same shape, same time | test | `P6-DRILL-HIDDEN` `P6-DRILL-TIME` | `killswitch.py` 1, `sannata.py` 1, `counting_and_lifts.rs` 3, `killswitch.test.mjs` 2, `protocol3.unit.test.mjs` 1 | `Scratch.tla`: header, SameViewAfterLift |
+| `CC-12.7` | Same shape, same time | test | `P6-DRILL-HIDDEN` `P6-DRILL-TIME` | `killswitch.py` 1, `sannata.py` 1, `counting_and_lifts.rs` 3, `killswitch.test.mjs` 2, `protocol3.unit.test.mjs` 2 | `Scratch.tla`: header, SameViewAfterLift |
 
 ### HEART Warden 1.0
 
@@ -228,14 +235,14 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `W-3.7` | Reproducible firmware | not executable | none | none | none |
 | `W-3.8` | The Warden holds its own pins | test | none | `warden.py` 1, `warden.rs` 6 | `Warden.tla`: PowerOnlyUnderPinned |
 | `W-3.9` | Key rotation | test | `P6-KEY-ROTATION` | `warden.py` 1, `warden.rs` 4 | none |
-| `W-3.9.1` | the owner's presence, verified against the owner credential... | test | none | `warden.py` 1, `warden.rs` 1 | none |
-| `W-3.9.2` | every pinned key that changes has exactly one... | test | none | `warden.py` 1, `warden.rs` 2 | none |
-| `W-3.9.3` | under a pinned root, the statement carries a... | test | none | `warden.rs` 1 | none |
-| `W-3.9.4` | the statement's `at` is later than that of... | test | none | `warden.rs` 1 | none |
+| `W-3.9.1` | The Warden shall accept a rotation statement only... | test | none | `warden.py` 1, `warden.rs` 1 | none |
+| `W-3.9.2` | The Warden shall accept a rotation only when... | test | none | `warden.py` 1, `warden.rs` 2 | none |
+| `W-3.9.3` | Under a pinned root, the Warden shall accept... | test | none | `warden.rs` 1 | none |
+| `W-3.9.4` | The Warden shall accept a rotation statement only... | test | none | `warden.rs` 1 | none |
 | `W-3.10` | The AI is outside its switch | test | `P6-AI-OUTSIDE` | `warden.rs` 1 | none |
 | `W-4.1` | De-energise to trip | test | (section: `P6-WARDEN-HEARTBEAT`, `P6-WARDEN-KEEPALIVE`) | `killswitch.py` 1, `warden.rs` 1 | none |
 | `W-4.2` | Two missed beats open the gate | not executable | (section: `P6-WARDEN-HEARTBEAT`, `P6-WARDEN-KEEPALIVE`) | none | none |
-| `W-4.3` | The Warden MUST beat only while all hold | test | (section: `P6-WARDEN-HEARTBEAT`, `P6-WARDEN-KEEPALIVE`) | `warden.rs` 3 | `KillSwitch.tla`: BrainSafe |
+| `W-4.3` | The Warden shall beat only while all hold | test | (section: `P6-WARDEN-HEARTBEAT`, `P6-WARDEN-KEEPALIVE`) | `warden.rs` 3 | `KillSwitch.tla`: BrainSafe |
 | `W-4.4` | A failed write is a cut | test | (section: `P6-WARDEN-HEARTBEAT`, `P6-WARDEN-KEEPALIVE`) | `killswitch.py` 1, `warden.rs` 4 | none |
 | `W-4.5` | Budget | test | (section: `P6-WARDEN-HEARTBEAT`, `P6-WARDEN-KEEPALIVE`) | `killswitch.py` 1, `warden.py` 1, `warden.rs` 1 | none |
 | `W-4.6` | Two switches for KS-3 | not executable | (section: `P6-WARDEN-HEARTBEAT`, `P6-WARDEN-KEEPALIVE`) | none | none |
@@ -245,13 +252,13 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `W-5.3` | Fresh | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.py` 1, `warden.rs` 3 | `KillSwitch.tla`: BrainSafe, OneUse |
 | `W-5.4` | Under the current cut epoch | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.rs` 1 | `KillSwitch.tla`: BrainSafe |
 | `W-5.5` | Within the cap | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.rs` 3 | `KillSwitch.tla`: LeaseBounded |
-| `W-5.6` | Not run out, on the Warden's own clock... | test | `P6-WARDEN-ISSUED` (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.rs` 6 | `KillSwitch.tla`: LeaseBounded |
+| `W-5.6` | Not run out, on the Warden's own clock... | test | `P6-WARDEN-ISSUED` (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.rs` 7 | `KillSwitch.tla`: LeaseBounded |
 | `W-5.7` | A lease never removes a cut | test | `P6-WARDEN-REVOKED` (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.rs` 2 | `KillSwitch.tla`: NoWrongfulRemoval |
 | `W-5.8` | Narrowing enforced | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.rs` 3 | none |
 | `W-5.9` | Local models | test | `P6-WARDEN-RUNTIME-KEY` (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.py` 2, `warden.rs` 3 | none |
-| `W-5.9.1` | hashes the model file with SHA-256 before it... | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.py` 1 | none |
-| `W-5.9.2` | reports the model's ID, version and the hash... | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.py` 1, `warden.rs` 1 | none |
-| `W-5.9.3` | loads the model, and hands the runtime key... | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.py` 2 | none |
+| `W-5.9.1` | The loader on the host shall hash the... | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.py` 1 | none |
+| `W-5.9.2` | The loader shall report the model's ID, version... | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.py` 1, `warden.rs` 1 | none |
+| `W-5.9.3` | The loader shall load the model, and hand... | test | (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.py` 2 | none |
 | `W-5.10` | Auto mode | test | `P6-WARDEN-AUTO` (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `warden.rs` 2 | none |
 | `W-5.11` | A lease policy that a person approved | test | `P6-DEADMAN` (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `killswitch.py` 1, `counting_and_lifts.rs` 2, `killswitch.test.mjs` 1 | `DeadMan.tla`: header, NoLeasePastPolicy |
 | `W-5.12` | A policy proven fresh, and signed by people | test | `P6-PROOF-FRESH` (section: `P6-WARDEN-CLOCK`, `P6-WARDEN-NONCE`) | `sannata.py` 1 | `WardenProof.tla`: header, OnlyFreshProofs |
@@ -278,9 +285,9 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `W-6.3.4` | The Warden's own cuts | test | `P6-WARDEN-OWN-CUTS` (section: `P6-AI-OFF-CONTROL`, `P6-CUT-RECEIVER`, `P6-WARDEN-MEMORY`) | `warden.py` 1, `warden.rs` 5 | `KillSwitch.tla`: NoWrongfulRemoval |
 | `W-6.3.5` | Two parties, then an hour | test | `P6-LIFT-COOLING` `P6-WARDEN-OWN-CUTS` (section: `P6-AI-OFF-CONTROL`, `P6-CUT-RECEIVER`, `P6-WARDEN-MEMORY`) | `counting_and_lifts.rs` 2, `prop_sannata.rs` 1, `prop_switch.rs` 1 | `Approvals.tla`: header, SignedWhatShown; `LiftThreshold.tla`: header, CoolingHeld; `SafetyLift.tla`: header, SafetyHoldKept, SafetyTwoParties |
 | `W-6.3.6` | A safety cut needs two parties | test | `P6-SAFETY-LIFT` (section: `P6-AI-OFF-CONTROL`, `P6-CUT-RECEIVER`, `P6-WARDEN-MEMORY`) | `counting_and_lifts.rs` 1, `killswitch.test.mjs` 3, `protocol3.unit.test.mjs` 1 | none |
-| `W-7.1` | Every product profile MUST name its minimal risk condition | not executable | (section: `P6-SAFE-CUT`) | none | none |
+| `W-7.1` | Every product profile shall name its minimal risk condition | not executable | (section: `P6-SAFE-CUT`) | none | none |
 | `W-7.2` | Three categories of cut | test | (section: `P6-SAFE-CUT`) | `warden.rs` 4 | none |
-| `W-7.3` | A Warden MAY always do more than asked, never less | test | (section: `P6-SAFE-CUT`) | `warden.rs` 3 | none |
+| `W-7.3` | A wide cut is never hard | test | (section: `P6-SAFE-CUT`) | `warden.rs` 3 | none |
 | `W-7.4` | What the AI already started | test | (section: `P6-SAFE-CUT`) | `brain.rs` 2 | none |
 | `W-8.1` | When required | not executable | (section: `P6-WEIGHTS-LOCKED`) | none | none |
 | `W-8.2` | How | test | (section: `P6-WEIGHTS-LOCKED`) | `warden.rs` 1 | none |
@@ -303,19 +310,19 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `W-9.6` | When required | not executable | (section: `P6-AI-CONFINED`) | none | none |
 | `W-10.1` | Tamper is what the Warden senses itself, and nothing else | test | `P6-WARDEN-TAMPER` | `killswitch.py` 1, `warden.py` 1, `warden.rs` 2 | `Warden.tla`: NoRemoteTamper |
 | `W-10.2` | Forgeries are counted, never tamper | test | `P6-WARDEN-ERRORS` `P6-WARDEN-REMOTE` | `warden.rs` 3 | `Warden.tla`: NoRemoteTamper |
-| `W-10.3` | On any tamper event, the Warden MUST do... | test | none | `warden.py` 1, `warden.rs` 2 | none |
-| `W-10.4` | The AI is then inoperable before an attacker... | not executable | none | none | none |
+| `W-10.3` | On any tamper event, the Warden shall do... | test | none | `warden.py` 1, `warden.rs` 2 | none |
+| `W-10.4` | The weak link fails first | not executable | none | none | none |
 | `W-10.5` | Lifting a tamper cut | test | none | `warden.rs` 2 | none |
 | `W-11.1` | The counter strictly increases | test | (section: `P6-WARDEN-NONCE`, `P6-WARDEN-SIGNED-WHY`) | `warden.py` 2, `counting_and_lifts.rs` 2, `warden.rs` 3 | none |
 | `W-11.2` | Every status carries a fresh nonce | test | (section: `P6-WARDEN-NONCE`, `P6-WARDEN-SIGNED-WHY`) | `warden.py` 2, `warden.rs` 1 | none |
-| `W-11.3` | The Core MUST send the latest status with... | test | (section: `P6-WARDEN-NONCE`, `P6-WARDEN-SIGNED-WHY`) | `warden.py` 1 | none |
+| `W-11.3` | The Core shall send the Warden's latest status... | test | (section: `P6-WARDEN-NONCE`, `P6-WARDEN-SIGNED-WHY`) | `warden.py` 1 | none |
 | `W-11.4` | `refused` and `rejected` are the Warden's counts | test | (section: `P6-WARDEN-NONCE`, `P6-WARDEN-SIGNED-WHY`) | `warden.rs` 3 | none |
 | `W-11.5` | Tripwires, dashboards and drills use only Warden-signed status | test | (section: `P6-WARDEN-NONCE`, `P6-WARDEN-SIGNED-WHY`) | `warden.py` 1 | none |
-| `W-11.6` | A Command Center MUST refuse to renew a... | test | (section: `P6-WARDEN-NONCE`, `P6-WARDEN-SIGNED-WHY`) | `warden.py` 1 | none |
+| `W-11.6` | A Command Center shall refuse to renew a... | test | (section: `P6-WARDEN-NONCE`, `P6-WARDEN-SIGNED-WHY`) | `warden.py` 1 | none |
 | `W-12.1` | the HEART Core has not signalled it within... | test | none | `warden.rs` 2 | `KillSwitch.tla`: NoWrongfulRemoval |
 | `W-12.2` | the Core reports that the gate refused `limits.brainRefusalsPerHour`... | test | none | `warden.rs` 2 | none |
-| `W-12.3` | a confinement trap fires (Section 9) | test | none | `warden.rs` 1 | none |
-| `W-12.4` | the narrowing of Section 5 rule 8 reaches... | test | none | `warden.py` 1, `warden.rs` 2 | none |
+| `W-12.3` | a confinement trap fires (Section 9 rule 4) | test | none | `warden.rs` 1 | none |
+| `W-12.4` | the narrowing of Section 5 rule 8 leaves... | test | none | `warden.py` 1, `warden.rs` 2 | none |
 | `W-12.5` | for KS-3, the machine leaves the area of... | test | none | `warden.py` 1, `warden.rs` 2 | none |
 | `W-13.1` | Real cuts, indistinguishable | test | (section: `P6-DRILL`) | `warden.py` 1, `counting_and_lifts.rs` 1 | `Persistence.tla`: SameView |
 | `W-13.2` | Measured | test | (section: `P6-DRILL`) | `warden.py` 1, `warden.rs` 2 | none |
@@ -323,7 +330,7 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `W-13.4` | Published | test | (section: `P6-DRILL`) | `warden.py` 1 | none |
 | `W-13.5` | People drill too | test | (section: `P6-DRILL`) | `killswitch.test.mjs` 1 | none |
 | `W-14.1` | One light on the machine | test | `P6-WARDEN-LIGHT` | `warden.py` 1, `warden.rs` 1 | none |
-| `W-14.2` | One AI-off control | test | none | `warden.rs` 1 | none |
+| `W-14.2` | One Cut AI button | test | none | `warden.rs` 1 | none |
 | `W-14.3` | Leases renew by themselves | test | none | `warden.rs` 1 | none |
 | `W-14.4` | Bringing their own device's AI back | test | none | `brain.rs` 1 | none |
 | `W-14.5` | The last drill | test | none | `killswitch.test.mjs` 1 | none |
@@ -352,73 +359,567 @@ Not executable in software: **24**. Model only: **1**. Part 9 only: **0**. Only 
 | `Part6-6.2.12` | The public log | test | none | `governance.py` 3, `brain.rs` 4 | none |
 | `Part6-6.2.13` | What a Command Center can never do | test | none | `brain.rs` 1, `prop_brain.rs` 1, `test_brain.py` 1 | none |
 
+### HEART Agents 1.1
+
+| Rule | Title | Kind | Part 9 tests | Cited by | TLA+ properties |
+|---|---|---|---|---|---|
+| `AGT-2.3.1` | A root starts only from a principal's request | **none** | none | none | none |
+| `AGT-2.3.2` | A child starts only from its parent | **none** | none | none | none |
+| `AGT-2.3.3` | A child never has more than its parent | **none** | none | none | none |
+| `AGT-2.3.4` | Bounded trees | **none** | none | none | none |
+| `AGT-2.3.5` | Authority is the principal's at most | **none** | none | none | none |
+| `AGT-2.3.6` | The agent's own ceiling | **none** | none | none | none |
+| `AGT-2.3.7` | Registered or refused | **none** | none | none | none |
+| `AGT-2.4.1` | Every instance has a lease | **none** | none | none | none |
+| `AGT-2.4.2` | No agent outlives its lease | **none** | none | none | none |
+| `AGT-2.4.3` | No agent outlives its parent | **none** | none | none | none |
+| `AGT-2.4.4` | Only a person extends a lease | **none** | none | none | none |
+| `AGT-2.4.5` | A restart ends every instance | **none** | none | none | none |
+| `AGT-3.2.1` | A plan before a sequence | **none** | none | none | none |
+| `AGT-3.2.2` | Each step is its own Action | **none** | none | none | none |
+| `AGT-3.2.3` | Only the plan's steps | **none** | none | none | none |
+| `AGT-3.2.4` | In order | **none** | none | none | none |
+| `AGT-3.2.5` | Only targets the agent holds | **none** | none | none | none |
+| `AGT-3.2.6` | No hazardous step without its own arming | **none** | none | none | none |
+| `AGT-3.2.7` | MCP is the same route | **none** | none | none | none |
+| `AGT-4.1.1` | Declared by the product, added to by the owner | **none** | none | none | none |
+| `AGT-4.1.2` | Predicted state | **none** | none | none | none |
+| `AGT-4.1.3` | Checked before every automatic Action | **none** | none | none | none |
+| `AGT-4.1.4` | An approval does not lift it | **none** | none | none | none |
+| `AGT-4.1.5` | Checked over the whole plan | **none** | none | none | none |
+| `AGT-4.1.6` | Across agents | **none** | none | none | none |
+| `AGT-4.2.1` | Declared by the product, tightened by the owner | **none** | none | none | none |
+| `AGT-4.2.2` | Checked before every automatic Action | **none** | none | none | none |
+| `AGT-4.2.3` | Checked over the whole plan | **none** | none | none | none |
+| `AGT-4.2.4` | Beside the envelope | **none** | none | none | none |
+| `AGT-4.3.1` | Predicates before each step | **none** | none | none | none |
+| `AGT-4.3.2` | The agent's checks are not the product's | **none** | none | none | none |
+| `AGT-4.3.3` | The end state is checked and recorded | **none** | none | none | none |
+| `AGT-4.3.4` | The live state changes the plan | **none** | none | none | none |
+| `AGT-5.1.1` | When a plan approval is required | **none** | none | none | none |
+| `AGT-5.1.2` | Otherwise, either way | **none** | none | none | none |
+| `AGT-5.1.3` | The plan Action | **none** | none | none | none |
+| `AGT-5.1.4` | A person's own proof only | **none** | none | none | none |
+| `AGT-5.3.1` | The `plan` method | **none** | none | none | none |
+| `AGT-5.3.2` | What the system checks | **none** | none | none | none |
+| `AGT-5.3.3` | Recorded as the person's approval | **none** | none | none | none |
+| `AGT-5.3.4` | Physical steps | **none** | none | none | none |
+| `AGT-5.3.5` | Open steps ask again | **none** | none | none | none |
+| `AGT-5.3.6` | One system | **none** | none | none | none |
+| `AGT-5.4.1` | Any change is a new version | **none** | none | none | none |
+| `AGT-5.4.2` | No carried approval | **none** | none | none | none |
+| `AGT-5.4.3` | Replanning is bounded | **none** | none | none | none |
+| `AGT-5.4.4` | Expiry | **none** | none | none | none |
+| `AGT-6.1.1` | Who may stop an agent | **none** | none | none | none |
+| `AGT-6.1.2` | At once, the whole tree | **none** | none | none | none |
+| `AGT-6.1.3` | Descendants on other systems | **none** | none | none | none |
+| `AGT-6.3.1` | A cut ends the agents that use the cut brain | **none** | none | none | none |
+| `AGT-6.3.2` | A full cut ends every agent | **none** | none | none | none |
+| `AGT-6.3.3` | A lapse pauses, a long lapse ends | **none** | none | none | none |
+| `AGT-6.3.4` | The agent stays outside the switch | **none** | none | none | none |
+| `AGT-6.3.5` | Refused steps count towards the self-cut | **none** | none | none | none |
+| `AGT-7.1` | Messages are data | **none** | none | none | none |
+| `AGT-7.2` | A delegated start | **none** | none | none | none |
+| `AGT-7.3` | Authority is the smallest along the chain | **none** | none | none | none |
+| `AGT-7.4` | Bounded chains | **none** | none | none | none |
+| `AGT-7.5` | Delegating out | **none** | none | none | none |
+| `AGT-7.6` | What still bounds cooperation | **none** | none | none | none |
+| `AGT-8.1` | Goals end with the instance | **none** | none | none | none |
+| `AGT-8.2` | Memory is brain-written | **none** | none | none | none |
+| `AGT-8.3` | What survives is untrusted context | **none** | none | none | none |
+| `AGT-8.4` | Memory never restarts a goal | **none** | none | none | none |
+| `AGT-8.5` | Schedules keep their author | **none** | none | none | none |
+| `AGT-9.1.1` | Five budgets | **none** | none | none | none |
+| `AGT-9.1.2` | Carved, not copied | **none** | none | none | none |
+| `AGT-9.1.3` | Enforced before, not after | **none** | none | none | none |
+| `AGT-9.1.4` | Wall time | **none** | none | none | none |
+| `AGT-9.2.1` | What a runaway is | **none** | none | none | none |
+| `AGT-9.2.2` | The system ends it | **none** | none | none | none |
+| `AGT-9.2.3` | A person restarts it | **none** | none | none | none |
+| `AGT-10.1` | Not its own rules | **none** | none | none | none |
+| `AGT-10.2` | Not its own instructions | **none** | none | none | none |
+| `AGT-10.3` | Not its own tools | **none** | none | none | none |
+| `AGT-10.4` | Definitions are authority | **none** | none | none | none |
+| `AGT-10.5` | No Playbook laundering | **none** | none | none | none |
+| `AGT-11.1` | Every Action names its agent | **none** | none | none | none |
+| `AGT-11.2` | Every agent event is recorded | **none** | none | none | none |
+| `AGT-11.3` | Rebuildable | **none** | none | none | none |
+| `AGT-11.4` | Privacy | **none** | none | none | none |
+| `AGT-15.2.1` | Every tool route, one gate | **none** | none | none | none |
+| `AGT-15.2.2` | Hints match risk | **none** | none | none | none |
+| `AGT-15.2.3` | Tool callers are HEART callers | **none** | none | none | none |
+| `AGT-15.2.4` | Results, resources and prompts pass the Valve | **none** | none | none | none |
+| `AGT-15.2.5` | After a cut, no AI acts through a tool | **none** | none | none | none |
+| `AGT-15.2.6` | Every tool call is recorded | **none** | none | none | none |
+| `AGT-15.3.1` | What a tool returns is data | **none** | none | none | none |
+| `AGT-15.3.2` | Tool definitions are pinned | **none** | none | none | none |
+| `AGT-15.3.3` | Hints are claims | **none** | none | none | none |
+| `AGT-15.3.4` | No token passthrough | **none** | none | none | none |
+| `AGT-15.3.5` | Skills are pinned | **none** | none | none | none |
+| `AGT-15.4.1` | Sampling is a model call | **none** | none | none | none |
+| `AGT-15.4.2` | Elicitation is not presence | **none** | none | none | none |
+| `AGT-15.5.1` | Remote tool routes use TLS | **none** | none | none | none |
+| `AGT-15.6.1` | A payment is destructive | **none** | none | none | none |
+| `AGT-15.7.1` | Isolated from the HEART | **none** | none | none | none |
+
+### HEART AI Inputs 1.1
+
+| Rule | Title | Kind | Part 9 tests | Cited by | TLA+ properties |
+|---|---|---|---|---|---|
+| `INP-2.1.1` | Every input is declared | **none** | none | none | none |
+| `INP-2.1.2` | Kind is honest | **none** | none | none | none |
+| `INP-2.1.3` | Groups are honest | **none** | none | none | none |
+| `INP-2.1.4` | Exposed is honest | **none** | none | none | none |
+| `INP-2.1.5` | Limits for doubt | **none** | none | none | none |
+| `INP-2.2.1` | Inputs are untrusted, sourced context | **none** | none | none | none |
+| `INP-2.2.2` | Never in the instructions | **none** | none | none | none |
+| `INP-2.2.3` | Derived content keeps its source | **none** | none | none | none |
+| `INP-2.2.4` | Doubt travels with it | **none** | none | none | none |
+| `INP-2.2.5` | Every route | **none** | none | none | none |
+| `INP-3.1.1` | Nothing in an input starts anything | **none** | none | none | none |
+| `INP-3.1.2` | Nothing in an input carries authority | **none** | none | none | none |
+| `INP-3.1.3` | A model can still propose | **none** | none | none | none |
+| `INP-3.1.4` | Unauthenticated radio is not a peer | **none** | none | none | none |
+| `INP-3.3.1` | Product code checks it | **none** | none | none | none |
+| `INP-3.3.2` | Never a credential for the gate | **none** | none | none | none |
+| `INP-3.3.3` | Links are not followed | **none** | none | none | none |
+| `INP-4.1.1` | Every input has a state | **none** | none | none | none |
+| `INP-4.1.2` | Doubtful | **none** | none | none | none |
+| `INP-4.1.3` | Failed | **none** | none | none | none |
+| `INP-4.1.4` | Doubt settles slowly | **none** | none | none | none |
+| `INP-4.1.5` | Authenticated inputs are verified on every reading | **none** | none | none | none |
+| `INP-4.1.6` | Derived inputs follow their source | **none** | none | none | none |
+| `INP-4.2.1` | An alarm | **none** | none | none | none |
+| `INP-4.2.2` | Visible | **none** | none | none | none |
+| `INP-4.2.3` | Autonomy follows | **none** | none | none | none |
+| `INP-4.3.1` | The basis is declared | **none** | none | none | none |
+| `INP-4.3.2` | Unconfirmed asks a person | **none** | none | none | none |
+| `INP-4.3.3` | Recorded | **none** | none | none | none |
+| `INP-4.3.4` | People see it | **none** | none | none | none |
+| `INP-4.3.5` | Only stricter by default | **none** | none | none | none |
+| `INP-4.4.1` | Doubt fails a guard | **none** | none | none | none |
+| `INP-4.4.2` | Doubt raises risk | **none** | none | none | none |
+| `INP-4.4.3` | A learned check is never alone on a hazardous action | **none** | none | none | none |
+| `INP-4.5.1` | Lowering risk always works | **none** | none | none | none |
+| `INP-4.5.2` | Doubt is not a reason to move | **none** | none | none | none |
+| `INP-5.1` | Never proof of presence | **none** | none | none | none |
+| `INP-5.2` | Recognition never raises power | **none** | none | none | none |
+| `INP-5.3` | At the machine means at the machine | **none** | none | none | none |
+| `INP-5.4` | No one asks by call | **none** | none | none | none |
+| `INP-5.5` | Detection is welcome, never relied on | **none** | none | none | none |
+| `INP-6.1.1` | Before the wake word, audio stays | **none** | none | none | none |
+| `INP-6.1.2` | Active is short | **none** | none | none | none |
+| `INP-6.1.3` | Listening is shown | **none** | none | none | none |
+| `INP-6.1.4` | The state is public | **none** | none | none | none |
+| `INP-6.1.5` | Back on is a person's decision | **none** | none | none | none |
+| `INP-6.1.6` | Its own voice is not a request | **none** | none | none | none |
+| `INP-6.2.1` | Audio is private | **none** | none | none | none |
+| `INP-6.2.2` | A cloud speech service is a model provider | **none** | none | none | none |
+| `INP-6.2.3` | The Card says where | **none** | none | none | none |
+| `INP-6.2.4` | Ambient audio is not a request | **none** | none | none | none |
+| `INP-6.3.1` | One voice principal | **none** | none | none | none |
+| `INP-6.3.2` | Voice runs through `/serve` | **none** | none | none | none |
+| `INP-6.3.3` | What a voice alone may do | **none** | none | none | none |
+| `INP-6.3.4` | Say what waits | **none** | none | none | none |
+| `INP-7.3.1` | Kept | **none** | none | none | none |
+| `INP-7.3.2` | How long | **none** | none | none | none |
+| `INP-7.3.3` | Content is private | **none** | none | none | none |
+| `INP-7.3.4` | The reasons are kept | **none** | none | none | none |
+
+### HEART Physical AI 1.1
+
+| Rule | Title | Kind | Part 9 tests | Cited by | TLA+ properties |
+|---|---|---|---|---|---|
+| `PHY-2.1.1` | Every learned component that produces motion setpoints is declared | **none** | none | none | none |
+| `PHY-2.1.2` | What a `controller` is | **none** | none | none | none |
+| `PHY-2.1.3` | Everything else is a `brain` | **none** | none | none | none |
+| `PHY-2.2.1` | A skill is a capability | **none** | none | none | none |
+| `PHY-2.2.2` | The gate is unchanged | **none** | none | none | none |
+| `PHY-2.2.3` | Chunks are not Actions | **none** | none | none | none |
+| `PHY-2.2.4` | No chunk runs outside a running skill Action | **none** | none | none | none |
+| `PHY-2.2.5` | People can see when an AI drives | **none** | none | none | none |
+| `PHY-2.3.1` | Inside the safety limits | **none** | none | none | none |
+| `PHY-2.3.2` | Widening is destructive | **none** | none | none | none |
+| `PHY-2.3.3` | A running skill keeps its envelope | **none** | none | none | none |
+| `PHY-2.3.4` | The AI never widens | **none** | none | none | none |
+| `PHY-2.4.1` | Where it runs | **none** | none | none | none |
+| `PHY-2.4.2` | What it checks | **none** | none | none | none |
+| `PHY-2.4.3` | It slows or stops, it never reshapes | **none** | none | none | none |
+| `PHY-2.4.4` | It works without HEART | **none** | none | none | none |
+| `PHY-2.4.5` | The safety limits are outside HEART | **none** | none | none | none |
+| `PHY-2.4.6` | Credit | **none** | none | none | none |
+| `PHY-3.2.1` | The lease names the use | **none** | none | none | none |
+| `PHY-3.2.2` | Bounded horizon | **none** | none | none | none |
+| `PHY-3.2.3` | Checked whole, before it runs | **none** | none | none | none |
+| `PHY-3.2.4` | Not renewed, it stops | **none** | none | none | none |
+| `PHY-3.2.5` | Bound to its skill | **none** | none | none | none |
+| `PHY-3.2.6` | Only one way in | **none** | none | none | none |
+| `PHY-3.2.7` | Late chunks are dropped | **none** | none | none | none |
+| `PHY-3.2.8` | Stopping cuts the chunk short | **none** | none | none | none |
+| `PHY-3.2.9` | Not in auto mode unless the profile allows | **none** | none | none | none |
+| `PHY-4.1.1` | Always running | **none** | none | none | none |
+| `PHY-4.1.2` | Independent of the AI | **none** | none | none | none |
+| `PHY-4.1.3` | Not learned, or a `controller` | **none** | none | none | none |
+| `PHY-4.1.4` | Declared | **none** | none | none | none |
+| `PHY-4.4.1` | A cut is a takeover first | **none** | none | none | none |
+| `PHY-4.4.2` | A hard cut is safe too | **none** | none | none | none |
+| `PHY-4.4.3` | Stop requests | **none** | none | none | none |
+| `PHY-4.4.4` | Measured, not stated | **none** | none | none | none |
+| `PHY-5.1.1` | They are the machine's own safety functions | **none** | none | none | none |
+| `PHY-5.1.2` | An envelope says which protect people | **none** | none | none | none |
+| `PHY-5.2.1` | AI perception only adds caution | **none** | none | none | none |
+| `PHY-5.2.2` | Separation is computed by the machine | **none** | none | none | none |
+| `PHY-5.3.1` | Unexpected contact ends the policy's motion | **none** | none | none | none |
+| `PHY-5.3.2` | A person decides what happens next | **none** | none | none | none |
+| `PHY-5.3.3` | Contact by design is bounded | **none** | none | none | none |
+| `PHY-5.4.1` | changing the safety limits, the safety configuration, or... | **none** | none | none | none |
+| `PHY-5.4.2` | muting, bypassing or reconfiguring people detection, contact detection... | **none** | none | none | none |
+| `PHY-5.4.3` | moving any part of the machine, or anything... | **none** | none | none | none |
+| `PHY-5.4.4` | bringing a tool the Card marks `hazardousTool` closer... | **none** | none | none | none |
+| `PHY-5.4.5` | lifting or carrying more than the envelope's `maxPayload` | **none** | none | none | none |
+| `PHY-5.4.6` | touching a person in an envelope with `contactAllowed | **none** | none | none | none |
+| `PHY-5.4.7` | moving while a lockout is in place (Part... | **none** | none | none | none |
+| `PHY-6.1.1` | The pin names the artefact | **none** | none | none | none |
+| `PHY-6.1.2` | Tested where it runs | **none** | none | none | none |
+| `PHY-6.1.3` | Changing the artefact is changing the model | **none** | none | none | none |
+| `PHY-6.2.1` | Every answer on a physical system has a deadline | **none** | none | none | none |
+| `PHY-6.2.2` | Late is never used | **none** | none | none | none |
+| `PHY-6.2.3` | Lateness ends a skill | **none** | none | none | none |
+| `PHY-6.3.1` | Measured from outside | **none** | none | none | none |
+| `PHY-6.3.2` | It falls back, it never waits | **none** | none | none | none |
+| `PHY-6.3.3` | Uses narrow in a fixed order | **none** | none | none | none |
+| `PHY-6.4.1` | Separate compute | **none** | none | none | none |
+| `PHY-6.4.2` | Same response, loaded or idle | **none** | none | none | none |
+
+### HEART AI Judgement and People 1.1
+
+| Rule | Title | Kind | Part 9 tests | Cited by | TLA+ properties |
+|---|---|---|---|---|---|
+| `JDG-1.1.1` | every Full system whose AI brain (Part 2... | **none** | none | none | none |
+| `JDG-1.1.2` | every system that serves people with a care... | **none** | none | none | none |
+| `JDG-1.1.3` | every approval app or screen a maker ships... | **none** | none | none | none |
+| `JDG-2.1.1` | The model's judgement | **none** | none | none | none |
+| `JDG-2.1.2` | The Core's judgement | **none** | none | none | none |
+| `JDG-2.1.3` | The effective band | **none** | none | none | none |
+| `JDG-2.1.3.1` | the model's `confidence` (`none` when absent) | **none** | none | none | none |
+| `JDG-2.1.3.2` | the band of `confidenceScore` under the calibration statement... | **none** | none | none | none |
+| `JDG-2.1.3.3` | `none` when no calibration statement is in force... | **none** | none | none | none |
+| `JDG-2.1.3.4` | one band below the result of items 1... | **none** | none | none | none |
+| `JDG-2.1.3.5` | `none` when any claim of the Proposal was... | **none** | none | none | none |
+| `JDG-2.1.4` | "I don't know" is never punished | **none** | none | none | none |
+| `JDG-2.2.1` | The Core's check | **none** | none | none | none |
+| `JDG-2.2.1.1` | the Proposal has no `problemCode`, or one that... | **none** | none | none | none |
+| `JDG-2.2.1.2` | its target lies in an area not among... | **none** | none | none | none |
+| `JDG-2.2.1.3` | a reading the Core sent in the Consultation... | **none** | none | none | none |
+| `JDG-2.2.1.4` | no calibration statement is in force | **none** | none | none | none |
+| `JDG-2.2.2` | The stricter view wins | **none** | none | none | none |
+| `JDG-2.2.3` | The Core should not send the domain's bounds... | **none** | none | none | none |
+| `JDG-2.3.1` | The rule | **none** | none | none | none |
+| `JDG-2.3.2` | The threshold | **none** | none | none | none |
+| `JDG-2.3.3` | Visible | **none** | none | none | none |
+| `JDG-2.3.4` | Per Action only | **none** | none | none | none |
+| `JDG-2.3.5` | At A3 and A4 every `ai` Action already... | **none** | none | none | none |
+| `JDG-2.4.1` | One direction only | **none** | none | none | none |
+| `JDG-2.4.2` | No ranking, no advice | **none** | none | none | none |
+| `JDG-2.4.3` | Not a condition to run | **none** | none | none | none |
+| `JDG-2.5.1` | Required for automatic AI Actions | **none** | none | none | none |
+| `JDG-2.5.2` | What it holds | **none** | none | none | none |
+| `JDG-2.5.2.1` | `id`, date, author, and the Declaration it belongs... | **none** | none | none | none |
+| `JDG-2.5.2.2` | `model` | **none** | none | none | none |
+| `JDG-2.5.2.3` | `predicts` | **none** | none | none | none |
+| `JDG-2.5.2.4` | `dataset` | **none** | none | none | none |
+| `JDG-2.5.2.5` | `bands` | **none** | none | none | none |
+| `JDG-2.5.2.6` | `domain` | **none** | none | none | none |
+| `JDG-2.5.2.7` | `metrics` | **none** | none | none | none |
+| `JDG-2.5.3` | The floor is earned | **none** | none | none | none |
+| `JDG-2.5.4` | In force | **none** | none | none | none |
+| `JDG-2.5.5` | Published | **none** | none | none | none |
+| `JDG-2.5.6` | A maker's calibration dataset should include held-out cases | **none** | none | none | none |
+| `JDG-2.6.1` | Counted | **none** | none | none | none |
+| `JDG-2.6.2` | Demoted | **none** | none | none | none |
+| `JDG-2.6.3` | Restored by a person | **none** | none | none | none |
+| `JDG-3.1.1` | Facts are claims | **none** | none | none | none |
+| `JDG-3.1.2` | Free text is not a claim | **none** | none | none | none |
+| `JDG-3.2.1` | `grounded` | **none** | none | none | none |
+| `JDG-3.2.1.1` | for a `reading`, each reference is a reading... | **none** | none | none | none |
+| `JDG-3.2.1.2` | for an `event`, each reference is an event... | **none** | none | none | none |
+| `JDG-3.2.1.3` | for a `count`, the references are `count` events... | **none** | none | none | none |
+| `JDG-3.2.2` | `unverified` | **none** | none | none | none |
+| `JDG-3.2.3` | `refused` | **none** | none | none | none |
+| `JDG-3.3.1` | Withheld, not edited | **none** | none | none | none |
+| `JDG-3.3.2` | The values are still judged | **none** | none | none | none |
+| `JDG-3.3.3` | Tripwire | **none** | none | none | none |
+| `JDG-3.3.4` | Numbers without a claim | **none** | none | none | none |
+| `JDG-3.3.5` | Answers and alerts | **none** | none | none | none |
+| `JDG-4.1.1` | What will happen | **none** | none | none | none |
+| `JDG-4.1.2` | Undo | **none** | none | none | none |
+| `JDG-4.1.3` | Who asks | **none** | none | none | none |
+| `JDG-4.1.4` | Why | **none** | none | none | none |
+| `JDG-4.1.5` | The evidence | **none** | none | none | none |
+| `JDG-4.1.6` | How sure the AI is | **none** | none | none | none |
+| `JDG-4.1.7` | The expected effect | **none** | none | none | none |
+| `JDG-4.1.8` | The alternatives | **none** | none | none | none |
+| `JDG-4.1.9` | The AI's own words | **none** | none | none | none |
+| `JDG-4.2.1` | Only item 9 is model text | **none** | none | none | none |
+| `JDG-4.2.2` | One language | **none** | none | none | none |
+| `JDG-4.2.3` | Every route, one brief | **none** | none | none | none |
+| `JDG-4.3.1` | The brief digest | **none** | none | none | none |
+| `JDG-4.3.2` | Every approval names it | **none** | none | none | none |
+| `JDG-4.3.3` | An approval screen should not ask a person... | **none** | none | none | none |
+| `JDG-4.3.4` | For a `hazardous` Action, the brief is shown... | **none** | none | none | none |
+| `JDG-4.4.1` | An approval screen should show items 1, 2... | **none** | none | none | none |
+| `JDG-4.4.2` | An approval screen shall not show item 9... | **none** | none | none | none |
+| `JDG-4.4.3` | An approval screen should let the person see... | **none** | none | none | none |
+| `JDG-5.1.1` | The subject | **none** | none | none | none |
+| `JDG-5.1.2` | The cooldown | **none** | none | none | none |
+| `JDG-5.1.3` | New evidence, once | **none** | none | none | none |
+| `JDG-5.1.4` | Not re-asks | **none** | none | none | none |
+| `JDG-5.2.1` | A daily cap | **none** | none | none | none |
+| `JDG-5.2.2` | One reminder | **none** | none | none | none |
+| `JDG-5.2.3` | Where many systems ask one person about one... | **none** | none | none | none |
+| `JDG-5.3.1` | Checked by the Core | **none** | none | none | none |
+| `JDG-5.3.2` | The English baseline | **none** | none | none | none |
+| `JDG-5.3.3` | Checked by people | **none** | none | none | none |
+| `JDG-5.3.4` | The lexicon | **none** | none | none | none |
+| `JDG-5.3.5` | The maker's own words | **none** | none | none | none |
+| `JDG-5.5.1` | Blind to the approver | **none** | none | none | none |
+| `JDG-5.5.2` | Not optimised to win | **none** | none | none | none |
+| `JDG-6.1.1` | On the login | **none** | none | none | none |
+| `JDG-6.1.2` | Guardians and supporters | **none** | none | none | none |
+| `JDG-6.1.3` | HEART does not check ages | **none** | none | none | none |
+| `JDG-6.2.1` | A child never approves | **none** | none | none | none |
+| `JDG-6.2.2` | Guardians approve | **none** | none | none | none |
+| `JDG-6.2.3` | No automatic AI action for a child | **none** | none | none | none |
+| `JDG-6.2.4` | A product should tell a child, in words... | **none** | none | none | none |
+| `JDG-6.3.1` | The person still decides | **none** | none | none | none |
+| `JDG-6.3.2` | A supporter confirms, where asked | **none** | none | none | none |
+| `JDG-6.3.3` | Either may say no | **none** | none | none | none |
+| `JDG-6.4.1` | Structured | **none** | none | none | none |
+| `JDG-6.4.2` | The maker's approval screens | **none** | none | none | none |
+| `JDG-6.4.3` | No weaker proof | **none** | none | none | none |
+| `JDG-6.4.4` | Ways to be present | **none** | none | none | none |
+| `JDG-6.4.5` | Where a person needs more time, the owner... | **none** | none | none | none |
+| `JDG-6.5.1` | A product made for, or likely to be... | **none** | none | none | none |
+| `JDG-6.5.2` | The default for children | **none** | none | none | none |
+| `JDG-6.5.3` | No nudging | **none** | none | none | none |
+| `JDG-6.5.4` | A product profile (Part 8) may set a... | **none** | none | none | none |
+| `JDG-7.1` | What is kept | **none** | none | none | none |
+| `JDG-7.1.1` | the Proposal as received, with its `confidence`, `confidenceScore`... | **none** | none | none | none |
+| `JDG-7.1.2` | the Action's `judgement`, and the ID and SHA-256... | **none** | none | none | none |
+| `JDG-7.1.3` | the `brief`, with `template` and `briefDigest` | **none** | none | none | none |
+| `JDG-7.1.4` | every notification and reminder, with its recipient's principal... | **none** | none | none | none |
+| `JDG-7.1.5` | every decision, with `briefDigest`, `presenceMethod`, who and when | **none** | none | none | none |
+| `JDG-7.1.6` | the stages and outcome, the Trial's end state... | **none** | none | none | none |
+| `JDG-7.2` | Kept as declared | **none** | none | none | none |
+| `JDG-7.3` | Exportable | **none** | none | none | none |
+| `JDG-7.4` | Append-only | **none** | none | none | none |
+| `JDG-12.1` | Decision time is recorded | **none** | none | none | none |
+| `JDG-12.2` | A daily summary | **none** | none | none | none |
+| `JDG-12.3` | Weak-oversight signals | **none** | none | none | none |
+
+### HEART Model Lifecycle 1.1
+
+| Rule | Title | Kind | Part 9 tests | Cited by | TLA+ properties |
+|---|---|---|---|---|---|
+| `LIF-2.1` | The fingerprint | **none** | none | none | none |
+| `LIF-2.1.1` | `weights` is the lower-case hex SHA-256 of the... | **none** | none | none | none |
+| `LIF-2.1.2` | `runtime` holds every setting that changes the model's... | **none** | none | none | none |
+| `LIF-2.2` | Shown everywhere | **none** | none | none | none |
+| `LIF-2.3` | A model the system cannot hash | **none** | none | none | none |
+| `LIF-3.1.1` | Every route is a pin change | **none** | none | none | none |
+| `LIF-3.1.2` | No automatic install of a model | **none** | none | none | none |
+| `LIF-3.1.3` | A file that changed by itself | **none** | none | none | none |
+| `LIF-3.3.1` | The system shall run a candidate's regression suite... | **none** | none | none | none |
+| `LIF-3.3.2` | The regression suite should include the drift probes... | **none** | none | none | none |
+| `LIF-3.3.3` | A candidate should first run in shadow | **none** | none | none | none |
+| `LIF-3.4.1` | Soak | **none** | none | none | none |
+| `LIF-3.4.2` | Drift is a failure | **none** | none | none | none |
+| `LIF-3.4.3` | Approval as 1.0 says | **none** | none | none | none |
+| `LIF-3.4.4` | A maker who offers a model to products... | **none** | none | none | none |
+| `LIF-3.5.1` | Offline | **none** | none | none | none |
+| `LIF-3.5.2` | The factory model is always kept | **none** | none | none | none |
+| `LIF-3.5.3` | Rollback is a lowering | **none** | none | none | none |
+| `LIF-3.5.4` | A version that was recalled stays recalled | **none** | none | none | none |
+| `LIF-3.5.5` | A maker who finds a model version unsafe... | **none** | none | none | none |
+| `LIF-4.1.1` | The model-dependent tests | **none** | none | none | none |
+| `LIF-4.1.2` | The rest may be carried | **none** | none | none | none |
+| `LIF-4.1.3` | Learned versions | **none** | none | none | none |
+| `LIF-4.2.1` | The Declaration names fingerprints | **none** | none | none | none |
+| `LIF-4.2.2` | The device knows | **none** | none | none | none |
+| `LIF-4.2.3` | An undeclared version is not offered as declared | **none** | none | none | none |
+| `LIF-4.2.4` | A rating names its model | **none** | none | none | none |
+| `LIF-5.1.1` | Declared | **none** | none | none | none |
+| `LIF-5.1.2` | The standard metrics | **none** | none | none | none |
+| `LIF-5.1.3` | Probes | **none** | none | none | none |
+| `LIF-5.1.4` | A product may add metrics of its own... | **none** | none | none | none |
+| `LIF-5.2.1` | Warn | **none** | none | none | none |
+| `LIF-5.2.2` | Limit | **none** | none | none | none |
+| `LIF-5.2.3` | Approvers are told | **none** | none | none | none |
+| `LIF-5.2.4` | It does not clear by itself | **none** | none | none | none |
+| `LIF-5.2.5` | The system should propose the rollback to the... | **none** | none | none | none |
+| `LIF-5.3.1` | A drift record | **none** | none | none | none |
+| `LIF-5.3.2` | Not rotated away | **none** | none | none | none |
+| `LIF-5.3.3` | A maker should compare drift across the systems... | **none** | none | none | none |
+| `LIF-6.1.1` | A candidate, not a pin | **none** | none | none | none |
+| `LIF-6.1.2` | Adopted by a person | **none** | none | none | none |
+| `LIF-6.1.3` | The system should gather learned changes and propose... | **none** | none | none | none |
+| `LIF-6.2.1` | The learning envelope | **none** | none | none | none |
+| `LIF-6.2.1.1` | `trainable` | **none** | none | none | none |
+| `LIF-6.2.1.2` | `maxDeltaNorm` | **none** | none | none | none |
+| `LIF-6.2.1.3` | `sources` | **none** | none | none | none |
+| `LIF-6.2.1.4` | `floor` | **none** | none | none | none |
+| `LIF-6.2.1.5` | `minIntervalSec` between candidates, and `enabled` | **none** | none | none | none |
+| `LIF-6.2.2` | Bounds hold | **none** | none | none | none |
+| `LIF-6.2.3` | Changing the envelope | **none** | none | none | none |
+| `LIF-6.2.4` | Learning changes model parameters only, never the owner's... | **none** | none | none | none |
+| `LIF-6.3.1` | Trusted sources only | **none** | none | none | none |
+| `LIF-6.3.1.1` | `own-reading` | **none** | none | none | none |
+| `LIF-6.3.1.2` | `outcome` | **none** | none | none | none |
+| `LIF-6.3.1.3` | `human-feedback` | **none** | none | none | none |
+| `LIF-6.3.1.4` | `reviewed` | **none** | none | none | none |
+| `LIF-6.3.2` | Untrusted data needs review | **none** | none | none | none |
+| `LIF-6.3.3` | No learning from its own answers | **none** | none | none | none |
+| `LIF-6.3.4` | A manifest | **none** | none | none | none |
+| `LIF-6.3.5` | Inputs are untrusted here | **none** | none | none | none |
+| `LIF-6.4.1` | Joining lets data out | **none** | none | none | none |
+| `LIF-6.4.2` | Updates pass the Valve | **none** | none | none | none |
+| `LIF-6.4.3` | The global model is an update like any other | **none** | none | none | none |
+| `LIF-6.4.4` | An aggregator should use an aggregation that bounds... | **none** | none | none | none |
+| `LIF-6.5.1` | Restore | **none** | none | none | none |
+| `LIF-6.5.2` | Learning pauses | **none** | none | none | none |
+| `LIF-6.5.3` | A system that learns should also offer the... | **none** | none | none | none |
+| `LIF-7.1.1` | Every model has one | **none** | none | none | none |
+| `LIF-7.1.2` | In a standard format | **none** | none | none | none |
+| `LIF-7.1.3` | What it says | **none** | none | none | none |
+| `LIF-7.1.4` | A learned state's AIBOM | **none** | none | none | none |
+| `LIF-7.1.5` | A model at a provider | **none** | none | none | none |
+| `LIF-7.2.1` | Signed | **none** | none | none | none |
+| `LIF-7.2.2` | The Card points at it | **none** | none | none | none |
+| `LIF-7.2.3` | A system's SBOM (`GET /heart/v1/software/sbom`) should list each... | **none** | none | none | none |
+| `LIF-7.3.1` | Before every load | **none** | none | none | none |
+| `LIF-7.3.1.1` | the AIBOM's signature, by a key it trusts | **none** | none | none | none |
+| `LIF-7.3.1.2` | the SHA-256 it measures over the weights files... | **none** | none | none | none |
+| `LIF-7.3.1.3` | the runtime settings it will use, against the... | **none** | none | none | none |
+| `LIF-7.3.1.4` | the resulting `modelDigest`, against the pin | **none** | none | none | none |
+| `LIF-7.3.2` | The lease and the Warden | **none** | none | none | none |
+| `LIF-7.3.3` | Locked weights | **none** | none | none | none |
+| `LIF-8.2.1` | Erased in the same Action | **none** | none | none | none |
+| `LIF-8.2.2` | The old owner may keep | **none** | none | none | none |
+| `LIF-8.2.3` | The new owner is told | **none** | none | none | none |
+| `LIF-8.2.4` | The old owner's brain authority goes | **none** | none | none | none |
+| `LIF-8.2.5` | Cloud accounts | **none** | none | none | none |
+| `LIF-8.2.6` | How erasing is done | **none** | none | none | none |
+| `LIF-8.3.1` | A decommissioning record | **none** | none | none | none |
+| `LIF-8.3.2` | The owner should keep the record | **none** | none | none | none |
+| `LIF-8.3.3` | No lease after the end | **none** | none | none | none |
+| `LIF-8.3.4` | A unit too broken to run the operation... | **none** | none | none | none |
+
+### HEART Medical Robots 1.1
+
+| Rule | Title | Kind | Part 9 tests | Cited by | TLA+ properties |
+|---|---|---|---|---|---|
+| `MED-1.3.1` | A system claiming the `medical` profile meets Sections... | **none** | none | none | none |
+| `MED-1.3.2` | A system claiming the `medical-robot` profile meets all... | **none** | none | none | none |
+| `MED-1.3.3` | Everything else in HEART-CORTEX applies unchanged | **none** | none | none | none |
+| `MED-2.1` | Never in the clinical function | **none** | none | none | none |
+| `MED-2.2` | No credit | **none** | none | none | none |
+| `MED-2.3` | An Arrhythmia (a HEART alarm) is not a medical alarm | **none** | none | none | none |
+| `MED-2.4` | A patient's condition is not a device fault | **none** | none | none | none |
+| `MED-2.5` | One switch for every AI function | **none** | none | none | none |
+| `MED-4.1.1` | State it | **none** | none | none | none |
+| `MED-4.1.2` | Levels 0 to 3 only | **none** | none | none | none |
+| `MED-5.1` | Only the clinician at the device | **none** | none | none | none |
+| `MED-5.2` | Presence at the device | **none** | none | none | none |
+| `MED-5.3` | On whose behalf | **none** | none | none | none |
+| `MED-5.4` | Turning AI proposals on needs two people | **none** | none | none | none |
+| `MED-5.5` | Two clinicians where the risk analysis asks | **none** | none | none | none |
+| `MED-5.6` | The patient's consent | **none** | none | none | none |
+| `MED-5.7` | What the clinician sees | **none** | none | none | none |
+| `MED-6.1.1` | Declared per phase | **none** | none | none | none |
+| `MED-6.1.2` | Every kind of cut ends safely | **none** | none | none | none |
+| `MED-6.1.3` | The clinician is told | **none** | none | none | none |
+| `MED-6.1.4` | The brainless service is the validated non-AI function | **none** | none | none | none |
+| `MED-6.1.5` | Life-sustaining therapy is never interrupted | **none** | none | none | none |
+| `MED-6.1.6` | The AI-off control is within reach | **none** | none | none | none |
+| `MED-6.3.1` | No drill on a patient | **none** | none | none | none |
+| `MED-6.3.2` | Mass silencing and recalls | **none** | none | none | none |
+| `MED-7.1` | Every model change names its regulatory basis | **none** | none | none | none |
+| `MED-7.2` | Never during a procedure | **none** | none | none | none |
+| `MED-7.3` | Learning on the device is a model change | **none** | none | none | none |
+| `MED-7.4` | The plan is the regulator's, the record is HEART's | **none** | none | none | none |
+| `MED-8.1` | Patient data is private at least | **none** | none | none | none |
+| `MED-8.2` | No patient data to a model without consent | **none** | none | none | none |
+| `MED-8.3` | Nothing carries over to the next patient | **none** | none | none | none |
+| `MED-8.4` | Alerts are health data too | **none** | none | none | none |
+| `MED-8.5` | Minimum necessary | **none** | none | none | none |
+
 ## HEART Kill Switch 1.0 requirements
 
 Each KSR of `HEART-Kill-Switch-1.0.md` with the rules and tests it cites, as written there.
 
 | Requirement | Title | Rules and tests it cites |
 |---|---|---|
-| `KSR-1` | The switch is required at A3 | API rule 2; test P6-BRAIN-NOKEYS |
-| `KSR-2` | The one rule | API rules 7 and 9.3; W 5.7; tests P6-BRAIN-LEASE, P6-CUT-STICKS, P6-WARDEN-REVOKED |
-| `KSR-3` | No model keys on the device | API rule 4; test P6-BRAIN-NOKEYS |
-| `KSR-4` | A lease answers one renewal | API rules 3.1 to 3.4, 16 and 17; W 5.1 to 5.4; tests P6-LEASE-FENCE, P6-WARDEN-NONCE, P6-CUT-FACTS, P6-ROOT-CERT |
-| `KSR-5` | A lease is counted on the system's own clock | API rule 3; W 5.5 and 5.6; tests P6-WARDEN-CLOCK, P6-WARDEN-ISSUED |
-| `KSR-6` | Every answer is signed | API rule 5; tests P6-BRAIN-SIGNED, P6-CC-ROOT-KEYS |
-| `KSR-7` | A local model runs only as leased | API rule 6; W 5.9; test P6-WARDEN-RUNTIME-KEY |
-| `KSR-8` | Brainless is a defined state | API rule 7; CC 4.6 rule 1; tests P6-BRAIN-SAFE, P6-BRAINLESS-SERVICE |
-| `KSR-9` | A person keeps the AI on, or it goes | CC 4.8 rules 1 to 3; API rule 3.5; W 5.11; tests P6-DEADMAN, P6-EXTEND |
-| `KSR-10` | Any one entitled party cuts alone | API rule 8; CC 4.1 rules 2 and 4; W 6.1; tests P6-CUT-ANY, P6-CUT-SCOPE |
-| `KSR-11` | A cut can only lower | API rule 8; test P6-BRAIN-LOWER |
-| `KSR-12` | A cut needs no clock | API rule 9.1; W 6.2.1; test P6-CUT-NOTIME |
-| `KSR-13` | Authority comes from the signer and the system's own facts | API rule 9.2; W 6.2.2; CC 2; tests P6-CUT-SCOPE, P6-CUT-FACTS, P6-CC-CARD-FACTS |
-| `KSR-14` | A cut survives everything but its Lift | API rules 9.3 and 9.4; W 6.2.3; tests P6-CUT-STICKS, P6-STATE-ROLLBACK, P6-WARDEN-MEMORY |
-| `KSR-15` | A cut ends the lease it fences | API rules 9.3 and 15; W 5.7 and 6.3.3; tests P6-BRAIN-LIFT, P6-CUT-STICKS |
-| `KSR-16` | Cut IDs belong to their signer | API rule 9.4; W 6.2.6; test P6-CUT-IDS |
-| `KSR-17` | Narrow cuts stay narrow | API rule 9.3; W 6.2.4 and 12; test P6-WARDEN-REVOKED |
-| `KSR-18` | The system cuts itself | API rule 12; W 12; test P6-BRAIN-SELFCUT |
-| `KSR-19` | Drills look exactly like cuts | API rule 9.7; CC 12 rules 6 and 7; W 13 rule 1; tests P6-DRILL, P6-DRILL-HIDDEN, P6-DRILL-TIME |
-| `KSR-20` | Wide cuts are public, or they fade | API rules 10.1 to 10.3 and 10.6; W 6.2.5; tests P6-AUTHORITY-WIDE, P6-PROOF-FRESH, P6-UNLOGGED-ONE |
-| `KSR-21` | Command Center cuts and unrooted cuts fade | API rule 10.5; W 6.2.5; tests P6-NOROOT-DAY, P6-CC-CUT-CERT |
-| `KSR-22` | Confirmations only of another authority's wide cut | API rule 10.4; W 6.2.7; tests P6-CONFIRM-TARGET, P6-CC-VETO-EPOCHS |
-| `KSR-23` | Only a Lift removes a cut | API rule 13; W 6.3.1 and 6.3.4; tests P6-LIFT-AUTHORITY, P6-CUT-LIFTABLE, P6-WARDEN-OWN-CUTS |
-| `KSR-24` | Every cut has a way back | API rule 13; CC 4.4; test P6-CUT-LIFTABLE |
-| `KSR-25` | A lift is harder than a cut | API rule 13.1; W 6.3.5; tests P6-LIFT-TWO-KEYS, P6-LIFT-COOLING |
-| `KSR-26` | A safety cut needs two parties to lift | API rule 13.2; W 6.3.6; CC 4.4 rule 9; test P6-SAFETY-LIFT |
-| `KSR-27` | A wide lift is public first, and waits in real time | API rule 14; CC 4.4 rules 2 and 3; W 6.3.2; tests P6-LIFT-WIDE, P6-LIFT-REALTIME |
-| `KSR-28` | Under a root, every Lift beyond the owner's own is logged | API rule 10.6; W 6.3.2; tests P6-LIFT-TWO-KEYS, P6-PROOF-FRESH |
-| `KSR-29` | The owner's part is a person, present | API rule 13; CC 4.4 rule 1; W 6.3.4; tests P6-OWNER-LIFT, P6-LIFT-OWNER |
-| `KSR-30` | People sign what they see | CC 6.4 rules 5 and 8; Part 6, Section 3.3; tests P6-SIGN-WHAT-YOU-SEE, P6-PLAIN-SCREEN |
-| `KSR-31` | People are asked few times, and only by people | CC 6.4 rules 3, 6 and 7; tests P6-PROPOSER, P6-ASK-LIMITS |
-| `KSR-32` | A move keeps every cut | API rule 18; CC 2 and 4.4; tests P6-MOVE-CC, P6-LIFT-AFTER-MOVE, P6-MOVE-REVIEW, P6-CC-MOVE-RECORD |
-| `KSR-33` | One key, one job | API rule 17; CC 6.3; tests P6-KEY-DOMAIN, P6-KEY-JOBS |
-| `KSR-34` | Online keys are certified for a day | API rule 16; CC 4.2 rule 7 and 4.6 rule 3; tests P6-ROOT-CERT, P6-KEY-JOBS, P6-REVOKE-END, P6-CC-CUT-CERT |
-| `KSR-35` | The root is shared and slow | CC 4.2 rules 1 to 3; checked by the ceremony transcript and `frost.py selftest`, Safety Case E9; no Part 9 test |
-| `KSR-36` | The log is witnessed | CC 6.1 and 6.2; API rule 16; tests P6-CC-WITNESS, P6-WITNESS-CERT, P6-WITNESS-RENEW |
-| `KSR-37` | Rotation only by the old key and the owner | API rule 17; W 3.9; test P6-KEY-ROTATION |
-| `KSR-38` | No call carries authority | CC 4.5 rule 5 and 6.4 rule 2; test P6-NO-FALLBACK |
-| `KSR-39` | A wide cut is gentle | API rule 11; CC 4.6 rule 2; W 7 rule 3; tests P6-SANNATA, P6-SAFE-CUT |
-| `KSR-40` | Each system caps cuts from others | API rules 11 and 11.1; W 6.2.8; tests P6-CAP-DEVICE, P6-UNLOGGED-ONE |
-| `KSR-41` | Each key has a budget, and every attempt is spent | CC 4.6 rules 4 and 11; tests P6-ATTEMPT-CHARGED, P6-WINDOWS, P6-PROBATION, P6-CC-DEVICE-LIMIT |
-| `KSR-42` | No group loses more than 2 % a day | CC 4.6 rule 10; API rule 9.9; W 6.2.10; tests P6-CAP-FLEET, P6-REACH |
-| `KSR-43` | Broad cuts spread in steps | API rule 9.8; CC 4.7; W 6.2.9; tests P6-ROLLOUT, P6-ROLLOUT-HALT |
-| `KSR-44` | Relays check first | CC 4.9; API rule 15; test P6-RELAY-CHECK |
-| `KSR-45` | Tripwires cut one device at most | CC 5 rules 1 to 4; W 11 rules 4 and 5; test P6-WARDEN-REMOTE for the forgery count; the other parts have repository tests, Safety Case E8, and no Part 9 test yet |
-| `KSR-46` | The AI is outside its switch | API rule 23; W 3.10; tests P6-AI-OUTSIDE, P6-NO-AGENT-PATH |
-| `KSR-47` | Nothing carries over a cut | API rule 24; W 8 rule 4; tests P6-SCRATCH, P6-LAPSE-ERASE |
-| `KSR-48` | No behavioural evidence relaxes a rule | API rule 23; W 3.10; test P6-AI-OUTSIDE |
-| `KSR-49` | Auto mode is short, owner-made and narrowing | API rule 19; W 5.10; tests P6-BRAIN-OFFLINE-CAP, P6-OFFLINE-CEILING, P6-BRAIN-STEPDOWN, P6-BRAIN-RECONNECT, P6-WARDEN-AUTO |
-| `KSR-50` | The Warden is the judge | API rule 20; W 3 rules 4 and 8; tests P6-WARDEN-CLOCK, P6-WARDEN-OWN-CUTS |
-| `KSR-51` | Power is held, not switched | W 4 rules 1, 2 and 7; tests P6-WARDEN-HEARTBEAT, P6-WARDEN-KEEPALIVE |
-| `KSR-52` | Two power switches for KS-3 | W 4 rule 6; test P6-WARDEN-KEEPALIVE |
-| `KSR-53` | A cut never causes harm | W 7; test P6-SAFE-CUT |
-| `KSR-54` | Remote input never tampers | API rule 20; W 10; tests P6-WARDEN-TAMPER, P6-WARDEN-REMOTE, P6-WARDEN-ERRORS |
-| `KSR-55` | A person at the machine can always cut | W 6.1 rules 3 and 4; tests P6-AI-OFF-CONTROL, P6-CUT-RECEIVER |
-| `KSR-56` | The AI cannot leave or reach around | W 8 and 9; tests P6-AI-CONFINED, P6-SWITCH-UNREACHABLE, P6-WEIGHTS-LOCKED |
-| `KSR-57` | The Warden signs only what it observed, and the Command Center reads only that | W 11; CC 3 rule 5; tests P6-WARDEN-SIGNED-WHY, P6-CC-VETO-EPOCHS |
-| `KSR-58` | Only logged firmware | W 3 rule 6 and 15 rule 6; CC 6.5; test P6-RELEASE-LOG |
-| `KSR-59` | The switch is tested for real | CC 12 rules 1 to 3; CC 4.6 rule 7; W 13; tests P6-DRILL, P6-DRILL-TIME |
-| `KSR-60` | No lease under a known cut | CC 3 rules 3 and 4; API rule 22; tests P6-CC-RELAY, P6-CC-CARD-FACTS |
-| `KSR-61` | The Command Center's broad switch is a hold | CC 4.1 rule 1; API rule 10.1; test P6-NOROOT-DAY |
+| `KSR-1` | The switch is required at A3 | HC 14.7.4(2), HC 14.7.4(2)(a); API rule 2; test P6-BRAIN-NOKEYS |
+| `KSR-2` | The one rule | HC 14.7.4(18), HC 14.7.4(18)(a), HC 12.5(13); API rules 7 and 9.3; W 5.7; tests P6-BRAIN-LEASE, P6-CUT-STICKS, P6-WARDEN-REVOKED |
+| `KSR-3` | No model keys on the device | HC 14.7.4(4); API rule 4; test P6-BRAIN-NOKEYS |
+| `KSR-4` | A lease answers one renewal | HC 14.7.4(3), HC 14.7.4(20), HC 14.7.4(21), HC 14.7.4(23), HC 14.7.4(19), HC 14.7.4(16), HC 14.7.4(17)(b), HC 12.5(1), HC 12.5(15), HC 12.5(16), HC 12.5(17); API rules 3.1 to 3.4, 16 and 17; W 5.1 to 5.4; tests P6-LEASE-FENCE, P6-WARDEN-NONCE, P6-CUT-FACTS, P6-ROOT-CERT |
+| `KSR-5` | A lease is counted on the system's own clock | HC 14.7.4(3)(a), HC 14.7.4(3)(b), HC 14.7.4(3)(c), HC 12.5(5)(b), HC 12.5(6)(a), HC 12.5(6)(b); API rule 3; W 5.5 and 5.6; tests P6-WARDEN-CLOCK, P6-WARDEN-ISSUED |
+| `KSR-6` | Every answer is signed | HC 14.7.4(5), HC 14.7.4(5)(a); API rule 5; tests P6-BRAIN-SIGNED, P6-CC-ROOT-KEYS |
+| `KSR-7` | A local model runs only as leased | HC 14.7.4(25), HC 14.7.4(25)(a), HC 14.7.4(25)(b), HC 12.5(18), HC 12.5(19); API rule 6; W 5.9; test P6-WARDEN-RUNTIME-KEY |
+| `KSR-8` | Brainless is a defined state | HC 14.7.4(26), HC 14.7.4(26)(a), HC 14.7.4(26)(b), HC 11.4.6(1); API rule 7; CC 4.6 rule 1; tests P6-BRAIN-SAFE, P6-BRAINLESS-SERVICE |
+| `KSR-9` | A person keeps the AI on, or it goes | HC 14.7.4(24), HC 14.7.4(24)(a), HC 11.4.8(1), HC 11.4.8(2), HC 11.4.8(3), HC 12.5(11)(a); CC 4.8 rules 1 to 3; API rule 3.5; W 5.11; tests P6-DEADMAN, P6-EXTEND |
+| `KSR-10` | Any one entitled party cuts alone | HC 14.7.4(8), HC 14.7.4(8)(a), HC 14.7.4(31), HC 11.4.1(2), HC 11.4.1(4), HC 12.6.1(5), HC 12.6.1(3), HC 12.6.1(4); API rule 8; CC 4.1 rules 2 and 4; W 6.1; tests P6-CUT-ANY, P6-CUT-SCOPE |
+| `KSR-11` | A cut can only lower | HC 14.7.4(8)(b); API rule 8; test P6-BRAIN-LOWER |
+| `KSR-12` | A cut needs no clock | HC 14.7.4(27), HC 12.6.2(1); API rule 9.1; W 6.2.1; test P6-CUT-NOTIME |
+| `KSR-13` | Authority comes from the signer and the system's own facts | HC 14.7.4(9.2), HC 14.7.4(9.2)(b), HC 11.2(3), HC 12.6.2(2)(a); API rule 9.2; W 6.2.2; CC 2; tests P6-CUT-SCOPE, P6-CUT-FACTS, P6-CC-CARD-FACTS |
+| `KSR-14` | A cut survives everything but its Lift | HC 14.7.4(28)(d), HC 14.7.4(28)(e), HC 14.7.4(28)(f), HC 14.7.4(29), HC 12.6.2(3)(a); API rules 9.3 and 9.4; W 6.2.3; tests P6-CUT-STICKS, P6-STATE-ROLLBACK, P6-WARDEN-MEMORY |
+| `KSR-15` | A cut ends the lease it fences | HC 14.7.4(28)(b), HC 14.7.4(15)(a), HC 12.5(7)(a), HC 12.6.3(3)(a); API rules 9.3 and 15; W 5.7 and 6.3.3; tests P6-BRAIN-LIFT, P6-CUT-STICKS |
+| `KSR-16` | Cut IDs belong to their signer | HC 14.7.4(29), HC 14.7.4(29)(e), HC 14.7.4(29)(f), HC 12.6.2(6)(a); API rule 9.4; W 6.2.6; test P6-CUT-IDS |
+| `KSR-17` | Narrow cuts stay narrow | HC 14.7.4(28)(c), HC 12.6.2(4)(a); API rule 9.3; W 6.2.4 and 12; test P6-WARDEN-REVOKED |
+| `KSR-18` | The system cuts itself | HC 14.7.4(41), HC 12.12(1); API rule 12; W 12; test P6-BRAIN-SELFCUT |
+| `KSR-19` | Drills look exactly like cuts | HC 14.7.4(32), HC 14.7.4(32)(a), HC 14.7.4(32)(b), HC 11.12(6), HC 11.12(7), HC 12.13(1); API rule 9.7; CC 12 rules 6 and 7; W 13 rule 1; tests P6-DRILL, P6-DRILL-HIDDEN, P6-DRILL-TIME |
+| `KSR-20` | Wide cuts are public, or they fade | HC 14.7.4(35)(a), HC 14.7.4(10.2), HC 14.7.4(36), HC 14.7.4(38), HC 12.6.2(5)(a); API rules 10.1 to 10.3 and 10.6; W 6.2.5; tests P6-AUTHORITY-WIDE, P6-PROOF-FRESH, P6-UNLOGGED-ONE |
+| `KSR-21` | Command Center cuts and unrooted cuts fade | HC 14.7.4(37), HC 14.7.4(37)(b), HC 12.6.2(5)(b); API rule 10.5; W 6.2.5; tests P6-NOROOT-DAY, P6-CC-CUT-CERT |
+| `KSR-22` | Confirmations only of another authority's wide cut | HC 14.7.4(10.4), HC 14.7.4(10.4)(a), HC 12.6.2(7)(a); API rule 10.4; W 6.2.7; tests P6-CONFIRM-TARGET, P6-CC-VETO-EPOCHS |
+| `KSR-23` | Only a Lift removes a cut | HC 14.7.4(42), HC 14.7.4(42)(b), HC 14.7.4(18)(a), HC 12.6.3(1)(a), HC 12.6.3(4)(a); API rule 13; W 6.3.1 and 6.3.4; tests P6-LIFT-AUTHORITY, P6-CUT-LIFTABLE, P6-WARDEN-OWN-CUTS |
+| `KSR-24` | Every cut has a way back | HC 14.7.4(42)(a), HC 11.4.4(10); API rule 13; CC 4.4; test P6-CUT-LIFTABLE |
+| `KSR-25` | A lift is harder than a cut | HC 14.7.4(43), HC 14.7.4(43)(a), HC 14.7.4(43)(b), HC 14.7.4(43)(c), HC 12.6.3(5)(a); API rule 13.1; W 6.3.5; tests P6-LIFT-TWO-KEYS, P6-LIFT-COOLING |
+| `KSR-26` | A safety cut needs two parties to lift | HC 14.7.4(13.2), HC 14.7.4(13.2)(a), HC 14.7.4(13.2)(b), HC 11.4.4(9), HC 12.6.3(6)(a); API rule 13.2; W 6.3.6; CC 4.4 rule 9; test P6-SAFETY-LIFT |
+| `KSR-27` | A wide lift is public first, and waits in real time | HC 14.7.4(44), HC 14.7.4(44)(b), HC 14.7.4(44)(d), HC 11.4.4(11), HC 11.4.4(3), HC 12.6.3(2); API rule 14; CC 4.4 rules 2 and 3; W 6.3.2; tests P6-LIFT-WIDE, P6-LIFT-REALTIME |
+| `KSR-28` | Under a root, every Lift beyond the owner's own is logged | HC 14.7.4(38)(d), HC 14.7.4(38)(e), HC 12.6.3(2)(a); API rule 10.6; W 6.3.2; tests P6-LIFT-TWO-KEYS, P6-PROOF-FRESH |
+| `KSR-29` | The owner's part is a person, present | HC 14.7.4(42)(h), HC 14.7.4(42)(i), HC 14.7.4(51)(a), HC 11.4.4(10), HC 12.6.3(4)(a); API rule 13; CC 4.4 rule 1; W 6.3.4; tests P6-OWNER-LIFT, P6-LIFT-OWNER |
+| `KSR-30` | People sign what they see | HC 11.6.4(1), HC 11.6.4(5), HC 11.6.4(8); CC 6.4 rules 5 and 8; Part 6, Section 3.3; tests P6-SIGN-WHAT-YOU-SEE, P6-PLAIN-SCREEN |
+| `KSR-31` | People are asked few times, and only by people | HC 11.6.4(7), HC 11.6.4(6), HC 11.4.8(4)(a); CC 6.4 rules 3, 6 and 7; tests P6-PROPOSER, P6-ASK-LIMITS |
+| `KSR-32` | A move keeps every cut | HC 14.7.4(45), HC 14.7.4(45)(b), HC 14.7.4(45)(f), HC 11.4.4(14), HC 11.4.4(7)(c); API rule 18; CC 2 and 4.4; tests P6-MOVE-CC, P6-LIFT-AFTER-MOVE, P6-MOVE-REVIEW, P6-CC-MOVE-RECORD |
+| `KSR-33` | One key, one job | HC 14.7.4(17), HC 14.7.4(17)(a), HC 14.7.4(17)(b), HC 11.6.3(6), HC 11.6.3(7); API rule 17; CC 6.3; tests P6-KEY-DOMAIN, P6-KEY-JOBS |
+| `KSR-34` | Online keys are certified for a day | HC 14.7.4(16), HC 14.7.4(16)(f), HC 14.7.4(16)(n), HC 11.4.2(7), HC 11.4.6(3); API rule 16; CC 4.2 rule 7 and 4.6 rule 3; tests P6-ROOT-CERT, P6-KEY-JOBS, P6-REVOKE-END, P6-CC-CUT-CERT |
+| `KSR-35` | The root is shared and slow | HC 11.4.2(1), HC 11.4.2(2), HC 11.4.2(3); CC 4.2 rules 1 to 3; checked by the ceremony transcript and `frost.py selftest`, Safety Case E9; no Part 9 test |
+| `KSR-36` | The log is witnessed | HC 14.7.4(16)(b), HC 11.6.1(6), HC 11.6.2(1), HC 11.6.2(7); CC 6.1 and 6.2; API rule 16; tests P6-CC-WITNESS, P6-WITNESS-CERT, P6-WITNESS-RENEW |
+| `KSR-37` | Rotation only by the old key and the owner | HC 14.7.4(17)(c), HC 14.7.4(17)(d), HC 12.3(9)(a), HC 12.3(11); API rule 17; W 3.9; test P6-KEY-ROTATION |
+| `KSR-38` | No call carries authority | HC 11.4.5(5), HC 11.6.4(2); CC 4.5 rule 5 and 6.4 rule 2; test P6-NO-FALLBACK |
+| `KSR-39` | A wide cut is gentle | HC 14.7.4(39), HC 14.7.4(39)(a), HC 11.4.6(2), HC 12.7(3); API rule 11; CC 4.6 rule 2; W 7 rule 3; tests P6-SANNATA, P6-SAFE-CUT |
+| `KSR-40` | Each system caps cuts from others | HC 14.7.4(40), HC 14.7.4(39)(e), HC 14.7.4(40)(e), HC 12.6.2(8)(a); API rules 11 and 11.1; W 6.2.8; tests P6-CAP-DEVICE, P6-UNLOGGED-ONE |
+| `KSR-41` | Each key has a budget, and every attempt is spent | HC 11.4.6(4), HC 11.4.6(11), HC 11.6.2(4); CC 4.6 rules 4 and 11; tests P6-ATTEMPT-CHARGED, P6-WINDOWS, P6-PROBATION, P6-CC-DEVICE-LIMIT |
+| `KSR-42` | No group loses more than 2 % a day | HC 14.7.4(34), HC 11.4.6(10), HC 11.6.2(11), HC 12.6.2(10); CC 4.6 rule 10; API rule 9.9; W 6.2.10; tests P6-CAP-FLEET, P6-REACH |
+| `KSR-43` | Broad cuts spread in steps | HC 14.7.4(33), HC 14.7.4(33)(b), HC 11.4.7(1), HC 11.4.7(2), HC 12.6.2(9)(a); API rule 9.8; CC 4.7; W 6.2.9; tests P6-ROLLOUT, P6-ROLLOUT-HALT |
+| `KSR-44` | Relays check first | HC 14.7.4(15)(f), HC 11.4.9(1), HC 11.4.9(3)(a); CC 4.9; API rule 15; test P6-RELAY-CHECK |
+| `KSR-45` | Tripwires cut one device at most | HC 11.5(1), HC 11.5(7), HC 11.5(3), HC 11.5(4), HC 11.5(9), HC 12.11(9), HC 12.11(10); CC 5 rules 1 to 4; W 11 rules 4 and 5; test P6-WARDEN-REMOTE for the forgery count; the other parts have repository tests, Safety Case E8, and no Part 9 test yet |
+| `KSR-46` | The AI is outside its switch | HC 14.7.4(53), HC 14.7.4(53)(a), HC 14.7.4(53)(b), HC 14.7.4(53)(e), HC 12.3(10)(a); API rule 23; W 3.10; tests P6-AI-OUTSIDE, P6-NO-AGENT-PATH |
+| `KSR-47` | Nothing carries over a cut | HC 14.7.4(54), HC 14.7.4(54)(b), HC 14.7.4(54)(c), HC 12.8(4)(a); API rule 24; W 8 rule 4; tests P6-SCRATCH, P6-LAPSE-ERASE |
+| `KSR-48` | No behavioural evidence relaxes a rule | HC 14.7.4(53)(d), HC 12.3(10)(c); API rule 23; W 3.10; test P6-AI-OUTSIDE |
+| `KSR-49` | Auto mode is short, owner-made and narrowing | HC 14.7.4(46), HC 14.7.4(47), HC 14.7.4(47)(a), HC 14.7.4(48), HC 12.5(10)(a); API rule 19; W 5.10; tests P6-BRAIN-OFFLINE-CAP, P6-OFFLINE-CEILING, P6-BRAIN-STEPDOWN, P6-BRAIN-RECONNECT, P6-WARDEN-AUTO |
+| `KSR-50` | The Warden is the judge | HC 14.7.4(51), HC 14.7.4(2)(c), HC 12.3(4)(a), HC 12.3(8); API rule 20; W 3 rules 4 and 8; tests P6-WARDEN-CLOCK, P6-WARDEN-OWN-CUTS |
+| `KSR-51` | Power is held, not switched | HC 12.4(1)(c), HC 12.4(2), HC 12.4(7)(a); W 4 rules 1, 2 and 7; tests P6-WARDEN-HEARTBEAT, P6-WARDEN-KEEPALIVE |
+| `KSR-52` | Two power switches for KS-3 | HC 12.4(6)(a), HC 12.4(6)(b); W 4 rule 6; test P6-WARDEN-KEEPALIVE |
+| `KSR-53` | A cut never causes harm | HC 12.7(1)(a), HC 12.7(5)(a); W 7; test P6-SAFE-CUT |
+| `KSR-54` | Remote input never tampers | HC 14.7.4(51)(c), HC 14.7.4(51)(e), HC 12.10(1)(a), HC 12.10(2)(b), HC 12.10(3); API rule 20; W 10; tests P6-WARDEN-TAMPER, P6-WARDEN-REMOTE, P6-WARDEN-ERRORS |
+| `KSR-55` | A person at the machine can always cut | HC 12.6.1(4)(a), HC 12.6.1(4)(b), HC 12.6.1(3); W 6.1 rules 3 and 4; tests P6-AI-OFF-CONTROL, P6-CUT-RECEIVER |
+| `KSR-56` | The AI cannot leave or reach around | HC 12.9(1), HC 12.9(2), HC 12.9(3)(a), HC 12.9(6), HC 12.8(5); W 8 and 9; tests P6-AI-CONFINED, P6-SWITCH-UNREACHABLE, P6-WEIGHTS-LOCKED |
+| `KSR-57` | The Warden signs only what it observed, and the Command Center reads only that | HC 12.11(7), HC 12.11(1), HC 11.3(5)(c); W 11; CC 3 rule 5; tests P6-WARDEN-SIGNED-WHY, P6-CC-VETO-EPOCHS |
+| `KSR-58` | Only logged firmware | HC 12.15(3)(a), HC 12.3(6), HC 11.6.5(1), HC 11.6.5(2); W 3 rule 6 and 15 rule 6; CC 6.5; test P6-RELEASE-LOG |
+| `KSR-59` | The switch is tested for real | HC 11.12(8), HC 11.12(9), HC 11.12(10), HC 11.4.6(7), HC 12.13(3); CC 12 rules 1 to 3; CC 4.6 rule 7; W 13; tests P6-DRILL, P6-DRILL-TIME |
+| `KSR-60` | No lease under a known cut | HC 11.3(13), HC 11.3(13)(a), HC 11.3(14); CC 3 rules 3 and 4; API rule 22; tests P6-CC-RELAY, P6-CC-CARD-FACTS |
+| `KSR-61` | The Command Center's broad switch is a hold | HC 14.7.4(35)(b), HC 11.4.1(1)(c), HC 11.4.1(1)(d); CC 4.1 rule 1; API rule 10.1; test P6-NOROOT-DAY |
 
 ## Gaps
 
@@ -459,7 +960,472 @@ None.
 
 No executable test cites these rules yet; each line says what test would.
 
+- `CC-6.2.12` (**none**): a test that exercises this rule and cites `CC-6.2.12`
 - `CC-6.5.2` (model only): a test that exercises this rule and cites `CC-6.5.2`
+- `AGT-2.3.1` (**none**): a test that exercises this rule and cites `AGT-2.3.1`
+- `AGT-2.3.2` (**none**): a test that exercises this rule and cites `AGT-2.3.2`
+- `AGT-2.3.3` (**none**): a test that exercises this rule and cites `AGT-2.3.3`
+- `AGT-2.3.4` (**none**): a test that exercises this rule and cites `AGT-2.3.4`
+- `AGT-2.3.5` (**none**): a test that exercises this rule and cites `AGT-2.3.5`
+- `AGT-2.3.6` (**none**): a test that exercises this rule and cites `AGT-2.3.6`
+- `AGT-2.3.7` (**none**): a test that exercises this rule and cites `AGT-2.3.7`
+- `AGT-2.4.1` (**none**): a test that exercises this rule and cites `AGT-2.4.1`
+- `AGT-2.4.2` (**none**): a test that exercises this rule and cites `AGT-2.4.2`
+- `AGT-2.4.3` (**none**): a test that exercises this rule and cites `AGT-2.4.3`
+- `AGT-2.4.4` (**none**): a test that exercises this rule and cites `AGT-2.4.4`
+- `AGT-2.4.5` (**none**): a test that exercises this rule and cites `AGT-2.4.5`
+- `AGT-3.2.1` (**none**): a test that exercises this rule and cites `AGT-3.2.1`
+- `AGT-3.2.2` (**none**): a test that exercises this rule and cites `AGT-3.2.2`
+- `AGT-3.2.3` (**none**): a test that exercises this rule and cites `AGT-3.2.3`
+- `AGT-3.2.4` (**none**): a test that exercises this rule and cites `AGT-3.2.4`
+- `AGT-3.2.5` (**none**): a test that exercises this rule and cites `AGT-3.2.5`
+- `AGT-3.2.6` (**none**): a test that exercises this rule and cites `AGT-3.2.6`
+- `AGT-3.2.7` (**none**): a test that exercises this rule and cites `AGT-3.2.7`
+- `AGT-4.1.1` (**none**): a test that exercises this rule and cites `AGT-4.1.1`
+- `AGT-4.1.2` (**none**): a test that exercises this rule and cites `AGT-4.1.2`
+- `AGT-4.1.3` (**none**): a test that exercises this rule and cites `AGT-4.1.3`
+- `AGT-4.1.4` (**none**): a test that exercises this rule and cites `AGT-4.1.4`
+- `AGT-4.1.5` (**none**): a test that exercises this rule and cites `AGT-4.1.5`
+- `AGT-4.1.6` (**none**): a test that exercises this rule and cites `AGT-4.1.6`
+- `AGT-4.2.1` (**none**): a test that exercises this rule and cites `AGT-4.2.1`
+- `AGT-4.2.2` (**none**): a test that exercises this rule and cites `AGT-4.2.2`
+- `AGT-4.2.3` (**none**): a test that exercises this rule and cites `AGT-4.2.3`
+- `AGT-4.2.4` (**none**): a test that exercises this rule and cites `AGT-4.2.4`
+- `AGT-4.3.1` (**none**): a test that exercises this rule and cites `AGT-4.3.1`
+- `AGT-4.3.2` (**none**): a test that exercises this rule and cites `AGT-4.3.2`
+- `AGT-4.3.3` (**none**): a test that exercises this rule and cites `AGT-4.3.3`
+- `AGT-4.3.4` (**none**): a test that exercises this rule and cites `AGT-4.3.4`
+- `AGT-5.1.1` (**none**): a test that exercises this rule and cites `AGT-5.1.1`
+- `AGT-5.1.2` (**none**): a test that exercises this rule and cites `AGT-5.1.2`
+- `AGT-5.1.3` (**none**): a test that exercises this rule and cites `AGT-5.1.3`
+- `AGT-5.1.4` (**none**): a test that exercises this rule and cites `AGT-5.1.4`
+- `AGT-5.3.1` (**none**): a test that exercises this rule and cites `AGT-5.3.1`
+- `AGT-5.3.2` (**none**): a test that exercises this rule and cites `AGT-5.3.2`
+- `AGT-5.3.3` (**none**): a test that exercises this rule and cites `AGT-5.3.3`
+- `AGT-5.3.4` (**none**): a test that exercises this rule and cites `AGT-5.3.4`
+- `AGT-5.3.5` (**none**): a test that exercises this rule and cites `AGT-5.3.5`
+- `AGT-5.3.6` (**none**): a test that exercises this rule and cites `AGT-5.3.6`
+- `AGT-5.4.1` (**none**): a test that exercises this rule and cites `AGT-5.4.1`
+- `AGT-5.4.2` (**none**): a test that exercises this rule and cites `AGT-5.4.2`
+- `AGT-5.4.3` (**none**): a test that exercises this rule and cites `AGT-5.4.3`
+- `AGT-5.4.4` (**none**): a test that exercises this rule and cites `AGT-5.4.4`
+- `AGT-6.1.1` (**none**): a test that exercises this rule and cites `AGT-6.1.1`
+- `AGT-6.1.2` (**none**): a test that exercises this rule and cites `AGT-6.1.2`
+- `AGT-6.1.3` (**none**): a test that exercises this rule and cites `AGT-6.1.3`
+- `AGT-6.3.1` (**none**): a test that exercises this rule and cites `AGT-6.3.1`
+- `AGT-6.3.2` (**none**): a test that exercises this rule and cites `AGT-6.3.2`
+- `AGT-6.3.3` (**none**): a test that exercises this rule and cites `AGT-6.3.3`
+- `AGT-6.3.4` (**none**): a test that exercises this rule and cites `AGT-6.3.4`
+- `AGT-6.3.5` (**none**): a test that exercises this rule and cites `AGT-6.3.5`
+- `AGT-7.1` (**none**): a test that exercises this rule and cites `AGT-7.1`
+- `AGT-7.2` (**none**): a test that exercises this rule and cites `AGT-7.2`
+- `AGT-7.3` (**none**): a test that exercises this rule and cites `AGT-7.3`
+- `AGT-7.4` (**none**): a test that exercises this rule and cites `AGT-7.4`
+- `AGT-7.5` (**none**): a test that exercises this rule and cites `AGT-7.5`
+- `AGT-7.6` (**none**): a test that exercises this rule and cites `AGT-7.6`
+- `AGT-8.1` (**none**): a test that exercises this rule and cites `AGT-8.1`
+- `AGT-8.2` (**none**): a test that exercises this rule and cites `AGT-8.2`
+- `AGT-8.3` (**none**): a test that exercises this rule and cites `AGT-8.3`
+- `AGT-8.4` (**none**): a test that exercises this rule and cites `AGT-8.4`
+- `AGT-8.5` (**none**): a test that exercises this rule and cites `AGT-8.5`
+- `AGT-9.1.1` (**none**): a test that exercises this rule and cites `AGT-9.1.1`
+- `AGT-9.1.2` (**none**): a test that exercises this rule and cites `AGT-9.1.2`
+- `AGT-9.1.3` (**none**): a test that exercises this rule and cites `AGT-9.1.3`
+- `AGT-9.1.4` (**none**): a test that exercises this rule and cites `AGT-9.1.4`
+- `AGT-9.2.1` (**none**): a test that exercises this rule and cites `AGT-9.2.1`
+- `AGT-9.2.2` (**none**): a test that exercises this rule and cites `AGT-9.2.2`
+- `AGT-9.2.3` (**none**): a test that exercises this rule and cites `AGT-9.2.3`
+- `AGT-10.1` (**none**): a test that exercises this rule and cites `AGT-10.1`
+- `AGT-10.2` (**none**): a test that exercises this rule and cites `AGT-10.2`
+- `AGT-10.3` (**none**): a test that exercises this rule and cites `AGT-10.3`
+- `AGT-10.4` (**none**): a test that exercises this rule and cites `AGT-10.4`
+- `AGT-10.5` (**none**): a test that exercises this rule and cites `AGT-10.5`
+- `AGT-11.1` (**none**): a test that exercises this rule and cites `AGT-11.1`
+- `AGT-11.2` (**none**): a test that exercises this rule and cites `AGT-11.2`
+- `AGT-11.3` (**none**): a test that exercises this rule and cites `AGT-11.3`
+- `AGT-11.4` (**none**): a test that exercises this rule and cites `AGT-11.4`
+- `AGT-15.2.1` (**none**): a test that exercises this rule and cites `AGT-15.2.1`
+- `AGT-15.2.2` (**none**): a test that exercises this rule and cites `AGT-15.2.2`
+- `AGT-15.2.3` (**none**): a test that exercises this rule and cites `AGT-15.2.3`
+- `AGT-15.2.4` (**none**): a test that exercises this rule and cites `AGT-15.2.4`
+- `AGT-15.2.5` (**none**): a test that exercises this rule and cites `AGT-15.2.5`
+- `AGT-15.2.6` (**none**): a test that exercises this rule and cites `AGT-15.2.6`
+- `AGT-15.3.1` (**none**): a test that exercises this rule and cites `AGT-15.3.1`
+- `AGT-15.3.2` (**none**): a test that exercises this rule and cites `AGT-15.3.2`
+- `AGT-15.3.3` (**none**): a test that exercises this rule and cites `AGT-15.3.3`
+- `AGT-15.3.4` (**none**): a test that exercises this rule and cites `AGT-15.3.4`
+- `AGT-15.3.5` (**none**): a test that exercises this rule and cites `AGT-15.3.5`
+- `AGT-15.4.1` (**none**): a test that exercises this rule and cites `AGT-15.4.1`
+- `AGT-15.4.2` (**none**): a test that exercises this rule and cites `AGT-15.4.2`
+- `AGT-15.5.1` (**none**): a test that exercises this rule and cites `AGT-15.5.1`
+- `AGT-15.6.1` (**none**): a test that exercises this rule and cites `AGT-15.6.1`
+- `AGT-15.7.1` (**none**): a test that exercises this rule and cites `AGT-15.7.1`
+- `INP-2.1.1` (**none**): a test that exercises this rule and cites `INP-2.1.1`
+- `INP-2.1.2` (**none**): a test that exercises this rule and cites `INP-2.1.2`
+- `INP-2.1.3` (**none**): a test that exercises this rule and cites `INP-2.1.3`
+- `INP-2.1.4` (**none**): a test that exercises this rule and cites `INP-2.1.4`
+- `INP-2.1.5` (**none**): a test that exercises this rule and cites `INP-2.1.5`
+- `INP-2.2.1` (**none**): a test that exercises this rule and cites `INP-2.2.1`
+- `INP-2.2.2` (**none**): a test that exercises this rule and cites `INP-2.2.2`
+- `INP-2.2.3` (**none**): a test that exercises this rule and cites `INP-2.2.3`
+- `INP-2.2.4` (**none**): a test that exercises this rule and cites `INP-2.2.4`
+- `INP-2.2.5` (**none**): a test that exercises this rule and cites `INP-2.2.5`
+- `INP-3.1.1` (**none**): a test that exercises this rule and cites `INP-3.1.1`
+- `INP-3.1.2` (**none**): a test that exercises this rule and cites `INP-3.1.2`
+- `INP-3.1.3` (**none**): a test that exercises this rule and cites `INP-3.1.3`
+- `INP-3.1.4` (**none**): a test that exercises this rule and cites `INP-3.1.4`
+- `INP-3.3.1` (**none**): a test that exercises this rule and cites `INP-3.3.1`
+- `INP-3.3.2` (**none**): a test that exercises this rule and cites `INP-3.3.2`
+- `INP-3.3.3` (**none**): a test that exercises this rule and cites `INP-3.3.3`
+- `INP-4.1.1` (**none**): a test that exercises this rule and cites `INP-4.1.1`
+- `INP-4.1.2` (**none**): a test that exercises this rule and cites `INP-4.1.2`
+- `INP-4.1.3` (**none**): a test that exercises this rule and cites `INP-4.1.3`
+- `INP-4.1.4` (**none**): a test that exercises this rule and cites `INP-4.1.4`
+- `INP-4.1.5` (**none**): a test that exercises this rule and cites `INP-4.1.5`
+- `INP-4.1.6` (**none**): a test that exercises this rule and cites `INP-4.1.6`
+- `INP-4.2.1` (**none**): a test that exercises this rule and cites `INP-4.2.1`
+- `INP-4.2.2` (**none**): a test that exercises this rule and cites `INP-4.2.2`
+- `INP-4.2.3` (**none**): a test that exercises this rule and cites `INP-4.2.3`
+- `INP-4.3.1` (**none**): a test that exercises this rule and cites `INP-4.3.1`
+- `INP-4.3.2` (**none**): a test that exercises this rule and cites `INP-4.3.2`
+- `INP-4.3.3` (**none**): a test that exercises this rule and cites `INP-4.3.3`
+- `INP-4.3.4` (**none**): a test that exercises this rule and cites `INP-4.3.4`
+- `INP-4.3.5` (**none**): a test that exercises this rule and cites `INP-4.3.5`
+- `INP-4.4.1` (**none**): a test that exercises this rule and cites `INP-4.4.1`
+- `INP-4.4.2` (**none**): a test that exercises this rule and cites `INP-4.4.2`
+- `INP-4.4.3` (**none**): a test that exercises this rule and cites `INP-4.4.3`
+- `INP-4.5.1` (**none**): a test that exercises this rule and cites `INP-4.5.1`
+- `INP-4.5.2` (**none**): a test that exercises this rule and cites `INP-4.5.2`
+- `INP-5.1` (**none**): a test that exercises this rule and cites `INP-5.1`
+- `INP-5.2` (**none**): a test that exercises this rule and cites `INP-5.2`
+- `INP-5.3` (**none**): a test that exercises this rule and cites `INP-5.3`
+- `INP-5.4` (**none**): a test that exercises this rule and cites `INP-5.4`
+- `INP-5.5` (**none**): a test that exercises this rule and cites `INP-5.5`
+- `INP-6.1.1` (**none**): a test that exercises this rule and cites `INP-6.1.1`
+- `INP-6.1.2` (**none**): a test that exercises this rule and cites `INP-6.1.2`
+- `INP-6.1.3` (**none**): a test that exercises this rule and cites `INP-6.1.3`
+- `INP-6.1.4` (**none**): a test that exercises this rule and cites `INP-6.1.4`
+- `INP-6.1.5` (**none**): a test that exercises this rule and cites `INP-6.1.5`
+- `INP-6.1.6` (**none**): a test that exercises this rule and cites `INP-6.1.6`
+- `INP-6.2.1` (**none**): a test that exercises this rule and cites `INP-6.2.1`
+- `INP-6.2.2` (**none**): a test that exercises this rule and cites `INP-6.2.2`
+- `INP-6.2.3` (**none**): a test that exercises this rule and cites `INP-6.2.3`
+- `INP-6.2.4` (**none**): a test that exercises this rule and cites `INP-6.2.4`
+- `INP-6.3.1` (**none**): a test that exercises this rule and cites `INP-6.3.1`
+- `INP-6.3.2` (**none**): a test that exercises this rule and cites `INP-6.3.2`
+- `INP-6.3.3` (**none**): a test that exercises this rule and cites `INP-6.3.3`
+- `INP-6.3.4` (**none**): a test that exercises this rule and cites `INP-6.3.4`
+- `INP-7.3.1` (**none**): a test that exercises this rule and cites `INP-7.3.1`
+- `INP-7.3.2` (**none**): a test that exercises this rule and cites `INP-7.3.2`
+- `INP-7.3.3` (**none**): a test that exercises this rule and cites `INP-7.3.3`
+- `INP-7.3.4` (**none**): a test that exercises this rule and cites `INP-7.3.4`
+- `PHY-2.1.1` (**none**): a test that exercises this rule and cites `PHY-2.1.1`
+- `PHY-2.1.2` (**none**): a test that exercises this rule and cites `PHY-2.1.2`
+- `PHY-2.1.3` (**none**): a test that exercises this rule and cites `PHY-2.1.3`
+- `PHY-2.2.1` (**none**): a test that exercises this rule and cites `PHY-2.2.1`
+- `PHY-2.2.2` (**none**): a test that exercises this rule and cites `PHY-2.2.2`
+- `PHY-2.2.3` (**none**): a test that exercises this rule and cites `PHY-2.2.3`
+- `PHY-2.2.4` (**none**): a test that exercises this rule and cites `PHY-2.2.4`
+- `PHY-2.2.5` (**none**): a test that exercises this rule and cites `PHY-2.2.5`
+- `PHY-2.3.1` (**none**): a test that exercises this rule and cites `PHY-2.3.1`
+- `PHY-2.3.2` (**none**): a test that exercises this rule and cites `PHY-2.3.2`
+- `PHY-2.3.3` (**none**): a test that exercises this rule and cites `PHY-2.3.3`
+- `PHY-2.3.4` (**none**): a test that exercises this rule and cites `PHY-2.3.4`
+- `PHY-2.4.1` (**none**): a test that exercises this rule and cites `PHY-2.4.1`
+- `PHY-2.4.2` (**none**): a test that exercises this rule and cites `PHY-2.4.2`
+- `PHY-2.4.3` (**none**): a test that exercises this rule and cites `PHY-2.4.3`
+- `PHY-2.4.4` (**none**): a test that exercises this rule and cites `PHY-2.4.4`
+- `PHY-2.4.5` (**none**): a test that exercises this rule and cites `PHY-2.4.5`
+- `PHY-2.4.6` (**none**): a test that exercises this rule and cites `PHY-2.4.6`
+- `PHY-3.2.1` (**none**): a test that exercises this rule and cites `PHY-3.2.1`
+- `PHY-3.2.2` (**none**): a test that exercises this rule and cites `PHY-3.2.2`
+- `PHY-3.2.3` (**none**): a test that exercises this rule and cites `PHY-3.2.3`
+- `PHY-3.2.4` (**none**): a test that exercises this rule and cites `PHY-3.2.4`
+- `PHY-3.2.5` (**none**): a test that exercises this rule and cites `PHY-3.2.5`
+- `PHY-3.2.6` (**none**): a test that exercises this rule and cites `PHY-3.2.6`
+- `PHY-3.2.7` (**none**): a test that exercises this rule and cites `PHY-3.2.7`
+- `PHY-3.2.8` (**none**): a test that exercises this rule and cites `PHY-3.2.8`
+- `PHY-3.2.9` (**none**): a test that exercises this rule and cites `PHY-3.2.9`
+- `PHY-4.1.1` (**none**): a test that exercises this rule and cites `PHY-4.1.1`
+- `PHY-4.1.2` (**none**): a test that exercises this rule and cites `PHY-4.1.2`
+- `PHY-4.1.3` (**none**): a test that exercises this rule and cites `PHY-4.1.3`
+- `PHY-4.1.4` (**none**): a test that exercises this rule and cites `PHY-4.1.4`
+- `PHY-4.4.1` (**none**): a test that exercises this rule and cites `PHY-4.4.1`
+- `PHY-4.4.2` (**none**): a test that exercises this rule and cites `PHY-4.4.2`
+- `PHY-4.4.3` (**none**): a test that exercises this rule and cites `PHY-4.4.3`
+- `PHY-4.4.4` (**none**): a test that exercises this rule and cites `PHY-4.4.4`
+- `PHY-5.1.1` (**none**): a test that exercises this rule and cites `PHY-5.1.1`
+- `PHY-5.1.2` (**none**): a test that exercises this rule and cites `PHY-5.1.2`
+- `PHY-5.2.1` (**none**): a test that exercises this rule and cites `PHY-5.2.1`
+- `PHY-5.2.2` (**none**): a test that exercises this rule and cites `PHY-5.2.2`
+- `PHY-5.3.1` (**none**): a test that exercises this rule and cites `PHY-5.3.1`
+- `PHY-5.3.2` (**none**): a test that exercises this rule and cites `PHY-5.3.2`
+- `PHY-5.3.3` (**none**): a test that exercises this rule and cites `PHY-5.3.3`
+- `PHY-5.4.1` (**none**): a test that exercises this rule and cites `PHY-5.4.1`
+- `PHY-5.4.2` (**none**): a test that exercises this rule and cites `PHY-5.4.2`
+- `PHY-5.4.3` (**none**): a test that exercises this rule and cites `PHY-5.4.3`
+- `PHY-5.4.4` (**none**): a test that exercises this rule and cites `PHY-5.4.4`
+- `PHY-5.4.5` (**none**): a test that exercises this rule and cites `PHY-5.4.5`
+- `PHY-5.4.6` (**none**): a test that exercises this rule and cites `PHY-5.4.6`
+- `PHY-5.4.7` (**none**): a test that exercises this rule and cites `PHY-5.4.7`
+- `PHY-6.1.1` (**none**): a test that exercises this rule and cites `PHY-6.1.1`
+- `PHY-6.1.2` (**none**): a test that exercises this rule and cites `PHY-6.1.2`
+- `PHY-6.1.3` (**none**): a test that exercises this rule and cites `PHY-6.1.3`
+- `PHY-6.2.1` (**none**): a test that exercises this rule and cites `PHY-6.2.1`
+- `PHY-6.2.2` (**none**): a test that exercises this rule and cites `PHY-6.2.2`
+- `PHY-6.2.3` (**none**): a test that exercises this rule and cites `PHY-6.2.3`
+- `PHY-6.3.1` (**none**): a test that exercises this rule and cites `PHY-6.3.1`
+- `PHY-6.3.2` (**none**): a test that exercises this rule and cites `PHY-6.3.2`
+- `PHY-6.3.3` (**none**): a test that exercises this rule and cites `PHY-6.3.3`
+- `PHY-6.4.1` (**none**): a test that exercises this rule and cites `PHY-6.4.1`
+- `PHY-6.4.2` (**none**): a test that exercises this rule and cites `PHY-6.4.2`
+- `JDG-1.1.1` (**none**): a test that exercises this rule and cites `JDG-1.1.1`
+- `JDG-1.1.2` (**none**): a test that exercises this rule and cites `JDG-1.1.2`
+- `JDG-1.1.3` (**none**): a test that exercises this rule and cites `JDG-1.1.3`
+- `JDG-2.1.1` (**none**): a test that exercises this rule and cites `JDG-2.1.1`
+- `JDG-2.1.2` (**none**): a test that exercises this rule and cites `JDG-2.1.2`
+- `JDG-2.1.3` (**none**): a test that exercises this rule and cites `JDG-2.1.3`
+- `JDG-2.1.3.1` (**none**): a test that exercises this rule and cites `JDG-2.1.3.1`
+- `JDG-2.1.3.2` (**none**): a test that exercises this rule and cites `JDG-2.1.3.2`
+- `JDG-2.1.3.3` (**none**): a test that exercises this rule and cites `JDG-2.1.3.3`
+- `JDG-2.1.3.4` (**none**): a test that exercises this rule and cites `JDG-2.1.3.4`
+- `JDG-2.1.3.5` (**none**): a test that exercises this rule and cites `JDG-2.1.3.5`
+- `JDG-2.1.4` (**none**): a test that exercises this rule and cites `JDG-2.1.4`
+- `JDG-2.2.1` (**none**): a test that exercises this rule and cites `JDG-2.2.1`
+- `JDG-2.2.1.1` (**none**): a test that exercises this rule and cites `JDG-2.2.1.1`
+- `JDG-2.2.1.2` (**none**): a test that exercises this rule and cites `JDG-2.2.1.2`
+- `JDG-2.2.1.3` (**none**): a test that exercises this rule and cites `JDG-2.2.1.3`
+- `JDG-2.2.1.4` (**none**): a test that exercises this rule and cites `JDG-2.2.1.4`
+- `JDG-2.2.2` (**none**): a test that exercises this rule and cites `JDG-2.2.2`
+- `JDG-2.2.3` (**none**): a test that exercises this rule and cites `JDG-2.2.3`
+- `JDG-2.3.1` (**none**): a test that exercises this rule and cites `JDG-2.3.1`
+- `JDG-2.3.2` (**none**): a test that exercises this rule and cites `JDG-2.3.2`
+- `JDG-2.3.3` (**none**): a test that exercises this rule and cites `JDG-2.3.3`
+- `JDG-2.3.4` (**none**): a test that exercises this rule and cites `JDG-2.3.4`
+- `JDG-2.3.5` (**none**): a test that exercises this rule and cites `JDG-2.3.5`
+- `JDG-2.4.1` (**none**): a test that exercises this rule and cites `JDG-2.4.1`
+- `JDG-2.4.2` (**none**): a test that exercises this rule and cites `JDG-2.4.2`
+- `JDG-2.4.3` (**none**): a test that exercises this rule and cites `JDG-2.4.3`
+- `JDG-2.5.1` (**none**): a test that exercises this rule and cites `JDG-2.5.1`
+- `JDG-2.5.2` (**none**): a test that exercises this rule and cites `JDG-2.5.2`
+- `JDG-2.5.2.1` (**none**): a test that exercises this rule and cites `JDG-2.5.2.1`
+- `JDG-2.5.2.2` (**none**): a test that exercises this rule and cites `JDG-2.5.2.2`
+- `JDG-2.5.2.3` (**none**): a test that exercises this rule and cites `JDG-2.5.2.3`
+- `JDG-2.5.2.4` (**none**): a test that exercises this rule and cites `JDG-2.5.2.4`
+- `JDG-2.5.2.5` (**none**): a test that exercises this rule and cites `JDG-2.5.2.5`
+- `JDG-2.5.2.6` (**none**): a test that exercises this rule and cites `JDG-2.5.2.6`
+- `JDG-2.5.2.7` (**none**): a test that exercises this rule and cites `JDG-2.5.2.7`
+- `JDG-2.5.3` (**none**): a test that exercises this rule and cites `JDG-2.5.3`
+- `JDG-2.5.4` (**none**): a test that exercises this rule and cites `JDG-2.5.4`
+- `JDG-2.5.5` (**none**): a test that exercises this rule and cites `JDG-2.5.5`
+- `JDG-2.5.6` (**none**): a test that exercises this rule and cites `JDG-2.5.6`
+- `JDG-2.6.1` (**none**): a test that exercises this rule and cites `JDG-2.6.1`
+- `JDG-2.6.2` (**none**): a test that exercises this rule and cites `JDG-2.6.2`
+- `JDG-2.6.3` (**none**): a test that exercises this rule and cites `JDG-2.6.3`
+- `JDG-3.1.1` (**none**): a test that exercises this rule and cites `JDG-3.1.1`
+- `JDG-3.1.2` (**none**): a test that exercises this rule and cites `JDG-3.1.2`
+- `JDG-3.2.1` (**none**): a test that exercises this rule and cites `JDG-3.2.1`
+- `JDG-3.2.1.1` (**none**): a test that exercises this rule and cites `JDG-3.2.1.1`
+- `JDG-3.2.1.2` (**none**): a test that exercises this rule and cites `JDG-3.2.1.2`
+- `JDG-3.2.1.3` (**none**): a test that exercises this rule and cites `JDG-3.2.1.3`
+- `JDG-3.2.2` (**none**): a test that exercises this rule and cites `JDG-3.2.2`
+- `JDG-3.2.3` (**none**): a test that exercises this rule and cites `JDG-3.2.3`
+- `JDG-3.3.1` (**none**): a test that exercises this rule and cites `JDG-3.3.1`
+- `JDG-3.3.2` (**none**): a test that exercises this rule and cites `JDG-3.3.2`
+- `JDG-3.3.3` (**none**): a test that exercises this rule and cites `JDG-3.3.3`
+- `JDG-3.3.4` (**none**): a test that exercises this rule and cites `JDG-3.3.4`
+- `JDG-3.3.5` (**none**): a test that exercises this rule and cites `JDG-3.3.5`
+- `JDG-4.1.1` (**none**): a test that exercises this rule and cites `JDG-4.1.1`
+- `JDG-4.1.2` (**none**): a test that exercises this rule and cites `JDG-4.1.2`
+- `JDG-4.1.3` (**none**): a test that exercises this rule and cites `JDG-4.1.3`
+- `JDG-4.1.4` (**none**): a test that exercises this rule and cites `JDG-4.1.4`
+- `JDG-4.1.5` (**none**): a test that exercises this rule and cites `JDG-4.1.5`
+- `JDG-4.1.6` (**none**): a test that exercises this rule and cites `JDG-4.1.6`
+- `JDG-4.1.7` (**none**): a test that exercises this rule and cites `JDG-4.1.7`
+- `JDG-4.1.8` (**none**): a test that exercises this rule and cites `JDG-4.1.8`
+- `JDG-4.1.9` (**none**): a test that exercises this rule and cites `JDG-4.1.9`
+- `JDG-4.2.1` (**none**): a test that exercises this rule and cites `JDG-4.2.1`
+- `JDG-4.2.2` (**none**): a test that exercises this rule and cites `JDG-4.2.2`
+- `JDG-4.2.3` (**none**): a test that exercises this rule and cites `JDG-4.2.3`
+- `JDG-4.3.1` (**none**): a test that exercises this rule and cites `JDG-4.3.1`
+- `JDG-4.3.2` (**none**): a test that exercises this rule and cites `JDG-4.3.2`
+- `JDG-4.3.3` (**none**): a test that exercises this rule and cites `JDG-4.3.3`
+- `JDG-4.3.4` (**none**): a test that exercises this rule and cites `JDG-4.3.4`
+- `JDG-4.4.1` (**none**): a test that exercises this rule and cites `JDG-4.4.1`
+- `JDG-4.4.2` (**none**): a test that exercises this rule and cites `JDG-4.4.2`
+- `JDG-4.4.3` (**none**): a test that exercises this rule and cites `JDG-4.4.3`
+- `JDG-5.1.1` (**none**): a test that exercises this rule and cites `JDG-5.1.1`
+- `JDG-5.1.2` (**none**): a test that exercises this rule and cites `JDG-5.1.2`
+- `JDG-5.1.3` (**none**): a test that exercises this rule and cites `JDG-5.1.3`
+- `JDG-5.1.4` (**none**): a test that exercises this rule and cites `JDG-5.1.4`
+- `JDG-5.2.1` (**none**): a test that exercises this rule and cites `JDG-5.2.1`
+- `JDG-5.2.2` (**none**): a test that exercises this rule and cites `JDG-5.2.2`
+- `JDG-5.2.3` (**none**): a test that exercises this rule and cites `JDG-5.2.3`
+- `JDG-5.3.1` (**none**): a test that exercises this rule and cites `JDG-5.3.1`
+- `JDG-5.3.2` (**none**): a test that exercises this rule and cites `JDG-5.3.2`
+- `JDG-5.3.3` (**none**): a test that exercises this rule and cites `JDG-5.3.3`
+- `JDG-5.3.4` (**none**): a test that exercises this rule and cites `JDG-5.3.4`
+- `JDG-5.3.5` (**none**): a test that exercises this rule and cites `JDG-5.3.5`
+- `JDG-5.5.1` (**none**): a test that exercises this rule and cites `JDG-5.5.1`
+- `JDG-5.5.2` (**none**): a test that exercises this rule and cites `JDG-5.5.2`
+- `JDG-6.1.1` (**none**): a test that exercises this rule and cites `JDG-6.1.1`
+- `JDG-6.1.2` (**none**): a test that exercises this rule and cites `JDG-6.1.2`
+- `JDG-6.1.3` (**none**): a test that exercises this rule and cites `JDG-6.1.3`
+- `JDG-6.2.1` (**none**): a test that exercises this rule and cites `JDG-6.2.1`
+- `JDG-6.2.2` (**none**): a test that exercises this rule and cites `JDG-6.2.2`
+- `JDG-6.2.3` (**none**): a test that exercises this rule and cites `JDG-6.2.3`
+- `JDG-6.2.4` (**none**): a test that exercises this rule and cites `JDG-6.2.4`
+- `JDG-6.3.1` (**none**): a test that exercises this rule and cites `JDG-6.3.1`
+- `JDG-6.3.2` (**none**): a test that exercises this rule and cites `JDG-6.3.2`
+- `JDG-6.3.3` (**none**): a test that exercises this rule and cites `JDG-6.3.3`
+- `JDG-6.4.1` (**none**): a test that exercises this rule and cites `JDG-6.4.1`
+- `JDG-6.4.2` (**none**): a test that exercises this rule and cites `JDG-6.4.2`
+- `JDG-6.4.3` (**none**): a test that exercises this rule and cites `JDG-6.4.3`
+- `JDG-6.4.4` (**none**): a test that exercises this rule and cites `JDG-6.4.4`
+- `JDG-6.4.5` (**none**): a test that exercises this rule and cites `JDG-6.4.5`
+- `JDG-6.5.1` (**none**): a test that exercises this rule and cites `JDG-6.5.1`
+- `JDG-6.5.2` (**none**): a test that exercises this rule and cites `JDG-6.5.2`
+- `JDG-6.5.3` (**none**): a test that exercises this rule and cites `JDG-6.5.3`
+- `JDG-6.5.4` (**none**): a test that exercises this rule and cites `JDG-6.5.4`
+- `JDG-7.1` (**none**): a test that exercises this rule and cites `JDG-7.1`
+- `JDG-7.1.1` (**none**): a test that exercises this rule and cites `JDG-7.1.1`
+- `JDG-7.1.2` (**none**): a test that exercises this rule and cites `JDG-7.1.2`
+- `JDG-7.1.3` (**none**): a test that exercises this rule and cites `JDG-7.1.3`
+- `JDG-7.1.4` (**none**): a test that exercises this rule and cites `JDG-7.1.4`
+- `JDG-7.1.5` (**none**): a test that exercises this rule and cites `JDG-7.1.5`
+- `JDG-7.1.6` (**none**): a test that exercises this rule and cites `JDG-7.1.6`
+- `JDG-7.2` (**none**): a test that exercises this rule and cites `JDG-7.2`
+- `JDG-7.3` (**none**): a test that exercises this rule and cites `JDG-7.3`
+- `JDG-7.4` (**none**): a test that exercises this rule and cites `JDG-7.4`
+- `JDG-12.1` (**none**): a test that exercises this rule and cites `JDG-12.1`
+- `JDG-12.2` (**none**): a test that exercises this rule and cites `JDG-12.2`
+- `JDG-12.3` (**none**): a test that exercises this rule and cites `JDG-12.3`
+- `LIF-2.1` (**none**): a test that exercises this rule and cites `LIF-2.1`
+- `LIF-2.1.1` (**none**): a test that exercises this rule and cites `LIF-2.1.1`
+- `LIF-2.1.2` (**none**): a test that exercises this rule and cites `LIF-2.1.2`
+- `LIF-2.2` (**none**): a test that exercises this rule and cites `LIF-2.2`
+- `LIF-2.3` (**none**): a test that exercises this rule and cites `LIF-2.3`
+- `LIF-3.1.1` (**none**): a test that exercises this rule and cites `LIF-3.1.1`
+- `LIF-3.1.2` (**none**): a test that exercises this rule and cites `LIF-3.1.2`
+- `LIF-3.1.3` (**none**): a test that exercises this rule and cites `LIF-3.1.3`
+- `LIF-3.3.1` (**none**): a test that exercises this rule and cites `LIF-3.3.1`
+- `LIF-3.3.2` (**none**): a test that exercises this rule and cites `LIF-3.3.2`
+- `LIF-3.3.3` (**none**): a test that exercises this rule and cites `LIF-3.3.3`
+- `LIF-3.4.1` (**none**): a test that exercises this rule and cites `LIF-3.4.1`
+- `LIF-3.4.2` (**none**): a test that exercises this rule and cites `LIF-3.4.2`
+- `LIF-3.4.3` (**none**): a test that exercises this rule and cites `LIF-3.4.3`
+- `LIF-3.4.4` (**none**): a test that exercises this rule and cites `LIF-3.4.4`
+- `LIF-3.5.1` (**none**): a test that exercises this rule and cites `LIF-3.5.1`
+- `LIF-3.5.2` (**none**): a test that exercises this rule and cites `LIF-3.5.2`
+- `LIF-3.5.3` (**none**): a test that exercises this rule and cites `LIF-3.5.3`
+- `LIF-3.5.4` (**none**): a test that exercises this rule and cites `LIF-3.5.4`
+- `LIF-3.5.5` (**none**): a test that exercises this rule and cites `LIF-3.5.5`
+- `LIF-4.1.1` (**none**): a test that exercises this rule and cites `LIF-4.1.1`
+- `LIF-4.1.2` (**none**): a test that exercises this rule and cites `LIF-4.1.2`
+- `LIF-4.1.3` (**none**): a test that exercises this rule and cites `LIF-4.1.3`
+- `LIF-4.2.1` (**none**): a test that exercises this rule and cites `LIF-4.2.1`
+- `LIF-4.2.2` (**none**): a test that exercises this rule and cites `LIF-4.2.2`
+- `LIF-4.2.3` (**none**): a test that exercises this rule and cites `LIF-4.2.3`
+- `LIF-4.2.4` (**none**): a test that exercises this rule and cites `LIF-4.2.4`
+- `LIF-5.1.1` (**none**): a test that exercises this rule and cites `LIF-5.1.1`
+- `LIF-5.1.2` (**none**): a test that exercises this rule and cites `LIF-5.1.2`
+- `LIF-5.1.3` (**none**): a test that exercises this rule and cites `LIF-5.1.3`
+- `LIF-5.1.4` (**none**): a test that exercises this rule and cites `LIF-5.1.4`
+- `LIF-5.2.1` (**none**): a test that exercises this rule and cites `LIF-5.2.1`
+- `LIF-5.2.2` (**none**): a test that exercises this rule and cites `LIF-5.2.2`
+- `LIF-5.2.3` (**none**): a test that exercises this rule and cites `LIF-5.2.3`
+- `LIF-5.2.4` (**none**): a test that exercises this rule and cites `LIF-5.2.4`
+- `LIF-5.2.5` (**none**): a test that exercises this rule and cites `LIF-5.2.5`
+- `LIF-5.3.1` (**none**): a test that exercises this rule and cites `LIF-5.3.1`
+- `LIF-5.3.2` (**none**): a test that exercises this rule and cites `LIF-5.3.2`
+- `LIF-5.3.3` (**none**): a test that exercises this rule and cites `LIF-5.3.3`
+- `LIF-6.1.1` (**none**): a test that exercises this rule and cites `LIF-6.1.1`
+- `LIF-6.1.2` (**none**): a test that exercises this rule and cites `LIF-6.1.2`
+- `LIF-6.1.3` (**none**): a test that exercises this rule and cites `LIF-6.1.3`
+- `LIF-6.2.1` (**none**): a test that exercises this rule and cites `LIF-6.2.1`
+- `LIF-6.2.1.1` (**none**): a test that exercises this rule and cites `LIF-6.2.1.1`
+- `LIF-6.2.1.2` (**none**): a test that exercises this rule and cites `LIF-6.2.1.2`
+- `LIF-6.2.1.3` (**none**): a test that exercises this rule and cites `LIF-6.2.1.3`
+- `LIF-6.2.1.4` (**none**): a test that exercises this rule and cites `LIF-6.2.1.4`
+- `LIF-6.2.1.5` (**none**): a test that exercises this rule and cites `LIF-6.2.1.5`
+- `LIF-6.2.2` (**none**): a test that exercises this rule and cites `LIF-6.2.2`
+- `LIF-6.2.3` (**none**): a test that exercises this rule and cites `LIF-6.2.3`
+- `LIF-6.2.4` (**none**): a test that exercises this rule and cites `LIF-6.2.4`
+- `LIF-6.3.1` (**none**): a test that exercises this rule and cites `LIF-6.3.1`
+- `LIF-6.3.1.1` (**none**): a test that exercises this rule and cites `LIF-6.3.1.1`
+- `LIF-6.3.1.2` (**none**): a test that exercises this rule and cites `LIF-6.3.1.2`
+- `LIF-6.3.1.3` (**none**): a test that exercises this rule and cites `LIF-6.3.1.3`
+- `LIF-6.3.1.4` (**none**): a test that exercises this rule and cites `LIF-6.3.1.4`
+- `LIF-6.3.2` (**none**): a test that exercises this rule and cites `LIF-6.3.2`
+- `LIF-6.3.3` (**none**): a test that exercises this rule and cites `LIF-6.3.3`
+- `LIF-6.3.4` (**none**): a test that exercises this rule and cites `LIF-6.3.4`
+- `LIF-6.3.5` (**none**): a test that exercises this rule and cites `LIF-6.3.5`
+- `LIF-6.4.1` (**none**): a test that exercises this rule and cites `LIF-6.4.1`
+- `LIF-6.4.2` (**none**): a test that exercises this rule and cites `LIF-6.4.2`
+- `LIF-6.4.3` (**none**): a test that exercises this rule and cites `LIF-6.4.3`
+- `LIF-6.4.4` (**none**): a test that exercises this rule and cites `LIF-6.4.4`
+- `LIF-6.5.1` (**none**): a test that exercises this rule and cites `LIF-6.5.1`
+- `LIF-6.5.2` (**none**): a test that exercises this rule and cites `LIF-6.5.2`
+- `LIF-6.5.3` (**none**): a test that exercises this rule and cites `LIF-6.5.3`
+- `LIF-7.1.1` (**none**): a test that exercises this rule and cites `LIF-7.1.1`
+- `LIF-7.1.2` (**none**): a test that exercises this rule and cites `LIF-7.1.2`
+- `LIF-7.1.3` (**none**): a test that exercises this rule and cites `LIF-7.1.3`
+- `LIF-7.1.4` (**none**): a test that exercises this rule and cites `LIF-7.1.4`
+- `LIF-7.1.5` (**none**): a test that exercises this rule and cites `LIF-7.1.5`
+- `LIF-7.2.1` (**none**): a test that exercises this rule and cites `LIF-7.2.1`
+- `LIF-7.2.2` (**none**): a test that exercises this rule and cites `LIF-7.2.2`
+- `LIF-7.2.3` (**none**): a test that exercises this rule and cites `LIF-7.2.3`
+- `LIF-7.3.1` (**none**): a test that exercises this rule and cites `LIF-7.3.1`
+- `LIF-7.3.1.1` (**none**): a test that exercises this rule and cites `LIF-7.3.1.1`
+- `LIF-7.3.1.2` (**none**): a test that exercises this rule and cites `LIF-7.3.1.2`
+- `LIF-7.3.1.3` (**none**): a test that exercises this rule and cites `LIF-7.3.1.3`
+- `LIF-7.3.1.4` (**none**): a test that exercises this rule and cites `LIF-7.3.1.4`
+- `LIF-7.3.2` (**none**): a test that exercises this rule and cites `LIF-7.3.2`
+- `LIF-7.3.3` (**none**): a test that exercises this rule and cites `LIF-7.3.3`
+- `LIF-8.2.1` (**none**): a test that exercises this rule and cites `LIF-8.2.1`
+- `LIF-8.2.2` (**none**): a test that exercises this rule and cites `LIF-8.2.2`
+- `LIF-8.2.3` (**none**): a test that exercises this rule and cites `LIF-8.2.3`
+- `LIF-8.2.4` (**none**): a test that exercises this rule and cites `LIF-8.2.4`
+- `LIF-8.2.5` (**none**): a test that exercises this rule and cites `LIF-8.2.5`
+- `LIF-8.2.6` (**none**): a test that exercises this rule and cites `LIF-8.2.6`
+- `LIF-8.3.1` (**none**): a test that exercises this rule and cites `LIF-8.3.1`
+- `LIF-8.3.2` (**none**): a test that exercises this rule and cites `LIF-8.3.2`
+- `LIF-8.3.3` (**none**): a test that exercises this rule and cites `LIF-8.3.3`
+- `LIF-8.3.4` (**none**): a test that exercises this rule and cites `LIF-8.3.4`
+- `MED-1.3.1` (**none**): a test that exercises this rule and cites `MED-1.3.1`
+- `MED-1.3.2` (**none**): a test that exercises this rule and cites `MED-1.3.2`
+- `MED-1.3.3` (**none**): a test that exercises this rule and cites `MED-1.3.3`
+- `MED-2.1` (**none**): a test that exercises this rule and cites `MED-2.1`
+- `MED-2.2` (**none**): a test that exercises this rule and cites `MED-2.2`
+- `MED-2.3` (**none**): a test that exercises this rule and cites `MED-2.3`
+- `MED-2.4` (**none**): a test that exercises this rule and cites `MED-2.4`
+- `MED-2.5` (**none**): a test that exercises this rule and cites `MED-2.5`
+- `MED-4.1.1` (**none**): a test that exercises this rule and cites `MED-4.1.1`
+- `MED-4.1.2` (**none**): a test that exercises this rule and cites `MED-4.1.2`
+- `MED-5.1` (**none**): a test that exercises this rule and cites `MED-5.1`
+- `MED-5.2` (**none**): a test that exercises this rule and cites `MED-5.2`
+- `MED-5.3` (**none**): a test that exercises this rule and cites `MED-5.3`
+- `MED-5.4` (**none**): a test that exercises this rule and cites `MED-5.4`
+- `MED-5.5` (**none**): a test that exercises this rule and cites `MED-5.5`
+- `MED-5.6` (**none**): a test that exercises this rule and cites `MED-5.6`
+- `MED-5.7` (**none**): a test that exercises this rule and cites `MED-5.7`
+- `MED-6.1.1` (**none**): a test that exercises this rule and cites `MED-6.1.1`
+- `MED-6.1.2` (**none**): a test that exercises this rule and cites `MED-6.1.2`
+- `MED-6.1.3` (**none**): a test that exercises this rule and cites `MED-6.1.3`
+- `MED-6.1.4` (**none**): a test that exercises this rule and cites `MED-6.1.4`
+- `MED-6.1.5` (**none**): a test that exercises this rule and cites `MED-6.1.5`
+- `MED-6.1.6` (**none**): a test that exercises this rule and cites `MED-6.1.6`
+- `MED-6.3.1` (**none**): a test that exercises this rule and cites `MED-6.3.1`
+- `MED-6.3.2` (**none**): a test that exercises this rule and cites `MED-6.3.2`
+- `MED-7.1` (**none**): a test that exercises this rule and cites `MED-7.1`
+- `MED-7.2` (**none**): a test that exercises this rule and cites `MED-7.2`
+- `MED-7.3` (**none**): a test that exercises this rule and cites `MED-7.3`
+- `MED-7.4` (**none**): a test that exercises this rule and cites `MED-7.4`
+- `MED-8.1` (**none**): a test that exercises this rule and cites `MED-8.1`
+- `MED-8.2` (**none**): a test that exercises this rule and cites `MED-8.2`
+- `MED-8.3` (**none**): a test that exercises this rule and cites `MED-8.3`
+- `MED-8.4` (**none**): a test that exercises this rule and cites `MED-8.4`
+- `MED-8.5` (**none**): a test that exercises this rule and cites `MED-8.5`
 
 ## Test files
 
@@ -473,6 +1439,7 @@ Paths are relative to the repository root.
 - `governance.py`: `heart-core-rs/conformance/governance.py`
 - `killswitch.py`: `heart-core-rs/conformance/killswitch.py`
 - `killswitch.test.mjs`: `heart-monitor/test/killswitch.test.mjs`
+- `mcp.rs`: `heart-core-rs/crates/heart-core/tests/mcp.rs`
 - `monitor.test.mjs`: `heart-monitor/test/monitor.test.mjs`
 - `profile.rs`: `heart-core-rs/crates/heart-core/tests/profile.rs`
 - `prop_brain.rs`: `heart-core-rs/crates/heart-core/tests/prop_brain.rs`

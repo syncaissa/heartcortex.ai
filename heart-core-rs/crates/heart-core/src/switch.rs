@@ -4300,7 +4300,7 @@ pub const APPROVAL_TYPES: [&str; 6] = ["lift", "restore", "extend", "policy", "w
 pub const PASSKEY_ROLES: [&str; 3] = ["owner", "operator", "key-holder"];
 
 /// The fixed display template of a canonical action
-/// (`schemas/1.0/approval-action.txt`): the trusted display shows exactly
+/// (`schemas/1.1/approval-action.txt`): the trusted display shows exactly
 /// this text. The Policy line is left out when the action has none.
 pub const APPROVAL_TEMPLATE: &str = "HEART-CORTEX approval\nApprove: {type}\nSubject: {subject}\nScope: {scope}\nDevices: {devices}\nKind: {kind}\nWait before it acts: {wait} s\nPolicy: {policy}\nRequest: {request}\nProposed by: {proposer}\nCode: {code}\n";
 

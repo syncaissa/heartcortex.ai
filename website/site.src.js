@@ -8,6 +8,21 @@
 
 const SITE = /*SITE_CONTENT*/ null;
 
+// ---- the versions of the standard, side by side: /spec/1.1/ (current) and /spec/1.0/ (published, unchanged).
+// /spec, /start and the old /spec/<file> addresses lead to the current version; a file only 1.0 has leads to 1.0.
+const SPECV = SITE?.spec || { current: "1.1", versions: ["1.1", "1.0"] };
+const CUR = SPECV.current;
+// How each version is named on the pages (owner, 9 Dec 2026: the release is "HEART-CORTEX 1.1 Candidate").
+const VL = (v) => SPECV.labels?.[v] || v;
+const OLDER = SPECV.versions.filter((v) => v !== CUR);
+const CHANGES = `/spec/${CUR}/HEART-Start-Here.md#changes-from-10-informative`;
+const specVersionOf = (path) => (path.match(/^spec\/(\d+\.\d+)\//) || [])[1] || null;
+// The documents of one version's index: its own standard, and (for the current one) the guides and the Core.
+const docsOf = (v) => SITE.docs.filter((d) => d.version === v || (!d.version && v === CUR));
+// A line naming the current version, its changes and the earlier one.
+const versionNote = () => `<p class="vernote"><strong>Current: HEART-CORTEX ${VL(CUR)}.</strong> <a href="${CHANGES}">Changes from 1.0</a> ·
+${OLDER.map((v) => `<a href="/spec/${v}">HEART-CORTEX ${VL(v)}</a>, as published`).join(" · ")}</p>`;
+
 const TYPES = { md: "text/markdown; charset=utf-8", json: "application/json", yaml: "text/yaml; charset=utf-8", yml: "text/yaml; charset=utf-8",
   h: "text/plain; charset=utf-8", c: "text/plain; charset=utf-8", txt: "text/plain; charset=utf-8", py: "text/plain; charset=utf-8" };
 const typeOf = (path) => TYPES[path.split(".").pop()] || "text/plain; charset=utf-8";
@@ -66,6 +81,7 @@ function mdList(lines, i) {
 }
 
 function markdown(md) {
+  if (globalThis.__heartMarkdownLog) globalThis.__heartMarkdownLog.push(md.length);   // tests: what is rendered per request
   const lines = md.replace(/\r/g, "").split("\n");
   const out = [];
   let i = 0, m;
@@ -259,6 +275,8 @@ details.older[open] summary{border-bottom:1px solid var(--border);background:var
 .tracks .card{border-top:4px solid var(--border)} .tracks .card.t1{border-top-color:var(--ok)} .tracks .card.t2{border-top-color:var(--link)} .tracks .card.t3{border-top-color:var(--brand)}
 .tracks .card h3{margin-top:.2rem} .tracks .card .meta{display:block;margin:.5rem 0 .6rem;font-size:.82rem;color:var(--muted)} .tracks .card .go{display:block;margin-top:.7rem;font-weight:600;font-size:.9rem}
 .trackbar{border:1px solid var(--border);border-left:4px solid var(--brand);border-radius:.5rem;background:var(--subtle);padding:.6rem .9rem;margin:0 0 1.4rem;font-size:.92rem}
+.verbar{border:1px solid var(--border);border-left:4px solid var(--link);border-radius:.5rem;background:var(--subtle);padding:.5rem .9rem;margin:0 0 1rem;font-size:.92rem}
+.verbar.old{border-left-color:var(--warn,#b7791f)} .verbar b{margin-right:.3rem} .vernote{margin:.2rem 0 1rem}
 .trackbar b{margin-right:.3rem} .row .trackline{display:block;color:var(--muted);font-size:.84rem;margin-top:.15rem}
 .md li.task{list-style:none;margin-left:-1.3rem} .md li.task input{margin-right:.4rem;vertical-align:-.1rem}
 .md h1 a.anchor,.md h2 a.anchor,.md h3 a.anchor{opacity:0;margin-left:.4rem;font-weight:400} .md :is(h1,h2,h3):hover a.anchor{opacity:.6}
@@ -282,37 +300,39 @@ const dotColour = (name) => { let h = 0; for (const c of String(name)) h = (h * 
 
 const TRACKS = [
   { n: 1, who: "Products that watch themselves and tell a person.", eg: "A dog collar that reports its own faults, a birdhouse camera, a soil sensor, a PLC you only watch.",
-    claim: "HEART Basic · A1", time: "about 1 hour 45 minutes", href: "/spec/HEART-Track-1.md" },
+    claim: "HEART Basic · A1", time: "about 1 hour 45 minutes" },
   { n: 2, who: "Products people log in to, change, update, approve and connect.", eg: "A thermostat with an owner's app, a collar with lost mode, signed updates, a Gateway, MQTT sensors.",
-    claim: "HEART Connected · A1 or A2", time: "1 hour 30 minutes to 2 hours more", href: "/spec/HEART-Track-2.md" },
+    claim: "HEART Connected · A1 or A2", time: "1 hour 30 minutes to 2 hours more" },
   { n: 3, who: "Products that act on their own, use an AI brain, run fleets, or move.", eg: "Self-healing Playbooks, an AI that proposes fixes, fleet rollouts, robots, heavy machines, spacecraft.",
-    claim: "HEART Full · A3 to A5", time: "1 hour 20 minutes to 4 hours more, in three stops", href: "/spec/HEART-Track-3.md" },
+    claim: "HEART Full · A3 to A5", time: "1 hour 20 minutes to 4 hours more, in three stops" },
 ];
+const trackHref = (n, v = CUR) => `/spec/${v}/HEART-Track-${n}.md`;
 const trackName = (n) => SITE.trackNames?.[n] || String(n);
 const trackTag = (n) => `<span class="trk t${n}" title="${esc(trackName(n))}">${esc(trackName(n))}</span>`;
 const trackTags = (d) => (d.tracks || []).map(trackTag).join("");
 
-function trackCards() {
-  return `<div class="tracks">${TRACKS.map((t) => `<a class="card t${t.n}" href="${t.href}">${trackTag(t.n)}<h3>${esc(trackName(t.n))}</h3>
+function trackCards(v = CUR) {
+  return `<div class="tracks">${TRACKS.map((t) => `<a class="card t${t.n}" href="${trackHref(t.n, v)}">${trackTag(t.n)}<h3>${esc(trackName(t.n))}</h3>
 <p>${esc(t.who)}</p><span class="meta">${esc(t.eg)}</span><p><strong>${esc(t.claim)}</strong> · ${esc(t.time)}</p><span class="go">Read Track ${t.n} →</span></a>`).join("")}</div>`;
 }
 
 async function homePage(env, user) {
-  const docs = SITE.docs.filter((d) => d.group === "Standard").slice(0, 6);
+  const docs = SITE.docs.filter((d) => d.group === "Standard" && d.version === CUR).slice(0, 6);
   const pub = await publishedOrNull(env);
   const latest = pub?.m.releases[0];
   const showPaper = SITE.showPaper && pub?.m.papers.length;
   return page(200, "HEART-CORTEX: an open standard for embedded AI", `${DOC_CSS}
-<section class="hero"><div class="hero-text"><span class="pill">Open standard · Apache-2.0${latest ? ` · templates ${esc(latest.release)}` : ""}</span>
+<section class="hero"><div class="hero-text"><span class="pill">Open standard · HEART-CORTEX ${VL(CUR)} · Apache-2.0${latest ? ` · templates ${esc(latest.release)}` : ""}</span>
 <h1><span class="grad">HEART-CORTEX</span><br>Every system deserves a heart</h1>
 <p class="lead"><strong>HEART:</strong> Holistic Evolving AI for Reconnaissance &amp; Tending.<br><strong>CORTEX:</strong> Control and Oversight of Reasoning, Trust and EXecution.<br>
 <strong>HEART is the device's gatekeeper: it knows how the device is, and no AI changes anything without passing it.</strong><br>
 HEART keeps a product healthy; CORTEX keeps people in control of its AI. A small, standard part that lives inside every app, product and device,
 is always aware of what is happening in it, and cares for it.</p>
-<div class="cta"><a class="btn primary big" href="/start">${ICON.book} Start here</a><a class="btn big" href="/spec">Read the standard</a><a class="btn big" href="/docs">Documentation</a><a class="btn big" href="/downloads">${ICON.down} Download a template</a></div>
+<div class="cta"><a class="btn primary big" href="/start">${ICON.book} Start here</a><a class="btn big" href="/spec">Read the standard</a><a class="btn big" href="/docs">Documentation</a><a class="btn big" href="/heart-api/docs/Manual.md">Connect AI (HEART API)</a><a class="btn big" href="/downloads">${ICON.down} Download a template</a></div>
+${versionNote()}
 <p class="quote">The brain can live anywhere. The heart lives in every system.</p>
-<div class="stats"><div><b>${latest ? latest.templates.length : "17"}</b><span>templates</span></div><div><b>${SITE.docs.length}</b><span>documents</span></div>
-<div><b>${SITE.schemas.length}</b><span>JSON schemas</span></div><div><b>${SITE.problems.length}</b><span>problem types</span></div></div></div>
+<div class="stats"><div><b>${latest ? latest.templates.length : "17"}</b><span>templates</span></div><div><b>${docsOf(CUR).length}</b><span>documents</span></div>
+<div><b>${SITE.schemas.filter((x) => x.startsWith(`${CUR}/`)).length}</b><span>JSON schemas ${CUR}</span></div><div><b>${SITE.problems.length}</b><span>problem types</span></div></div></div>
 <div class="hero-side"><div class="beat" role="img" aria-label="The HEART-CORTEX logo, its heart beating">
 <img src="/logo/beat-base.webp" width="800" height="800" alt=""><img class="traces" src="/logo/beat-traces.webp" width="800" height="800" alt="">
 <img class="heart" src="/logo/beat-heart.webp" width="800" height="800" alt=""></div></div></section>
@@ -334,38 +354,47 @@ ${trackCards()}
 ${showPaper ? `<a class="card" href="/paper.pdf"><div class="ico">${ICON.doc}</div><h3>Read the paper</h3><p>Why every system should have a HEART, how it works, and what has been tested.</p></a>` : ""}
 </div>
 <div class="panel"><div class="head">${ICON.book}<h2>The main documents</h2></div>
-${docs.map((d) => `<div class="row">${ICON.doc}<a class="grow" href="/spec/${esc(d.file)}">${esc(d.title)}</a>${trackTags(d)}</div>`).join("")}
-<div class="row">${ICON.folder}<a class="grow" href="/spec">Everything in the standard</a></div></div>`, user, {}, { wide: true, noTitle: true });
+${docs.map((d) => `<div class="row">${ICON.doc}<a class="grow" href="/${esc(d.dir)}/${esc(d.file)}">${esc(d.title)}</a>${trackTags(d)}</div>`).join("")}
+<div class="row">${ICON.folder}<a class="grow" href="/spec">Everything in the standard, HEART-CORTEX ${VL(CUR)}</a></div>
+<div class="row">${ICON.doc}<a class="grow" href="${CHANGES}">Changes from 1.0</a><span class="muted">what ${CUR} adds, and what is stricter</span></div>
+${OLDER.map((v) => `<div class="row">${ICON.folder}<a class="grow" href="/spec/${v}">HEART-CORTEX ${VL(v)}</a><span class="muted">the earlier version, as published</span></div>`).join("")}</div>`, user, {}, { wide: true, noTitle: true });
 }
 
-function specIndex(user, track = 0) {
-  const shown = track ? SITE.docs.filter((d) => d.tracks?.includes(track)) : SITE.docs;
+// The index of one version of the standard: /spec and /spec/1.1 (current), /spec/1.0 (as published).
+function specIndex(user, track = 0, v = CUR) {
+  const all = docsOf(v), base = v === CUR ? "/spec" : `/spec/${v}`;
+  const shown = track ? all.filter((d) => d.tracks?.includes(track)) : all;
   const groups = [...new Set(shown.map((d) => d.group))];
   const row = (d) => `<div class="row">${ICON.doc}<div class="grow"><a href="/${d.dir}/${esc(d.file)}">${esc(d.title)}</a>${
     track && d.track ? `<span class="trackline">${esc(d.track)}</span>` : ""}</div>${trackTags(d)}<span class="muted">${esc(d.dir)}/${esc(d.file)}</span></div>`;
   const body = groups.map((g) => `<div class="panel"><div class="head">${ICON.folder}<h2>${esc(g)}</h2><span class="tag">${shown.filter((d) => d.group === g).length}</span></div>${
     shown.filter((d) => d.group === g).map(row).join("")}</div>`).join("");
   const filter = `<p class="note">Show the documents of one track, with the sections it reads: ${[1, 2, 3].map((n) =>
-    n === track ? `<strong>Track ${n}</strong>` : `<a href="/spec?track=${n}">${esc(trackName(n))}</a>`).join(" · ")}${track ? ` · <a href="/spec">every document</a>` : ""}</p>`;
+    n === track ? `<strong>Track ${n}</strong>` : `<a href="${base}?track=${n}">${esc(trackName(n))}</a>`).join(" · ")}${track ? ` · <a href="${base}">every document</a>` : ""}</p>`;
+  const bar = v === CUR
+    ? `<div class="verbar"><b>HEART-CORTEX ${esc(VL(v))}</b> current · <a href="${CHANGES}">Changes from 1.0</a> · ${OLDER.map((o) => `<a href="/spec/${o}">HEART-CORTEX ${VL(o)}</a>`).join(" · ")}</div>`
+    : `<div class="verbar old"><b>HEART-CORTEX ${esc(VL(v))}</b> an earlier version, exactly as published · <a href="/spec">HEART-CORTEX ${VL(CUR)} (current)</a> · <a href="${CHANGES}">Changes from 1.0</a></div>`;
   if (track) {
     const t = TRACKS[track - 1];
-    return page(200, `${trackName(track)}, the documents`, `${DOC_CSS}
-<p class="lead" style="margin:0 0 1rem;text-align:left">${esc(t.who)} <a href="${t.href}">The Track ${track} reading list</a> gives the order and the time for each.
+    return page(200, `${trackName(track)}, the documents${v === CUR ? "" : ` (HEART-CORTEX ${VL(v)})`}`, `${DOC_CSS}${bar}
+<p class="lead" style="margin:0 0 1rem;text-align:left">${esc(t.who)} <a href="${trackHref(track, v)}">The Track ${track} reading list</a> gives the order and the time for each.
 ${track > 1 ? `Track ${track} includes everything in Track ${track - 1}.` : ""} Each document below says which of its sections each track reads.</p>${filter}${body}`, user, {}, { wide: true });
   }
   const byVersion = {};
-  for (const s of SITE.schemas) (byVersion[s.split("/")[0]] ||= []).push(s);
-  return page(200, "The HEART-CORTEX standard", `${DOC_CSS}
+  for (const s of SITE.schemas) if (v === CUR || s.startsWith(`${v}/`)) (byVersion[s.split("/")[0]] ||= []).push(s);
+  return page(200, v === CUR ? "The HEART-CORTEX standard" : `The HEART-CORTEX standard, version ${VL(v)}`, `${DOC_CSS}${bar}
 <p class="lead" style="margin:0 0 1.4rem;text-align:left">Everything that defines HEART-CORTEX (HEART for short): how to reach a system, what lives inside it, and how it is tested. Each document is also available as Markdown.</p>
 <div class="panel"><div class="head">${ICON.book}<h2>Start here: you do not have to read it all</h2></div><div style="padding:0 1rem">
-<p>Pick the track for your product. Each lists the exact sections to read, in order, and where to stop. <a href="/start">Not sure which? Answer four questions.</a></p>${trackCards()}</div></div>
+<p>Pick the track for your product. Each lists the exact sections to read, in order, and where to stop. <a href="/spec/${v}/HEART-Start-Here.md">Not sure which? Answer four questions.</a></p>${trackCards(v)}</div></div>
 ${filter}${body}
 <div class="panel"><div class="head">${ICON.code}<h2>Machine-readable</h2></div>
-<div class="row">${ICON.code}<a class="grow" href="/spec/openapi/heart-api-1.0.yaml">OpenAPI description of the HEART API</a><span class="muted">YAML</span></div>
-<div class="row">${ICON.folder}<a class="grow" href="/problems">Problem types</a><span class="muted">the <code>type</code> of every HEART error</span></div>
-<div class="row">${ICON.folder}<a class="grow" href="/faults">Fault codes</a><span class="muted">every standard code, with causes and fixes; also as <a href="/spec/fault-codes/1.0/fault-codes.json">JSON</a></span></div>
-${Object.keys(byVersion).sort((a, b) => compareVersions(b, a)).map((v) => `<div class="row">${ICON.folder}<div class="grow">JSON schemas ${esc(v)}, at their <code>$id</code> addresses<br>
-<span class="muted">${byVersion[v].map((s) => `<a href="/schemas/${esc(s)}">${esc(s.split("/").pop().replace(".schema.json", ""))}</a>`).join(" · ")}</span></div></div>`).join("")}
+<div class="row">${ICON.code}<a class="grow" href="/spec/${v}/openapi/heart-api-1.0.yaml">OpenAPI description of the HEART API</a><span class="muted">YAML</span></div>
+<div class="row">${ICON.folder}<a class="grow" href="${v === CUR ? "/problems" : `/problems/${v}`}">Problem types</a><span class="muted">the <code>type</code> of every HEART error</span></div>
+${v === CUR ? `<div class="row">${ICON.folder}<a class="grow" href="/faults">Fault codes</a><span class="muted">every standard code, with causes and fixes; also as <a href="/spec/${v}/fault-codes/1.0/fault-codes.json">JSON</a></span></div>`
+    : `<div class="row">${ICON.code}<a class="grow" href="/spec/${v}/fault-codes/1.0/fault-codes.json">Fault codes</a><span class="muted">JSON</span></div>`}
+<div class="row">${ICON.folder}<a class="grow" href="/spec/${v}/">Every file of HEART-CORTEX ${esc(VL(v))}</a><span class="muted">examples, profiles, tools</span></div>
+${Object.keys(byVersion).sort((a, b) => compareVersions(b, a)).map((sv) => `<div class="row">${ICON.folder}<div class="grow">JSON schemas ${esc(sv)}, at their <code>$id</code> addresses${sv === "1.0" && v === CUR ? " (unchanged since 1.0)" : ""}<br>
+<span class="muted">${byVersion[sv].map((s) => `<a href="/schemas/${esc(s)}">${esc(s.split("/").pop().replace(".schema.json", ""))}</a>`).join(" · ")}</span></div></div>`).join("")}
 </div>`, user, {}, { wide: true });
 }
 
@@ -376,23 +405,58 @@ function siteLinksOnly(html, path) {
   return html.replace(/<a href="([^"#:]+)(#[^"]*)?">([\s\S]*?)<\/a>/g, (all, href, hash, label) => {
     if (href.startsWith("/")) return all;
     const target = decodeURIComponent(new URL(href, base).pathname.slice(1));
-    if (SITE.files[target] !== undefined || target.endsWith("/") || SITE.assets?.[assetKey(`/${target}`)]) return all;
-    if (Object.keys(SITE.files).some((k) => k.startsWith(`${target}/`))) return all;
+    if (hasFile(target) || target.endsWith("/") || SITE.assets?.[assetKey(`/${target}`)] || inB2(`/${target}`)) return all;
+    if (siteFileNames().some((k) => k.startsWith(`${target}/`))) return all;
     return label;
   });
 }
 
-function docPage(user, path) {
-  const md = SITE.files[path];
+// A document as HTML: its article (Markdown rendered, links to files not on the site reduced to their words, an anchor on
+// each heading) and its list of contents. website/build.mjs runs this for every document kept in B2 and stores the
+// result there too (SITE.pre[path]), so a page never renders Markdown when it is asked for.
+function renderDoc(md, path) {
   const html = siteLinksOnly(markdown(md), path).replace(/<h([123]) id="([^"]*)">([\s\S]*?)<\/h\1>/g, (_, n, id, inner) => `<h${n} id="${id}">${inner}<a class="anchor" href="#${id}" aria-label="Link to this section">#</a></h${n}>`);
   const toc = [...html.matchAll(/<h([23]) id="([^"]*)">([\s\S]*?)<a class="anchor"/g)].map(([, n, id, inner]) =>
     `<a class="l${n}" href="#${id}">${inner.replace(/<[^>]+>/g, "")}</a>`).join("");
+  return { html, toc };
+}
+
+// A pre-rendered document's stored bytes: its contents, then its article up to the end of its title (</h1>), then the
+// rest. Only the first two parts are read as text; the rest goes into the page as bytes (page(): opts.splice).
+const utf8dec = new TextDecoder();
+async function docPage(env, user, path) {
+  const pre = SITE.pre?.[path];
+  let html, toc, title, splice = null;
+  if (pre) {
+    const bytes = await b2Bytes(env, pre);
+    if (bytes && bytes.length === pre.size) {
+      toc = utf8dec.decode(bytes.subarray(0, pre.toc));
+      html = utf8dec.decode(bytes.subarray(pre.toc, pre.head)) + PAGE_SPLICE;
+      splice = bytes.subarray(pre.head);
+      title = SITE.titles?.[path] ?? path.split("/").pop();
+    }
+  }
+  const md = html === undefined ? await siteText(env, path) : "";
+  if (html === undefined && md !== null) { ({ html, toc } = renderDoc(md, path)); title = docTitle(md, path.split("/").pop()); }
+  if (html === undefined) return page(503, "Try again in a minute", `<p>This document could not be loaded just now. Try again in a minute.</p><p><a href="/${esc(path)}?raw=1">The Markdown file</a> · <a href="/docs">All documentation</a></p>`, user, { "Retry-After": "60", "Cache-Control": "no-store" });
   const d = SITE.docs.find((x) => `${x.dir}/${x.file}` === path);
-  const isGuide = /^spec\/HEART-(Start-Here|Track-\d)/.test(path);
-  const bar = d?.track && !isGuide ? `<div class="trackbar"><b>Reading tracks</b>${trackTags(d)}<br>${esc(d.track)} <a href="/start">Which track am I?</a></div>` : "";
-  return page(200, docTitle(md, path.split("/").pop()), `${DOC_CSS}<div class="docgrid">
-<nav class="toc" aria-label="On this page"><b>On this page</b>${toc}<b style="margin-top:1rem">Source</b><a href="/${esc(path)}?raw=1">Markdown</a>${/^(spec|guides)\//.test(path) ? `<a href="/spec">All documents</a><a href="/docs">Documentation</a>` : `<a href="/docs">All documentation</a><a href="/spec">The standard</a>`}</nav>
-<article class="md">${bar ? html.replace(/(<\/h1>)/, `$1${bar}`) : html}</article></div>`, user, {}, { wide: true, noTitle: true });
+  const v = specVersionOf(path);
+  const isGuide = /^spec\/\d+\.\d+\/HEART-(Start-Here|Track-\d)/.test(path);
+  const bar = d?.track && !isGuide ? `<div class="trackbar"><b>Reading tracks</b>${trackTags(d)}<br>${esc(d.track)} <a href="${v && v !== CUR ? `/spec/${v}/HEART-Start-Here.md` : "/start"}">Which track am I?</a></div>` : "";
+  // Which version of the standard this is, and the same document in the other version, where it has one.
+  let ver = "";
+  if (v) {
+    const rest = path.slice(`spec/${v}/`.length);
+    const others = SPECV.versions.filter((o) => o !== v && hasFile(`spec/${o}/${rest}`));
+    const sw = others.map((o) => `<a href="/spec/${o}/${esc(rest)}">This document in HEART-CORTEX ${VL(o)}${o === CUR ? " (current)" : ""}</a>`).join(" · ");
+    ver = v === CUR
+      ? `<div class="verbar"><b>HEART-CORTEX ${esc(VL(v))}</b> current · ${sw || `New in ${esc(v)}: not in ${OLDER.map((o) => `<a href="/spec/${o}">HEART-CORTEX ${VL(o)}</a>`).join(", ")}`} · <a href="${CHANGES}">Changes from 1.0</a></div>`
+      : `<div class="verbar old"><b>HEART-CORTEX ${esc(VL(v))}</b> an earlier version, exactly as published · ${sw || `<a href="/spec">HEART-CORTEX ${VL(CUR)} (current)</a>`} · <a href="${CHANGES}">Changes from 1.0</a></div>`;
+  }
+  const head = ver + bar;
+  return page(200, `${title}${v && v !== CUR ? ` (HEART-CORTEX ${VL(v)})` : ""}`, `${DOC_CSS}<div class="docgrid">
+<nav class="toc" aria-label="On this page"><b>On this page</b>${toc}<b style="margin-top:1rem">Source</b><a href="/${esc(path)}?raw=1">Markdown</a>${v ? `<a href="/spec/${v}">All documents of ${esc(v)}</a><a href="/docs">Documentation</a>` : /^guides\//.test(path) ? `<a href="/spec">All documents</a><a href="/docs">Documentation</a>` : `<a href="/docs">All documentation</a><a href="/spec">The standard</a>`}</nav>
+<article class="md">${head ? (/<\/h1>/.test(html) ? html.replace(/(<\/h1>)/, () => `</h1>${head}`) : head + html) : html}</article></div>`, user, {}, { wide: true, noTitle: true, splice });
 }
 
 // ---- Documentation (/docs): every manual, grouped by what the reader wants to do
@@ -403,9 +467,16 @@ const DOC_SECTIONS = [
     ["docs/Quick-Start.md", "Five paths, 5 to 20 minutes each: watch the live demos, give a program a HEART, choose a template, pick a reading track, or try Docker with a HEART."],
     ["/start", "Start here: the three reading tracks", "Four questions tell you which parts of the standard your product needs, in order, and where to stop."],
     ["/monitor/demos", "Live demos", "Nine simulated products with a HEART, running now: watch faults being noticed and resolved."]] },
+  { id: "ai", title: "Connect AI: the HEART API", intro: "Let the HEART in your device use Claude, ChatGPT and other models through one standard request, at api.heartcortex.ai or on your own copy.", items: [
+    ["heart-api/docs/Manual.md", "The whole manual, for anyone building a product, from a dog collar to a spacecraft: how the AI proposes and the device decides, the eight steps to connect your product, the rules by kind of product, the full reference, tested code in Python and JavaScript, and the checks before you ship."],
+    ["heart-api/docs/Product-Recipes.md", "Sixteen products worked through with a real request and a real answer each: dog collar, robot vacuum, thermostat, smart lock, EV charger, 3D printer, greenhouse, pump station, cobot arm, warehouse robot, delivery drone, electric car, cardiac implant monitor, planetary rover, satellite and online shop, and which recipe to start from for anything else."],
+    ["/heart-api/openapi.yaml", "OpenAPI description of the gateway", "The machine-readable reference (OpenAPI 3.1, self-contained): generate a client in any language."],
+    ["heart-api/docs/API-Guide.md", "Step by step: sign in, choose your own AI key or Demo AI, create a device key, make your first call, ask for proposals, connect heartd, and go through a Command Center for devices that act on their own."],
+    ["heart-api/README.md", "The API in one table, the seven rules of a Reasoning Gateway and how this one meets them, and how to run your own copy from one file."],
+    ["https://api.heartcortex.ai/docs", "API reference", "The live reference: every field of the request and the answer, errors, and today's limits."]] },
   { id: "monitor", title: "Use HEART Hub", intro: "Watch your devices from anywhere, change their settings, and ask an AI about them.", items: [
     ["docs/HEART-Monitor-Owner-Manual.md", "Every step, with screenshots: sign in, register, read the device page, change a setting with an emailed code, connect Claude, Ask AI, approvals, sharing and troubleshooting."],
-    ["spec/HEART-Monitor-1.0.md", "The rules behind it: what a device sends, how the site signs requests, what the device checks, and the privacy rules."]] },
+    [`spec/${CUR}/HEART-Monitor-1.0.md`, "The rules behind it: what a device sends, how the site signs requests, what the device checks, and the privacy rules."]] },
   { id: "iot", title: "IoT devices", intro: "Small connected devices: report health to HEART Hub in a few lines, over HTTPS or MQTT.", items: [
     ["docs/HEART-for-IoT.md", "What a small device sends: the light report, alerts, up to 64 figures, sleeping without looking dead, changes from the owner, MQTT, what it can claim, and privacy."],
     ["iot-examples/README.md", "A sensor in about 30 lines on MicroPython or the Arduino core for the ESP32, and a bridge from MQTT to HEART Hub, with their tests."]] },
@@ -429,8 +500,10 @@ const DOC_SECTIONS = [
   { id: "guides", title: "Product guides", intro: "Whole products worked through, from what to watch to which faults matter.", guides: true },
   { id: "simulators", title: "Demo simulators", intro: "Each demo is one Python file you can run on your own computer, with its own end-to-end test.", simulators: true },
   { id: "reference", title: "Reference", intro: "The standard itself, and what machines read.", items: [
-    ["/spec", "The standard", "Every document: the API and Core standards, the nine parts, profiles, advisories and design notes."],
-    ["/spec/openapi/heart-api-1.0.yaml", "OpenAPI description", "All 136 operations of the HEART API, in YAML."],
+    ["/spec", `The standard, HEART-CORTEX ${VL(CUR)}`, "Every document: the API and Core standards, the nine parts, profiles, advisories and design notes."],
+    [CHANGES, "Changes from 1.0", `What HEART-CORTEX ${VL(CUR)} adds to 1.0, every behaviour that is stricter, and the new schemas/${CUR}/ folder.`],
+    ...OLDER.map((v) => [`/spec/${v}`, `The standard, HEART-CORTEX ${VL(v)}`, `The earlier version, exactly as published, with its schemas at /schemas/${v}/.`]),
+    [`/spec/${CUR}/openapi/heart-api-1.0.yaml`, "OpenAPI description", "All 202 operations of the HEART API, in YAML."],
     ["/problems", "Problem types", "The meaning of every HEART error type."],
     ["/system-code", "Fault codes", "Every standard fault code with its H-number, such as HEART storage.full (H-04002): likely causes, how to fix it, and what the HEART does by itself."],
     ["/downloads", "Downloads", "Every template, all templates in one zip, and the Rust HEART Core, in every version."],
@@ -441,6 +514,7 @@ const DOC_SECTIONS = [
 // "Understanding HEART-CORTEX" (docs/Understanding-HEART.md), shown on the Documentation page itself: its seventeen sections
 // with a list of contents, so the main ideas are on the page and not one click away.
 function understanding() {
+  if (SITE.understanding !== undefined) return SITE.understanding;   // rendered by website/build.mjs
   const path = "docs/Understanding-HEART.md", md = SITE.files[path];
   if (md === undefined) return "";
   const body = md.replace(/^# .*\n+/, "").replace(/^\*\*[^\n]*\*\*\n+---\n+/, "").replace(/\n---\n+## Where next[\s\S]*$/, "\n");
@@ -454,18 +528,18 @@ function understanding() {
 
 function docsIndex(user) {
   const row = ([href, a, b]) => {
-    const isFile = !href.startsWith("/");
-    if (isFile && SITE.files[href] === undefined) return "";
-    const title = isFile ? docTitle(SITE.files[href], href) : a, blurb = isFile ? a : b;
-    return `<div class="row">${isFile ? ICON.doc : ICON.folder}<div class="grow"><a href="/${esc(isFile ? href : href.slice(1))}"><strong>${esc(title)}</strong></a>
+    const external = /^https:\/\//.test(href), isFile = !href.startsWith("/") && !external;
+    if (isFile && !hasFile(href)) return "";
+    const title = isFile ? (SITE.titles?.[href] ?? docTitle(SITE.files[href], href)) : a, blurb = isFile ? a : b;
+    return `<div class="row">${isFile ? ICON.doc : ICON.folder}<div class="grow"><a href="${external ? esc(href) : `/${esc(isFile ? href : href.slice(1))}`}"><strong>${esc(title)}</strong></a>
 <span class="trackline">${esc(blurb)}</span></div></div>`;
   };
   const guideRows = () => SITE.docs.filter((d) => d.group === "Guides" && d.file !== "README.md").map((d) =>
     row([`guides/${d.file}`, "How HEART fits this product: its main job, what its HEART watches, its faults and what it may change."]));
-  const simRows = () => Object.keys(SITE.files).filter((f) => /^[a-z][A-Za-z0-9]*Simulator\/README\.md$/.test(f)).sort().map((f) =>
+  const simRows = () => siteFileNames().filter((f) => /^[a-z][A-Za-z0-9]*Simulator\/README\.md$/.test(f)).sort().map((f) =>
     row([f, "Run it, stage its faults, and watch its HEART notice them. Also live under Live demos."]));
   const realRows = () => {
-    const pages = Object.keys(SITE.files).filter((f) => /^docs\/real-devices\/[^/]+\.md$/.test(f) && !f.endsWith("/README.md")).sort();
+    const pages = siteFileNames().filter((f) => /^docs\/real-devices\/[^/]+\.md$/.test(f) && !f.endsWith("/README.md")).sort();
     return [row(["docs/real-devices/README.md", "Start here: the three ways a HEART is placed (inside, beside a controller, or outside), what every real device needs, and what to expect."]),
       ...pages.map((f) => row([f, "The device we assume, where its HEART runs, the code to change, build and install, the factory, the owner's view and bench tests."]))];
   };
@@ -474,10 +548,12 @@ function docsIndex(user) {
     if (!rows.join("")) return "";
     return `<div class="panel" id="${sec.id}"><div class="head">${ICON.book}<h2>${esc(sec.title)}</h2><span class="note">${esc(sec.intro)}</span></div>${rows.join("")}</div>`;
   }).join("");
-  const jump = DOC_SECTIONS.filter((sec) => sec.id !== "real" || SITE.files["docs/real-devices/README.md"] !== undefined).map((sec) => `<a class="tag" href="#${sec.id}">${esc(sec.title)}</a>`).join(" ");
+  const jump = DOC_SECTIONS.filter((sec) => sec.id !== "real" || hasFile("docs/real-devices/README.md")).map((sec) => `<a class="tag" href="#${sec.id}">${esc(sec.title)}</a>`).join(" ");
   return page(200, "Documentation", `${DOC_CSS}
 <p class="lead" style="margin:0 0 1rem;text-align:left">Every manual for HEART-CORTEX, in one place: how to use HEART Hub, how to build a HEART into a product,
 how to test and rate it, and how to run your own site. Each is also available as Markdown.</p>
+${versionNote()}
+<p class="note" style="margin:0 0 1rem">Reading the book HEART-CORTEX V1.1? Its corrections are in the <a href="/errata">Book errata</a>.</p>
 <div class="cards">
 <a class="card" href="#understanding"><div class="ico">${ICON.book}</div><h3>Understanding HEART-CORTEX</h3><p>The important ideas in seventeen short sections, in plain words, below on this page.</p></a>
 <a class="card" href="/docs/Quick-Start.md"><div class="ico">${ICON.book}</div><h3>Quick start</h3><p>Five short paths: pick what you want to do, and be done in minutes.</p></a>
@@ -493,7 +569,7 @@ ${sections}`, user, {}, { wide: true });
 // A folder of the standard or its schemas: a plain list of what is in it.
 function folderPage(user, dir) {
   const prefix = `${dir}/`, entries = new Set();
-  for (const k of Object.keys(SITE.files)) {
+  for (const k of siteFileNames()) {
     if (!k.startsWith(prefix)) continue;
     const rest = k.slice(prefix.length), slash = rest.indexOf("/");
     entries.add(slash < 0 ? rest : `${rest.slice(0, slash)}/`);
@@ -561,20 +637,32 @@ ${papers.length > 1 ? `<details class="older"><summary>The paper, earlier versio
   user, {}, { wide: true });
 }
 
+// The problem types: the current version's table (API Standard, Section 5.6), and 1.0's at /problems/1.0. A type's
+// address (https://heartcortex.ai/problems/<code>) has no version: its page gives the current meaning, and 1.0's
+// where it differs.
+const apiErrors = (v) => `/spec/${v}/HEART-API-Standard-1.0.md#56-errors`;
 function problemPage(user, code) {
   const p = SITE.problems.find((x) => x.code === code);
   if (!p) return null;
+  const old = p.since ? `<p class="note">New in HEART-CORTEX ${esc(VL(p.since))}: HEART-CORTEX ${VL("1.0")} does not have it.</p>`
+    : p.v10 ? `<table><tr><th>In HEART-CORTEX ${VL("1.0")}</th><td>HTTP ${p.v10.status}: ${mdInline(p.v10.meaning)} <a href="${apiErrors("1.0")}">(1.0, section 5.6)</a></td></tr></table>` : "";
   return page(200, p.title, `${DOC_CSS}<p><code>https://heartcortex.ai/problems/${esc(p.code)}</code></p>
 <table><tr><th>Code</th><td><code>${esc(p.code)}</code></td></tr><tr><th>HTTP status</th><td>${p.status}</td></tr><tr><th>Meaning</th><td>${mdInline(p.meaning)}</td></tr></table>
-<p>HEART errors are RFC 9457 <code>application/problem+json</code> documents. This page is the meaning of their <code>type</code>. See
-<a href="/spec/HEART-API-Standard-1.0.md#56-errors">API Standard, section 5.6</a>.</p><p><a href="/problems">All problem types</a></p>
+${old}<p>HEART errors are RFC 9457 <code>application/problem+json</code> documents. This page is the meaning of their <code>type</code>, in HEART-CORTEX ${VL(CUR)}. See
+<a href="${apiErrors(CUR)}">API Standard, section 5.6</a>.</p><p><a href="/problems">All problem types</a> · <a href="/problems/1.0">as in HEART-CORTEX ${VL("1.0")}</a></p>
 <p class="note">A problem type is an error from the HEART API. A problem on a device has a <a href="/system-code">fault code</a> instead, such as <code>HEART storage.full</code>.</p>`, user);
 }
 
-function problemsIndex(user) {
-  return page(200, "Problem types", `${DOC_CSS}<div class="scroll"><table><thead><tr><th>Code</th><th>HTTP</th><th>Meaning</th></tr></thead><tbody>${
-    SITE.problems.map((p) => `<tr><td><a href="/problems/${esc(p.code)}"><code>${esc(p.code)}</code></a></td><td>${p.status}</td><td>${mdInline(p.meaning)}</td></tr>`).join("")
+function problemsIndex(user, v = CUR) {
+  const list = v === CUR ? SITE.problems : SITE.problems10;
+  const mark = (p) => v !== CUR ? "" : p.since ? ` <span class="tag">new in ${esc(p.since)}</span>` : p.v10 ? ` <span class="tag">changed since 1.0</span>` : "";
+  return page(200, v === CUR ? "Problem types" : `Problem types, HEART-CORTEX ${VL(v)}`, `${DOC_CSS}${v === CUR
+    ? `<div class="verbar"><b>HEART-CORTEX ${VL(CUR)}</b> current · <a href="/problems/1.0">The problem types of HEART-CORTEX ${VL("1.0")}</a></div>`
+    : `<div class="verbar old"><b>HEART-CORTEX ${esc(VL(v))}</b> as published · <a href="/problems">The problem types of HEART-CORTEX ${VL(CUR)} (current)</a></div>`}
+<div class="scroll"><table><thead><tr><th>Code</th><th>HTTP</th><th>Meaning</th></tr></thead><tbody>${
+    list.map((p) => `<tr><td><a href="/problems/${esc(p.code)}"><code>${esc(p.code)}</code></a>${mark(p)}</td><td>${p.status}</td><td>${mdInline(p.meaning)}</td></tr>`).join("")
   }</tbody></table></div>
+<p>From the <a href="${apiErrors(v)}">API Standard ${esc(v)}, section 5.6</a>.</p>
 <p class="note">These are errors from the HEART API. A problem on a device has a fault code instead, such as <code>HEART storage.full</code> (<code>H-04002</code>):
 see <a href="/system-code">every fault code, by H-number</a>.</p>`, user, {}, { wide: true });
 }
@@ -582,7 +670,7 @@ see <a href="/system-code">every fault code, by H-number</a>.</p>`, user, {}, { 
 // ---- fault codes: Part 3, Section 5, and spec/fault-codes/1.0/fault-codes.json (the same codes, with causes and fixes).
 // /faults lists them by area, /faults/<code> is one code's page, and /system-code/H-AACCC finds a code by its H-number.
 
-const PART3 = "/spec/HEART-Part-3-Information-Model-1.0.md";
+const PART3 = `/spec/${CUR}/HEART-Part-3-Information-Model-1.0.md`;
 const EVENT_TYPES = `${PART3}#58-event-types-not-fault-codes`;
 const faultOf = (code) => SITE.faults.codes.find((c) => c.code === code);
 const faultsByH = () => [...SITE.faults.codes].sort((a, b) => a.h.localeCompare(b.h));
@@ -602,7 +690,7 @@ function faultTable(list) {
 const FAULT_FOOT = `<p class="note">Inside a message a code is written bare, <code>"code": "storage.full"</code>. In logs, tickets, documents and searches it is written
 <code>HEART storage.full</code>. Things that simply happen, such as <code>system.started</code>, are <a href="${EVENT_TYPES}">event types</a>, not faults.
 The codes are defined in <a href="${PART3}#54-the-standard-fault-codes">Part 3, Section 5.4</a>, and their H-numbers in <a href="${PART3}#57-h-numbers">Section 5.7</a>.
-All of it, as data: <a href="/spec/fault-codes/1.0/fault-codes.json">fault-codes.json</a>.</p>
+All of it, as data: <a href="/spec/${CUR}/fault-codes/1.0/fault-codes.json">fault-codes.json</a>.</p>
 <p><a href="/faults">All fault codes, by area</a> · <a href="/system-code">All fault codes, by H-number</a> · <a href="/problems">Problem types (API errors)</a></p>`;
 
 // One code's page: the only renderer, for both /faults/<code> and /system-code/<H-number>.
@@ -714,6 +802,50 @@ const assetCache = new Map();
 // The Docker screenshots' README names its PNG files; the site serves the same pictures, made small, from docs/img.
 const assetKey = (path) => { const m = path.match(/^\/experimentalDocker\/screenshots\/([A-Za-z0-9_-]+)\.png$/); return m ? `/docs/img/${m[1]}.webp` : path; };
 
+// Big files kept in B2 (website/build.mjs, SITE.b2), at the same addresses as if they were in this Worker.
+const inB2 = (path) => SITE.b2?.[assetKey(path).slice(1)] || null;
+const siteFileNames = () => [...Object.keys(SITE.files), ...Object.keys(SITE.b2 || {})];
+const hasFile = (path) => SITE.files[path] !== undefined || SITE.b2?.[path] !== undefined;
+// A text file of the site: inline, or read from B2 (through Cloudflare's cache), then kept in this isolate for a while.
+// null when B2 cannot be reached.
+const textCache = new Map();
+// A file kept in B2 as bytes, cached in this isolate like siteText; null when B2 cannot be reached.
+const bytesCache = new Map();
+async function b2Bytes(env, f) {
+  const key = `${env.B2_BUCKET_NAME}/${f.sha1}`;
+  if (bytesCache.has(key)) return bytesCache.get(key);
+  const r = await serveB2(env, f, fileName(f), "inline");
+  if (!r.ok) return null;
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  if (bytesCache.size >= 100) bytesCache.delete(bytesCache.keys().next().value);
+  bytesCache.set(key, bytes);
+  return bytes;
+}
+async function siteText(env, path) {
+  if (SITE.files[path] !== undefined) return SITE.files[path];
+  const f = SITE.b2?.[path];
+  return f ? b2Text(env, f) : null;
+}
+// A text file kept in B2 (f: {name, sha1, size}), through Cloudflare's cache and this isolate's; null when unreachable.
+async function b2Text(env, f) {
+  const key = `${env.B2_BUCKET_NAME}/${f.sha1}`;
+  if (textCache.has(key)) return textCache.get(key);
+  const r = await serveB2(env, f, fileName(f), "inline");
+  if (!r.ok) return null;
+  const text = await r.text();
+  if (textCache.size >= 200) textCache.delete(textCache.keys().next().value);
+  textCache.set(key, text);
+  return text;
+}
+// A file of the site served as it is (a picture, a schema, a Markdown file with ?raw, source code), from B2.
+function b2Asset(env, path, type) {
+  const f = inB2(path);
+  if (!f) return null;
+  if (!type && path.endsWith(".md")) return null;                       // a document: shown as a page (docPage)
+  const extra = f.type.startsWith("application/json") ? { "Access-Control-Allow-Origin": "*" } : {};
+  return serveB2(env, f, f.name.split("/").pop(), "inline", { "Cache-Control": "public, max-age=86400", ...extra, ...(type ? { "Content-Type": type } : {}) });
+}
+
 function asset(path) {
   const a = SITE.assets?.[assetKey(path)];
   if (!a) return null;
@@ -730,31 +862,53 @@ async function siteRoute(request, env, p, url, getUser) {
   let m;
   const logo = asset(p);
   if (logo) return logo;
+  const big = p.endsWith(".md") ? null : b2Asset(env, p, inB2(p)?.type.startsWith("image/") ? null : typeOf(p));
+  if (big) return big;
   if (p === "/robots.txt") return staticResponse("User-agent: *\nDisallow: /device/\nDisallow: /account\nDisallow: /api/\nDisallow: /login\n", "text/plain; charset=utf-8");
-  if ((m = p.match(/^\/schemas\/(\d+\.\d+\/[A-Za-z0-9_.-]+\.json)$/)) && SITE.files[`spec/schemas/${m[1]}`]) {
-    return staticResponse(SITE.files[`spec/schemas/${m[1]}`], "application/schema+json", { "Access-Control-Allow-Origin": "*" });
+  // A schema at its $id: /schemas/<v>/<name> is spec/<v>/schemas/<v>/<name>, so the 1.0 schemas come from the published
+  // 1.0 (never changed); a schema version with no standard of its own is in the current one.
+  if ((m = p.match(/^\/schemas\/((\d+\.\d+)\/[A-Za-z0-9_.-]+\.json)$/)) && (hasFile(`spec/${m[2]}/schemas/${m[1]}`) || hasFile(`spec/${CUR}/schemas/${m[1]}`))) {
+    const s = hasFile(`spec/${m[2]}/schemas/${m[1]}`) ? `spec/${m[2]}/schemas/${m[1]}` : `spec/${CUR}/schemas/${m[1]}`;
+    if (SITE.files[s] !== undefined) return staticResponse(SITE.files[s], "application/schema+json", { "Access-Control-Allow-Origin": "*" });
+    return b2Asset(env, `/${s}`, "application/schema+json");
   }
   const download = await downloadRoute(env, p);
   if (download) return download;
   const file = p.slice(1);
-  const isDoc = /^(spec|guides|docs|heart-core-rs|heart-templates|heart-monitor|heart-rating|experimentalDocker|ownMonitorServer|iot-examples|[a-z][A-Za-z0-9]*Simulator)\/[A-Za-z0-9_./-]+$/.test(file) && !file.includes("..") && SITE.files[file] !== undefined;
-  if (isDoc && (!file.endsWith(".md") || url.searchParams.has("raw"))) return staticResponse(SITE.files[file], typeOf(file));
+  const isDoc = /^(spec|guides|docs|heart-api|heart-core-rs|heart-templates|heart-monitor|heart-rating|experimentalDocker|ownMonitorServer|iot-examples|[a-z][A-Za-z0-9]*Simulator)\/[A-Za-z0-9_./-]+$/.test(file) && !file.includes("..") && hasFile(file);
+  if (isDoc && (!file.endsWith(".md") || url.searchParams.has("raw"))) {
+    return SITE.files[file] !== undefined ? staticResponse(SITE.files[file], typeOf(file)) : b2Asset(env, p, typeOf(file));
+  }
 
   // "Start here": the chooser between the three reading tracks.
-  if (p === "/start") return new Response(null, { status: 303, headers: { Location: "/spec/HEART-Start-Here.md", "Cache-Control": "public, max-age=3600" } });
+  if (p === "/start") return new Response(null, { status: 303, headers: { Location: `/spec/${CUR}/HEART-Start-Here.md`, "Cache-Control": "public, max-age=3600" } });
+  // The addresses from before the versions (/spec/<file>, /spec/<folder>/): the current version's, or 1.0's for what only
+  // 1.0 has. 302, not 301: they follow the current version when it changes.
+  if ((m = p.match(/^\/spec\/(?!\d+\.\d+(?:\/|$))([A-Za-z0-9_./-]+)$/)) && !m[1].includes("..")) {
+    const rest = m[1], dir = rest.replace(/\/$/, "");
+    const v = [CUR, ...OLDER].find((x) => hasFile(`spec/${x}/${rest}`) || siteFileNames().some((k) => k.startsWith(`spec/${x}/${dir}/`)));
+    if (v) return new Response(null, { status: 302, headers: { Location: `/spec/${v}/${rest}${url.search}`, "Cache-Control": "public, max-age=3600" } });
+  }
+  // The HEART API's folder opens on its README, which links the manual, the recipes and the rest.
+  if ((p === "/heart-api" || p === "/heart-api/") && hasFile("heart-api/README.md")) return new Response(null, { status: 303, headers: { Location: "/heart-api/README.md", "Cache-Control": "public, max-age=3600" } });
 
   const user = await getUser();
   if (p === "/") return homePage(env, user);
   if (p === "/docs" || p === "/docs/") return docsIndex(user);
-  if (p === "/spec" || p === "/guides") return specIndex(user, [1, 2, 3].includes(Number(url.searchParams.get("track"))) ? Number(url.searchParams.get("track")) : 0);
-  if (isDoc) return docPage(user, file);
-  if (/^(spec|guides)(\/[A-Za-z0-9_.-]+)+$/.test(file) && !file.includes("..")) {
-    const f = folderPage(user, file);
+  const track = [1, 2, 3].includes(Number(url.searchParams.get("track"))) ? Number(url.searchParams.get("track")) : 0;
+  if (p === "/spec" || p === "/spec/" || p === "/guides") return specIndex(user, track, CUR);
+  if ((m = p.match(/^\/spec\/(\d+\.\d+)\/?$/)) && SPECV.versions.includes(m[1])) return specIndex(user, track, m[1]);
+  if (isDoc) return docPage(env, user, file);
+  if (/^(spec|guides|heart-api)(\/[A-Za-z0-9_.-]+)+\/?$/.test(file) && !file.includes("..")) {
+    const f = folderPage(user, file.replace(/\/$/, ""));
     if (f) return f;
   }
-  if (p === "/monitor/demos" || p.startsWith("/monitor/demos/")) return demoRoute(user, p, Date.now());
+  { const m = p.match(/^\/monitor\/demos\/([a-z0-9-]+)\/ai$/); const d = m && DEMO_DEVICES.find((x) => x.slug === m[1]);
+    if (d) return demoAi(env, user, d, Date.now(), url.searchParams.get("ask") === "1"); }
+  if (p === "/monitor/demos" || p.startsWith("/monitor/demos/")) return demoRoute(user, p, Date.now(), env);
   if (p === "/downloads") return downloadsPage(env, user);
   if (p === "/problems") return problemsIndex(user);
+  if ((m = p.match(/^\/problems\/(\d+\.\d+)$/)) && SPECV.versions.includes(m[1])) return problemsIndex(user, m[1]);
   if ((m = p.match(/^\/problems\/([a-z0-9-]+)$/))) return problemPage(user, m[1]);
   if (p === "/faults") return faultsIndex(user);
   if ((m = p.match(/^\/faults\/([A-Za-z0-9.-]+)$/))) return faultRoute(user, m[1].toLowerCase());

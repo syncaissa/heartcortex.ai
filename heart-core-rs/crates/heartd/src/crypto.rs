@@ -470,11 +470,18 @@ impl Presence {
 
 pub const CALLER_HEADERS: [&str; 4] = ["heart-principal", "heart-clearance", "heart-scopes", "heart-caller"];
 
-fn signature_base(method: &str, path: &str, headers: &[(String, String)], params: &str) -> String {
+/// The signature label and covered components of HC 4.9.4(1) (Part 4).
+pub const CALLER_LABEL: &str = "heart";
+pub const CALLER_COMPONENTS: &str =
+    "(\"@method\" \"@target-uri\" \"heart-principal\" \"heart-clearance\" \"heart-scopes\" \"heart-caller\")";
+/// A signed set older than this is refused (HC 4.9.4(1)).
+pub const CALLER_MAX_AGE_SEC: u64 = 60;
+
+fn signature_base(method: &str, target_uri: &str, headers: &[(String, String)], params: &str) -> String {
     let value = |name: &str| {
         headers.iter().find(|(k, _)| k.eq_ignore_ascii_case(name)).map_or(String::new(), |(_, v)| v.clone())
     };
-    let mut base = format!("\"@method\": {method}\n\"@path\": {path}\n");
+    let mut base = format!("\"@method\": {method}\n\"@target-uri\": {target_uri}\n");
     for h in CALLER_HEADERS {
         base.push_str(&format!("\"{h}\": {}\n", value(h)));
     }
@@ -482,48 +489,219 @@ fn signature_base(method: &str, path: &str, headers: &[(String, String)], params
     base
 }
 
-/// Signs the Gateway's caller headers (RFC 9421), returning the
-/// `Signature-Input` and `Signature` values.
+/// Signs the Gateway's caller headers (RFC 9421, HC 4.9.4(1)): label
+/// `heart`, over the method, the full target URI and the four headers,
+/// returning the `Signature-Input` and `Signature` values.
 pub fn sign_caller_headers(
     identity: &Identity,
     method: &str,
-    path: &str,
+    target_uri: &str,
     headers: &[(String, String)],
     created: u64,
 ) -> (String, String) {
-    let params = format!(
-        "(\"@method\" \"@path\" \"heart-principal\" \"heart-clearance\" \"heart-scopes\" \"heart-caller\");created={created};keyid=\"{}\";alg=\"ed25519\"",
-        identity.kid
-    );
-    let base = signature_base(method, path, headers, &params);
-    (format!("sig1={params}"), format!("sig1=:{}:", STANDARD.encode(identity.sign(base.as_bytes()))))
+    let params = format!("{CALLER_COMPONENTS};created={created};keyid=\"{}\";alg=\"ed25519\"", identity.kid);
+    let base = signature_base(method, target_uri, headers, &params);
+    (
+        format!("{CALLER_LABEL}={params}"),
+        format!("{CALLER_LABEL}=:{}:", STANDARD.encode(identity.sign(base.as_bytes()))),
+    )
 }
 
-/// Verifies signed caller headers from a Gateway whose public key is known.
+/// What a request's Gateway signature showed.
+#[derive(Debug, PartialEq, Eq)]
+pub enum CallerSignature {
+    /// No signature labelled `heart`: the caller headers do not count.
+    Absent,
+    Valid,
+    /// Signed, but stale, malformed or not verified: refused with `401`.
+    Invalid(&'static str),
+}
+
+/// The member labelled `label` of an RFC 8941 dictionary header.
+fn member<'a>(header: &'a str, label: &str) -> Option<&'a str> {
+    header.split(',').map(str::trim).find_map(|m| m.strip_prefix(label).and_then(|r| r.strip_prefix('=')))
+}
+
+/// Verifies signed caller headers from the Gateway whose key the system
+/// pinned (HC 4.9.4(1)). `target_uri` is the request's full target URI.
+///
+/// The pinned key decides the algorithm (HC 4.9.4(1) names two): a 32-byte
+/// Ed25519 key verifies `ed25519`; a 65-byte uncompressed P-256 point
+/// verifies `ecdsa-p256-sha256` (RFC 9421 Section 3.3.4: `r || s`, 64
+/// bytes). An `alg` parameter, if sent, must name the pinned key's
+/// algorithm; any other algorithm is refused (HC 4.9.4(1)(a)).
 pub fn verify_caller_headers(
-    public_key: &[u8; 32],
+    public_key: &[u8],
     method: &str,
-    path: &str,
+    target_uri: &str,
     headers: &HashMap<String, String>,
     now: u64,
-) -> bool {
-    let (Some(input), Some(sig)) = (headers.get("signature-input"), headers.get("signature")) else { return false };
-    let Some(params) = input.strip_prefix("sig1=") else { return false };
-    let required = "(\"@method\" \"@path\" \"heart-principal\" \"heart-clearance\" \"heart-scopes\" \"heart-caller\")";
-    if !params.starts_with(required) {
-        return false;
-    }
-    let Some(created) = params.split(';').find_map(|p| p.strip_prefix("created=")).and_then(|c| c.parse::<u64>().ok())
-    else {
-        return false;
+) -> CallerSignature {
+    use CallerSignature::{Absent, Invalid, Valid};
+    let Some(params) = headers.get("signature-input").and_then(|h| member(h, CALLER_LABEL)) else { return Absent };
+    let Some(rest) = params.strip_prefix(CALLER_COMPONENTS).filter(|r| r.is_empty() || r.starts_with(';')) else {
+        return Invalid("The Gateway signature does not cover exactly the required components");
     };
-    if created + 60 < now || created > now + 5 {
-        return false;
+    let param = |name: &str| rest.split(';').find_map(|p| p.strip_prefix(name).and_then(|v| v.strip_prefix('=')));
+    let Some(created) = param("created").and_then(|c| c.parse::<u64>().ok()) else {
+        return Invalid("The Gateway signature has no created time");
+    };
+    if param("keyid").is_none() {
+        return Invalid("The Gateway signature has no keyid");
     }
-    let Some(sig) = sig.strip_prefix("sig1=:").and_then(|s| s.strip_suffix(':')).and_then(|s| STANDARD.decode(s).ok())
+    let alg = match public_key.len() {
+        32 => "ed25519",
+        65 if public_key[0] == 4 => "ecdsa-p256-sha256",
+        _ => return Invalid("The pinned Gateway key is neither Ed25519 nor P-256"),
+    };
+    if param("alg").is_some_and(|a| a != format!("\"{alg}\"")) {
+        return Invalid("The Gateway signature's algorithm is not the pinned key's");
+    }
+    if now.saturating_sub(created) > CALLER_MAX_AGE_SEC {
+        return Invalid("The Gateway's caller headers are more than 60 seconds old");
+    }
+    if created > now + 5 {
+        return Invalid("The Gateway's caller headers are dated in the future");
+    }
+    let Some(sig) = headers
+        .get("signature")
+        .and_then(|h| member(h, CALLER_LABEL))
+        .and_then(|s| s.strip_prefix(':'))
+        .and_then(|s| s.strip_suffix(':'))
+        .and_then(|s| STANDARD.decode(s).ok())
     else {
-        return false;
+        return Invalid("The Gateway signature is missing or malformed");
     };
     let list: Vec<(String, String)> = headers.iter().map(|(k, v)| (k.clone(), v.clone())).collect();
-    verify_ed25519(public_key, signature_base(method, path, &list, params).as_bytes(), &sig)
+    let base = signature_base(method, target_uri, &list, params);
+    let ok = match alg {
+        "ed25519" => verify_ed25519(public_key, base.as_bytes(), &sig),
+        _ => {
+            sig.len() == 64
+                && UnparsedPublicKey::new(&ECDSA_P256_SHA256_FIXED, public_key).verify(base.as_bytes(), &sig).is_ok()
+        }
+    };
+    if ok {
+        Valid
+    } else {
+        Invalid("The Gateway signature does not verify with the pinned key")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn gateway() -> Identity {
+        let path = std::env::temp_dir().join(format!("heartd-gw-key-{}", std::process::id()));
+        std::fs::write(&path, STANDARD.encode([7u8; 32])).unwrap();
+        let id = Identity::load_or_create(&path).unwrap();
+        let _ = std::fs::remove_file(&path);
+        id
+    }
+
+    fn caller() -> Vec<(String, String)> {
+        vec![
+            ("Heart-Principal".into(), "user:4711".into()),
+            ("Heart-Clearance".into(), "private".into()),
+            ("Heart-Scopes".into(), "heart.read heart.tend".into()),
+            ("Heart-Caller".into(), "human".into()),
+        ]
+    }
+
+    fn request(input: &str, signature: &str) -> HashMap<String, String> {
+        let mut h: HashMap<String, String> = caller().into_iter().map(|(k, v)| (k.to_ascii_lowercase(), v)).collect();
+        h.insert("signature-input".into(), input.into());
+        h.insert("signature".into(), signature.into());
+        h
+    }
+
+    const URI: &str = "https://pump.example:43278/heart/v1/rhythm?limit=5";
+
+    /// P4-GATEWAY-HEADER-AGE (Part 4, HC 4.9.4(1)): the Gateway signs with
+    /// the label `heart` over `@method`, `@target-uri` and the four headers,
+    /// with `created` and `keyid`; a correctly signed set more than 60 s old
+    /// is refused, and so is one for another target URI.
+    #[test]
+    fn p4_gateway_header_age_stale_signed_set_is_refused() {
+        let gw = gateway();
+        let public = gw.public_key();
+        let now = 1_800_000_000;
+        let (input, sig) = sign_caller_headers(&gw, "GET", URI, &caller(), now);
+        assert!(input.starts_with("heart=(\"@method\" \"@target-uri\" \"heart-principal\" \"heart-clearance\" \"heart-scopes\" \"heart-caller\");created="));
+        assert!(input.contains(&format!("keyid=\"{}\"", gw.kid())) && sig.starts_with("heart=:"));
+        let h = request(&input, &sig);
+        assert_eq!(verify_caller_headers(&public, "GET", URI, &h, now), CallerSignature::Valid);
+        assert_eq!(verify_caller_headers(&public, "GET", URI, &h, now + 60), CallerSignature::Valid);
+        assert!(
+            matches!(verify_caller_headers(&public, "GET", URI, &h, now + 61), CallerSignature::Invalid(_)),
+            "stale"
+        );
+        assert!(matches!(
+            verify_caller_headers(&public, "GET", "https://pump.example:43278/heart/v1/logs", &h, now),
+            CallerSignature::Invalid(_)
+        ));
+        assert!(matches!(verify_caller_headers(&public, "POST", URI, &h, now), CallerSignature::Invalid(_)));
+        // Among other signatures, the one labelled `heart` is the one checked.
+        let h2 = request(&format!("other=(\"@method\");created=1, {input}"), &format!("other=:AAAA:, {sig}"));
+        assert_eq!(verify_caller_headers(&public, "GET", URI, &h2, now), CallerSignature::Valid);
+        // A different label, or none, is no Gateway signature at all.
+        let old = request(&input.replacen("heart=", "sig1=", 1), &sig.replacen("heart=", "sig1=", 1));
+        assert_eq!(verify_caller_headers(&public, "GET", URI, &old, now), CallerSignature::Absent);
+        // A changed header or a wrong component list fails.
+        let mut forged = h.clone();
+        forged.insert("heart-clearance".into(), "public".into());
+        assert!(matches!(verify_caller_headers(&public, "GET", URI, &forged, now), CallerSignature::Invalid(_)));
+        let path_only = request(&input.replacen("@target-uri", "@path", 1), &sig);
+        assert!(matches!(verify_caller_headers(&public, "GET", URI, &path_only, now), CallerSignature::Invalid(_)));
+    }
+
+    /// P4-GATEWAY-HEADER-AGE (HC 4.9.4(1), (1)(a)): a Gateway whose pinned
+    /// key is P-256 signs with `ecdsa-p256-sha256`, which verifies; the same
+    /// set claiming `ed25519`, or another algorithm, does not; an Ed25519
+    /// pin does not take an ECDSA signature.
+    #[test]
+    fn p4_gateway_header_age_ecdsa_p256_signatures_verify() {
+        use ring::rand::SystemRandom;
+        use ring::signature::{EcdsaKeyPair, KeyPair, ECDSA_P256_SHA256_FIXED_SIGNING};
+        let rng = SystemRandom::new();
+        let pkcs8 = EcdsaKeyPair::generate_pkcs8(&ECDSA_P256_SHA256_FIXED_SIGNING, &rng).unwrap();
+        let pair = EcdsaKeyPair::from_pkcs8(&ECDSA_P256_SHA256_FIXED_SIGNING, pkcs8.as_ref(), &rng).unwrap();
+        let public = pair.public_key().as_ref().to_vec();
+        assert_eq!(public.len(), 65);
+        let now = 1_800_000_000u64;
+        let sign = |alg: Option<&str>| {
+            let mut params = format!("{CALLER_COMPONENTS};created={now};keyid=\"gw-p256\"");
+            if let Some(a) = alg {
+                params.push_str(&format!(";alg=\"{a}\""));
+            }
+            let base = signature_base("GET", URI, &caller(), &params);
+            let sig = pair.sign(&rng, base.as_bytes()).unwrap();
+            request(&format!("heart={params}"), &format!("heart=:{}:", STANDARD.encode(sig.as_ref())))
+        };
+        for alg in [None, Some("ecdsa-p256-sha256")] {
+            assert_eq!(verify_caller_headers(&public, "GET", URI, &sign(alg), now), CallerSignature::Valid, "{alg:?}");
+        }
+        for alg in ["ed25519", "rsa-pss-sha512", "hmac-sha256"] {
+            assert!(
+                matches!(
+                    verify_caller_headers(&public, "GET", URI, &sign(Some(alg)), now),
+                    CallerSignature::Invalid(_)
+                ),
+                "{alg}"
+            );
+        }
+        let mut forged = sign(None);
+        forged.insert("heart-clearance".into(), "public".into());
+        assert!(matches!(verify_caller_headers(&public, "GET", URI, &forged, now), CallerSignature::Invalid(_)));
+        assert!(matches!(
+            verify_caller_headers(&public, "GET", URI, &sign(None), now + 61),
+            CallerSignature::Invalid(_)
+        ));
+        // An Ed25519 pin never takes the ECDSA signature.
+        assert!(matches!(
+            verify_caller_headers(&gateway().public_key(), "GET", URI, &sign(None), now),
+            CallerSignature::Invalid(_)
+        ));
+    }
 }

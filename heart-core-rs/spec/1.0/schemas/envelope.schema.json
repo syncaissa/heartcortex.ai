@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/envelope.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/envelope.schema.json",
   "title": "HEART envelope (CloudEvents 1.0 structured JSON profile)",
   "type": "object",
   "required": [
@@ -938,6 +938,70 @@
         "properties": {
           "data": {
             "$ref": "environment.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "heart.agent"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "agent.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "heart.drift"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "drift.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "heart.learning"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "learning.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "heart.decommission"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "decommission.schema.json"
           }
         }
       }

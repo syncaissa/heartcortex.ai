@@ -5,7 +5,7 @@
   "type": "heart.brain",
   "time": "2026-11-12T20:02:11Z",
   "datacontenttype": "application/json",
-  "dataschema": "https://heartcortex.ai/schemas/1.0/brain.schema.json",
+  "dataschema": "https://heartcortex.ai/schemas/1.1/brain.schema.json",
   "heartversion": "1.0",
   "heartprivacy": "internal",
   "data": {

@@ -5,7 +5,7 @@
   "type": "heart.peer",
   "time": "2026-11-07T20:00:00Z",
   "datacontenttype": "application/json",
-  "dataschema": "https://heartcortex.ai/schemas/1.0/peer.schema.json",
+  "dataschema": "https://heartcortex.ai/schemas/1.1/peer.schema.json",
   "heartversion": "1.0",
   "heartprivacy": "internal",
   "data": {

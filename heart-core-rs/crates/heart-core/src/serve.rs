@@ -108,7 +108,12 @@ impl Core {
         let events: Vec<Value> = {
             let from = self.st.rhythm.next_sequence().checked_sub(11);
             let (items, _, _) = self.st.rhythm.after(from, 10);
-            items.into_iter().map(|m| self.view(m, level)["data"].clone()).collect()
+            // Oversight figures never reach a model (HC 19.12(2)(b)).
+            items
+                .into_iter()
+                .filter(|m| !crate::oversight::oversight_item(m["data"]["name"].as_str().unwrap_or("")))
+                .map(|m| self.view(m, level)["data"].clone())
+                .collect()
         };
         let request = json!({
             "task": "explain",

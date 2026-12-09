@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/pulse.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/pulse.schema.json",
   "title": "Pulse",
   "type": "object",
   "required": [
@@ -161,6 +161,14 @@
           "type": "string",
           "format": "date",
           "description": "Date the pinned AI model last changed."
+        },
+        "declared": {
+          "type": "boolean",
+          "description": "Every pinned model version is named by a Declaration (HEART Model Lifecycle 1.1, Section 4.2)."
+        },
+        "drift": {
+          "type": "boolean",
+          "description": "A drift limit holds for some purpose (HEART Model Lifecycle 1.1, Section 5.2)."
         }
       }
     },
@@ -201,6 +209,72 @@
     "ext": {
       "$ref": "common.schema.json#/$defs/ext",
       "x-heart-privacy": "private"
+    },
+    "inputs": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "description": "Inputs not ok (HEART AI Inputs 1.1, Section 4.2).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "state",
+          "since"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "doubtful",
+              "failed"
+            ]
+          },
+          "since": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "listening": {
+      "enum": [
+        "off",
+        "wake-word",
+        "active"
+      ],
+      "x-heart-privacy": "public",
+      "description": "A voice interface's listening state (HEART AI Inputs 1.1, Section 6.1)."
+    },
+    "physicalAI": {
+      "type": "object",
+      "x-heart-privacy": "public",
+      "additionalProperties": false,
+      "description": "Who drives motion now (HEART Physical AI 1.1, Section 2.2 rule 5).",
+      "properties": {
+        "driving": {
+          "enum": [
+            "policy",
+            "fallback",
+            "none"
+          ]
+        }
+      }
+    },
+    "medical": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-heart-privacy": "internal",
+      "description": "The clinical phase (HEART Medical Robots 1.1, Section 3.3).",
+      "properties": {
+        "phase": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$"
+        }
+      }
     }
   }
 }

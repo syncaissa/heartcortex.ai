@@ -1,0 +1,45 @@
+{
+  "goal": "Raise outlet flow back above 12 l/min",
+  "approval": "plan",
+  "expiresAt": "2026-12-09T11:00:00Z",
+  "steps": [
+    {
+      "index": 1,
+      "actionId": "c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f",
+      "target": "com.acme.pump.set_target",
+      "arguments": {
+        "value": 2.4
+      }
+    },
+    {
+      "index": 2,
+      "target": "com.acme.pump.set_target",
+      "reason": "Raise again if the flow is still low",
+      "bounds": {
+        "value": {
+          "min": 2.4,
+          "max": 2.6
+        }
+      },
+      "requires": [
+        {
+          "signal": "tank.level",
+          "op": ">",
+          "value": 10
+        }
+      ]
+    }
+  ],
+  "endState": [
+    {
+      "signal": "outlet.flow",
+      "op": ">=",
+      "value": 12
+    }
+  ],
+  "budget": {
+    "maxSteps": 2,
+    "maxToolCalls": 20,
+    "maxWallSec": 1800
+  }
+}

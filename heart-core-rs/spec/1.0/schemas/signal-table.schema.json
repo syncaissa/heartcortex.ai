@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/signal-table.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/signal-table.schema.json",
   "title": "Signal table",
   "description": "Every signal a HEART may read, and how (HEART Signal Tables 1.0). A signal not listed here is never served or sent anywhere.",
   "type": "object",

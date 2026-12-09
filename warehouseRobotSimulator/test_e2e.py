@@ -336,10 +336,19 @@ def authority_tests(work):
               and code_of(s1) == (403, "presence-required") and code_of(s2) == (403, "presence-invalid")
               and view()["state"] == "free",
               f"{rc} {s1} {s2}")
-        button()
+        button()                  # the robot's button: it never approves the order runner's (rule-initiated) claim
+        time.sleep(1.0)
+        pressed = get(f"/heart/v1/actions/{rc['id']}", owner)["data"]
+        check("a press of the robot's button does not approve the order runner's claim: the button proves presence "
+              "only for a person's own request (Part 6, HC 6.3.6(2)(d)); it still waits, nobody holds control",
+              pressed["status"] == "awaiting-approval" and "decision" not in pressed and view()["state"] == "free"
+              and "not by a person" in text(), str(pressed.get("decision")))
+        (d / "app.approve").write_text(rc["digest"])   # a person approves it in the HEART app, over its digest
         e2e.until(lambda: view().get("holder", {}).get("kind") == "autonomy", 5, "autonomy control")
+        check("approved in the HEART app over its digest, the claim runs, recorded as webauthn",
+              get(f"/heart/v1/actions/{rc['id']}", owner)["data"].get("decision", {}).get("presenceMethod") == "webauthn")
         v, pv = view(), view(None)
-        check("after a person's press the order runner holds control: autonomy, leased, policy return-home; the public "
+        check("after a person's approval the order runner holds control: autonomy, leased, policy return-home; the public "
               "view says only that it is held, by kind autonomy, by lease",
               v["holder"]["principal"] == "order-runner" and v["holder"]["onLinkLoss"] == "return-home"
               and v["holder"]["leaseSec"] == 1 and pv == {"state": "held", "holder": {"kind": "autonomy", "leased": True}},
@@ -634,6 +643,14 @@ def hazard_tests(work):
 
         # The remote operator takes control: a 1 s lease, kept alive by renewals.
         e2e.until(lambda: any(a["data"]["status"] == "awaiting-approval" for a in actions()), 10, "the runner's claim")
+        rc = next(a["data"] for a in actions() if a["data"]["status"] == "awaiting-approval"
+                  and a["data"]["initiator"]["kind"] == "rule")
+        drop("button.press", rc["id"])           # the button, for the order runner's (rule-initiated) claim
+        r_btn = decide(rc["id"], lead, presence={"method": "device-button"})
+        check("the button proves presence only for a person's own request (Part 6, HC 6.3.6(2)(d)): a press does not "
+              "approve the order runner's claim, and a decision with device-button is refused 403 presence-required",
+              act(rc["id"])["status"] == "awaiting-approval" and "decision" not in act(rc["id"])
+              and code_of(r_btn) == (403, "presence-required") and "not by a person" in text(), f"{r_btn}")
         s, a = claim(op, "remote", 1, reason="pallet work")
         (d / "button.press").touch()
         lease = poll(lambda: (get("/heart/v1/authority", op)["data"].get("holder") or {}).get("lease"), 5)
@@ -1882,18 +1899,26 @@ def main():
         up = acts.get(first.get("actionId"), {})
         lift1 = acts.get(next((s.get("actionId") for s in first.get("steps", []) if s["id"] == "lift"), None), {})
         check("the staged pallet order is a mission: the order runner uploads it (one destructive Action, approved by "
-              "a person's press), the twin predicts each step first (simulateFirst), it holds autonomy control, the "
+              "a person in the HEART app over its digest, never the button), the twin predicts each step first (simulateFirst), it holds autonomy control, the "
               "lift step is approved by two people, armed and fired, and every step is done",
               first.get("status") == "completed" and all(s["status"] == "done" for s in first["steps"])
               and first.get("simulateFirst") is True and "simulatedAt" in first
               and all("expected" in s for s in first["steps"]) and up.get("risk") == "destructive"
               and up.get("initiator", {}).get("id") == "order-runner"
-              and up.get("decision", {}).get("presenceMethod") == "device-button"
+              and up.get("decision", {}).get("presenceMethod") == "webauthn"
               and [x["by"] for x in lift1.get("approvals", [])] == ["lead", "owner"]
               and stages(lift1) == ["accepted", "started", "completed"] and lift1.get("missionId") == first.get("id")
               and "A mission took control" in " ".join(e["summary"] for e in ev)
               and {"tending.mission.started", "tending.mission.step", "tending.mission.completed"} <= set(names)
               and "delivered to the dock by its mission" in log, f"{first} {up}")
+        auto = [a for a in acts.values() if a["initiator"]["kind"] != "human" and a.get("decision", {}).get("decision") == "approve"]
+        check("every approved request of the order runner (rule-initiated: its control claims and plans) was approved "
+              "in the HEART app over its digest (webauthn), never by the button (Part 6, HC 6.3.6(2)(d)); a person's "
+              "own requests still are",
+              auto and all(a["decision"].get("presenceMethod") == "webauthn" for a in auto)
+              and any(a["initiator"]["kind"] == "human" and a.get("decision", {}).get("presenceMethod") == "device-button"
+                      for a in acts.values()),
+              str([(a.get("operation") or a.get("capability"), a["decision"].get("presenceMethod")) for a in auto][:6]))
         bl = acts.get(next((s.get("actionId") for s in branch.get("steps", []) if s["id"] == "lift"), None), {})
         failed_at = log.find("system.mission-failed:")
         check("the staged walk-in at a mission's lift: a picker 2 m away fails its precondition when it is armed "

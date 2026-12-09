@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/usage.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/usage.schema.json",
   "title": "usage",
   "description": "Model use on one day (UTC), from GET /ai/usage.",
   "type": "object",

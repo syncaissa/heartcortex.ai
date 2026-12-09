@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/motion-chunk.schema.json",
+  "title": "motion-chunk",
+  "description": "A motion policy's action chunk (HEART Physical AI 1.1, Section 3): from the model runtime to the Core, and from the Core to the envelope guard. Not on the HTTP API.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "seq",
+    "policy",
+    "envelope",
+    "basedOn",
+    "horizonMs",
+    "setpoints",
+    "signature"
+  ],
+  "properties": {
+    "skill": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "sha256"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "basedOn": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The guard's state tick the policy used."
+    },
+    "horizonMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "setpoints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "atMs"
+        ],
+        "properties": {
+          "atMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "joints": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "pose": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 7,
+            "maxItems": 7
+          },
+          "force": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          }
+        }
+      }
+    },
+    "signature": {
+      "$ref": "common.schema.json#/$defs/brainSignature"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/pulse.schema.json",
+  "title": "Pulse",
+  "type": "object",
+  "required": [
+    "system",
+    "status",
+    "sequence",
+    "intervalSec"
+  ],
+  "properties": {
+    "system": {
+      "$ref": "common.schema.json#/$defs/system",
+      "x-heart-privacy": "public"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status",
+      "x-heart-privacy": "public"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "public",
+      "description": "Goes up by one with each Pulse within an instance, so a missed Pulse can be spotted."
+    },
+    "intervalSec": {
+      "type": "integer",
+      "minimum": 1,
+      "x-heart-privacy": "public",
+      "description": "Seconds until the next Pulse. A consumer treats the system as unknown after three intervals with no Pulse (flatline), counted from when it received the newest Pulse."
+    },
+    "sleepSec": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 604800,
+      "x-heart-privacy": "public",
+      "description": "A planned silence: the system may send no Pulse for up to this many seconds after this one, as when it sleeps. Counted from when a consumer receives the Pulse, never from its time. A consumer does not raise a Flatline before it and a grace have passed (API Standard 5.3)."
+    },
+    "reconnaissance": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "properties": {
+        "state": {
+          "type": "string",
+          "description": "The system's own operating state, such as idle or printing. Guards whenStates match this value."
+        },
+        "activeUsers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastEvent": {
+          "type": "string",
+          "description": "Name of the newest Rhythm event."
+        },
+        "vitals": {
+          "type": "object",
+          "properties": {
+            "uptimeSec": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Seconds since the system (not the HEART) last started."
+            },
+            "errorRate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Failed operations divided by all operations over the last 5 minutes, 0 to 1."
+            },
+            "latencyMsP95": {
+              "type": "number",
+              "minimum": 0,
+              "description": "95th percentile response time of the system's main operations over the last 5 minutes, in milliseconds."
+            },
+            "cpuUtilization": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of CPU in use, averaged over the last minute, 0 to 1."
+            },
+            "memoryUtilization": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of memory in use, 0 to 1."
+            }
+          }
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "properties": {
+        "reasoning": {
+          "enum": [
+            "cloud",
+            "local",
+            "rules-only"
+          ],
+          "description": "How it is thinking right now: cloud model, local model, or rules only (no model)."
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "callsToday": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Model calls since midnight in the AI policy's timezone (UTC by default)."
+        },
+        "costUsdToday": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Model spending since midnight in the AI policy's timezone, in its currency (US dollars by default)."
+        },
+        "budgetUsdToday": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Daily model budget, in the AI policy's currency (US dollars by default)."
+        }
+      }
+    },
+    "tending": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "properties": {
+        "openIssues": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Arrhythmias not yet resolved."
+        },
+        "lastAction": {
+          "description": "id of the most recent Action. null means no Action has been taken yet.",
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mutedUntil": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "description": "While a mute is active (module mutes): when the last one ends. Alerts are still raised and listed; matching ones are not notified, so a consumer sends no alarm for them. Missing when no mute is active."
+        }
+      }
+    },
+    "evolving": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "properties": {
+        "heartVersion": {
+          "type": "string",
+          "description": "Version of the HEART implementation."
+        },
+        "lastModelUpgrade": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the pinned AI model last changed."
+        },
+        "declared": {
+          "type": "boolean",
+          "description": "Every pinned model version is named by a Declaration (HEART Model Lifecycle 1.1, Section 4.2)."
+        },
+        "drift": {
+          "type": "boolean",
+          "description": "A drift limit holds for some purpose (HEART Model Lifecycle 1.1, Section 5.2)."
+        }
+      }
+    },
+    "autonomy": {
+      "description": "Current Autonomy Level and what limits it (Part 2, Section 7). Always present at Full.",
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "required": [
+        "current"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max": {
+          "description": "The ceiling a person set, 0 to 5 (PUT /heart/v1/tending/autonomy).",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "current": {
+          "description": "Autonomy Level the system can deliver right now, 0 to 5.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "limitedBy": {
+          "description": "Why current is below the promised level. Left out when it is not below. stopped: a person set max below it, or pressed Stop.",
+          "enum": [
+            "stopped",
+            "no-model",
+            "no-network",
+            "budget",
+            "degraded",
+            "brain-cut"
+          ]
+        }
+      }
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    },
+    "inputs": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "description": "Inputs not ok (HEART AI Inputs 1.1, Section 4.2).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "state",
+          "since"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "doubtful",
+              "failed"
+            ]
+          },
+          "since": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "listening": {
+      "enum": [
+        "off",
+        "wake-word",
+        "active"
+      ],
+      "x-heart-privacy": "public",
+      "description": "A voice interface's listening state (HEART AI Inputs 1.1, Section 6.1)."
+    },
+    "physicalAI": {
+      "type": "object",
+      "x-heart-privacy": "public",
+      "additionalProperties": false,
+      "description": "Who drives motion now (HEART Physical AI 1.1, Section 2.2 rule 5).",
+      "properties": {
+        "driving": {
+          "enum": [
+            "policy",
+            "fallback",
+            "none"
+          ]
+        }
+      }
+    },
+    "medical": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-heart-privacy": "internal",
+      "description": "The clinical phase (HEART Medical Robots 1.1, Section 3.3).",
+      "properties": {
+        "phase": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$"
+        }
+      }
+    }
+  }
+}

@@ -128,6 +128,15 @@ PHRASES = {
     "putBrainCommandCenter": ["change the command center", "move to another command center"],
     "postComponentsIdService": ["record a calibration", "i calibrated it", "replaced the part", "log a repair", "service record"],
     "listReceipts": ["what data left", "what was sent to the cloud"],
+    "getAgents": ["which agents are running", "list agents", "running agents"],
+    "postAgentsIdStop": ["stop the agent", "kill the agent", "end the agent and its children"],
+    "getAgentsDefinitions": ["agent definitions", "what agents can it run"],
+    "getMotionEnvelopes": ["motion envelope", "how fast may the policy move", "workspace limits"],
+    "getEvolutionAibomModelDigest": ["ai bill of materials", "aibom", "what is in the model"],
+    "getEvolutionDrift": ["model drift", "is the model drifting"],
+    "postEvolutionRestore": ["restore the factory model", "back to factory ai", "undo what it learned"],
+    "getEvolutionLearning": ["is it learning", "learning settings", "what may it learn"],
+    "putEvolutionLearning": ["turn off learning", "stop learning", "turn on learning"],
 }
 
 

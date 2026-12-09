@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/brain-lease.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain-lease.schema.json",
   "title": "brain lease",
   "description": "A brain lease (API Standard 7.4 rule 3): permission to consult the named models for the named uses, for a short time. A lease answers one renewal (its nonce) under the system's current cut epoch, and it never removes a cut: only a Lift does. The system counts it on its monotonic clock. The Command Center pulls the switch by not renewing.",
   "type": "object",
@@ -125,7 +125,7 @@
             "envelope": {
               "type": "string",
               "pattern": "^[a-z0-9][a-z0-9-]*$",
-              "description": "The name of the tighter offline envelopes the Core applies to offline Proposals (card limits, Part 8 profile). hazardous targets (D33) are never proposed offline."
+              "description": "The name of the tighter offline envelopes the Core applies to offline Proposals, defined in the Card (card.brain.offline.envelopes, API Standard 7.4 rule 19.4). A name the Card does not define runs nothing by itself offline: every allowlisted Proposal waits for a person. hazardous targets (D33) are never proposed offline."
             }
           }
         },
@@ -169,6 +169,10 @@
               "$ref": "common.schema.json#/$defs/timestamp"
             }
           }
+        },
+        "fresh": {
+          "const": true,
+          "description": "The lapse before this lease was the Command Center's choice (a hold, a policy that ended, a stop of leasing, a model change): the system erases the brain's store by raising its scratch epoch, with no cut recorded and no cap spent (API Standard 7.4 rule 24). Never set after a lapse the Command Center did not choose."
         }
       }
     },
@@ -184,6 +188,38 @@
     "answerCertificate": {
       "$ref": "signer-certificate.schema.json",
       "description": "Under a root: the logged signer certificate for the Command Center's answer key (for: answer). The system verifies answers under this lease with it (API Standard 7.4 rule 5). Under a root, for the answer key the system pinned; every answer under a lease without it is rejected."
+    },
+    "policyProof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "approvals",
+        "action"
+      ],
+      "description": "With the first lease under a new policy.id (API Standard 7.4 rule 3.5): the policy, its policy entry's inclusion under a fresh head, and the people's signed approvals of its action. The approvals come from the system's owner or from two persons of different accounts. The system keeps only the policy.id as proven; once it has accepted one, it refuses that Command Center's leases that name a new policy.id without one.",
+      "properties": {
+        "policy": {
+          "type": "object",
+          "description": "The policy itself, as the Command Center hashes it: the entry's policy is the lower-case hex SHA-256 of its RFC 8785 JSON."
+        },
+        "log": {
+          "$ref": "common.schema.json#/$defs/logInclusion",
+          "description": "Required under a root: the entry {kind: \"policy\", at, id, policy, approvedAt, expiresAt, ...} naming this lease's policy."
+        },
+        "approvals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "common.schema.json#/$defs/approval"
+          }
+        },
+        "action": {
+          "$ref": "approval-action.schema.json",
+          "description": "type policy, subject the policy's id, policy the digest."
+        }
+      }
     }
   }
 }

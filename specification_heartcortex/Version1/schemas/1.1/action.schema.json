@@ -1,0 +1,615 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/action.schema.json",
+  "title": "Action",
+  "description": "One request to do something, and its whole story. Carries exactly one of capability or operation.",
+  "type": "object",
+  "required": [
+    "id",
+    "status",
+    "risk",
+    "createdAt"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "capability"
+      ],
+      "not": {
+        "required": [
+          "operation"
+        ]
+      }
+    },
+    {
+      "required": [
+        "operation"
+      ],
+      "not": {
+        "required": [
+          "capability"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "public",
+      "description": "The Action ID: the actionId the client chose in its request, or one the system chose (API Standard 6.3, rule 1)."
+    },
+    "capability": {
+      "$ref": "common.schema.json#/$defs/capabilityName",
+      "x-heart-privacy": "public",
+      "description": "The capability being run. Exactly one of capability or operation is present."
+    },
+    "status": {
+      "enum": [
+        "awaiting-approval",
+        "approved",
+        "running",
+        "succeeded",
+        "failed",
+        "denied",
+        "cancelled",
+        "expired",
+        "cancelling",
+        "refused",
+        "armed"
+      ],
+      "x-heart-privacy": "public",
+      "description": "awaiting-approval: held for a person. approved: may run; the step Action of a pre-approved step waits here for its time (API Standard 13.2 rule 26.9). armed: a hazardous Action approved and waiting to be fired, until armedUntil (API Standard 6.3 rule 6). running: being carried out. cancelling: a cancel was asked for and takes effect at the next safe point (D30). succeeded, failed, denied (a person said no), refused (the system said no: a guard, a precondition or the mode), cancelled, expired (no decision in time)."
+    },
+    "armedUntil": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "public",
+      "description": "For an armed hazardous Action: the end of its window to be fired."
+    },
+    "risk": {
+      "$ref": "common.schema.json#/$defs/risk",
+      "x-heart-privacy": "public",
+      "description": "The risk the gate applied: the capability's or operation's own risk, raised to destructive where API Standard 6.3 says so (a physical Action started by ai or peer, or a change to authority)."
+    },
+    "digest": {
+      "description": "SHA-256 over the RFC 8785 canonical JSON of {\"system\", \"id\", \"operation\", \"arguments\", \"physical\"}, where operation is the capability name or the operation string. Fixed once awaiting approval. For the first Action of a Trial it also covers every later step's arguments and the values the undo will restore (Core Standard 7.5). For an Action that adopts a Playbook it also covers allowlistEntry (Core Standard 7.6).",
+      "$ref": "common.schema.json#/$defs/sha256",
+      "x-heart-privacy": "internal"
+    },
+    "createdAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "public"
+    },
+    "updatedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "public"
+    },
+    "expiresAt": {
+      "description": "When an Action still awaiting approval expires. Set from the control policy's approvalTimeoutSec (default 24 hours).",
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "public"
+    },
+    "dryRun": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "initiator": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "human",
+            "peer",
+            "ai",
+            "rule"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "x-heart-privacy": "private"
+        },
+        "onBehalfOf": {
+          "description": "Principal whose authority an AI-initiated action runs under.",
+          "type": "string",
+          "x-heart-privacy": "private"
+        }
+      }
+    },
+    "arrhythmiaId": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal"
+    },
+    "explanation": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "decision": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "required": [
+        "decision",
+        "at"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "approve",
+            "deny",
+            "cancel"
+          ],
+          "description": "cancel is accepted while the Action is awaiting approval, approved, or running with cancellable true. It needs no proof of presence, because it can only lower risk."
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "by": {
+          "type": "string",
+          "x-heart-privacy": "private"
+        },
+        "note": {
+          "type": "string",
+          "x-heart-privacy": "private"
+        },
+        "presenceMethod": {
+          "$ref": "common.schema.json#/$defs/presence/properties/method"
+        },
+        "briefDigest": {
+          "$ref": "common.schema.json#/$defs/sha256",
+          "description": "The brief the person approved (HEART AI Judgement and People 1.1, Section 4.3)."
+        },
+        "decisionMs": {
+          "type": "integer",
+          "minimum": 0,
+          "x-heart-privacy": "private",
+          "description": "Milliseconds from the first notification of this approver to the decision (HEART AI Judgement and People 1.1, HC 19.12(1))."
+        },
+        "fast": {
+          "type": "boolean",
+          "x-heart-privacy": "private",
+          "description": "An approve whose decisionMs is below the minimum review time for the Action's risk (HC 19.12(1)(a))."
+        }
+      }
+    },
+    "awaitingPresence": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "A person's own request waiting for proof of presence on the device itself: a press of its button before until (API Standard 6.3, device-button). After until, the Action waits for another person's approval as any request without proof does.",
+      "required": [
+        "method",
+        "until"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "device-button"
+        },
+        "until": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "arguments": {
+      "type": "object",
+      "x-heart-privacy": "private"
+    },
+    "result": {
+      "x-heart-privacy": "private"
+    },
+    "wouldSend": {
+      "x-heart-privacy": "internal",
+      "description": "For an armed hazardous Action: exactly what will be sent when it is fired. For the step Action of a pre-approved step: exactly what will be sent when it fires at its time."
+    },
+    "error": {
+      "type": "string",
+      "x-heart-privacy": "internal",
+      "description": "Plain-language reason it failed."
+    },
+    "progress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "x-heart-privacy": "public",
+      "description": "Share done, 0 to 1. A cancelled Action keeps the share that was done before it stopped."
+    },
+    "stages": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "description": "accepted, started, then completed or failed, each with its time (API Standard 6.3 rule 8).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "at"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "accepted",
+              "started",
+              "completed",
+              "failed"
+            ]
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 128
+          }
+        }
+      }
+    },
+    "validUntil": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal",
+      "description": "The request's Heart-Valid-Until: it is not carried out later (6.3 rule 7)."
+    },
+    "missionId": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal",
+      "description": "The mission this Action approves, or is a step of."
+    },
+    "step": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "x-heart-privacy": "internal",
+      "description": "For the step Action of a pre-approved step (API Standard 13.2 rule 26.9): the step's id. Its digest also covers the step (common.schema.json#/$defs/digestInput)."
+    },
+    "expected": {
+      "x-heart-privacy": "internal",
+      "description": "For the step Action of a pre-approved step: the twin's expected result, from the simulation the two approvers saw."
+    },
+    "operation": {
+      "description": "The API operation behind this Action when it is not a capability, written \"METHOD /path\", such as \"PUT /heart/v1/tending/autonomy\". Exactly one of capability or operation is present.",
+      "type": "string",
+      "pattern": "^(GET|POST|PUT|PATCH|DELETE) /heart/v1/[^\\s]*$",
+      "x-heart-privacy": "internal"
+    },
+    "writes": {
+      "description": "Present when the capability declares writes: the property whose value this Action sets. The digest's operation is then \"PUT /heart/v1/properties/{name}\" for this name, percent-encoded as one path segment, as for every route to that value (API Standard 6.3).",
+      "type": "string",
+      "readOnly": true,
+      "x-heart-privacy": "internal"
+    },
+    "physical": {
+      "type": "boolean",
+      "x-heart-privacy": "public"
+    },
+    "proposalId": {
+      "description": "The Proposal this Action came from (Core Standard, Section 7.3).",
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal"
+    },
+    "trialId": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal"
+    },
+    "scheduleId": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal",
+      "description": "The schedule whose run this Action is (module schedules)."
+    },
+    "allowlistEntry": {
+      "description": "For an Action that adopts a Playbook (PUT /heart/v1/tending/rules/{id} with status adopted): the allowlist entry the adoption installs, with playbook set to the Playbook's id. The digest covers it, so the person approves exactly this entry (Core Standard 7.6).",
+      "$ref": "control.schema.json#/properties/allowlist/items",
+      "x-heart-privacy": "internal"
+    },
+    "approvedBy": {
+      "description": "For a later step or the undo of a Trial: the id of the Trial's first Action, whose approval covered the whole plan. Such Actions pass guards, not the gate (Core Standard 7.5).",
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal"
+    },
+    "approvals": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "description": "Approvals so far, for an Action that needs two (6.3 rule 6.6).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "by",
+          "at"
+        ],
+        "properties": {
+          "by": {
+            "type": "string"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          }
+        }
+      }
+    },
+    "cancellable": {
+      "type": "boolean",
+      "x-heart-privacy": "public",
+      "description": "True while a cancel can still take effect at a safe point. A running Action with cancellable false answers a cancel with 409 conflict (D30)."
+    },
+    "nextReachableAt": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-heart-privacy": "public",
+      "description": "shutdown, sleep, restart and power-cycle: when the system expects to answer again (API Standard 13.2 rule 3). null when it cannot know; nextReachableNote then says why."
+    },
+    "nextReachableNote": {
+      "type": "string",
+      "x-heart-privacy": "internal",
+      "description": "Why nextReachableAt is null, in plain words, for example 'Until someone presses the button'."
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    },
+    "agent": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "The agent instance that caused this Action, its lineage and, for a plan step, the plan, version and step index (HEART Agents 1.1, Section 11).",
+      "required": [
+        "id",
+        "lineage"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        "definition": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/uuid"
+          },
+          "minItems": 1,
+          "maxItems": 5
+        },
+        "plan": {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "basisCheck": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "required": [
+        "inputs",
+        "confirmed",
+        "checkedAt"
+      ],
+      "description": "The inputs an automatic Action rested on, checked just before it ran (HEART AI Inputs 1.1, Section 4.3).",
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "group",
+              "kind",
+              "state"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "group": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "common.schema.json#/$defs/inputKind"
+              },
+              "exposed": {
+                "type": "boolean"
+              },
+              "authenticated": {
+                "type": "boolean"
+              },
+              "state": {
+                "enum": [
+                  "ok",
+                  "doubtful",
+                  "failed"
+                ]
+              }
+            }
+          }
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "checkedAt": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "judgement": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "The AI's confidence and domain on this Action, as the Core judged them; never changed after creation (HEART AI Judgement and People 1.1, Section 2.1).",
+      "properties": {
+        "confidence": {
+          "$ref": "common.schema.json#/$defs/effectiveConfidence"
+        },
+        "confidenceScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ood": {
+          "$ref": "common.schema.json#/$defs/ood"
+        },
+        "oodBy": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "model",
+              "core"
+            ]
+          }
+        },
+        "calibration": {
+          "type": "string"
+        },
+        "lowered": {
+          "type": "boolean"
+        },
+        "loweredReason": {
+          "enum": [
+            "no-calibration",
+            "low-confidence",
+            "out-of-domain",
+            "unknown-domain",
+            "miscalibrated",
+            "ungrounded",
+            "care"
+          ]
+        }
+      }
+    },
+    "brief": {
+      "$ref": "approval-brief.schema.json",
+      "x-heart-privacy": "internal"
+    },
+    "briefDigest": {
+      "$ref": "common.schema.json#/$defs/sha256",
+      "x-heart-privacy": "internal",
+      "description": "SHA-256 of the brief this Action's approval names (HEART AI Judgement and People 1.1, Section 4.3)."
+    },
+    "notice": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "Whom the system told about this waiting Action, and whether an ask limit held it (HEART AI Judgement and People 1.1, Section 5.2).",
+      "properties": {
+        "held": {
+          "enum": [
+            "ask-limit"
+          ]
+        },
+        "notified": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "string",
+                "x-heart-privacy": "private"
+              },
+              "at": {
+                "$ref": "common.schema.json#/$defs/timestamp"
+              },
+              "reminder": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "modelDrift": {
+      "type": "boolean",
+      "x-heart-privacy": "internal",
+      "description": "The proposing model was past its drift limit (HEART Model Lifecycle 1.1, Section 5.2 rule 3)."
+    },
+    "vetting": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "For an Action that adds a skill or changes its digest: what the system found before a person decides; covered by the Action's digest (HEART Agents 1.1, HC 16.15.3(5)(e), (f)).",
+      "properties": {
+        "digest": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "outsideDefinition"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "outsideDefinition": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "signature": {
+          "type": "object",
+          "properties": {
+            "publisher": {
+              "type": "string"
+            },
+            "result": {
+              "enum": [
+                "verified",
+                "failed",
+                "unsigned"
+              ]
+            }
+          }
+        },
+        "scanner": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

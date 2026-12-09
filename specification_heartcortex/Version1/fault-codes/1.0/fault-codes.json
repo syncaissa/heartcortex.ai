@@ -1,7 +1,7 @@
 {
   "format": "heart-fault-codes/1",
   "version": "1.0",
-  "source": "HEART Part 3: Information Model, Section 5. The codes, H-numbers and meanings here MUST equal its tables; spec/tools/validate.py checks this.",
+  "source": "HEART Part 3: Information Model, Section 5. The codes, H-numbers and meanings here equal its tables; spec/tools/validate.py checks this.",
   "prefix": "Outside messages, write a code as HEART <code>, such as HEART storage.full. Inside messages, write it bare.",
   "areas": [
     {
@@ -66,7 +66,7 @@
       "h": "H-01001",
       "area": "system",
       "title": "Main function lost",
-      "meaning": "The system cannot do its main job. Every HEART MUST be able to detect this.",
+      "meaning": "The system cannot do its main job. Every HEART notices it.",
       "severity": "critical",
       "causes": [
         "A part the main job depends on has failed: a burner that will not light, a camera that does not answer, a pump that has tripped.",
@@ -232,7 +232,7 @@
       "h": "H-01006",
       "area": "system",
       "title": "A change could not be undone",
-      "meaning": "A change the HEART made could not be undone, so the system is left changed. A person must look.",
+      "meaning": "A change the HEART made could not be undone, so the system is left changed. A person has to look.",
       "severity": "critical",
       "causes": [
         "The HEART tried a change as a Trial, and the step that puts things back failed.",
@@ -1456,6 +1456,197 @@
       ]
     },
     {
+      "code": "ai.agent-runaway",
+      "h": "H-07011",
+      "area": "ai",
+      "title": "AI agent runaway",
+      "meaning": "An AI agent kept repeating failing or identical steps, and the HEART ended it and its helpers.",
+      "severity": "warning",
+      "causes": [
+        "The agent's plan does not fit the system's real state, so the same step keeps failing.",
+        "A guard, interlock or invariant keeps refusing a step the agent keeps retrying.",
+        "The model is looping: it sends the same request again instead of changing its approach.",
+        "Instructions in data the agent read pushed it to repeat an action."
+      ],
+      "fixes": [
+        "Read the alert: it names the agent, its root and the steps that tripped it.",
+        "Check why the steps were refused or failed, in the Actions and the Rhythm.",
+        "Change the agent definition or the task, then start the agent again yourself."
+      ],
+      "heartDoes": "It ends the agent and every helper it started, ends their plans, records the steps that tripped it, and will not let a Playbook restart that agent until a person asks.",
+      "whenToCallService": "If it keeps happening with a task that should work, or with the maker's own agent definitions.",
+      "appliesTo": [
+        "Products that let AI agents act in several steps"
+      ],
+      "related": [
+        "ai.output-rejected",
+        "ai.agent-budget-exceeded"
+      ]
+    },
+    {
+      "code": "ai.agent-budget-exceeded",
+      "h": "H-07012",
+      "area": "ai",
+      "title": "AI agent budget used up",
+      "meaning": "An AI agent or its plan used up its budget of steps, tool calls, time, energy or model spend, and was stopped.",
+      "severity": "info",
+      "causes": [
+        "The task needed more steps or time than the budget allowed.",
+        "The agent wasted calls, for example by reading the same values again and again.",
+        "The budget set in the agent definition or the plan is too small for this job."
+      ],
+      "fixes": [
+        "Read which counter ran out: it is named in the alert.",
+        "Look at the plan and its steps to see where the budget went.",
+        "Give the agent definition a larger budget, as a person with proof of presence, or split the task."
+      ],
+      "heartDoes": "It refuses the request that would pass the budget, ends the plan, ends the agent when its own budget is spent, and records what was used.",
+      "whenToCallService": "Not usually: the budget did its job.",
+      "appliesTo": [
+        "Products that let AI agents act in several steps"
+      ],
+      "related": [
+        "ai.budget-exceeded",
+        "ai.agent-runaway"
+      ]
+    },
+    {
+      "code": "ai.answer-late",
+      "h": "H-07013",
+      "area": "ai",
+      "title": "AI answer too late",
+      "meaning": "A model's answer or a motion chunk arrived after its deadline and was not used.",
+      "severity": "warning",
+      "causes": [
+        "The AI compute is overloaded, throttled or too hot.",
+        "The model is too large for the chip it runs on.",
+        "The link to a cloud model is slow."
+      ],
+      "fixes": [
+        "Check the AI compute's load and temperature.",
+        "Use a smaller model version, pinned and tested on this chip.",
+        "Check the network path to the model provider."
+      ],
+      "heartDoes": "Never uses the late answer; on a machine, hands motion to its fallback controller; ends the skill when lateness repeats.",
+      "whenToCallService": "If it repeats on a machine that moves, or the AI compute keeps overheating.",
+      "appliesTo": [
+        "Products whose AI acts under a deadline, such as machines driven by a motion policy"
+      ],
+      "related": [
+        "performance.slow",
+        "performance.too-hot",
+        "ai.answer-rejected"
+      ]
+    },
+    {
+      "code": "ai.miscalibrated",
+      "h": "H-07014",
+      "area": "ai",
+      "title": "AI confidence not earned",
+      "meaning": "The AI's confidence is clearly worse in service than its calibration statement promises, so the Core trusts it less.",
+      "severity": "warning",
+      "causes": [
+        "The situations in service differ from those the model was tested on.",
+        "The calibration statement was measured on too few or unlike cases.",
+        "The model or its settings changed without a new calibration statement."
+      ],
+      "fixes": [
+        "Read which confidence band was demoted, and the Trials that failed.",
+        "Recalibrate the model on cases like those in service, and install the new statement with proof of presence.",
+        "Check that the pinned model is the one the statement names."
+      ],
+      "heartDoes": "It demotes the band, so AI fixes at that confidence ask a person, and records the Trials that showed it.",
+      "whenToCallService": "If it happens with the maker's own model and calibration statement.",
+      "appliesTo": [
+        "Products that claim HEART AI Judgement and People 1.1"
+      ],
+      "related": [
+        "ai.model-drift",
+        "ai.output-rejected"
+      ]
+    },
+    {
+      "code": "ai.model-unverified",
+      "h": "H-07015",
+      "area": "ai",
+      "title": "AI model could not be verified",
+      "meaning": "A model's signature, weights, settings or reported version did not match its AIBOM or its pin, so it was not loaded or its answer was not used.",
+      "severity": "error",
+      "causes": [
+        "The weights file was changed or damaged on the device.",
+        "The AIBOM's signature does not verify, or is signed by a key the system does not trust.",
+        "A provider or gateway answered with another model or version than the one pinned.",
+        "A runtime setting differs from the one the AIBOM lists."
+      ],
+      "fixes": [
+        "Read the alert: it names the check that failed.",
+        "Install the model again through the update channel, or roll back to the previous pin.",
+        "Check the provider and model pinned against what the provider serves."
+      ],
+      "heartDoes": "It does not load the model or use its answer, and keeps working without that model.",
+      "whenToCallService": "If the weights or the AIBOM on the device do not verify: the device may have been tampered with.",
+      "appliesTo": [
+        "Products with an AI model"
+      ],
+      "related": [
+        "ai.model-drift",
+        "security.tamper-detected"
+      ]
+    },
+    {
+      "code": "ai.out-of-domain",
+      "h": "H-07016",
+      "area": "ai",
+      "title": "AI acting outside its tested domain",
+      "meaning": "Most of the AI's recent Actions were in situations outside the domain it was tested for, so they asked a person.",
+      "severity": "warning",
+      "causes": [
+        "The product is used in conditions its calibration statement does not cover, such as a new climate, load or use.",
+        "A sensor reads outside its usual range, so every situation looks new.",
+        "The calibration statement's bounds are narrower than the product's real use."
+      ],
+      "fixes": [
+        "Read which bounds the lowered Actions were outside: each names its loweredReason.",
+        "Check the sensors that feed those bounds.",
+        "If the use is real and lasting, have the model calibrated for it and install the new statement with proof of presence."
+      ],
+      "heartDoes": "It lets each such AI Action ask a person, as it already does for one out of its domain, and changes nothing else.",
+      "whenToCallService": "If it happens in the conditions the product is sold for.",
+      "appliesTo": [
+        "Products that claim HEART AI Judgement and People 1.1"
+      ],
+      "related": [
+        "ai.miscalibrated",
+        "ai.model-drift"
+      ]
+    },
+    {
+      "code": "ai.oversight-weak",
+      "h": "H-07017",
+      "area": "ai",
+      "title": "Human oversight looks weak",
+      "meaning": "One approver's decisions in the last 7 days suggest weak oversight: 5 or more fast decisions, or 20 or more approvals of AI Actions with no override. It changes nothing in the gate.",
+      "severity": "warning",
+      "causes": [
+        "Approvals are given faster than the minimum review time, for example by habit or under time pressure.",
+        "An approver approves every AI proposal without ever changing one.",
+        "Too many approval requests reach one person."
+      ],
+      "fixes": [
+        "Read the approver's daily oversight summary (tending.oversight.summary).",
+        "Spread approvals over more people, or lower how many Actions ask a person.",
+        "Remind the approver to read what each Action will do before approving it."
+      ],
+      "heartDoes": "It raises the alert and changes nothing else: the gate, the allowlist and the ask limits stay as they are.",
+      "whenToCallService": "If the alert keeps coming back after the approvals have been spread out.",
+      "appliesTo": [
+        "Products that claim HEART AI Judgement and People 1.1"
+      ],
+      "related": [
+        "ai.output-rejected"
+      ]
+    },
+    {
       "code": "sensors.no-reading",
       "h": "H-08001",
       "area": "sensors",
@@ -1689,6 +1880,61 @@
       ]
     },
     {
+      "code": "sensors.implausible",
+      "h": "H-08009",
+      "area": "sensors",
+      "title": "Reading not plausible",
+      "meaning": "A reading is possible on its own but breaks the input's declared limits: it changes faster than physics allows, or jumps where it cannot.",
+      "severity": "warning",
+      "causes": [
+        "The sensor or its wiring is failing.",
+        "Someone is feeding the input false signals.",
+        "The declared limits are too tight for the real process."
+      ],
+      "fixes": [
+        "Compare the input with another sensor or a reference.",
+        "Check the sensor, its wiring and what is in front of it.",
+        "Check the input's declared range and rate limits."
+      ],
+      "heartDoes": "It marks the input doubtful, so nothing automatic rests on it alone, and returns it to normal only after good readings for its settling time.",
+      "whenToCallService": "If it repeats on a sensor a machine relies on to move safely.",
+      "appliesTo": [
+        "Products that declare their inputs (HEART AI Inputs 1.1)"
+      ],
+      "related": [
+        "sensors.disagree",
+        "sensors.out-of-range"
+      ]
+    },
+    {
+      "code": "sensors.spoofing-suspected",
+      "h": "H-08010",
+      "area": "sensors",
+      "title": "Input may be spoofed",
+      "meaning": "An input shows signs of being fed false or replayed signals.",
+      "severity": "error",
+      "causes": [
+        "A recorded stretch of readings or frames is being replayed.",
+        "A false radio, GNSS or LiDAR signal is being sent to the device.",
+        "A screen or picture is held in front of a camera."
+      ],
+      "fixes": [
+        "Read the alert: it names the input and the check that tripped.",
+        "Look for a transmitter, screen or object near the device.",
+        "Check the black box and the input's events around the time."
+      ],
+      "heartDoes": "It marks the input doubtful, so nothing automatic rests on it, freezes the black box where there is one, and asks a person for actions that depended on it.",
+      "whenToCallService": "If you cannot find the cause, or it repeats.",
+      "appliesTo": [
+        "Products that declare their inputs (HEART AI Inputs 1.1)"
+      ],
+      "related": [
+        "sensors.disagree",
+        "sensors.localization-lost",
+        "security.anomaly"
+      ]
+    },
+    {
       "code": "actuators.not-responding",
       "h": "H-09001",
       "area": "actuators",
@@ -1859,6 +2105,33 @@
       ],
       "related": [
         "system.main-function-degraded"
+      ]
+    },
+    {
+      "code": "actuators.unexpected-contact",
+      "h": "H-09007",
+      "area": "actuators",
+      "title": "Unexpected contact",
+      "meaning": "The machine touched something, or someone, it did not plan to; the motion that caused it was stopped.",
+      "severity": "critical",
+      "causes": [
+        "An obstacle or a person the machine did not perceive.",
+        "A wrong map or motion envelope.",
+        "An error of the AI model driving the motion."
+      ],
+      "fixes": [
+        "Check whether a person was touched, and help them first.",
+        "Read the black box around the contact.",
+        "Check the map, the envelope and the skill before moving again."
+      ],
+      "heartDoes": "Its guard stops the motion and backs off; the skill ends; the black box is frozen; no motion policy runs until a person acts.",
+      "whenToCallService": "If a person was touched, or it repeats.",
+      "appliesTo": [
+        "Machines driven by a motion policy (HEART Physical AI 1.1)"
+      ],
+      "related": [
+        "actuators.motion-blocked",
+        "system.zone-breach"
       ]
     },
     {
@@ -2216,6 +2489,32 @@
         "security.login-failures",
         "security.unexpected-access",
         "security.tamper-detected"
+      ]
+    },
+    {
+      "code": "security.synthetic-media-suspected",
+      "h": "H-11008",
+      "area": "security",
+      "title": "Synthetic voice or video suspected",
+      "meaning": "A voice, face or video presented to the system shows signs of being synthetic or replayed.",
+      "severity": "warning",
+      "causes": [
+        "A cloned voice or a deepfake video was played to the device.",
+        "A recording of a real person was replayed.",
+        "A poor microphone or camera made real speech look synthetic."
+      ],
+      "fixes": [
+        "Read the alert and the events around it.",
+        "Remember that a voice or a face never approves anything in HEART.",
+        "Check who was near the device at that time."
+      ],
+      "heartDoes": "It records the event, and treats the request as it treats any spoken or seen request: as an AI's request, never as a person's approval.",
+      "whenToCallService": "If it repeats, or an attempt targeted a person's account.",
+      "appliesTo": [
+        "Products with a voice or face feature"
+      ],
+      "related": [
+        "security.anomaly"
       ]
     }
   ]

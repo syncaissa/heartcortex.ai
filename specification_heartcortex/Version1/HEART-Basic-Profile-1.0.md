@@ -5,7 +5,7 @@
 **Track:** Track 1: all of it.
 
 > **Status:** HEART-CORTEX 1.0 Candidate. Informative: this document adds no requirements. It is a summary; the rules are in Parts 1 to 9 and the normative sections of the [API Standard](HEART-API-Standard-1.0.md), cited below. A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
-> **Conformance language:** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Sections marked *(informative)* contain no requirements.
+> **Conformance language:** "shall" and "shall not" state requirements, "should" and "should not" recommendations, and "may" permissions, as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause (`HC ...`). Notes and sections marked *(informative)* contain no requirements.
 
 ## What it is for
 
@@ -29,8 +29,8 @@ The OpenAPI file (`openapi/heart-api-1.0.yaml`) marks 7 of its 183 operations `x
 
 - **Messages:** three of Part 3's seven: the **Card** (`featureSet: basic`, `autonomy.level: 1`), the **Pulse** (`status` of `healthy`, `degraded`, `failing` or `unknown`, a rising `sequence`, `intervalSec`, 60 seconds by default) and the **Arrhythmia** (`code`, `severity`, `status`, `detectedAt`, and a plain-language `explanation`). Errors use the problem format of Part 4, Section 5; every response carries `Heart-Version`.
 - **Fault codes:** every Arrhythmia carries a code from Part 3, Section 5.4, a profile code or a reverse-DNS product code. Every HEART can detect `system.main-function-lost`.
-- **Minimum Tending** (Part 2, "A1: Aware"): notice loss of the main job, change the status, raise an alarm, explain it, and tell a person by the owner's route; all of it without internet or a cloud model, queuing the message until the network returns.
-- **Flatline (lost heartbeat):** a watcher that has received no Pulse for three intervals treats the product as `unknown`, counting on its own clock, and a Gateway or monitor raises `system.flatline` (Part 3, Section 3.2). A Pulse with `sleepSec` (up to 7 days) announces a planned silence.
+- **Minimum Tending** (Part 2, "A1: Aware"): notice when the main job stops or degrades (see HC 2.4(1) to HC 2.4(6)), change the status, raise an alarm, explain it, and tell a person by the owner's route; all of it without internet or a cloud model, queuing the message until the network returns.
+- **Flatline (lost heartbeat):** a watcher that has received no Pulse for three intervals treats the product as `unknown`, counting on its own clock, and a Gateway or monitor should raise `system.flatline` (see HC 4.4.8(5), HC 4.4.8(6)). A Pulse with `sleepSec` (up to 7 days) announces a planned silence.
 - **The Valve:** every field has a privacy level; a caller without a login sees only `public` fields, and nothing `never-share` ever leaves (API Standard, Sections 4.1 to 4.3).
 - **Safety:** HEART stays out of safety functions and control loops, and the product works normally with the HEART killed (Part 6, Section 9; test `P6-SURVIVE`).
 - **Optional:** every module; HEART Hub reporting; HEART Line; an owner key; an identity key.
@@ -42,7 +42,7 @@ The OpenAPI file (`openapi/heart-api-1.0.yaml`) marks 7 of its 183 operations `x
 - A Basic product need not have an identity key. A client that cannot verify the server reads only public views and sends no credential over that connection (Part 4, Section 7.2, rule 5).
 - **Known open item:** read together, the last two points leave a Basic product with no identity key that the client has pinned able to take its owner key only within one machine, not across a LAN. A fix (an identity key pinned at claim, required at Basic) is proposed as a change; until it is decided, Part 4, Sections 6.6 and 7.2, apply as written.
 
-**Transport today:** an HTTPS server on port 43278 or 443 (Part 4, Sections 3 to 5); the MQTT binding (Part 4, Section 11); HEART Line v1, one JSON line per event on a serial port with a bridge that serves HEART (Part 4, Section 12); and the [HEART Hub](HEART-Monitor-1.0.md) light report over HTTPS, or over MQTT through a bridge (HEART Hub, Sections 5.4 to 5.6). **Not yet:** CoAP, and a CBOR encoding with COSE signatures, are planned open items (Part 3, Section 13; Part 4, Section 14), with no date set.
+**Transport today:** an HTTPS server, on port 43278 or the port its Card names (see HC 4.3.2(1)) (Part 4, Sections 3 to 5); the MQTT binding (Part 4, Section 11); HEART Line v1, one JSON line per event on a serial port with a bridge that serves HEART (Part 4, Section 12); and the [HEART Hub](HEART-Monitor-1.0.md) light report over HTTPS, or over MQTT through a bridge (HEART Hub, Sections 5.4 to 5.6). **Not yet:** CoAP, and a CBOR encoding with COSE signatures, are planned open items (Part 3, Section 13; Part 4, Section 14), with no date set.
 
 ## Resource numbers
 

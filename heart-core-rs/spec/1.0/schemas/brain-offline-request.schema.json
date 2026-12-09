@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/brain-offline-request.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain-offline-request.schema.json",
   "title": "brain offline request",
   "description": "Body of PUT /heart/v1/brain/offline (D36): turn auto mode on or off. Turning it on is destructive (the owner, with proof of presence). Turning it off only lowers risk.",
   "type": "object",

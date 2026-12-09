@@ -333,6 +333,38 @@ def main():
         assert c.call("GET", "/heart/v1/systems/pump-two/pulse", auth=INTERNAL)[1]["data"]["ai"]
         assert c.call("GET", "/heart/v1/systems/pump-two/rhythm")[0] == 403
 
+    @test("P4-GATEWAY-HEADER-AGE (HC 4.9.4(1)): a correctly signed set of caller headers more than 60 s old is refused with 401")
+    def _():
+        seed = base64.b64decode((TMP / "gateway" / "identity.key").read_text().strip())
+        key = Ed25519PrivateKey.from_private_bytes(seed)
+        port = EXTRA + 11
+        path = "/heart/v1/pulse"
+        caller = {"Heart-Principal": "reader", "Heart-Clearance": "internal", "Heart-Scopes": "heart.read",
+                  "Heart-Caller": "human"}
+
+        def signed(created, label="heart", uri=f"https://127.0.0.1:{port}{path}"):
+            params = ('("@method" "@target-uri" "heart-principal" "heart-clearance" "heart-scopes" "heart-caller")'
+                      f';created={created};keyid="gw";alg="ed25519"')
+            base = f'"@method": GET\n"@target-uri": {uri}\n'
+            base += "".join(f'"{k.lower()}": {v}\n' for k, v in caller.items())
+            base += f'"@signature-params": {params}'
+            sig = base64.b64encode(key.sign(base.encode())).decode()
+            return dict(caller, **{"Signature-Input": f"{label}={params}", "Signature": f"{label}=:{sig}:"})
+
+        system_client = Client(port)
+        now = int(time.time())
+        s, p, _r = system_client.call("GET", path, headers=signed(now))
+        assert s == 200 and p["data"]["ai"], "a fresh signed set is the caller"
+        s, p, _r = system_client.call("GET", path, headers=signed(now - 61))
+        assert s == 401 and p["code"] == "unauthenticated", (s, p)
+        s, p, _r = system_client.call("GET", path, headers=signed(now - 3600))
+        assert s == 401 and p["code"] == "unauthenticated", (s, p)
+        s, p, _r = system_client.call("GET", path, headers=signed(now, uri=f"https://127.0.0.1:{port}/heart/v1/rhythm"))
+        assert s == 401, "signed for another target URI"
+        # Not labelled `heart`: no Gateway signature, so the headers do not count.
+        s, p, _r = system_client.call("GET", path, headers=signed(now, label="sig1"))
+        assert s == 200 and "ai" not in p["data"], p
+
     @test("Pushed: a browser-style system is served from what it sent")
     def _():
         assert c.call("POST", "/heart/v1/inbox", pitch_card(), pitch_owner)[0] == 202
@@ -445,6 +477,30 @@ def main():
         assert [p for p, _h, _b in Sink.received] == ["/public"], Sink.received
         assert c.call("DELETE", f"{prefix}/{inner['id']}", auth=internal)[0] == 204
         assert c.call("GET", prefix, auth=internal)[1]["items"] == []
+
+    @test("Pushed: a subscription change by an AI or a peer waits for a person's approval at the Gateway (P6-GATE; HC 6.2.4(2), HC 14.5.1(2))")
+    def _():
+        sid, prefix = "org.example.hooked2", "/heart/v1/systems/hooked2/subscriptions"
+        owner = token("hooked2-owner", "internal", "heart.send")
+        assert c.call("POST", "/heart/v1/inbox", pitch_card(sid, "hooked2"), owner)[0] == 202
+        hook = {"sink": f"https://127.0.0.1:{run.SINK}/gated", "types": ["heart.pulse"]}
+        for kind in ("ai", "peer"):
+            asker = token(f"hook-{kind}", "internal", "heart.subscribe heart.read", kind=kind)
+            assert c.call("POST", prefix, {"sink": "http://127.0.0.1/x", "types": ["heart.pulse"]}, asker)[0] == 400, \
+                "a request that could never run is refused before anyone is asked"
+            s, held, _r = c.call("POST", prefix, hook, asker)
+            assert s == 202 and held["data"]["status"] == "awaiting-approval", (kind, s, held)
+            assert held["data"]["operation"] == "POST /heart/v1/subscriptions" and held["data"]["risk"] == "write", held
+            assert c.call("GET", prefix, auth=asker)[1]["items"] == [], "nothing before approval"
+            s, done, _r = approve(c, "/heart/v1", held["data"]["id"])
+            assert s == 200 and done["data"]["status"] == "succeeded", (s, done)
+            mine = c.call("GET", prefix, auth=asker)[1]["items"]
+            assert len(mine) == 1 and mine[0]["sink"].endswith("/gated"), mine
+            s, held, _r = c.call("DELETE", f"{prefix}/{mine[0]['id']}", auth=asker)
+            assert s == 202, (s, held)
+            assert len(c.call("GET", prefix, auth=asker)[1]["items"]) == 1
+            assert approve(c, "/heart/v1", held["data"]["id"])[0] == 200
+            assert c.call("GET", prefix, auth=asker)[1]["items"] == []
 
     @test("Advisory C4: a Connected system must sign its Card, and cannot change its key")
     def _():

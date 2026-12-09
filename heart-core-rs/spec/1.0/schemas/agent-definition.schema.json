@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/agent-definition.schema.json",
+  "title": "Agent definition",
+  "description": "An agent definition, the body of PUT /heart/v1/agents/definitions/{name} (HEART Agents 1.1, Section 2.1). Written by the owner, never by an agent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "instructions",
+    "tools"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,127}$"
+    },
+    "instructions": {
+      "type": "string",
+      "maxLength": 20000,
+      "x-heart-privacy": "private",
+      "description": "The owner's text for the model; the only text sent as instructions in the instance's Reason requests."
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "description": "Capability names, operations as 'METHOD /path', property:<name>, and its own MCP tools by name."
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clearance": {
+      "$ref": "common.schema.json#/$defs/messageLevel"
+    },
+    "autonomyMax": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 5
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxSteps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxToolCalls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxWallSec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxEnergyWh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxModelCost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxPayments": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Most an instance and its descendants may pay within its lease, in the AI policy's currency (HEART Agents 1.1, HC 16.15.6(1)(c))."
+        }
+      }
+    },
+    "leaseSec": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400,
+      "description": "The longest agent lease of an instance, at most card.agents.limits.maxAgentLeaseSec."
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "delegateTo": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptFrom": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skills": {
+      "description": "The skills this definition's instances may load, each pinned by its skill digest (HEART Agents 1.1, HC 16.15.3(5)). Adding a skill or changing its digest is destructive.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "source",
+          "digest"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "digest": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "SHA-256 of the RFC 8785 JSON list of {path, sha256} of the skill's files."
+          }
+        }
+      }
+    },
+    "sandbox": {
+      "description": "The grants of the sandbox that agent code of this definition's instances runs in (HEART Agents 1.1, Section 15.7). Adding a host, port or path, or raising a limit, is destructive; a value above its cap answers 400 invalid-request.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "network": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "host",
+              "port"
+            ],
+            "properties": {
+              "host": {
+                "type": "string",
+                "minLength": 1
+              },
+              "port": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              }
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Paths the code may read; never written."
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cpuSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3600,
+              "default": 60
+            },
+            "memoryMb": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4096,
+              "default": 256
+            },
+            "wallSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3600,
+              "default": 300
+            },
+            "processes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256,
+              "default": 16
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/consultation.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/consultation.schema.json",
   "title": "Consultation",
   "description": "What a HEART sends a brain about a problem its reflexes cannot handle (Core Standard, Section 7.2). Features, never raw samples. It passes the Valve, each feature at its signal's privacy level, and travels as untrusted context in a Reason request with task 'propose' and output limited to the Proposal schema.",
   "type": "object",

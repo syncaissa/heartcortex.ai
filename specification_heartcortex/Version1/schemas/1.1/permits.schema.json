@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/permits.schema.json",
+  "title": "permits",
+  "description": "GET /heart/v1/permits (Module permits: lockout and tagout. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lockedOut"
+  ],
+  "properties": {
+    "lockedOut": {
+      "type": "boolean",
+      "description": "True while any lockout is in place: every physical request is refused (13.2 rule 27.9).",
+      "x-heart-privacy": "public"
+    },
+    "permits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "kind": {
+            "enum": [
+              "lockout",
+              "tagout",
+              "physical"
+            ],
+            "description": "physical: a lock on the machine itself, which HEART reports and can never remove."
+          },
+          "placedBy": {
+            "type": "string",
+            "maxLength": 128,
+            "x-heart-privacy": "private"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    }
+  }
+}

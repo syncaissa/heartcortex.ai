@@ -1,7 +1,7 @@
 {
   "id": "6f1c2a90-3b4d-4e5f-8a6b-7c8d9e0f1a2b",
   "problem": {
-    "code": "process.overshoot",
+    "code": "performance.overshoot",
     "since": "2026-11-12T13:40:00Z",
     "summary": "Room temperature overshoots its target in hot weather."
   },

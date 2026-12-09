@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/brain-signal.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain-signal.schema.json",
   "title": "brain signal",
   "description": "A Cut (API Standard 7.4 rules 8 to 11): body of POST /heart/v1/brain/signal, also carried in a renewal's reply, relayed unchanged by anyone, or received by a Warden's cut-only receiver. A valid, unseen cut is applied at once with no time check, kept in the system's saved cut set, and raises its cut epoch. It only lowers risk, and it stays until its own Lift.",
   "type": "object",
@@ -121,6 +121,10 @@
         "mark": {
           "$ref": "common.schema.json#/$defs/b64u32",
           "description": "32 bytes. Required on every cut by the Command Center's cut key from a Command Center that sends policy in its leases. For a drill: SHA-256(\"HEART-v1/drill\" || 0x00 || salt); otherwise 32 fresh random bytes, so a drill and a cut look the same (API Standard 7.4 rule 9.7). A system never refuses a cut for a missing mark."
+        },
+        "safety": {
+          "type": "boolean",
+          "description": "true: a safety cut (API Standard 7.4 rule 13.2). The owner sets it when they cut because they suspect tampering, a fault or danger. Its Lift needs two parties, or on a system whose Card states no second owner credential, the owner alone after 24 hours. It never makes the cut harder to place."
         }
       },
       "allOf": [
@@ -194,6 +198,18 @@
     "rollout": {
       "$ref": "common.schema.json#/$defs/logInclusion",
       "description": "Outside the signed object: the inclusion of {kind: \"rollout\", at, cut, key, step} under a witnessed head, for a broad cut at step 2 or 3. The system obeys a broad cut from anyone but the owner only when its bucket is below 100 (step 1), below 1,000 with a step-2 rollout, or at any bucket with a step-3 rollout, whose at is at least 30 or 60 minutes after the at of the head that proves the cut's own log. Without log only step 1 counts. A rollout that does not fit is ignored; a system the step does not reach answers 200 with staged: true and records nothing (API Standard 7.4 rule 9.8)."
+    },
+    "reach": {
+      "$ref": "common.schema.json#/$defs/merkleInclusion",
+      "description": "This system's d in the entry's reachRoot: the cut log entry's, or at a later step the rollout entry's (API Standard 7.4 rule 9.9). On a system in the registry, a wide cut without it is provisional."
+    },
+    "approvals": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "common.schema.json#/$defs/approval"
+      },
+      "description": "The signed approval of the person who signed a wide cut another asked for (HEART Command Center 1.0, Section 6.4 rule 5). Witnesses check it; a system never refuses a cut for it."
     }
   }
 }

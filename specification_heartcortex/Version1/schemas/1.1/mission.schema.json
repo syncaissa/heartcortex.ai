@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/mission.schema.json",
+  "title": "mission",
+  "description": "A mission (module mission, API Standard 13.2 rule 26; Part 6, Section 9.5): a plan of ordinary requests, approved once and carried out by the machine. POST /heart/v1/missions takes it without id, status, approval and progress, which the system sets. An upload MUST give title, steps and endsBy (400 invalid-request otherwise); they are internal, so a public view shows only status.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200,
+      "x-heart-privacy": "internal"
+    },
+    "status": {
+      "enum": [
+        "awaiting-approval",
+        "approved",
+        "running",
+        "paused",
+        "completed",
+        "aborted",
+        "failed",
+        "denied"
+      ],
+      "x-heart-privacy": "public",
+      "description": "public: whether the machine is on a mission."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "x-heart-privacy": "internal"
+    },
+    "endsBy": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal",
+      "description": "The mission aborts when this is reached."
+    },
+    "resumeWithinSec": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400,
+      "default": 300,
+      "x-heart-privacy": "internal"
+    },
+    "simulateFirst": {
+      "type": "boolean",
+      "default": false,
+      "x-heart-privacy": "internal"
+    },
+    "simulatedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal"
+    },
+    "actionId": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal",
+      "description": "The destructive Action whose approval covers the whole plan."
+    },
+    "risk": {
+      "$ref": "common.schema.json#/$defs/risk",
+      "x-heart-privacy": "internal",
+      "description": "The highest risk of its steps."
+    },
+    "current": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-heart-privacy": "internal",
+      "description": "The step it is on."
+    },
+    "startedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal"
+    },
+    "pausedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal"
+    },
+    "endedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal"
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 500,
+      "x-heart-privacy": "internal",
+      "description": "Why it ended, if it did not finish."
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "capability": {
+          "$ref": "common.schema.json#/$defs/capabilityName"
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "^(POST|PUT|PATCH|DELETE) /heart/v1/[^ ]+$",
+          "description": "A changing operation of a machine module (API Standard 13.2 rule 27), as \"METHOD /path\" with the path as sent. A step names capability or operation, never both."
+        },
+        "body": {
+          "type": "object",
+          "description": "The operation's request body. Default {}."
+        },
+        "preconditions": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "common.schema.json#/$defs/check"
+          },
+          "description": "Checks read just before the step is sent, on values read then, as well as its target's own (API Standard 13.2 rule 26.1). A check that cannot be read fails."
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "after": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "when": {
+          "$ref": "common.schema.json#/$defs/check"
+        },
+        "validForSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "timeoutSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "onFailure": {
+          "type": "string",
+          "pattern": "^(abort|skip|hold|safe-mode|branch:[a-z0-9][a-z0-9-]{0,63})$",
+          "default": "abort"
+        },
+        "preapproved": {
+          "type": "boolean",
+          "default": false,
+          "description": "A pre-approved hazardous step (API Standard 13.2 rule 26.9): only under a claimed profile whose missions.hazardousSteps is preapproved, with an at trigger and validForSec. Two people approve its own step Action (actionId) after a simulation; it fires at its time, inside its window, at most once."
+        },
+        "status": {
+          "enum": [
+            "waiting",
+            "due",
+            "awaiting-approval",
+            "armed",
+            "running",
+            "done",
+            "skipped",
+            "failed"
+          ],
+          "description": "Set by the system."
+        },
+        "actionId": {
+          "$ref": "common.schema.json#/$defs/uuid",
+          "description": "The Action that carries it out, set by the system. For a pre-approved step, its step Action, set by the simulation and approved by two people before it fires."
+        },
+        "expected": {
+          "description": "From the last simulation: the expected result. For a pre-approved step, its step Action's digest covers it."
+        },
+        "wouldSend": {
+          "description": "For a pre-approved step, from the last simulation: exactly what the system will send for it. Its step Action's digest covers it."
+        }
+      },
+      "description": "One ordinary request: a capability invocation, or a request to a machine module, with its trigger: at (a time), after (a step id; default the step before) or when (a check). At most one trigger.",
+      "oneOf": [
+        {
+          "required": [
+            "capability"
+          ],
+          "not": {
+            "required": [
+              "operation"
+            ]
+          }
+        },
+        {
+          "required": [
+            "operation"
+          ],
+          "not": {
+            "required": [
+              "capability"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

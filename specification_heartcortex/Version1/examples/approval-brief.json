@@ -1,0 +1,70 @@
+{
+  "template": "acme-brief/1.0",
+  "digest": "9f2c4b1e8a7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d",
+  "what": {
+    "target": "com.acme.pump.set_target",
+    "changes": [
+      {
+        "name": "value",
+        "from": 2.2,
+        "to": 2.4,
+        "unit": "bar"
+      }
+    ],
+    "physical": true,
+    "risk": "write"
+  },
+  "undo": {
+    "restores": {
+      "value": 2.2
+    }
+  },
+  "who": {
+    "initiator": "ai",
+    "provider": "acme",
+    "model": "acme-llm-7b"
+  },
+  "why": {
+    "code": "sensors.no-reading",
+    "severity": "warning",
+    "at": "2026-12-09T09:58:00Z"
+  },
+  "evidence": [
+    {
+      "seq": 1042,
+      "at": "2026-12-09T09:58:00Z",
+      "name": "outlet.flow",
+      "value": 9.1
+    }
+  ],
+  "judgement": {
+    "confidence": "medium",
+    "ood": "in",
+    "floor": 0.7,
+    "calibration": "acme-cal-2026-11"
+  },
+  "expect": [
+    {
+      "check": {
+        "signal": "outlet.flow",
+        "op": ">=",
+        "value": 12
+      },
+      "line": "Outlet flow at or above 12 within 10 minutes"
+    }
+  ],
+  "alternatives": [
+    {
+      "kind": "do-nothing",
+      "line": "If you do nothing, the request expires at 10:30 and nothing changes."
+    },
+    {
+      "kind": "deny",
+      "line": "Deny: nothing changes; the AI may not ask again about this for 24 hours."
+    }
+  ],
+  "aiText": {
+    "withheld": false,
+    "text": "Flow fell after the filter change."
+  }
+}

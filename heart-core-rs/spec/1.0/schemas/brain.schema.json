@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/brain.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain.schema.json",
   "title": "brain",
   "description": "GET /heart/v1/brain (module brain, D36): whether this system may consult a brain now, under which lease, and if not, why.",
   "type": "object",
@@ -33,10 +33,11 @@
         "memory-full",
         "drill",
         "warden-cut",
-        "warden-tamper"
+        "warden-tamper",
+        "owner-changed"
       ],
       "x-heart-privacy": "public",
-      "description": "Why it is brainless. no-lease, lease-expired, invalid-lease: it holds no valid lease (a lease that ran out needs no Lift, only a renewal). brain-off: a brain-off cut is in force. revoked: revoke-model or revoke-use cuts cover every model or use the lease names. cut: another cut in force covers everything, until its own Lift (API Standard 7.4 rules 9 and 13). moving: the system's own cut while it moves to another Command Center (rule 18). offline-ended: auto mode reached its time. self-cut: the Core's own tripwire cut the brain (rule 12). state-rollback: its saved state was missing, unreadable or older than its kept generation (rule 9.3). memory-full: its saved state could not hold a new cut or seen ID (rule 9.4). drill: a fire drill cut it (HEART Warden 1.0, Section 13). warden-cut: the Warden cut the AI (a cut, the AI-off control, missed heartbeats or its own rules). warden-tamper: the Warden detected tamper."
+      "description": "Why it is brainless. no-lease, lease-expired, invalid-lease: it holds no valid lease (a lease that ran out needs no Lift, only a renewal). brain-off: a brain-off cut is in force. revoked: revoke-model or revoke-use cuts cover every model or use the lease names. cut: another cut in force covers everything, until its own Lift (API Standard 7.4 rules 9 and 13). moving: the system's own cut while it moves to another Command Center (rule 18). offline-ended: auto mode reached its time. self-cut: the Core's own tripwire cut the brain (rule 12). state-rollback: its saved state was missing, unreadable or older than its kept generation (rule 9.3). memory-full: its saved state could not hold a new cut or seen ID (rule 9.4). drill: a fire drill cut it (HEART Warden 1.0, Section 13). warden-cut: the Warden cut the AI (a cut, the AI-off control, missed heartbeats or its own rules). warden-tamper: the Warden detected tamper. owner-changed: the system's own cut after a transfer or release, until the new owner confirms with proof of presence or moves the Command Center (HEART Model Lifecycle 1.1, Section 8.2 rule 4)."
     },
     "since": {
       "$ref": "common.schema.json#/$defs/timestamp",

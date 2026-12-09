@@ -642,11 +642,19 @@ fn modules(cfg: &config::Config, c: &mut CoreConfig) -> Result<(), String> {
     // fleet approvals and commands on the outbound channel (9.3, 13.3).
     if let Some(k) = &cfg.server.gateway_public_key {
         let bytes = STANDARD.decode(k).map_err(|_| "gateway_public_key must be base64".to_string())?;
-        if bytes.len() != 32 {
-            return Err("gateway_public_key must be 32 bytes".to_string());
+        let p256 = bytes.len() == 65 && bytes[0] == 4;
+        if bytes.len() != 32 && !p256 {
+            return Err("gateway_public_key must be an Ed25519 key (32 bytes) or a P-256 point (65 bytes)".to_string());
         }
-        let key = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(&bytes);
-        m["gateway"] = json!({"key": key, "fleetPhysical": cfg.core.fleet_physical});
+        // A P-256 Gateway key verifies signed caller headers only (HC
+        // 4.9.4(1)); fleet approvals and channel commands are Ed25519.
+        if p256 && cfg.uplink.as_ref().is_some_and(|u| u.commands) {
+            return Err("[uplink] commands need an Ed25519 gateway_public_key".to_string());
+        }
+        if !p256 {
+            let key = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(&bytes);
+            m["gateway"] = json!({"key": key, "fleetPhysical": cfg.core.fleet_physical});
+        }
     }
     // The Basic credential profile is only for systems below Connected (8.2).
     if cfg.auth.owner_key_file.is_some() && heart_core::feature_set(&c.card) != "basic" {
@@ -911,6 +919,9 @@ fn run(cfg: config::Config) -> Result<(), String> {
     let rt = Arc::new(Runtime::new(cfg, core, auth, sender, identity, tx)?);
     rt.set_endpoint("api", &format!("{scheme}://{bind}:{port}/heart/v1"));
     rt.set_jwks_uri(&format!("{scheme}://{bind}:{port}/.well-known/heart-jwks.json"));
+    if rt.cfg.mcp.enabled {
+        rt.set_endpoint("mcp", &format!("{scheme}://{bind}:{port}{}", heart_core::mcp::MCP_PATH));
+    }
     if server::is_other_port(port) {
         rt.note("system.port.other", "system", "info", &format!("Listening on port {port}, not the standard 43278"));
     }
@@ -921,18 +932,36 @@ fn run(cfg: config::Config) -> Result<(), String> {
         std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o660)).map_err(|e| e.to_string())?;
         rt.set_endpoint("socket", &path.display().to_string());
         let rt = rt.clone();
-        let trusted = if rt.cfg.server.trust_gateway_headers { rt.cfg.server.gateway_uid } else { None };
+        // Only the Gateway's user may connect (Part 4, HC 4.10(2)): the
+        // configured `gateway_uid`, or else the daemon's own user, which owns
+        // the socket file it has just made.
+        use std::os::unix::fs::MetadataExt;
+        let own_uid = std::fs::metadata(&path).map_err(|e| format!("{}: {e}", path.display()))?.uid();
+        let peers = server::SocketPeers {
+            only_uid: Some(rt.cfg.server.gateway_uid.unwrap_or(own_uid)),
+            trust_headers: rt.cfg.server.trust_gateway_headers,
+        };
         let limit = rt.cfg.server.max_connections;
-        std::thread::spawn(move || server::serve_unix(listener, rt, limit, trusted));
+        std::thread::spawn(move || server::serve_unix(listener, rt, limit, peers));
     }
     {
         let rt = rt.clone();
+        // Failed deliveries are retried with backoff for at least 24 hours,
+        // then the subscription is suspended (Part 4, HC 4.8.2(4)).
+        let policy =
+            webhooks::RetryPolicy::from_secs(rt.cfg.webhooks.retry_for_sec, rt.cfg.webhooks.retry_max_wait_sec);
         std::thread::spawn(move || {
-            while let Ok((id, sink, message)) = rx.recv() {
-                if !rt.sender.deliver(&sink, &message, 3) {
-                    rt.suspend(&id);
-                }
-            }
+            webhooks::run_outbox(
+                policy,
+                |wait| match rx.recv_timeout(wait) {
+                    Ok(item) => Some(Some(item)),
+                    Err(mpsc::RecvTimeoutError::Timeout) => Some(None),
+                    Err(mpsc::RecvTimeoutError::Disconnected) => None,
+                },
+                |sink, message| rt.sender.deliver(sink, message),
+                |id: &String| rt.subscription_wanted(id),
+                |id: &String| rt.suspend(id),
+            );
         });
     }
     {

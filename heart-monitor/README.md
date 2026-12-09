@@ -48,6 +48,7 @@ No passwords: the site emails a 6-digit code. Every account has a random ID that
    | `SESSION_SECRET` | **Secret** | Yes | 32 or more random characters, such as from `openssl rand -base64 33`. Changing it signs everyone out. |
    | `RESEND_API_KEY` | **Secret** | Yes | Your Resend key: sign-in codes are sent by email |
    | `RESEND_FROM` | Text | Yes | For example `HEART Hub <monitor@heartcortex.ai>` (a domain verified in Resend) |
+   | `SSO_SECRET`, `SSO_DOMAIN` | **Secret**, Text | No | One sign-in shared with a HEART API (`worker-api.js`) on the same domain, such as `heartcortex.ai`, holding the same `SSO_SECRET` (32 or more random characters). Signing in or out on either does both, and the **Ask AI (simulated)** tab of the demo devices asks that API for its signed-in visitors. `HEART_API_URL` sets its address (default `https://api.heartcortex.ai`). |
    | `AWS_REGION` | Text | No | Default `us-east-1` |
    | `ADMIN_EMAILS` | Text | No | Addresses whose accounts are administrators, separated by commas |
    | `SITE_URL` | Text | No | Default: the address the site is visited on. The "gone quiet" emails use `https://heartcortex.ai` unless this is set. |

@@ -1,0 +1,60 @@
+{
+  "name": "medical",
+  "version": "1.0",
+  "title": "Medical devices: monitoring only",
+  "kinds": [
+    "Active implants and the units that read them (pacemakers, defibrillators, neurostimulators and their transmitters)",
+    "Life-sustaining devices (ventilators, heart-lung machines, dialysis machines)",
+    "Other therapy and diagnostic medical devices that HEART only watches"
+  ],
+  "requiredModules": ["privacy"],
+  "recommendedModules": ["recorder", "monitoring"],
+  "limits": { "maxLeaseSec": 1, "maxValidSec": 2, "armWindowSec": 30 },
+  "expiringCommands": "physical",
+  "hazardous": [],
+  "missions": { "hazardousSteps": "live" },
+  "onLinkLoss": { "remote": "hold", "fleet": "hold", "autonomy": "hold" },
+  "stopCategory": 2,
+  "maxAutonomy": { "system": 2 },
+  "brain": {
+    "minWardenClass": "KS-1",
+    "maxLeaseSec": 300,
+    "offlineMaxSec": 3600,
+    "minimalRiskCondition": "Therapy continues unchanged under the device's own validated control; nothing physical changes",
+    "brainlessService": "The device delivers its therapy and raises its own alarms; the HEART notices faults by its rules and tells the clinic",
+    "ccCutCategory": "controlled"
+  },
+  "mappings": [
+    { "standard": "IEC 60601-1", "item": "basic safety and essential performance", "heart": "outside HEART", "note": "HEART Medical Robots 1.1, Section 2 rule 1" },
+    { "standard": "IEC 60601-1-8", "item": "alarm systems", "heart": "the device's own alarm system; a HEART Arrhythmia is not a medical alarm", "note": "Section 2 rule 3" },
+    { "standard": "IEC 60601-1-10", "item": "physiologic closed-loop controllers", "heart": "the loop stays in the device; an AI in it runs only under a brain lease", "note": "Section 2 rule 5" },
+    { "standard": "IEC 62304", "item": "software safety classification; SOUP", "heart": "HEART is SOUP where it shares the device's processor, segregated from the clinical items" },
+    { "standard": "ISO 14971", "item": "risk control measures", "heart": "the device's own; no credit for HEART", "note": "Section 2 rule 2" },
+    { "standard": "ISO 14708-2", "item": "cardiac pacemakers", "heart": "the implant is never touched; HEART runs on the unit that reads it" },
+    { "standard": "FDA PCCP; EU AI Act Article 43(4)", "item": "planned model changes", "heart": "card.medical.pccp and regulatoryBasis on every model change", "note": "Section 7" },
+    { "standard": "GDPR Article 9; HIPAA", "item": "health data", "heart": "the Valve: patient data private at least; consent checked per transfer to a model", "note": "Section 8" }
+  ],
+  "tests": [
+    "P6-SURVIVE",
+    "P6-NO-CREDIT",
+    "P6-BRAINLESS-SERVICE",
+    "P5-FILTER",
+    "P5-AI",
+    "P8-PROFILE-MODULES",
+    "P8-PROFILE-LIMITS",
+    "P8-MED-SURVIVE",
+    "P8-MED-LAST-WORD",
+    "P8-MED-NOT-FAULT",
+    "P8-MED-ALL-AI-CUT",
+    "P8-MED-PROFILE",
+    "P8-MED-MONITOR-ONLY",
+    "P8-MED-MRC",
+    "P8-MED-BRAINLESS",
+    "P8-MED-THERAPY",
+    "P8-MED-DRILL",
+    "P8-MED-PCCP",
+    "P8-MED-PHI",
+    "P8-MED-CONSENT",
+    "P8-MED-NEXT-PATIENT"
+  ]
+}

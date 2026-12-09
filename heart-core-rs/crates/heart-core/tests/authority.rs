@@ -1,6 +1,6 @@
 //! Module authority: one control holder for a machine that moves (API
 //! Standard 13.2 rule 24; Part 6, Section 9.2; Part 9 P6-AUTH-ONE,
-//! P6-AUTH-LEASE, P6-AUTH-RECLAIM).
+//! P6-AUTH-LEASE, P6-AUTH-RECLAIM, P6-AUTH-HANDOVER).
 use heart_core::{Caller, Config, Core, Effect, Kind, Level, Request, Step};
 use serde_json::{json, Value};
 
@@ -251,6 +251,7 @@ fn the_person_at_the_machine_always_wins() {
     assert_eq!(authority(&mut c, T0 + 6)["holder"]["kind"], "local");
 }
 
+/// Part 9 P6-AUTH-HANDOVER (Part 3 Section 14 rule 24.5).
 #[test]
 fn a_handover_goes_to_exactly_the_named_claimer() {
     let mut c = core();
@@ -274,6 +275,7 @@ fn a_handover_goes_to_exactly_the_named_claimer() {
     assert!(matches!(invoke(&mut c, "beep", person("bob"), T0 + 400), Step::Effect { .. }));
 }
 
+/// Part 9 P6-AUTH-HANDOVER (rule 24.5: the offer lasts `withinSec`).
 #[test]
 fn an_offer_closes() {
     let mut c = core();
@@ -320,6 +322,36 @@ fn a_command_accepted_under_one_holder_never_runs_under_another() {
     assert_eq!(a["status"], "failed");
 }
 
+/// Part 9 P6-AUTH-HANDOVER (rule 24.5): `withinSec` defaults to 30 and is at
+/// most 300; the holder keeps control until the named claimer's claim
+/// succeeds, and that claim ends the old lease without its link-loss policy.
+#[test]
+fn p6_auth_handover_window_and_holder_until_the_claim() {
+    let mut c = core();
+    let lease = lease_of(&claim_remote(&mut c, "alice", 30.0, A1, T0).json()["data"]);
+    let offer = |c: &mut Core, within: Value, now| {
+        let mut body = json!({"lease": lease, "to": {"kind": "remote", "principal": "bob"}});
+        if !within.is_null() {
+            body["withinSec"] = within;
+        }
+        done(c.api(post("/heart/v1/authority/handover", body, person("alice")), now))
+    };
+    for bad in [json!(301), json!(0), json!(-1), json!("30")] {
+        assert_eq!(offer(&mut c, bad.clone(), T0 + 10).status, 400, "withinSec {bad}");
+    }
+    assert_eq!(offer(&mut c, Value::Null, T0 + 20).status, 200, "withinSec defaults to 30");
+    // The holder keeps control while the offer is open.
+    assert!(matches!(invoke(&mut c, "beep", person("alice"), T0 + 25_000), Step::Effect { .. }));
+    // Still open at 29 s (default 30), so bob's claim succeeds and ends alice's lease.
+    let r = claim_remote(&mut c, "bob", 5.0, A2, T0 + 29_000);
+    assert_eq!(r.status, 200, "{}", String::from_utf8_lossy(&r.body));
+    assert!(c.take_link_losses().is_empty(), "no link-loss policy for the old holder");
+    let r = done(c.api(post("/heart/v1/authority/renew", json!({"lease": lease}), person("alice")), T0 + 29_500));
+    assert_eq!(r.status, 409, "the old lease ended");
+}
+
+/// Part 9 P6-AUTH-HANDOVER (rule 24.9): Stop ends an `autonomy` lease, with
+/// its link-loss policy, before it answers.
 #[test]
 fn stop_ends_the_systems_own_control_with_its_policy() {
     let mut c = core();

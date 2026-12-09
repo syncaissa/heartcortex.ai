@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/mission.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/mission.schema.json",
   "title": "mission",
   "description": "A mission (module mission, API Standard 13.2 rule 26; Part 6, Section 9.5): a plan of ordinary requests, approved once and carried out by the machine. POST /heart/v1/missions takes it without id, status, approval and progress, which the system sets. An upload MUST give title, steps and endsBy (400 invalid-request otherwise); they are internal, so a public view shows only status.",
   "type": "object",

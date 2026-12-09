@@ -1,101 +1,137 @@
 {
   "documents": {
-    "API Standard": {
-      "must": 11,
+    "AI Inputs": {
+      "clauses": 39,
       "notexec": 0,
-      "tested": 11,
+      "tested": 39,
+      "untested": 0
+    },
+    "AI Judgement": {
+      "clauses": 55,
+      "notexec": 0,
+      "tested": 55,
+      "untested": 0
+    },
+    "API Standard": {
+      "clauses": 10,
+      "notexec": 0,
+      "tested": 10,
+      "untested": 0
+    },
+    "Agents": {
+      "clauses": 51,
+      "notexec": 0,
+      "tested": 51,
       "untested": 0
     },
     "Command Center": {
-      "must": 85,
+      "clauses": 67,
       "notexec": 1,
-      "tested": 83,
+      "tested": 65,
       "untested": 1
     },
     "Hub (Monitor)": {
-      "must": 14,
+      "clauses": 12,
       "notexec": 0,
-      "tested": 6,
-      "untested": 8
+      "tested": 5,
+      "untested": 7
     },
     "Kill Switch": {
-      "must": 62,
+      "clauses": 62,
       "notexec": 0,
       "tested": 62,
       "untested": 0
     },
-    "Part 1": {
-      "must": 8,
+    "Medical Robots": {
+      "clauses": 28,
       "notexec": 0,
-      "tested": 4,
-      "untested": 4
+      "tested": 28,
+      "untested": 0
+    },
+    "Model Lifecycle": {
+      "clauses": 45,
+      "notexec": 0,
+      "tested": 45,
+      "untested": 0
+    },
+    "Part 1": {
+      "clauses": 5,
+      "notexec": 0,
+      "tested": 3,
+      "untested": 2
     },
     "Part 2": {
-      "must": 28,
+      "clauses": 52,
       "notexec": 0,
-      "tested": 4,
-      "untested": 24
+      "tested": 15,
+      "untested": 37
     },
     "Part 3": {
-      "must": 30,
+      "clauses": 28,
       "notexec": 0,
       "tested": 0,
-      "untested": 30
+      "untested": 28
     },
     "Part 4": {
-      "must": 96,
+      "clauses": 79,
       "notexec": 0,
-      "tested": 39,
-      "untested": 57
+      "tested": 31,
+      "untested": 48
     },
     "Part 5": {
-      "must": 19,
+      "clauses": 21,
       "notexec": 0,
-      "tested": 9,
+      "tested": 11,
       "untested": 10
     },
     "Part 6": {
-      "must": 55,
+      "clauses": 46,
       "notexec": 0,
-      "tested": 36,
+      "tested": 27,
       "untested": 19
     },
     "Part 7 (Core)": {
-      "must": 44,
+      "clauses": 38,
       "notexec": 0,
       "tested": 2,
-      "untested": 42
+      "untested": 36
     },
     "Part 8": {
-      "must": 15,
+      "clauses": 16,
       "notexec": 0,
-      "tested": 7,
+      "tested": 8,
       "untested": 8
     },
     "Part 9": {
-      "must": 41,
+      "clauses": 55,
       "notexec": 0,
-      "tested": 37,
+      "tested": 51,
       "untested": 4
     },
+    "Physical AI": {
+      "clauses": 44,
+      "notexec": 0,
+      "tested": 44,
+      "untested": 0
+    },
     "Signal Tables": {
-      "must": 8,
+      "clauses": 8,
       "notexec": 0,
       "tested": 7,
       "untested": 1
     },
     "Warden": {
-      "must": 122,
-      "notexec": 21,
-      "tested": 95,
-      "untested": 6
+      "clauses": 83,
+      "notexec": 17,
+      "tested": 61,
+      "untested": 5
     }
   },
-  "note": "Written by tools/must_trace.py --write-baseline. --check fails if 'untested' in total rises.",
+  "note": "Written by tools/must_trace.py --write-baseline. Unit: the requirement clause (a numbered HC clause with shall or shall not). --check fails if 'untested' in total rises.",
   "total": {
-    "must": 638,
-    "notexec": 22,
-    "tested": 402,
-    "untested": 214
+    "clauses": 844,
+    "notexec": 18,
+    "tested": 620,
+    "untested": 206
   }
 }

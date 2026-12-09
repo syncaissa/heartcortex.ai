@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/control.schema.json",
+  "title": "control",
+  "type": "object",
+  "required": [
+    "max",
+    "current",
+    "mode"
+  ],
+  "properties": {
+    "max": {
+      "description": "The autonomy ceiling a person set, 0 to 5 (Part 2, Section 7). Changed with PUT /heart/v1/tending/autonomy. Stop sets it to 2.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "x-heart-privacy": "public"
+    },
+    "current": {
+      "description": "Autonomy Level right now: the lowest of max, the promised level and what the system can deliver now (Pulse autonomy.current).",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "x-heart-privacy": "public"
+    },
+    "mode": {
+      "enum": [
+        "observe",
+        "suggest",
+        "act"
+      ],
+      "x-heart-privacy": "public",
+      "description": "Read only, worked out from current: 0 to 2 observe, 3 suggest, 4 and 5 act.",
+      "readOnly": true
+    },
+    "stoppedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "public"
+    },
+    "reason": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "stoppedBy": {
+      "type": "string",
+      "x-heart-privacy": "private"
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    },
+    "allowlist": {
+      "description": "Write actions that may run without asking each time (Part 6, Section 2.3). Never destructive. An entry matches an Action when it names the target (a capability name, an operation as \"METHOD /path\", or property:<name> for a property's value by every route: API Standard 6.3, \"One value, one target\"), the Action's initiator kind is in initiators, and every argument the Action changes is inside the envelope. An entry for a target with no arguments needs no envelope. A person changes the entries without playbook with PUT /heart/v1/tending/allowlist, PUT /heart/v1/tending/allowlist/{target} and DELETE /heart/v1/tending/allowlist/{target}. An entry with playbook belongs to an adopted Playbook (Core Standard, Section 7.6).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "initiators"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "description": "A capability name, an operation as \"METHOD /path\", or property:<name>. A property's value is named only as property:<name>, whose envelope bounds the argument value: an entry for PUT /heart/v1/properties/{name}, or for a capability that declares writes, is refused (400 invalid-request).",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(property:[^\\s]+|(GET|POST|PUT|PATCH|DELETE) /heart/v1/[^\\s]*|[A-Za-z0-9_.-]{1,128})$",
+            "not": {
+              "pattern": "^PUT /heart/v1/properties/"
+            }
+          },
+          "initiators": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "rule",
+                "ai",
+                "peer",
+                "human"
+              ]
+            }
+          },
+          "envelope": {
+            "$ref": "common.schema.json#/$defs/changeEnvelope"
+          },
+          "playbook": {
+            "description": "Present only on the entry that adopting a Playbook installed: that Playbook's id. The entry has initiators [\"rule\"], the Playbook's then.capability as target (property:<name> when that capability declares writes) and the Playbook's envelope, and it matches only that Playbook's runs. It exists while the Playbook is adopted and changes only with it (PUT and DELETE /heart/v1/tending/rules/{id}). In a request body to the allowlist operations, entries with playbook are ignored.",
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "approvalTimeoutSec": {
+      "description": "How long an Action waits for approval before it expires (its expiresAt).",
+      "type": "integer",
+      "minimum": 60,
+      "default": 86400,
+      "x-heart-privacy": "internal"
+    },
+    "remoteSitePhysical": {
+      "description": "True if the owner, on the device, allowed approvals by a remote site (presence method remote-site) for physical Actions. Default false.",
+      "type": "boolean",
+      "default": false,
+      "x-heart-privacy": "internal"
+    },
+    "fleetPhysical": {
+      "description": "True if the owner, on the device, allowed fleet approvals signed by the pinned Gateway (presence method fleet) for physical Actions. Default false.",
+      "type": "boolean",
+      "default": false,
+      "x-heart-privacy": "internal"
+    },
+    "planPhysical": {
+      "description": "True if the owner, on the device, allowed plan approvals (presence method plan) for physical steps of an AI agent's Plan. Default false (HEART Agents 1.1, Section 5.3).",
+      "type": "boolean",
+      "default": false,
+      "x-heart-privacy": "internal"
+    },
+    "agents": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "The owner's settings for AI agents (HEART Agents 1.1).",
+      "properties": {
+        "invariants": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/agentInvariant"
+          }
+        },
+        "cumulative": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/cumulativeLimit"
+          }
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "description": "The agent definitions in force."
+        }
+      }
+    },
+    "judgement": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "Confidence settings (HEART AI Judgement and People 1.1).",
+      "properties": {
+        "minAutoConfidence": {
+          "enum": [
+            "medium",
+            "high"
+          ],
+          "default": "high"
+        },
+        "calibration": {
+          "type": "object",
+          "required": [
+            "id",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "sha256": {
+              "$ref": "common.schema.json#/$defs/sha256"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "askLimits": {
+          "type": "object",
+          "properties": {
+            "perApproverPerDay": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            },
+            "reaskCooldownSec": {
+              "type": "integer",
+              "minimum": 86400,
+              "maximum": 2592000,
+              "default": 86400
+            }
+          }
+        },
+        "inService": {
+          "type": "object",
+          "description": "Read-only, set by the Core.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "kept": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "notKept": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "demoted": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "minReviewSec": {
+          "type": "object",
+          "description": "Minimum review time per risk, in seconds (HEART AI Judgement and People 1.1, Section 12). Lowering a value is destructive.",
+          "additionalProperties": false,
+          "properties": {
+            "write": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 5
+            },
+            "destructive": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 15
+            },
+            "hazardous": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 15
+            }
+          }
+        }
+      }
+    },
+    "people": {
+      "type": "object",
+      "x-heart-privacy": "private",
+      "description": "Guardians, supporters and co-approval for people with a care status (HEART AI Judgement and People 1.1, Section 6).",
+      "properties": {
+        "guardians": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supporters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "coApprove": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ai",
+              "destructive",
+              "physical",
+              "hazardous"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

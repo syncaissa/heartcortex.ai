@@ -22,8 +22,10 @@ What it does, in one process and with only the Python standard library:
   * the UPDATE FUNCTION, as a demonstration of Core Standard Section 7: when a zone stays too wet, the HEART builds a
     Consultation (features, never raw samples), a MOCK brain answers with a Proposal ("water 20% less, in two
     steps", with what it expects and when to undo), and the HEART turns it into an `ai` Action. Watering is
-    physical, so it waits for ONE person's approval at the greenhouse (touch button.press) whose digest covers
-    every step and the undo. It then runs as a Trial: step by step, inside the owner's envelope, watched, kept or
+    physical, so it waits for ONE person's approval with proof of presence over its digest, which covers every
+    step and the undo: in a real greenhouse the owner confirms it in the HEART app with a passkey; in this simulator
+    the app is a file (echo <digest> > app.approve). The button at the greenhouse never approves an AI's Proposal: it
+    proves presence only for a person's own request (Part 6, HC 6.3.6(2)(d)). It then runs as a Trial: step by step, inside the owner's envelope, watched, kept or
     undone automatically. A kept Trial becomes a PROPOSED learned Playbook, which never runs until a person adopts it.
 
 Run it:
@@ -33,8 +35,12 @@ Run it:
   python3 greenhouseSimulator.py --no-monitor          # local only: http://127.0.0.1:43278/heart/v1/pulse
   python3 greenhouseSimulator.py --monitor-url http://127.0.0.1:8787   # a local monitor site (heart-monitor/test/serve.mjs)
 
-At the greenhouse (in the folder it runs in):  touch button.press   approves the waiting change
-                                               touch button.hold    Stop: undoes a running Trial, stops all automatic action
+In the folder it runs in:  echo <digest> > app.approve   the owner's app: approves the waiting Action with that digest
+                                                           (a stand-in for a passkey over the digest; the only way to
+                                                           approve the brain's Proposal)
+                           touch button.press   the button at the greenhouse: approves the owner's own waiting request
+                                                (resume, a Lift, a key rotation), never an AI's Proposal
+                           touch button.hold    Stop: undoes a running Trial, stops all automatic action
 
 At first start it prints a device ID and a claim code. Register them at https://heartcortex.ai/register, signed in
 with your email, then watch the device at https://heartcortex.ai/device/<ID>. The ID, claim code and key are kept
@@ -69,7 +75,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SYSTEM_ID = "org.heartaispec.demo.greenhouse"
 NAME = "Greenhouse Irrigation Simulator (demo)"
-VERSION = "1.0.0"
+VERSION = "1.0.1"  # 1.0.1 (HEART-CORTEX 1.1 release, 9 Dec 2026): the button approves only a person's own request; an AI's or automatic request is approved over its digest in the HEART app (HC 6.3.6(2)(d))
 TEMPLATE = "heart/embeddedstandard/greenhouse-simulator/v1.2611.2"
 EXT = SYSTEM_ID                            # the key of this product's own extension fields
 PULSE_SEC = 30
@@ -828,7 +834,7 @@ class Heart:
         self.trials = (self.trials + [trial])[-50:]
         code = digest[:6].upper()
         log(f"HEART asks a person: {action['_title']}, {action['_change']}. Approval code {code}. "
-            f"To approve at the greenhouse: touch button.press")
+            f"To approve in the owner's app (simulator: echo {digest} > app.approve)")
         return action
 
     def move(self, tr, state, reason=None):
@@ -873,7 +879,8 @@ class Heart:
         return ok
 
     def approve(self, action, method):
-        """A person approved the waiting Action: at the greenhouse (the button), or from afar (a signed decision)."""
+        """A person approved the waiting Action: in the owner's app (a passkey over its digest), at the greenhouse (the
+        button, for the owner's own request only), or from afar (a signed decision)."""
         with self.lock:
             if action["status"] != "awaiting-approval":
                 return False
@@ -1111,20 +1118,44 @@ class Heart:
         return [a for a in self.actions if a["status"] == "awaiting-approval" and self.t < a["_expires"]]
 
     def button(self):
-        """The greenhouse controller's button (a file in the simulator): a press approves the oldest waiting Action."""
+        """The greenhouse controller's button (a file in the simulator): a press proves presence for the owner's own
+        oldest waiting request (resume, a Lift, a key rotation). It never approves an Action an AI started: that needs
+        a person's proof of presence over its digest (Part 6, HC 6.3.6(2)(d)), here the owner's app (app.approve)."""
         if os.path.exists("button.hold"):
             os.remove("button.hold")
             self.stop("the button at the greenhouse")
         if os.path.exists("button.press"):
             os.remove("button.press")
-            w = self.waiting()
+            waiting = self.waiting()
+            w = [a for a in waiting if a["initiator"]["kind"] == "human"]
             if not w and self.brain_mod and self.brain_mod.pending:
                 n = self.brain_mod.approve_pending()        # the owner at the greenhouse approves the waiting Lifts
                 log(f"HEART: the owner approved {n} waiting Lift(s) at the greenhouse")
+            elif not w and waiting:
+                log("HEART: the button was pressed, but it never approves an AI's Proposal. Approve it in the owner's app "
+                    f"(simulator: echo {waiting[0]['digest']} > app.approve)")
             elif not w:
                 log("HEART: the button was pressed, but nothing is waiting for approval")
             else:
                 self.approve(w[0], "device-button")
+        if os.path.exists("app.approve"):
+            self.app_approve()
+
+    def app_approve(self):
+        """The owner's HEART app (a file in the simulator): the owner reads the waiting Action in the app and confirms
+        it with a passkey, whose assertion covers exactly the Action's digest (method webauthn, Part 6 HC 6.3.6(2)).
+        Here the file holds the digest the app showed; it approves only the waiting Action with that digest."""
+        try:
+            with open("app.approve") as f:
+                said = f.read().strip().lower()
+            os.remove("app.approve")
+        except OSError:
+            return
+        a = next((x for x in self.waiting() if x["digest"] == said), None)
+        if a is None:
+            log("HEART: the app's approval names no waiting Action's digest: nothing approved")
+            return
+        self.approve(a, "webauthn")
 
     # ---- what each caller may see
 
@@ -3574,9 +3605,12 @@ def handler(heart):
                         return self.send(200, heart.envelope("heart.action", heart.clean(a), "private"))
                     if b.get("decision") != "approve":
                         return self.problem(400, "invalid-request", "decision must be approve, deny or cancel")
-                    if not b.get("presence"):
+                    if not b.get("presence") or (isinstance(b["presence"], dict) and b["presence"].get("method") == "device-button"):
+                        # A button press proves presence only for a person's own request, never as an approval of
+                        # another's Action, an AI's Proposal included: as an approval it carries no proof (HC 6.3.6(2)(d)).
                         return self.problem(403, "presence-required",
-                                            "Approving needs a person: press the button at the greenhouse (touch button.press). The key alone is not enough.")
+                                            "Approving needs a person's proof of presence over this Action's digest: confirm it in the "
+                                            "owner's app (simulator: echo <digest> > app.approve). The key alone, or a button press, is not enough.")
                     return self.problem(403, "presence-invalid",
                                         "This demo verifies no passkeys, and a button press is accepted only on the device itself")
             self.refuse()
@@ -3747,7 +3781,8 @@ def main():
   A DEMONSTRATION. Simulated plants, tank, pump and valves. The brain is a MOCK (fixed rules, no model).
   The controller keeps its own limits; HEART changes the schedule only in a Trial a person approved at the greenhouse.
   Scenarios: {', '.join(sorted(scenarios)) or 'none (random life only)'} · speed {args.speed}x · a greenhouse day lasts {DAY_SEC / args.speed / 60:g} min
-  At the greenhouse:  touch button.press  (approve)   touch button.hold  (Stop)
+  Owner's app:  echo <digest> > app.approve  (approve the brain's Proposal; the digest is in the log)
+  At the greenhouse:  touch button.press  (approve your own request)   touch button.hold  (Stop)
 """, file=sys.stderr, flush=True)
 
     stop = threading.Event()

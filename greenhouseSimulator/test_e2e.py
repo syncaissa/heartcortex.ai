@@ -9,8 +9,10 @@ site's own form, and checks for about four and a half minutes that:
   * every message the simulator serves is valid against the official schemas (specification_heartcortex/Version1/schemas/1.0), and so is every
     Consultation (consultation.schema.json), Proposal and Trial;
   * the public views hold nothing but public data, and Tending, Trials and the Rhythm need the owner key;
-  * the mock brain's Proposal waits for a person: nothing runs before the button is pressed, an approval over the
-    network with the key alone is refused, and the approval digest covers every step and the undo;
+  * the mock brain's Proposal waits for a person: nothing runs before the owner approves it in the app with proof
+    of presence over its digest; a press of the button at the greenhouse never approves it, and an approval over the
+    network with the key alone or with device-button is refused 403 presence-required; the approval digest covers
+    every step and the undo; the owner's own request (resume after Stop) is still approved by the button;
   * Proposals that break the rules are refused with the right problem (400, 401, 403, 404, 409, 422);
   * one Trial is kept and becomes a proposed learned Playbook that never runs; one is undone by the hot spell,
     restoring the stored value; Stop undoes a running Trial and then refuses new Proposals;
@@ -23,7 +25,8 @@ only through a Command Center (the same site with HEART_TEST_CC=1) on a 30-secon
 the simulator's upstream gateway (--mock-gateway) and a proxy of this test as the network between them. It checks a
 forged answer is rejected and counted, the owner's cut undoes the brain's running Trial within one lease while
 watering goes on, the cut stays until its Lift (the kill switch: Lease, Cut, Lift), the owner's passkey lift on the
-Command Center still waits for the owner's button, each lease answers one renewal's nonce and cut epoch, and a lost
+Command Center still waits for the owner's button (the owner's own request), the brain's Proposal is approved in the
+owner's app, never by the button, each lease answers one renewal's nonce and cut epoch, and a lost
 link makes the greenhouse brainless by itself when the lease runs out (ai.lease-expired). The Command Center runs
 with the protocol 2 rules on (CC_PROTOCOL_2=1) and the greenhouse judges by them (protocol 2), so the same run
 also covers the Core 0.11 rules end to end: a fire drill that looks like any cut and ends with its salt (refunded), a lease policy the
@@ -116,6 +119,15 @@ def get(path, key=None):
     return call("GET", path, key=key)[1]
 
 
+def app_approve(work, key, trial_id):
+    """The owner approves the AI's Proposal in the HEART app: a passkey over the Action's digest (method webauthn).
+    In the simulator the app is a file, app.approve, holding the digest the app showed. Returns the digest."""
+    a = next(e["data"] for e in get("/heart/v1/actions", key)["items"]
+             if e["data"].get("trialId") == trial_id and e["data"]["status"] == "awaiting-approval")
+    (work / "app.approve").write_text(a["digest"] + "\n")
+    return a["digest"]
+
+
 def canonical(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
 
@@ -174,6 +186,7 @@ def monitor_scenario():
         key = e2e.until(lambda: re.search(r"owner key for private views: (\S+)\)", text()), 10, "owner key").group(1)
         brain = e2e.until(lambda: re.search(r"scope heart\.propose only\): (\S+)", text()), 10, "brain key").group(1)
         press = lambda: (work / "button.press").touch()   # noqa: E731  a person at the greenhouse presses the button
+        app = lambda trial_id: app_approve(work, key, trial_id)   # noqa: E731  the owner approves in the HEART app
 
         # --- Trial A: the mock brain's Proposal for zone 1, approved at the greenhouse, kept.
         a = e2e.until(lambda: trial_on("set_watering_zone1", key, ["awaiting-approval"]), 30, "the brain's Proposal for zone 1")
@@ -199,9 +212,18 @@ def monitor_scenario():
         s1 = call("POST", f"/heart/v1/actions/{first['id']}/decision", {"decision": "approve"}, key)
         s2 = call("POST", f"/heart/v1/actions/{first['id']}/decision",
                   {"decision": "approve", "presence": {"method": "device-button", "digest": digest, "proof": "pressed"}}, key)
-        check("approving over the network with the key alone is refused (403 presence-required)",
-              s1[0] == 403 and s1[1].get("code") == "presence-required" and s2[0] == 403 and s2[1].get("code") == "presence-invalid",
+        check("approving the AI's Proposal over the network with the key alone, or with device-button, is refused "
+              "(403 presence-required: a button press never approves an AI's Proposal, HC 6.3.6(2)(d))",
+              s1[0] == 403 and s1[1].get("code") == "presence-required" and s2[0] == 403 and s2[1].get("code") == "presence-required",
               f"{s1} {s2}")
+        press()       # the button at the greenhouse, while only the AI's Proposal waits: it must not approve it
+        time.sleep(2)
+        after_press = get(f"/heart/v1/actions/{first['id']}", key)["data"]
+        check("a press of the button at the greenhouse does not approve the AI's Proposal: it still waits, nothing ran",
+              after_press["status"] == "awaiting-approval" and "decision" not in after_press
+              and trial_on("set_watering_zone1", key)["state"] == "awaiting-approval"
+              and prop_value("watering_minutes_zone1", key) == 30
+              and "it never approves an AI's Proposal" in text(), json.dumps(after_press.get("decision")))
 
         refusals = {
             "no key (401)": (call("POST", "/heart/v1/tending/proposals", {"proposal": proposal("set_watering_zone3", [27])}), 401, "unauthenticated"),
@@ -217,7 +239,7 @@ def monitor_scenario():
         check("Proposals that break the rules are refused with the right problem", not bad, str(bad))
         check("nothing ran after the refused approvals either",
               trial_on("set_watering_zone1", key)["state"] == "awaiting-approval" and prop_value("watering_minutes_zone1", key) == 30)
-        press()
+        app(a["id"])
 
         invalid, leaks, pages, bad_consult, seen = [], [], [], [], {}
         stage, b_id, c_id, notes, next_poll = "A", None, None, {}, 0.0
@@ -234,14 +256,14 @@ def monitor_scenario():
                     t = trial_on("set_watering_zone2", key)
                     if t and t["state"] == "awaiting-approval" and b_id is None:
                         b_id = t["id"]
-                        press()
+                        app(b_id)
                     elif t and t["state"] in ("kept", "undone", "refused", "stopped", "undo-failed"):
                         notes["B"], notes["B-minutes"], stage = t, prop_value("watering_minutes_zone2", key), "C"
                 elif stage == "C":
                     r = call("POST", "/heart/v1/tending/proposals", {"proposal": proposal("set_watering_zone3", [27, 24])}, brain)
                     notes["C-202"] = r[0] == 202 and r[1]["data"]["status"] == "awaiting-approval"
                     c_id = r[1].get("data", {}).get("trialId")
-                    press()
+                    app(c_id)
                     e2e.until(lambda: get(f"/heart/v1/tending/trials/{c_id}", key)["data"]["steps"], 15, "the first step of Trial C")
                     notes["C-27"] = prop_value("watering_minutes_zone3", key)
                     notes["stop"] = call("POST", "/heart/v1/tending/stop", None, key)
@@ -252,6 +274,12 @@ def monitor_scenario():
                     notes["resume"] = call("PUT", "/heart/v1/tending/autonomy", {"max": 3}, key)
                     notes["control"] = get("/heart/v1/tending/autonomy", key)["data"]
                     notes["mode"] = notes["control"]["mode"]
+                    # The owner's own request (resume) is approved by the button: presence for one's own request.
+                    rid = notes["resume"][1].get("data", {}).get("id")
+                    press()
+                    e2e.until(lambda: get(f"/heart/v1/actions/{rid}", key)["data"]["status"] != "awaiting-approval", 15, "the resume")
+                    notes["resumed"] = get(f"/heart/v1/actions/{rid}", key)["data"]
+                    notes["max-after"] = get("/heart/v1/tending/autonomy", key)["data"]["max"]
                     stage = "faults"
                 if time.time() >= next_poll:
                     next_poll = time.time() + 10
@@ -298,14 +326,14 @@ def monitor_scenario():
               and call("POST", "/heart/v1/tending/stop")[0] == 401)
         check("direct changes are refused: the schedule changes only in an approved Trial",
               all(call(m_, "/heart/v1/properties", {"value": 60}, key)[0] == 403 for m_ in ("PUT", "POST", "PATCH", "DELETE")))
-        check("Trial A (zone 1, mock brain) ran only after the button, and was kept",
+        check("Trial A (zone 1, mock brain) ran only after the owner's approval in the app, and was kept",
               A.get("state") == "kept" and A["ext"][EXT]["history"] == ["awaiting-approval", "running", "kept"]
               and A.get("approvedBy", {}).get("kind") == "human" and len(A["steps"]) == 2
               and all(s["guard"] == "passed" for s in A["steps"]) and all(c["held"] for c in A["steps"][-1].get("checks", [{}])),
               json.dumps({k: A.get(k) for k in ("state", "reason")}))
         first = get(f"/heart/v1/actions/{A.get('approvedBy', {}).get('actionId')}", key).get("data", {}) if A else {}
-        check("the approval was a press at the greenhouse, before any step",
-              first.get("decision", {}).get("presenceMethod") == "device-button"
+        check("the approval was the owner's, in the app over the digest (webauthn), before any step",
+              first.get("decision", {}).get("presenceMethod") == "webauthn"
               and all(s["at"] >= first["decision"]["at"] for s in A.get("steps", [])), json.dumps(first.get("decision")))
         lr = [r for r in rules if r.get("id") == A.get("ruleProposed")]
         check("a kept Trial becomes a PROPOSED learned Playbook that never runs",
@@ -329,6 +357,11 @@ def monitor_scenario():
               and notes["control"]["max"] == 2 and notes["mode"] == "observe"
               and notes["by-brain"][0] == 403 and notes["by-brain"][1].get("code") == "capability-not-allowed",
               json.dumps({k: notes.get(k) for k in ("C-202", "C-27", "C-30", "control", "by-brain")}) + f" {C.get('state')}")
+        check("the owner's own request (resume after Stop) is approved by a press of the button (device-button)",
+              (notes.get("resumed") or {}).get("status") == "succeeded"
+              and notes["resumed"].get("decision", {}).get("presenceMethod") == "device-button"
+              and notes["resumed"].get("initiator", {}).get("kind") == "human" and notes.get("max-after") == 3,
+              json.dumps({k: notes.get(k) for k in ("resumed", "max-after")}))
         moves = [(t["id"][:8], a_, b_) for t in all_trials for a_, b_ in zip(t["ext"][EXT]["history"], t["ext"][EXT]["history"][1:])
                  if b_ not in ALLOWED.get(a_, set())]
         check("every Trial moved only along the allowed transitions", not moves and len(all_trials) >= 3, str(moves))
@@ -561,9 +594,15 @@ def brain_main():
         sd = e2e.http("POST", f"/commandcenter/device/{dev}/drill", {}, cookie=owner)[0]
         e2e.until(lambda: state()["cuts"], 30, "the drill's cut")
         drilled, drilled_pub = state(), bview()["data"]
+        # HEART-CORTEX 1.1, HC 11.12(7)(a): the Command Center sends a drill's Lift 1 to 4 hours after its cut, whatever
+        # the protocol (1.0 sent it at once under protocol 2). The Command Center's test clock moves on 4 hours and a
+        # minute for it, and back once the Lift has arrived, so the rest of the scenario keeps its own times.
+        DRILL_WAIT = 4 * 3600 + 60
+        e2e.http("POST", f"/__test/advance?sec={DRILL_WAIT}")
         msgs += [bview(), bview(key)]
         dw = next(x for x in net.seen("lease", t_drill) if x["reply"].get("cuts"))["reply"]["cuts"][0]
         e2e.until(lambda: not state()["cuts"], 30, "the drill's Lift")
+        e2e.http("POST", f"/__test/advance?sec={-DRILL_WAIT}")
         ended = next(x for x in net.seen("lease", t_drill) if x["reply"].get("lifts"))
         dl = ended["reply"]["lifts"][0]
         e2e.until(lambda: net.seen("lease", ended["at"] + 0.001), 15, "a renewal after the drill")
@@ -654,9 +693,9 @@ def brain_main():
               and p["signed"]["model"] == MODEL and gs.signed_by(keys["answer"], "answer", sig_body, p["signed"]["signature"])
               and p["brain"]["tier"] == "cloud",
               json.dumps(p.get("signed")))
-        press()
+        app_approve(work, key, a["id"])       # the owner, in the HEART app, over the digest: never the button
         e2e.until(lambda: (lambda t: t["state"] == "running" and t["steps"])(trial_on("set_watering_zone1", key)), 15, "the Trial to start")
-        check("brain: a person approved it at the greenhouse and the Trial runs (30 to 27 min/day)",
+        check("brain: the owner approved it in the app (over its digest) and the Trial runs (30 to 27 min/day)",
               prop_value("watering_minutes_zone1", key) == 27)
 
         # (a) The owner cuts the brain on the Command Center.

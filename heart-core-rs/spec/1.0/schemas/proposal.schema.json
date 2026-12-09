@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/proposal.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/proposal.schema.json",
   "title": "proposal",
   "description": "A change a brain suggests (Core Standard, Section 7.3), and the whole body of POST /heart/v1/tending/proposals. Never a command: the Core checks it, reads the current values itself, and it passes the gate as an Action with initiator 'ai'.",
   "type": "object",
@@ -129,6 +129,24 @@
     "ext": {
       "$ref": "common.schema.json#/$defs/ext",
       "x-heart-privacy": "private"
+    },
+    "confidenceScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "x-heart-privacy": "internal"
+    },
+    "ood": {
+      "$ref": "common.schema.json#/$defs/ood",
+      "x-heart-privacy": "internal"
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim"
+      },
+      "x-heart-privacy": "internal"
     }
   },
   "additionalProperties": false

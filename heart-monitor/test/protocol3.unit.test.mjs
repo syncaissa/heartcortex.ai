@@ -56,12 +56,14 @@ test("CC-4.9.2 (P6-RELAY-CHECK): a source is refused for an hour from its 10th f
   for (const c of V.sourceBlockedUntil) assert.equal(cc.ccSourceBlockedUntil(c.forged, c.now), c.expect);
 });
 
-test("CC-12.7 (P6-DRILL-TIME): a drill's Lift is sent 0 to 3 hours after its cut (1 to 4 hours off with the device's hour), drawn from real cuts' lift times once there are 10; one category, never hard", () => {
-  for (const u of [0, 0.25, 0.5, 0.999]) { const x = cc.ccDrillDelay([], u); assert.ok(x >= 0 && x <= 3 * H, String(x)); }
-  assert.equal(cc.ccDrillDelay([], 0.5), 1.5 * H);
+// HC 11.12(7)(a), API Standard HC 14.7.4(32)(k): the salt Lift is sent at least 1 hour and at most 4 hours after the cut
+// (the assertions here said 0 to 3 hours before the owner's decision of 9 Dec 2026).
+test("CC-12.7 (P6-DRILL-TIME): a drill's Lift is sent 1 to 4 hours after its cut (HC 11.12(7)(a)), drawn from real cuts' lift times once there are 10; one category, never hard", () => {
+  for (const u of [0, 0.25, 0.5, 0.999]) { const x = cc.ccDrillDelay([], u); assert.ok(x >= 1 * H && x <= 4 * H, String(x)); }
+  assert.equal(cc.ccDrillDelay([], 0.5), 2.5 * H);
   const real = [10, 20, 30, 40, 50, 60, 70, 80, 90, 500].map((m) => m * 60e3);
-  assert.equal(cc.ccDrillDelay(real, 0.05), 10 * 60e3);
-  assert.equal(cc.ccDrillDelay(real, 0.95), 3 * H, "clipped to 3 h");
+  assert.equal(cc.ccDrillDelay(real, 0.05), 1 * H, "clipped to 1 h");
+  assert.equal(cc.ccDrillDelay(real, 0.95), 4 * H, "clipped to 4 h");
   assert.equal(cc.ccCutCategory(["mobile-robot"], { "mobile-robot": "soft" }), "soft");
   assert.equal(cc.ccCutCategory(["x"], { x: "hard" }), "controlled", "never hard");
   assert.equal(cc.ccCutCategory([], {}), "controlled");
@@ -95,4 +97,20 @@ test("CC-4.6.10 (P6-REACH): the reach root is RFC 9162 over the salted device ID
     }
     assert.equal(r.toString("hex"), t.root, `leaf ${i}`);
   }
+});
+
+// P6-DRILL-TIME (HC 11.12(7)(a), API Standard HC 14.7.4(32)(k)): whatever the real cuts' lift times and whatever the
+// draw, a drill's salt Lift is sent at least 1 hour and at most 4 hours after the cut.
+test("P6-DRILL-TIME (HC 11.12(7)(a), HC 14.7.4(32)(k)): every drawn drill Lift delay lies in [1 h, 4 h], with no, few or many real samples, and for any draw", () => {
+  const samples = [[], [0], [5 * 60e3, 10 * H], Array.from({ length: 50 }, (_, i) => i * 60e3), Array.from({ length: 50 }, (_, i) => (5 + i) * H),
+    Array.from({ length: 200 }, (_, i) => (i * 7919) % (6 * H)), [NaN, Infinity, -1, 2 * H, 2 * H, 2 * H, 2 * H, 2 * H, 2 * H, 2 * H, 2 * H, 2 * H]];
+  for (const s of samples) {
+    for (const u of [0, 1e-9, 0.1, 0.5, 0.9, 0.999999, 1, -1, NaN, 2]) {
+      const x = cc.ccDrillDelay(s, u);
+      assert.ok(Number.isFinite(x) && x >= 1 * H && x <= 4 * H, `samples ${s.length}, u ${u}: ${x}`);
+    }
+  }
+  // The same distribution as the real cuts' lift times, where they lie inside the window.
+  const real = Array.from({ length: 20 }, (_, i) => H + i * 9 * 60e3);
+  assert.deepEqual([0, 0.5, 0.99].map((u) => cc.ccDrillDelay(real, u)), [real[0], real[10], real[19]]);
 });

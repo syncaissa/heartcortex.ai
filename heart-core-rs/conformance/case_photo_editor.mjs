@@ -34,7 +34,7 @@ const user = { principal: "me", kind: "human", clearance: "private", scopes: ["h
 const calls = []; // what the app was asked to do, through effects
 // Serve a request, and play the app for every effect the Core hands back.
 const serve = (text, reply = {}) => {
-  send(w.heart_api, { method: "POST", path: "/heart/v1/serve", body: { text }, ...user }, now);
+  send(w.heart_api, { method: "POST", path: "/heart/v1/serve", idempotencyKey: `serve-${crypto.randomUUID()}`, body: { text }, ...user }, now);
   let r = result();
   while (r.effect) {
     const req = r.effect.native ? r.effect.native.request : r.effect.request;

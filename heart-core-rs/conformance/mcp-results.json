@@ -1,0 +1,39 @@
+{
+ "passed": 8,
+ "total": 8,
+ "measures": {},
+ "tests": [
+  {
+   "name": "Card: endpoints.mcp is published; RFC 9728 metadata names only the issuer (P4-TOOL-AUTH)",
+   "passed": true
+  },
+  {
+   "name": "Auth: no token, expired, and aud for the MCP URI only: 401 with a challenge (P4-TOOL-AUTH)",
+   "passed": true
+  },
+  {
+   "name": "Gate: invoke and tools/call give the same answer for a person, an agent and a peer (P6-MCP-GATE)",
+   "passed": true
+  },
+  {
+   "name": "Approval: an MCP Action waits; an elicitation answer changes nothing; a person approves it (P6-MCP-ELICIT)",
+   "passed": true
+  },
+  {
+   "name": "Audit: one ai.tool.call per call, with the JSON-RPC id and Heart-Agent, not at public (P6-TOOL-AUDIT)",
+   "passed": true
+  },
+  {
+   "name": "No switch path: cuts and Lifts through MCP are refused; nothing reaches /heart/v1/brain (P6-NO-AGENT-PATH)",
+   "passed": true
+  },
+  {
+   "name": "Protocol: GET 405, foreign Origin 403, legacy initialize answered with the supported version",
+   "passed": true
+  },
+  {
+   "name": "stdio: heart-mcp-stdio relays with the environment token only (P4-TOOL-TRANSPORT)",
+   "passed": true
+  }
+ ]
+}

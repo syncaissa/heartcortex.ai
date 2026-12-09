@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/api-index.schema.json",
+  "title": "API Index",
+  "type": "object",
+  "required": [
+    "version",
+    "operations"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "method",
+          "path",
+          "featureSet",
+          "summary",
+          "risk",
+          "phrases"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "featureSet": {
+            "type": "string",
+            "description": "The lowest Feature Set that must implement the operation (basic, connected, full), or module-<name> for an optional module."
+          },
+          "summary": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "params": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

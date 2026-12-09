@@ -1,0 +1,28 @@
+{
+  "specversion": "1.0",
+  "id": "00000901-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.agent",
+  "time": "2026-12-09T10:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.1/agent.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "id": "3f0c2a4e-7b1d-4c9e-9a2f-1e5d6c7b8a90",
+    "definition": "low-flow-helper",
+    "definitionDigest": "9f2c4b1e8a7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d",
+    "root": "3f0c2a4e-7b1d-4c9e-9a2f-1e5d6c7b8a90",
+    "depth": 1,
+    "lineage": [
+      "3f0c2a4e-7b1d-4c9e-9a2f-1e5d6c7b8a90"
+    ],
+    "principal": "owner@example.com",
+    "model": {
+      "model": "acme-llm-7b",
+      "use": "plan"
+    },
+    "leaseUntil": "2026-12-09T11:00:00Z",
+    "status": "running"
+  }
+}

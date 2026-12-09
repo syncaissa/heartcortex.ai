@@ -149,7 +149,7 @@ proptest! {
                     if id.is_empty() { continue; }
                     let mut me = person(names[p]);
                     if with_proof { me.presence = digest(&mut c, &id, now); }
-                    let step = c.api(Request::json("POST", &format!("/heart/v1/actions/{id}/execute"), &json!({}), me), now);
+                    let step = c.api(Request::json("POST", &format!("/heart/v1/actions/{id}/execute"), &json!({}), me).with_key(&fresh_key()), now);
                     let (sent, _) = drive(&mut c, step, count, now);
                     let may = matches!(model, Model::Armed { by, until } if by == p && with_proof && now < until && count == 0);
                     prop_assert_eq!(sent, may, "fire by {} proof {} people {} in {:?} at +{}", p, with_proof, count, model, now - T0);
@@ -163,4 +163,10 @@ proptest! {
             }
         }
     }
+}
+
+/// A fresh Idempotency-Key: `/serve` and firing need one (HC 4.4.3(3)).
+fn fresh_key() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    format!("fresh-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
 }

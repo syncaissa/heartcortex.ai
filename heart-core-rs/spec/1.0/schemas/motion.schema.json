@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/motion.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/motion.schema.json",
   "title": "motion",
   "description": "GET /heart/v1/motion (Module motion: where the machine is, how it moves, and its limits. API Standard 13.2 rule 27).",
   "type": "object",

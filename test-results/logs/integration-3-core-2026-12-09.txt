@@ -1,0 +1,1013 @@
+    Finished `test` profile [unoptimized] target(s) in 0.34s
+     Running unittests src/lib.rs (<scratch>/fixe/core-target/debug/deps/heart_core-9d8ab00c5945774b)
+
+running 66 tests
+test access::tests::principals_in_paths ... ok
+test access::tests::roles_are_fixed_and_owner_holds_no_propose ... ok
+test access::tests::widening_is_seen ... ok
+test address::tests::follows_the_table_in_the_standard ... ok
+test batch::tests::queries_are_split_and_decoded ... ok
+test address::tests::handles_ipv6_and_refuses_nonsense ... ok
+test codec::tests::round_trips ... ok
+test custom::tests::extraction_scales_values ... ok
+test custom::tests::free_text_strings_are_refused ... ok
+test custom::tests::interlocks_fail_closed ... ok
+test custom::tests::the_process_adapter_needs_an_argument_list ... ok
+test custom::tests::undeclared_placeholders_are_refused ... ok
+test evolve::tests::days_are_written_as_dates ... ok
+test evolve::tests::time_zones_are_utc_or_a_fixed_offset ... ok
+test evolve::tests::widening_the_ai_policy_is_seen ... ok
+test fleet::tests::digests_cover_every_field ... ok
+test custom::tests::rendering_keeps_types ... ok
+test jcs::tests::numbers_and_keys_are_canonical ... ok
+test log::tests::drops_lowest_severity_first ... ok
+test log::tests::counts_critical_loss_only_when_nothing_else_remains ... ok
+test manage::tests::bad_cron_is_refused ... ok
+test log::tests::pages_with_a_cursor ... ok
+test manage::tests::payload_names_stay_inside_the_source ... ok
+test manage::tests::cron_finds_the_next_time ... ok
+test mcp::tests::base64_sentinel_names_decode ... ok
+test mcp::tests::segments_cannot_leave_the_invoke_path ... ok
+test modules::tests::cut_keeps_characters_whole ... ok
+test modules::tests::redaction_removes_secrets ... ok
+test pake::tests::hmac_sha512_rfc4231 ... ok
+test pake::tests::ristretto255_vectors ... ok
+test pake::tests::scalar_mult_vfy_vectors ... ok
+test pake::tests::strings_match_the_draft ... ok
+test privacy::tests::a_classified_root_hides_the_whole_message_below_it ... ok
+test pake::tests::a_wrong_password_gives_another_key ... ok
+test privacy::tests::matches_the_1_1_vectors_when_present ... ok
+test privacy::tests::owner_classification_raises_a_level ... ok
+test privacy::tests::matches_the_published_vectors ... ok
+test profile::tests::a_good_card_has_no_problems ... ok
+test privacy::tests::unknown_types_are_private ... ok
+test profile::tests::both_files_parse ... ok
+test profile::tests::a_profile_lowers_the_device_cap_never_raises_it ... ok
+test profile::tests::defaults_take_the_stricter_number_and_the_first_policy ... ok
+test profile::tests::max_autonomy_is_a_ceiling ... ok
+test profile::tests::offline_ceiling_follows_the_profiles ... ok
+test profile::tests::unknown_names_do_not_refuse_start ... ok
+test reason::tests::context_cannot_close_its_block ... ok
+test profile::tests::the_core_pins_the_profiles_device_cap ... ok
+test rights::tests::an_erased_word_must_stand_alone ... ok
+test rights::tests::loosening_the_valve_is_seen ... ok
+test schema::tests::patterns_match_exactly ... ok
+test schema::tests::unsupported_constructs_are_refused ... ok
+test schema::tests::validates_the_supported_keywords ... ok
+test time::tests::formats_known_instants ... ok
+test time::tests::parses_what_it_formats ... ok
+test trial::tests::a_learned_rule_fires_on_the_opposite_check_with_the_envelope_that_held ... ok
+test trial::tests::a_proposal_must_say_what_should_happen_and_when_to_undo ... ok
+test trial::tests::envelopes_limit_each_argument_and_its_step_size ... ok
+test trial::tests::plans_are_the_steps_or_the_arguments ... ok
+test trial::tests::statistics_summarise_a_window ... ok
+test trust::tests::claim_codes_and_keys ... ok
+test trust::tests::native_reads_and_writes ... ok
+test trust::tests::widening_the_allowlist_is_seen ... ok
+test upkeep::tests::mutes_match_by_prefix_component_and_name_for_critical ... ok
+test upkeep::tests::policy_widening_is_seen ... ok
+test version::tests::p4_version_client_only_1_1_or_later_answers_count ... ok
+test recall::tests::matches_the_published_vectors ... ok
+
+test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+
+     Running tests/authority.rs (<scratch>/fixe/core-target/debug/deps/authority-34757074478bd752)
+
+running 14 tests
+test a_clock_that_goes_back_ends_the_lease ... ok
+test a_command_accepted_under_one_holder_never_runs_under_another ... ok
+test a_lost_link_runs_the_policy_within_one_lease ... ok
+test a_handover_goes_to_exactly_the_named_claimer ... ok
+test a_remote_claim_needs_proof_of_presence ... ok
+test an_offer_closes ... ok
+test nobody_moves_the_machine_without_control ... ok
+test an_ended_lease_ends_before_the_next_request_even_without_a_tick ... ok
+test one_holder_only ... ok
+test p6_auth_handover_window_and_holder_until_the_claim ... ok
+test stop_ends_the_systems_own_control_with_its_policy ... ok
+test the_public_view_shows_only_that_someone_holds_control ... ok
+test the_person_at_the_machine_always_wins ... ok
+test without_the_module_nothing_changes ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/behaviour.rs (<scratch>/fixe/core-target/debug/deps/behaviour-247a8850d32da199)
+
+running 37 tests
+test a_dry_run_says_what_it_would_do_and_changes_nothing ... ok
+test a_late_reply_is_filtered_for_the_original_caller ... ok
+test a_low_promise_system_is_started_again_with_the_same_max ... ok
+test a_model_at_a3_or_above_needs_the_brain_switch ... ok
+test a_model_cannot_invent_a_value ... ok
+test a_model_cannot_name_an_unlisted_target ... ok
+test a_model_cannot_pass_off_an_invented_value_as_a_default ... ok
+test a_person_proves_presence_for_their_own_physical_action_in_one_call ... ok
+test a_playbook_runs_a_physical_action_only_if_adopted_as_physical ... ok
+test a_playbook_runs_on_its_own_allowlist_entry_and_never_past_it ... ok
+test a_restart_does_not_repeat_a_running_action ... ok
+test alerts_carry_a_fault_code ... ok
+test an_ai_cannot_adopt_a_playbook_and_only_an_administrator_can ... ok
+test anonymous_callers_see_only_the_public_pulse ... ok
+test approval_needs_proof_of_presence_for_the_exact_digest ... ok
+test approval_releases_the_native_request ... ok
+test ask_only_answers_and_never_suggests_actions ... ok
+test budget_days_follow_the_policy_time_zone ... ok
+test budgets_stop_calls_before_they_are_made ... ok
+test gate_matches_the_published_vectors ... ok
+test losing_the_model_steps_down_and_recovers ... ok
+test lowering_max_to_two_is_stop_with_the_same_scope_and_effects ... ok
+test model_context_respects_the_ceiling_and_the_caller ... ok
+test one_ceiling_sets_autonomy_and_the_mode_follows_from_the_current_level ... ok
+test only_a_human_raises_the_ceiling ... ok
+test plain_language_never_changes_anything_without_approval ... ok
+test receipts_are_salted_commitments_and_the_salt_goes_to_the_recipient ... ok
+test received_messages_never_trigger_rules ... ok
+test retries_never_run_twice ... ok
+test rules_detect_and_escalate_with_no_model ... ok
+test serve_reaches_no_further_than_the_callers_scopes ... ok
+test stop_needs_no_approval_and_blocks_new_ai_actions ... ok
+test stop_the_conveyor_halts_the_conveyor_and_stop_autonomy_stops_autonomy ... ok
+test unimplemented_modules_answer_501_and_unknown_paths_404 ... ok
+test unmet_interlocks_block_the_command ... ok
+test unsafe_definitions_are_refused_at_startup_and_at_runtime ... ok
+test a_flood_stays_within_its_bound ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.74s
+
+     Running tests/brain.rs (<scratch>/fixe/core-target/debug/deps/brain-fe50d511a99ae245)
+
+running 114 tests
+test a_backdated_lift_under_an_ended_certificate_is_refused_with_the_clock_unset ... ok
+test a_card_with_a_malformed_named_offline_envelope_does_not_start ... ok
+test a_backdated_restore_waits_from_its_witnessed_head ... ok
+test a_certified_cut_key_cuts_only_within_its_scopes ... ok
+test a_checked_lease_gives_the_brain_back_and_ends_on_time_even_with_every_message_blocked ... ok
+test a_clock_before_the_firmware_build_time_is_not_synchronised ... ok
+test a_certified_key_of_another_command_center_cannot_lease ... ok
+test a_command_center_cut_needs_the_lift_key_and_the_owner ... ok
+test a_cut_can_never_be_the_weapon ... ok
+test a_cut_certificate_is_judged_on_the_cuts_at ... ok
+test a_cut_certificate_counts_only_within_the_replay_window_after_its_end ... ok
+test a_drill_ends_the_lease_and_is_kept_as_seen ... ok
+test a_cut_id_another_signer_used_is_a_new_cut ... ok
+test a_future_dated_lease_is_refused ... ok
+test a_hazardous_target_is_never_proposed_in_auto_mode ... ok
+test a_key_rotation_needs_a_statement_signed_by_the_old_key ... ok
+test a_lapsed_provisional_cut_reapplies_when_its_logged_version_arrives ... ok
+test a_lease_answers_one_current_renewal_once ... ok
+test a_lease_signed_before_a_cut_is_refused ... ok
+test a_lease_whose_offline_envelope_is_not_a_name_is_refused ... ok
+test a_lift_that_needs_the_owner_in_a_renewal_reply_waits_and_the_owner_approves_it ... ok
+test a_local_answer_needs_the_runtime_signature ... ok
+test a_named_offline_envelope_does_not_narrow_on_line_proposals ... ok
+test a_lapsed_over_limit_cut_never_returns ... ok
+test a_passkeys_raw_key_and_its_alg_must_agree ... ok
+test a_p256_passkey_assertion_verifies_with_a_low_or_a_high_s ... ok
+test a_renewal_carries_a_fresh_nonce_the_cut_epoch_and_every_cut ... ok
+test a_restore_older_than_the_cut_in_the_log_is_refused ... ok
+test a_provisional_cut_becomes_lasting_when_its_logged_version_arrives_in_time ... ok
+test a_restore_whose_wait_is_shorter_than_the_devices_table_lifts_nothing ... ok
+test a_revocation_is_dropped_once_its_certificate_has_ended ... ok
+test a_revoked_certificate_is_refused ... ok
+test a_revoked_model_or_use_stays_revoked_across_leases_and_restarts ... ok
+test a_rolled_back_state_keeps_the_brain_cut ... ok
+test a_running_brain_trial_is_undone_when_the_brain_is_cut ... ok
+test a_restore_that_is_not_bound_to_this_cut_and_the_root_is_refused ... ok
+test a_scoped_key_cannot_cut_another_device_or_fleet ... ok
+test a_signed_proposal_is_used_once_and_for_its_own_consultation_only ... ok
+test a_split_view_cannot_reach_the_witness_quorum ... ok
+test a_signature_for_one_type_never_verifies_as_another ... ok
+test a_tripwire_needs_a_review_and_an_hour_on_the_monotonic_clock ... ok
+test a_tripwires_wait_is_not_shortened_by_a_restart ... ok
+test a_wide_command_center_cut_without_a_root_lapses_after_a_day ... ok
+test after_a_move_an_authority_cut_is_lifted_only_by_its_authority_and_the_move_is_recorded ... ok
+test after_auto_mode_the_core_gives_its_audit_naming_the_offline_ended_cut ... ok
+test after_reconnecting_the_renewal_comes_first_and_its_reply_carries_the_cuts_made_meanwhile ... ok
+test an_admin_who_is_not_the_owner_cannot_give_the_owners_part ... ok
+test after_a_move_old_cuts_keep_their_lift_bound_to_the_old_command_center ... ok
+test an_answer_in_flight_during_a_renewal_still_counts ... ok
+test an_ed25519_passkey_takes_only_a_64_byte_signature ... ok
+test an_explanation_uses_a_signed_answer_and_falls_back_to_rules_otherwise ... ok
+test an_authoritys_narrow_cut_is_lifted_through_the_root ... ok
+test an_offline_proposal_outside_the_offline_envelope_never_runs_by_itself ... ok
+test an_old_broadcast_is_refused ... ok
+test an_owners_cut_is_lifted_only_by_the_owner ... ok
+test an_unlogged_wide_cut_lapses_after_a_day_and_a_second_is_refused ... ok
+test an_unconfirmed_wide_cut_is_lifted_by_a_logged_root_restore_without_waiting ... ok
+test an_upgrade_does_not_raise_the_epoch ... ok
+test answers_for_another_request_another_lease_or_model_are_rejected ... ok
+test auto_mode_is_the_owners_decision_narrows_with_time_and_ends_with_a_cut_of_its_own ... ok
+test brainless_cancels_waiting_ai_work_and_undoes_a_brain_trial_but_people_carry_on ... ok
+test check_lift_names_one_cut_and_removes_only_it ... ok
+test common::jcs_matches_rfc_8785_examples ... ok
+test an_upgrade_is_held_to_the_limits ... ok
+test core_refuses_an_empty_system_id ... ok
+test cut_shapes_by_and_broadcasts ... ok
+test cuts_apply_with_the_clock_unset_a_year_slow_or_a_year_fast ... ok
+test cuts_only_lower_risk_and_are_checked ... ok
+test cuts_survive_a_restart_and_old_renewals_do_not ... ok
+test duplicate_keys_are_refused ... ok
+test heart_tend_turns_auto_mode_off_and_only_heart_admin_turns_it_on ... ok
+test leases_that_cannot_be_checked_are_treated_as_absent ... ok
+test many_lapses_in_one_step_trim_to_4096 ... ok
+test moving_to_another_command_center_is_the_owners_and_its_lift_pins_it ... ok
+test newer_witness_certificates_from_a_renewal_keep_heads_counting_past_the_year ... ok
+test one_confirmation_starts_the_wait ... ok
+test confirmed_cuts_wait_and_a_veto_voids_an_earlier_restore ... ok
+test one_signer_holds_one_unconfirmed_lasting_wide_cut ... ok
+test only_answers_signed_with_the_answer_key_for_this_request_under_this_lease_are_used ... ok
+test only_canonical_base64url_is_accepted ... ok
+test only_a_wide_authority_cut_is_confirmed_and_the_renewal_reports_its_epoch ... ok
+test p6_tool_cut_a_playbook_is_not_refused_by_a_lapse ... ok
+test p6_move_cc_an_old_key_lease_with_a_fresh_nonce_is_refused_while_moving ... ok
+test p6_tool_cut_no_ai_acts_after_a_cut_or_stop ... ok
+test post_brain_lift_runs_at_once_when_no_owner_is_needed ... ok
+test reconnecting_ends_auto_mode_before_the_brain_is_used_again ... ok
+test post_brain_lift_needs_a_person_and_presence_when_the_owner_must_approve ... ok
+test renewal_cuts_carry_their_why ... ok
+test the_loader_loads_a_local_model_only_with_the_hash_the_lease_names ... ok
+test the_self_cut_follows_too_many_refused_proposals_and_is_a_cut_in_the_set ... ok
+test the_systems_own_cut_ends_the_lease_held ... ok
+test removing_the_root_is_refused_while_a_wide_cut_stands ... ok
+test the_systems_own_cut_names_its_device ... ok
+test times_are_strict ... ok
+test turning_auto_mode_on_needs_the_owners_proof_of_presence_over_that_very_body ... ok
+test the_systems_own_cut_is_lifted_by_the_command_center_and_the_owner_where_needed ... ok
+test under_a_root_a_cut_key_rotation_under_an_ended_certificate_is_refused ... ok
+test under_a_root_a_confirmed_narrow_authority_cut_waits_a_day_through_the_root ... ok
+test under_a_root_a_lease_without_scope_is_refused ... ok
+test under_a_root_a_rotation_needs_the_new_keys_certificate ... ok
+test under_a_root_an_authoritys_device_cut_is_retracted_by_its_authority ... ok
+test under_a_root_answers_need_the_answer_certificate ... ok
+test under_a_root_every_authority_cut_is_wide_whatever_its_scope ... ok
+test under_a_root_the_command_centers_cut_key_needs_its_certificate ... ok
+test under_a_root_the_answer_certificate_covers_this_system_and_the_answers_time ... ok
+test wall_clock_jumps_never_lengthen_a_lease ... ok
+test with_a_root_only_a_certified_logged_key_signs_a_lease ... ok
+test under_a_root_the_command_centers_cuts_lapse_in_a_day_one_per_30_days ... ok
+test without_a_lease_the_system_is_brainless_and_says_why ... ok
+test without_a_profile_auto_mode_is_capped_at_an_hour ... ok
+test without_a_root_an_authoritys_cut_is_lifted_by_itself_or_the_command_center_and_the_owner ... ok
+test with_a_root_the_lift_key_needs_its_certificate ... ok
+test without_the_link_lost_or_the_owners_consent_there_is_no_auto_mode ... ok
+test without_a_root_every_cut_but_the_owners_and_the_systems_lapses_in_a_day ... ok
+
+test result: ok. 114 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 53.92s
+
+     Running tests/consistency.rs (<scratch>/fixe/core-target/debug/deps/consistency-0ca73cbd3d23711a)
+
+running 2 tests
+test alerts_page_newest_first_without_skipping_or_repeating ... ok
+test the_action_operations_follow_the_actions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/core_fixes_1_1.rs (<scratch>/fixe/core-target/debug/deps/core_fixes_1_1-28a63411f08c7cc1)
+
+running 13 tests
+test p2_a1_4_an_automatic_fix_gets_its_time_then_the_alert_goes_to_a_person ... ok
+test p2_a1_4_a_silence_holds_escalation_only_until_it_ends ... ok
+test p2_a1_4_at_a2_every_alert_goes_to_a_person ... ok
+test p2_a1_4_an_unfixed_alert_is_escalated_whatever_its_severity ... ok
+test p3_501_new_operations_of_modules_not_offered ... ok
+test p4_idempotency_fire_and_serve_need_a_key ... ok
+test p6_gate_connected_writes_from_ai_and_peer_ask_a_person ... ok
+test p6_presence_codes_follow_the_clauses ... ok
+test p4_idempotency_keys_are_kept_24_hours_even_when_the_store_is_full ... ok
+test p7_grounding_two_targets_that_fit_make_the_core_ask ... ok
+test p8_custom_check_deleting_a_definition_fails_its_waiting_actions ... ok
+test p8_profile_limits_a_user_assigned_region_must_be_defined_by_a_claimed_profile ... ok
+test p7_grounding_invented_values_and_unchecked_claims_are_refused ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+     Running tests/counting_and_lifts.rs (<scratch>/fixe/core-target/debug/deps/counting_and_lifts-8333bd6f302a5b9b)
+
+running 28 tests
+test a_chosen_or_long_lapse_erases_the_store ... ok
+test a_complete_lift_is_held_an_hour_and_survives_a_restart ... ok
+test a_drill_leaves_the_ring_only_if_no_30_days_holding_it_hold_2_refunds ... ok
+test a_lease_policy_ends_and_once_seen_is_required ... ok
+test a_profiles_lower_device_cap_is_obeyed_by_the_judge_and_the_warden ... ok
+test a_drill_is_dated_by_its_cut_so_drills_on_schedule_never_cost_a_real_cut ... ok
+test a_safety_cut_needs_two_parties_to_lift ... ok
+test a_wide_cut_key_retracts_its_own_device_cut ... ok
+test command_center_cut_key_certified_for_all ... ok
+test common::jcs_matches_rfc_8785_examples ... ok
+test broad_cuts_arrive_in_steps ... ok
+test drills_look_like_cuts_and_their_salt_ends_them ... ok
+test exempt_rows_lift_at_once_and_a_confirmation_voids_a_held_lift ... ok
+test cuts_from_others_are_capped_on_each_system_whatever_the_number_of_keys ... ok
+test no_30_days_by_drill_date_hold_more_than_2_drills_off_the_ring ... ok
+test nothing_the_brain_wrote_survives_a_cut ... ok
+test one_key_one_job ... ok
+test one_unlogged_wide_cut_per_system_whoever_signs ... ok
+test the_bucket_is_computed_as_the_rule_says ... ok
+test ten_switch_messages_a_minute_from_one_source ... ok
+test the_judge_holds_and_the_clock_acts ... ok
+test the_root_path_waits_an_hour_for_an_unconfirmed_cut ... ok
+test the_warden_checks_the_lease_policy ... ok
+test the_warden_holds_a_lift_an_hour_on_its_own_counter ... ok
+test the_warden_keeps_the_device_cap_and_reports_it ... ok
+test the_device_cap_runs_on_the_monotonic_clock_and_counts_no_confirmation ... ok
+test the_warden_obeys_a_broad_cut_only_at_its_step ... ok
+test the_warden_shows_a_drill_only_after_its_salt ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.61s
+
+     Running tests/hazard.rs (<scratch>/fixe/core-target/debug/deps/hazard-8c12fda1ee51ad93)
+
+running 10 tests
+test a_persons_own_hazardous_request_is_armed_by_its_proof_and_still_fired ... ok
+test a_failed_or_unreadable_precondition_refuses_arming_and_firing ... ok
+test a_stop_request_always_goes_through ... ok
+test an_arm_lapses_after_its_window ... ok
+test hazardous_is_never_automatic ... ok
+test heart_never_releases_the_safety_systems_stops ... ok
+test approval_arms_and_only_the_same_person_fires_in_time ... ok
+test qualifications_are_needed_to_ask_approve_and_fire ... ok
+test risk_rises_with_the_situation_and_is_checked_again_before_sending ... ok
+test two_people_each_with_proof_and_the_second_fires ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/lifecycle.rs (<scratch>/fixe/core-target/debug/deps/lifecycle-083a41d5d475d36b)
+
+running 10 tests
+test a_graceful_restart_by_a_person_runs_at_once_and_says_when_the_system_is_back ... ok
+test a_force_restart_is_destructive_and_waits_for_proof_of_presence ... ok
+test a_silence_can_be_ended_early_and_a_subscription_paused ... ok
+test an_ai_never_restarts_on_its_own_and_a_shutdown_nothing_can_wake_is_destructive ... ok
+test a_running_drain_is_cancelled_at_its_safe_point_and_keeps_its_progress ... ok
+test bad_requests_are_refused_before_anyone_is_asked ... ok
+test maintenance_ends_by_itself ... ok
+test stop_asks_running_cancellable_work_to_stop ... ok
+test work_that_finishes_before_its_safe_point_succeeds_and_work_that_cannot_stop_refuses_a_cancel ... ok
+test sleep_states_when_it_wakes ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/machine.rs (<scratch>/fixe/core-target/debug/deps/machine-00b01dd9430424cb)
+
+running 9 tests
+test a_jog_is_valid_for_at_most_a_second ... ok
+test a_lockout_stops_everything_physical_until_its_placer_removes_it ... ok
+test a_sign_in_counts_only_at_the_machine ... ok
+test a_stream_that_may_show_people_must_be_private ... ok
+test loosening_a_zone_or_raising_a_limit_is_destructive ... ok
+test nothing_moves_on_link_loss_while_locked_out ... ok
+test reads_answer_what_the_machine_reports ... ok
+test the_black_box_freezes_itself_after_a_critical_alert ... ok
+test the_situation_raises_the_risk ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/manage.rs (<scratch>/fixe/core-target/debug/deps/manage-3f52719841a57324)
+
+running 21 tests
+test a_delayed_lifecycle_request_becomes_a_schedule ... ok
+test a_maintenance_window_is_destructive_to_declare_and_opens_on_time ... ok
+test a_peers_schedule_is_proposed_until_a_person_adopts_it_and_runs_as_the_peer ... ok
+test a_failed_install_is_rolled_back_and_stop_cancels_a_download ... ok
+test a_persons_schedule_fires_once_as_a_new_action ... ok
+test an_ai_schedule_never_uses_the_allowlist_below_level_5_and_stop_stops_a_persons_schedule ... ok
+test artifact_privacy_hides_files_above_the_callers_clearance ... ok
+test a_signed_update_installs_after_proof_and_can_be_rolled_back ... ok
+test artifacts_expire_and_a_peer_upload_waits_for_a_person ... ok
+test artifact_uploads_are_checked_and_the_store_is_bounded ... ok
+test artifacts_store_list_download_and_delete ... ok
+test bad_module_settings_are_refused_at_start ... ok
+test every_operation_is_501_when_its_module_is_not_offered ... ok
+test schedules_are_bounded_removed_and_late_runs_are_missed ... ok
+test schedules_are_checked_whole_before_anyone_approves ... ok
+test available_updates_say_which_are_signed ... ok
+test scheduling_a_destructive_operation_needs_proof_and_each_run_waits_for_a_person ... ok
+test schedules_survive_a_restart ... ok
+test software_and_sbom_are_shown_at_the_callers_clearance ... ok
+test unsigned_forged_and_tampered_updates_are_never_installed ... ok
+test update_records_are_bounded ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
+
+     Running tests/mcp.rs (<scratch>/fixe/core-target/debug/deps/mcp-e1fc1d0718bfdbb6)
+
+running 14 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test p3_version_header_every_answer_says_1_1 ... ok
+test mcp_2026_07_28_protocol_rules ... ok
+test p4_tool_auth_callers_are_api_callers ... ok
+test p6_mcp_gate_allowlist_and_approval_are_the_same ... ok
+test p6_mcp_elicit_accept_is_not_approval ... ok
+test p6_no_agent_path_mcp_carries_no_cut_or_lift ... ok
+test p6_tool_annotations_external_hints_are_claims ... ok
+test p6_tool_annotations_hints_follow_risk ... ok
+test p6_tool_audit_every_call_recorded_once ... ok
+test p6_tool_cut_every_state_same_refusal_on_mcp_and_invoke ... ok
+test p6_tool_pin_changed_definitions_are_refused_until_approved ... ok
+test p6_tool_privacy_results_resources_follow_clearance ... ok
+test p6_mcp_gate_every_risk_and_kind_same_outcome_as_invoke ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.78s
+
+     Running tests/mission.rs (<scratch>/fixe/core-target/debug/deps/mission-facccd2266b1e84d)
+
+running 7 tests
+test a_failing_step_is_refused_by_its_own_check_and_the_mission_follows_on_failure ... ok
+test a_hazardous_step_waits_for_its_own_arm_and_fire ... ok
+test a_mission_ends_by_its_time_and_stop_pauses_it ... ok
+test a_mission_is_approved_once_and_each_step_runs_when_due ... ok
+test a_request_arriving_after_its_time_is_refused ... ok
+test an_action_reports_its_stages ... ok
+test pause_and_abort_are_free_and_a_long_pause_needs_a_new_approval ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/modules.rs (<scratch>/fixe/core-target/debug/deps/modules-5ff4c5e6747bb9b2)
+
+running 22 tests
+test a_failed_apply_creates_no_revision ... ok
+test a_disruptive_test_is_a_write_with_an_action ... ok
+test a_peers_change_waits_for_a_person_and_stop_refuses_it ... ok
+test a_peers_disruptive_test_waits_and_stop_cancels_a_running_one ... ok
+test a_person_runs_their_own_change_with_presence_in_one_call ... ok
+test a_person_changes_settings_and_each_change_is_a_revision ... ok
+test a_self_test_runs_through_the_host_and_is_listed ... ok
+test an_allowlisted_peer_change_inside_its_envelope_runs ... ok
+test an_unreachable_dependency_raises_an_alert_and_shows_failing ... ok
+test a_support_bundle_is_scoped_filtered_and_bounded ... ok
+test bad_patches_are_refused_before_anything_is_applied ... ok
+test components_are_a_tree_filtered_by_clearance ... ok
+test config_values_take_each_settings_level ... ok
+test every_operation_is_501_when_its_module_is_not_offered ... ok
+test history_is_bounded_and_says_so ... ok
+test idempotency_keys_are_required_kept_and_checked ... ok
+test bad_module_settings_are_refused_at_start ... ok
+test logs_are_refused_without_the_module ... ok
+test metrics_come_from_vitals_with_time_series ... ok
+test logs_hold_the_cores_events_and_the_hosts_lines_without_secrets ... ok
+test validate_checks_without_changing_anything ... ok
+test module_state_survives_a_restart ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+     Running tests/oversight.rs (<scratch>/fixe/core-target/debug/deps/oversight-e89d4c953d4241af)
+
+running 2 tests
+test p6_judge_oversight_privacy_figures_are_private_and_never_reach_a_model ... ok
+test p6_judge_oversight_decision_times_summary_and_signals ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/ownership.rs (<scratch>/fixe/core-target/debug/deps/ownership-f773ba48e8e74e58)
+
+running 8 tests
+test a_fleet_approval_also_covers_an_operation ... ok
+test a_rule_on_a_polled_value_fires ... ok
+test a_factory_reset_erases_personal_data_and_a_decommission_cannot_be_claimed ... ok
+test a_trials_expect_on_a_polled_value_is_judged ... ok
+test grants_hold_each_caller_to_its_role ... ok
+test p3_claim_owned_a_second_claim_answers_409 ... ok
+test release_gives_the_system_up_and_takes_what_was_the_owners ... ok
+test one_fleet_approval_runs_on_each_system_it_names_and_nowhere_else ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running tests/preapproved.rs (<scratch>/fixe/core-target/debug/deps/preapproved-9052f29dfd998e81)
+
+running 17 tests
+test a_cancelled_step_fails_when_due ... ok
+test a_changed_step_needs_new_approvals ... ok
+test a_definition_changed_after_the_approvals_fires_nothing ... ok
+test a_hazardous_step_without_preapproved_waits_live ... ok
+test a_lockout_or_a_cancel_while_its_precondition_is_read_sends_nothing ... ok
+test a_pre_approved_step_fires_once_through_a_timeout_and_a_branch_back ... ok
+test a_pre_approved_step_is_hazardous_timed_and_from_a_person ... ok
+test a_lockout_a_stop_request_or_stop_prevents_it ... ok
+test a_pre_approved_step_needs_a_profile_that_selects_it ... ok
+test a_precondition_false_at_its_time_follows_on_failure ... ok
+test a_stop_request_while_its_precondition_is_read_sends_nothing ... ok
+test a_restart_keeps_the_approval_and_never_fires_twice ... ok
+test an_approved_step_after_its_window_does_not_fire ... ok
+test an_approved_step_fires_once_at_its_time ... ok
+test each_approver_holds_the_targets_qualification ... ok
+test stop_while_its_precondition_is_read_sends_nothing ... ok
+test two_different_people_approve_the_step_after_the_simulation ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s
+
+     Running tests/presence.rs (<scratch>/fixe/core-target/debug/deps/presence-32afb3ba281b4fc8)
+
+running 5 tests
+test a_second_method_is_proved_by_the_first_in_one_call_or_by_another_person ... ok
+test configured_passkeys_are_a_seed_and_methods_survive_a_restart ... ok
+test enrolling_is_refused_for_software_duplicates_and_unverified_methods ... ok
+test removing_needs_no_proof_but_keeps_the_last_method_where_the_system_needs_one ... ok
+test the_first_method_needs_a_person_at_the_device ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/profile.rs (<scratch>/fixe/core-target/debug/deps/profile-c5e80ad62ea16346)
+
+running 19 tests
+test a_control_lease_is_bounded_by_the_profile ... ok
+test a_brain_system_id_over_128_bytes_refuses_the_start ... ok
+test a_looser_limit_refuses_the_start ... ok
+test a_missing_required_module_refuses_the_start ... ok
+test a_looser_brain_refuses_the_start ... ok
+test a_profile_hazardous_operation_is_armed_then_fired ... ok
+test a_stop_request_without_a_category_asks_for_the_profiles ... ok
+test an_unknown_name_starts_without_profile_rules ... ok
+test common::jcs_matches_rfc_8785_examples ... ok
+test control_profiles_keep_the_standards_rule ... ok
+test an_unknown_kill_switch_class_refuses_the_start ... ok
+test lowering_risk_is_never_refused_for_its_time ... ok
+test several_profiles_the_stricter_number_and_the_first_default ... ok
+test ks0_under_a_warden_profile_refuses_a_local_model ... ok
+test space_physical_requests_expire ... ok
+test space_mission_steps_state_their_validity ... ok
+test the_offline_ceiling_follows_the_profile ... ok
+test the_profile_fills_what_the_card_leaves_out ... ok
+test the_profiles_brain_lease_applies_without_a_brain_object ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+     Running tests/prop_authority.rs (<scratch>/fixe/core-target/debug/deps/prop_authority-1082e7c087d25efd)
+
+running 1 test
+test control_follows_the_rules ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.36s
+
+     Running tests/prop_brain.rs (<scratch>/fixe/core-target/debug/deps/prop_brain-23306b85de5d0b35)
+
+running 4 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test no_answer_is_used_after_its_lease_or_without_a_good_signature ... ok
+test regression_two_leases_then_an_answer_under_the_first ... ok
+test no_cut_raises_anything has been running for over 60 seconds
+test no_cut_raises_anything ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 83.82s
+
+     Running tests/prop_gate.rs (<scratch>/fixe/core-target/debug/deps/prop_gate-dff5437dcb7f93fb)
+
+running 9 tests
+test a_person_never_approves_their_own_action_afterwards ... ok
+test common::jcs_matches_rfc_8785_examples ... ok
+test a_person_alone_runs_their_own_request_with_proof_in_one_call ... ok
+test regression_a_playbook_may_still_read_in_observe ... ok
+test regression_the_digest_is_rfc_8785_for_whole_numbers ... ok
+test only_a_present_person_who_is_not_the_initiator_approves_that_exact_digest ... ok
+test the_gate_agrees_with_every_published_vector ... ok
+test the_gate_alone_holds_every_invariant_for_every_input ... ok
+test the_core_gate_matches_the_specification ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.12s
+
+     Running tests/prop_hazard.rs (<scratch>/fixe/core-target/debug/deps/prop_hazard-4f1f7c61a217e1da)
+
+running 1 test
+test a_hazardous_command_runs_only_when_armed_and_fired_by_a_present_person ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.17s
+
+     Running tests/prop_lifecycle.rs (<scratch>/fixe/core-target/debug/deps/prop_lifecycle-f29db7899f55d718)
+
+running 5 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test options_only_raise_the_risk ... ok
+test cancel_never_rewrites_the_past has been running for over 60 seconds
+test the_host_gets_exactly_the_checked_request has been running for over 60 seconds
+test the_host_gets_exactly_the_checked_request ... ok
+test unknown_fields_are_refused ... ok
+test cancel_never_rewrites_the_past ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 78.53s
+
+     Running tests/prop_parsers.rs (<scratch>/fixe/core-target/debug/deps/prop_parsers-160e6b3a923cfb1c)
+
+running 20 tests
+test base64url_never_panics ... ok
+test base64url_refuses_every_non_canonical_form ... ok
+test base64url_round_trips_canonical_input ... ok
+test common::jcs_matches_rfc_8785_examples ... ok
+test passkey_keys_and_signatures_never_panic ... ok
+test scope_accepts_every_canonical_form ... ok
+test scope_never_panics ... ok
+test scope_refuses_every_non_canonical_form ... ok
+test strict_json_never_panics ... ok
+test strict_json_refuses_a_key_twice ... ok
+test strict_json_refuses_a_lone_surrogate ... ok
+test strict_json_refuses_every_non_integer ... ok
+test strict_json_round_trips_canonical_input ... ok
+test time_never_panics ... ok
+test time_refuses_before_1970 ... ok
+test time_refuses_every_non_canonical_form ... ok
+test time_round_trips_canonical_input ... ok
+test typed_prefix ... ok
+test uuid_form ... ok
+test a_signature_for_one_type_never_verifies_as_another ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.70s
+
+     Running tests/prop_robust.rs (<scratch>/fixe/core-target/debug/deps/prop_robust-c60e7ccf35be4d92)
+
+running 7 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test hostile_effect_results_never_panic ... ok
+test hostile_host_reports_never_panic ... ok
+test hostile_proposals_never_run ... ok
+test regression_a_model_reply_that_is_not_an_object_is_not_a_panic ... ok
+test regression_a_put_body_that_is_not_an_object_is_refused_not_a_panic ... ok
+test hostile_requests_are_refused_cleanly ... FAILED
+
+failures:
+
+---- hostile_requests_are_refused_cleanly stdout ----
+
+thread 'hostile_requests_are_refused_cleanly' (679751) panicked at crates/heart-core/tests/prop_robust.rs:306:1:
+Test failed: POST /heart/v1/config/validate accepted a malformed body (200) at crates/heart-core/tests/prop_robust.rs:330.
+minimal failing input: req = Req {
+    method: "POST",
+    path: "/heart/v1/config/validate",
+    query: [],
+    body: Deep(
+        101,
+        false,
+    ),
+    caller: Caller {
+        principal: Some(
+            "op",
+        ),
+        kind: Human,
+        clearance: Public,
+        scopes: [
+            "heart.configure",
+        ],
+        presence: None,
+        local: false,
+        qualifications: [],
+    },
+    key: None,
+}, mode = "observe", times = 1
+	successes: 617
+	local rejects: 0
+	global rejects: 0
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    hostile_requests_are_refused_cleanly
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 62.92s
+
+error: test failed, to rerun pass `-p heart-core --test prop_robust`
+     Running tests/prop_sannata.rs (<scratch>/fixe/core-target/debug/deps/prop_sannata-40803e9455db692b)
+
+running 2 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test every_key_short_of_the_root_cannot_keep_the_brain_off_or_do_more has been running for over 60 seconds
+test every_key_short_of_the_root_cannot_keep_the_brain_off_or_do_more ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 196.33s
+
+     Running tests/prop_switch.rs (<scratch>/fixe/core-target/debug/deps/prop_switch-12942a821dcd58cb)
+
+running 8 tests
+test adversarial_lifts_any_row ... ok
+test adversarial_lifts_owner_system_command_center ... ok
+test adversarial_lifts_through_the_root ... ok
+test adversarial_lifts_tripwire_broad_and_authority_without_root ... ok
+test common::jcs_matches_rfc_8785_examples ... ok
+test a_held_lift_acts_after_an_hour_across_restarts has been running for over 60 seconds
+test interleavings_keep_cuts_until_their_rightful_lift ... ok
+test a_held_lift_acts_after_an_hour_across_restarts ... ok
+test merkle_helpers_agree_with_a_naive_reference ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 75.86s
+
+     Running tests/prop_trials.rs (<scratch>/fixe/core-target/debug/deps/prop_trials-60453059449852cf)
+
+running 7 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test regression_a_learned_playbook_refuses_a_fix_it_could_not_undo ... ok
+test regression_a_restart_while_undoing_stays_undoing ... ok
+test regression_a_sample_from_before_the_step_does_not_count ... ok
+test regression_each_expect_check_must_hold_by_its_own_within_sec ... ok
+test regression_the_first_step_meets_the_guards ... ok
+test trials_follow_the_rules ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.83s
+
+     Running tests/prop_valve.rs (<scratch>/fixe/core-target/debug/deps/prop_valve-3979eb3e6384b6a4)
+
+running 6 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test every_type_has_a_useful_public_view ... ok
+test never_share_never_appears ... ok
+test regression_a_card_view_adds_nothing ... ok
+test regression_a_dynamic_level_comes_from_its_sibling_even_when_that_is_hidden ... ok
+test no_view_shows_more_than_its_clearance ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+     Running tests/property_routes.rs (<scratch>/fixe/core-target/debug/deps/property_routes-a378294e2546d585)
+
+running 8 tests
+test a_config_key_that_is_a_property_is_refused ... ok
+test a_person_proves_presence_for_the_same_digest_by_either_route ... ok
+test a_playbook_for_set_target_gets_a_property_entry ... ok
+test a_human_envelope_lets_a_person_make_a_routine_physical_change_without_fresh_presence ... ok
+test set_target_and_the_property_put_gate_the_same_under_one_entry ... ok
+test the_device_button_proves_presence_for_the_one_request_waiting_for_it ... ok
+test physical_stays_physical_and_entries_for_other_routes_are_refused ... ok
+test writes_names_a_writable_property_and_takes_one_value ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests/rights.rs (<scratch>/fixe/core-target/debug/deps/rights-ea9965d0025f7ec6)
+
+running 23 tests
+test a_monthly_budget_counts_every_day_of_the_month ... ok
+test a_model_is_pinned_only_after_its_regression_suite_passes ... ok
+test a_peers_valve_change_waits_and_stop_refuses_it ... ok
+test an_ai_cannot_forget_after_stop ... ok
+test a_person_exports_their_own_data_filtered_and_bounded ... ok
+test an_ai_consent_record_waits_for_a_person ... ok
+test any_change_to_the_ai_policy_needs_proof ... ok
+test erasing_needs_proof_and_leaves_only_its_record ... ok
+test every_operation_is_501_when_its_module_is_not_offered ... ok
+test evolution_shows_pins_candidates_and_lessons ... ok
+test feedback_is_kept_bounded_and_exported ... ok
+test bad_module_settings_are_refused_at_start ... ok
+test llm_ceiling_private_needs_a_consent_and_consents_are_bounded ... ok
+test memory_holds_received_messages_per_clearance_and_is_bounded ... ok
+test private_data_goes_to_a_subscriber_only_with_consent ... ok
+test private_data_reaches_a_model_only_while_consent_is_granted ... ok
+test retention_in_the_valve_policy_bounds_memory ... ok
+test policies_pins_and_memory_survive_a_restart ... ok
+test stop_cancels_a_running_regression_and_no_suite_refuses ... ok
+test the_policy_applies_to_the_next_call_and_usage_is_counted ... ok
+test the_valve_policy_is_shown_at_the_callers_clearance ... ok
+test with_artifacts_an_export_is_stored_and_named ... ok
+test tightening_the_valve_is_a_write_and_loosening_needs_proof ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests/trace.rs (<scratch>/fixe/core-target/debug/deps/trace-e49e33096e97afdc)
+
+running 4 tests
+test common::jcs_matches_rfc_8785_examples ... ok
+test trace_owner_and_command_center_cuts_across_a_restart ... ok
+test trace_root_restore_and_a_provisional_cut_that_lapses ... ok
+test trace_tripwire_and_key_holders_wait_on_the_monotonic_clock ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.79s
+
+     Running tests/trials.rs (<scratch>/fixe/core-target/debug/deps/trials-e0145accf3ed0f2e)
+
+running 25 tests
+test a_change_that_makes_things_worse_is_undone_by_itself ... ok
+test a_brain_delivers_proposals_through_the_api_with_its_own_scope_only ... ok
+test a_change_whose_effect_never_appears_is_undone_at_the_deadline ... ok
+test a_learned_playbook_past_its_review_date_is_suspended ... ok
+test a_consultation_sends_statistics_never_samples ... ok
+test a_playbook_that_is_not_adopted_never_runs ... ok
+test a_physical_change_waits_and_one_approval_covers_every_step_and_the_undo ... ok
+test a_playbook_without_an_envelope_gets_an_entry_that_holds_its_values ... ok
+test a_playbook_trial_has_a_rule_and_no_proposal ... ok
+test a_trial_is_kept_only_after_the_longest_undo_watch ... ok
+test adopting_a_playbook_installs_exactly_the_entry_its_digest_covers ... ok
+test an_adopted_learned_playbook_runs_its_fix_as_a_trial_and_is_suspended_after_two_undos ... ok
+test an_allowlist_entry_for_rules_only_does_not_let_a_brain_act ... ok
+test after_a_restart_a_running_trial_is_undone ... ok
+test an_argument_the_envelope_does_not_name_never_changes_automatically ... ok
+test below_level_five_a_brain_never_uses_the_allowlist ... ok
+test common::jcs_matches_rfc_8785_examples ... ok
+test an_undo_refused_by_a_guard_ends_undo_failed_raises_a_critical_alert_and_stops_autonomy ... ok
+test in_suggest_mode_every_proposal_waits ... ok
+test inside_its_envelope_a_change_is_tried_in_steps_watched_and_kept_then_learned ... ok
+test outside_its_envelope_a_change_waits_for_a_person ... ok
+test removing_or_suspending_a_playbook_removes_only_its_own_entry ... ok
+test proposals_are_refused_with_the_standard_codes ... ok
+test the_core_names_and_stamps_a_delivered_proposal ... ok
+test stop_undoes_a_running_trial_ends_a_waiting_one_and_refuses_new_ones ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests/trust.rs (<scratch>/fixe/core-target/debug/deps/trust-25e039f4e75b41f1)
+
+running 21 tests
+test a_batch_waits_for_an_items_effect_and_goes_on ... ok
+test a_claim_may_be_held_to_the_local_interface ... ok
+test a_planned_silence_and_an_unsynced_clock_are_in_every_pulse ... ok
+test attestation_signs_a_nonce_over_what_is_running ... ok
+test batch_items_pass_every_check_one_by_one ... ok
+test claiming_takes_the_code_in_constant_time_and_locks_after_five_wrong ... ok
+test native_passthrough_is_destructive_read_only_and_never_writes_safety ... ok
+test a_claim_by_key_exchange_never_sends_the_code ... ok
+test one_target_is_changed_with_its_own_put_and_delete ... ok
+test p3_audit_chain_records_native_and_unfinished_actions_and_shows_tampering ... ok
+test platform_merges_configuration_and_host_reports ... ok
+test peers_are_trusted_by_a_person_and_held_to_that_trust ... ok
+test rotating_the_key_is_destructive_and_its_overlap_keeps_clients_working ... ok
+test security_summary_follows_clearance_and_the_module ... ok
+test stop_refuses_an_ai_rotation ... ok
+test the_allowlist_is_changed_through_the_gate_and_kept ... ok
+test the_reasoning_gateway_applies_ceiling_budget_pin_and_fallback ... ok
+test the_reasoning_gateway_keeps_context_untrusted_and_answers_in_the_reason_format ... ok
+test the_audit_log_is_chained_bounded_and_filtered ... ok
+test transfer_needs_the_owners_presence_and_drops_what_was_theirs ... ok
+test wrong_tags_lock_claims_like_wrong_codes ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+
+     Running tests/upkeep.rs (<scratch>/fixe/core-target/debug/deps/upkeep-f4d036e76f269283)
+
+running 5 tests
+test a_mute_quiets_matching_alerts_but_never_hides_them_and_never_a_critical_one_by_prefix ... ok
+test maintenance_unlocks_guards_and_leaves_alerting_alone ... ok
+test moving_to_another_hub_keeps_the_old_pin_until_the_first_hello_there ... ok
+test service_records_set_calibration_and_an_overdue_part_raises_its_alert ... ok
+test widening_the_update_policy_needs_a_person_in_person_and_narrowing_runs_at_once ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/vectors.rs (<scratch>/fixe/core-target/debug/deps/vectors-820d9ed4df019bda)
+
+running 1 test
+test every_vector_agrees_with_the_core has been running for over 60 seconds
+test every_vector_agrees_with_the_core ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 121.05s
+
+     Running tests/warden.rs (<scratch>/fixe/core-target/debug/deps/warden-5c2aecf97e0a4e6d)
+
+running 85 tests
+test a_bad_seal_or_an_older_store_is_tamper ... ok
+test a_broadcast_brain_off_from_a_cut_authority_is_applied_by_every_warden_it_reaches ... ok
+test a_backdated_lift_under_an_ended_certificate_is_refused_with_the_clock_unset ... ok
+test a_cut_by_any_path_turns_the_power_off_after_the_minimal_risk_condition ... ok
+test a_cut_binds_only_through_the_wardens_own_facts_and_the_signers_scopes ... ok
+test a_cut_the_core_refuses_still_reaches_the_warden ... ok
+test a_failed_write_raises_the_alarm_in_the_signed_status ... ok
+test a_cut_is_applied_at_once_whatever_its_date_on_the_wardens_clock_or_none ... ok
+test a_future_dated_lease_never_locks_the_warden_out ... ok
+test a_frozen_core_is_cut_by_the_watchdog ... ok
+test a_key_no_longer_pinned_is_an_error_not_a_forgery ... ok
+test a_key_rotation_needs_the_old_keys_statement_and_the_owner ... ok
+test a_lease_longer_than_the_cap_is_clamped_to_it ... ok
+test a_lease_never_clears_the_wardens_cut ... ok
+test a_lease_never_clears_the_wardens_own_cuts ... ok
+test a_lease_never_cuts_a_drill_short ... ok
+test a_lease_the_synchronised_core_refuses_still_reaches_the_warden_first ... ok
+test a_local_answer_on_a_warden_system_needs_the_wardens_runtime_key ... ok
+test a_long_power_off_erases_the_store_at_the_first_head ... ok
+test a_move_repins_the_warden_only_with_its_own_presence_check ... ok
+test a_narrow_cut_takes_only_its_model_or_use_and_never_becomes_a_full_cut ... ok
+test a_nonce_older_than_600_seconds_on_the_wardens_counter_is_refused ... ok
+test a_revoked_certificate_never_tampers_the_warden ... ok
+test a_revoked_witness_keys_head_signatures_do_not_count_at_the_warden ... ok
+test a_rotation_older_than_the_last_one_accepted_is_refused_across_restarts ... ok
+test a_signed_cut_relayed_unchanged_by_a_peer_is_applied_by_the_warden ... ok
+test a_status_is_signed_with_a_new_nonce_and_a_rising_counter ... ok
+test a_wide_cut_outside_the_log_lapses_after_a_day_and_a_broad_hard_cut_is_controlled ... ok
+test a_wrong_nonce_from_a_valid_key_is_an_error_not_tamper ... ok
+test after_a_lift_the_epoch_stays_and_only_a_new_lease_powers_the_ai ... ok
+test after_a_long_power_off_the_leases_own_head_is_trusted_time ... ok
+test after_a_move_old_cuts_keep_their_lift_bound_to_the_old_keys_on_the_warden ... ok
+test auto_mode_works_with_a_warden_clamped_to_its_cap ... ok
+test common::jcs_matches_rfc_8785_examples ... ok
+test every_cut_reaches_the_warden ... ok
+test fire_drills_are_measured_and_a_failed_one_caps_autonomy_at_a2 ... ok
+test forgeries_are_counted_per_source_and_misconfiguration_only_as_errors ... ok
+test from_the_brains_side_nothing_in_the_switchs_trusted_base_is_written ... ok
+test junk_signed_cuts_to_the_signal_endpoint_never_tamper_the_warden ... ok
+test leases_renew_by_themselves_and_the_owner_hears_only_of_a_failure ... ok
+test moving_on_a_warden_system_ends_leased_not_tampered ... ok
+test omissions_in_configuration_are_refused ... ok
+test on_ks3_leaving_the_missions_area_or_losing_position_is_the_wardens_own_cut ... ok
+test only_the_warden_releases_the_runtime_key_after_the_loader_measured_the_model ... ok
+test p6_warden_issued_every_lease_reaches_the_warden_first_synchronised_or_not ... ok
+test power_goes_within_the_budget_and_the_signed_status_reports_the_time ... ok
+test refused_proposals_or_rejected_answers_within_an_hour_make_the_warden_cut_itself ... ok
+test tamper_cuts_hard_and_erases_the_key_first_and_is_never_forgotten ... ok
+test the_ai_has_power_only_under_a_fresh_lease_naming_this_warden ... ok
+test the_ai_off_control_cuts_and_only_a_present_person_resets_it ... ok
+test the_ai_off_latch_and_tamper_release_need_presence_the_warden_checks ... ok
+test the_core_passes_the_missions_area_and_the_position_to_a_ks3_warden ... ok
+test the_cores_reports_of_refused_proposals_make_the_warden_cut_and_both_hold_one_cut ... ok
+test the_cut_only_receivers_cut_is_an_own_cut_no_lease_clears ... ok
+test the_heartbeat_stops_when_cut ... ok
+test the_host_cannot_inject_keys_or_time ... ok
+test the_lease_ends_on_the_wardens_own_clock_whatever_the_wall_clock_says ... ok
+test the_machines_light_shows_the_wardens_own_cuts_tamper_and_failed_writes ... ok
+test the_owners_cut_ai_and_the_ai_off_control_each_cut_alone ... ok
+test the_runtime_key_is_withdrawn_at_lapse_revocation_and_tamper ... ok
+test the_signed_last_cut_names_the_ai_off_and_tamper_own_cuts ... ok
+test the_signed_status_counts_what_the_core_reported_and_what_the_warden_refused ... ok
+test the_status_counter_strictly_increases_across_a_store_reload ... ok
+test the_switch_can_never_stop_the_world ... ok
+test the_warden_checks_a_wide_cuts_restore_itself_with_the_wait_from_its_own_table ... ok
+test the_warden_drops_a_revocation_once_its_certificate_has_ended ... ok
+test the_warden_enforces_countersign ... ok
+test the_warden_is_told_presence_only_with_proof ... ok
+test the_warden_keeps_ids_per_signer_and_treats_every_authority_cut_as_wide ... ok
+test the_warden_refuses_a_lease_dated_ahead_of_its_trusted_time ... ok
+test the_warden_refuses_an_id_in_force_from_another_signer_and_keeps_own_cuts_under_the_systems_name ... ok
+test the_warden_rotates_only_from_its_own_pinned_key ... ok
+test the_warden_signs_only_reasons_it_observed ... ok
+test the_warden_takes_newer_witness_certificates_signed_by_its_root_and_logged ... ok
+test the_warden_verifies_a_p256_owner_passkey_itself_and_a_host_verifier_never_helps ... ok
+test the_wardens_auto_mode_needs_the_link_lost_and_ends_on_reconnecting ... ok
+test the_wardens_store_survives_a_restart ... ok
+test the_wardens_waits_run_on_its_own_counter ... ok
+test the_weight_key_is_released_only_under_a_lease_and_withdrawn_at_a_cut_and_a_cold_start ... ok
+test under_a_root_a_rotation_needs_the_roots_logged_certificate_for_the_new_key ... ok
+test under_a_root_the_wardens_command_center_cut_needs_its_certificate ... ok
+test when_every_model_of_the_lease_is_revoked_the_warden_cuts_power ... ok
+test while_moving_the_old_cut_key_still_cuts_on_the_warden ... ok
+test without_a_root_the_wardens_cuts_but_the_owners_lapse_in_a_day ... ok
+test a_hostile_host_never_restores_power_while_a_wardens_own_cut_stands has been running for over 60 seconds
+test a_hostile_host_never_restores_power_while_a_wardens_own_cut_stands ... ok
+
+test result: ok. 85 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 73.24s
+
+     Running unittests src/lib.rs (<scratch>/fixe/core-target/debug/deps/heart_wasm-05c005ddbd6c3557)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/heart-mcp-stdio.rs (<scratch>/fixe/core-target/debug/deps/heart_mcp_stdio-7ba571951a7465c3)
+
+running 2 tests
+test tests::names_outside_plain_ascii_use_the_base64_sentinel ... ok
+test tests::p4_tool_transport_stdio_relay_sends_only_the_environment_token ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (<scratch>/fixe/core-target/debug/deps/heartd-c9f50cebbac9f0d0)
+
+running 38 tests
+test auth::tests::a_person_through_a_gateway_stays_a_person ... ok
+test auth::tests::any_other_actor_makes_the_caller_an_ai ... ok
+test channel::tests::a_signed_fresh_command_is_taken_once ... ok
+test auth::tests::p4_tool_auth_tokens_on_the_mcp_route_are_api_tokens ... ok
+test crypto::tests::p4_gateway_header_age_ecdsa_p256_signatures_verify ... ok
+test channel::tests::forged_stale_and_misdirected_commands_are_refused ... ok
+test fleet::tests::a_digest_changes_with_every_argument ... ok
+test fleet::tests::defaults_follow_part_6 ... ok
+test fleet::tests::one_approval_covers_exactly_the_targets_it_names ... ok
+test fleet::tests::requests_and_selectors_are_checked ... ok
+test fleet::tests::the_failure_limit ... ok
+test fleet::tests::the_first_stage_never_exceeds_ten_percent ... ok
+test pushed_subs::tests::a_repeated_key_gives_the_first_answer_and_another_body_is_a_conflict ... ok
+test pushed_subs::tests::a_system_has_a_bounded_number_of_subscriptions ... ok
+test pushed_subs::tests::creating_needs_the_scope_a_key_and_an_https_sink ... ok
+test pushed_subs::tests::each_caller_sees_and_changes_only_their_own ... ok
+test pushed_subs::tests::only_active_unpaused_matching_subscriptions_get_a_message_at_their_clearance ... ok
+test server::tests::sec_11_socket_peer_only_the_gateways_user_is_accepted ... ok
+test crypto::tests::p4_gateway_header_age_stale_signed_set_is_refused ... ok
+test tests::a_full_card_without_control_is_refused ... ok
+test tests::a_failed_store_save_or_power_write_is_the_wardens_own_cut_and_a_red_light ... ok
+test tests::access_the_gateway_key_and_the_owner_key_are_checked ... ok
+test tests::a_rotated_identity_key_keeps_the_old_one_served_and_vouches_for_the_new ... ok
+test tests::an_auto_mode_cap_above_an_hour_is_refused_at_start ... ok
+test tests::byte_ranges_are_cut_from_answers_that_accept_them ... ok
+test tests::bad_module_sections_are_refused ... ok
+test tests::configured_modules_are_offered_and_listed_in_the_card ... ok
+test tests::modules_are_not_offered_unless_configured ... ok
+test tests::software_artifacts_and_schedules_are_offered_when_configured ... ok
+test tests::the_card_in_a_renewal_is_its_bytes_with_a_detached_jws ... ok
+test tests::the_move_record_is_signed_with_the_identity_key ... ok
+test tests::the_reasoning_gateway_holds_the_keys_and_never_passes_them_on ... ok
+test tests::deleting_state_and_generation_with_a_warden_is_a_rollback ... ok
+test tests::the_software_warden_reports_ks_1_by_default ... ok
+test webhooks::tests::p4_webhook_recovered_sink_gets_backlog_in_order_and_others_are_not_blocked ... ok
+test webhooks::tests::p4_webhook_retries_with_backoff_for_24_hours_then_suspends ... ok
+test webhooks::tests::p4_webhook_short_policy_and_unwanted_backlog ... ok
+test tests::trust_sections_are_offered_and_checked ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+
+     Running tests/problem_codes.rs (<scratch>/fixe/core-target/debug/deps/problem_codes-0a914ae177c38c9c)
+
+running 3 tests
+test the_table_is_the_api_standard_table ... ok
+test the_table_is_the_problem_schema_enum ... ok
+test every_emitted_error_code_is_in_the_api_table_with_an_allowed_status ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+   Doc-tests heart_core
+
+running 1 test
+test crates/heart-core/src/lib.rs - (line 9) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+error: 1 target failed:
+    `-p heart-core --test prop_robust`
+exit 101

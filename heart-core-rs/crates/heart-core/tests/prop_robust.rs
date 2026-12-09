@@ -423,7 +423,7 @@ proptest! {
         let op = operator();
         let mut req = match which {
             0 => Request::json("POST", "/heart/v1/ask", &json!({"question": "How are things?"}), op),
-            1 => Request::json("POST", "/heart/v1/serve", &json!({"text": "set the pump to 20 please"}), op),
+            1 => Request::json("POST", "/heart/v1/serve", &json!({"text": "set the pump to 20 please"}), op).with_key(&fresh_key()),
             2 => Request::json("POST", "/heart/v1/capabilities/com.acme.pump.set_flow/invoke", &json!({"arguments": {"litresPerMin": 20}}), op),
             3 => Request::get("/heart/v1/properties/com.acme.tank.level", op),
             _ => Request::json("PUT", "/heart/v1/properties/com.acme.tank.level", &json!({"value": 3}), op),
@@ -481,4 +481,10 @@ fn regression_a_model_reply_that_is_not_an_object_is_not_a_panic() {
     let _ = core.resume(token, Ok(json!({"text": "ok", "usage": {"costUsd": -1000}})), T0);
     let Step::Done(p) = core.api(Request::get("/heart/v1/pulse", operator()), T0) else { panic!() };
     assert!(p.json()["data"]["ai"]["costUsdToday"].as_f64().unwrap() >= 0.0);
+}
+
+/// A fresh Idempotency-Key: `/serve` and firing need one (HC 4.4.3(3)).
+fn fresh_key() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    format!("fresh-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
 }

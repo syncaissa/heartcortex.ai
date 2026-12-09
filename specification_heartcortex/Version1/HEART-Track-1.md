@@ -6,7 +6,7 @@
 **Next track:** [Track 2](HEART-Track-2.md).
 
 > **Status:** HEART-CORTEX 1.0 Candidate. Informative: this reading guide adds no requirements. The rules are in the normative documents it points to ([Start Here](HEART-Start-Here.md), "The normative document set"). A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
-> **Conformance language:** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Sections marked *(informative)* contain no requirements.
+> **Conformance language:** "shall" and "shall not" state requirements, "should" and "should not" recommendations, and "may" permissions, as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause (`HC ...`). Notes and sections marked *(informative)* contain no requirements.
 
 ---
 
@@ -43,9 +43,10 @@ A Card, a Pulse (health report), Arrhythmias (alarms) with standard fault codes,
 | 8 | [Part 6: Human Control and Safety](HEART-Part-6-Human-Control-and-Safety-1.0.md) | "In one minute" and Section 9 (not 9.1) | 4 min | HEART stays out of safety circuits and control loops. This applies to every product. |
 | 9 | [HEART Hub](HEART-Monitor-1.0.md) | "In one minute", Sections 2, 3, 5, 6, 7 (not 7.1) and 8, **only if you report to a monitor site** | 13 min | Claim codes, what is reported, and why only public data leaves |
 | 10 | [Part 9: Testing and Certification](HEART-Part-9-Testing-and-Certification-1.0.md) | "In one minute", Sections 2, 3.1, 5.1, 5.2, 7 and 8 (with 8.1) | 13 min | How to test, declare and rate what you built. The tests are listed in Section 6 below. |
+| 10a | [Medical Robots and AI Medical Devices](HEART-Medical-Robots-1.1.md) | Sections 1 to 3, 6 and 8, **only for a medical device** (an implant's transmitter, a ventilator, an infusion pump) | 29 min | The `medical` profile: monitoring only, the device's own safety always wins, and health data through the Valve |
 | 11 | One guide close to your product | All | 20 min | A worked example from day 1 to *HEART Basic · A1*: [pacemaker](../../guides/Pacemaker.md), [3D printer](../../guides/3D-Printer.md), [EV charger](../../guides/EV-Charger.md) or [water pump station](../../guides/Water-Pump-Station.md) |
 
-**Total:** about 2 hours without the guide, less if you skip items 7 and 9.
+**Total:** about 2 hours without the guide, less if you skip items 7 and 9. Item 10a is only for a medical device.
 
 ---
 
@@ -103,7 +104,7 @@ These are the tests from [Part 9](HEART-Part-9-Testing-and-Certification-1.0.md)
 | `P2-A1-1`, `P2-A1-2`, `P2-A1-3`, `P2-A1-4` | must | Always (A1) |
 | `P3-SCHEMA`, `P3-CARD`, `P3-FEATURE-SET`, `P3-CARD-PUBLIC-VIEW`, `P3-VERSION-HEADER` | must | Always |
 | `P3-PULSE`, `P3-PULSE-PUBLIC-VIEW`, `P3-PULSE-SEQUENCE`, `P3-ARRHYTHMIAS` | must | Always |
-| `P3-ERRORS`, `P3-UNKNOWN`, `P3-501` | must | Always |
+| `P3-ERRORS`, `P3-ERROR-CODES`, `P3-UNKNOWN`, `P3-501` | must | Always |
 | `P3-FAULT-CODES` | should | Always |
 | `P4-DISCOVER`, `P4-RATE-LIMIT` | must | Always |
 | `P4-PORT`, `P4-CACHE` | should | Always |
@@ -112,6 +113,12 @@ These are the tests from [Part 9](HEART-Part-9-Testing-and-Certification-1.0.md)
 | `P4-LINE-BRIDGE` | must | It is a HEART Line bridge |
 | `P4-OWNER-KEY` | must | It uses an owner key (Part 4, Section 6.6) |
 | `P4-HUB-CLAIM` | critical | You run a monitor site (HEART Hub, Section 4) |
+| `P4-HUB-REPORT`, `P4-HUB-PAGES` | critical | You run a monitor site (HEART Hub, Section 4) |
+| `P4-HUB-HELLO`, `P4-HUB-LIGHT` | must | You run a monitor site (HEART Hub, Section 4) |
+| `P4-HUB-APPROVAL` | critical | You run a monitor site that offers approvals |
+| `P4-HUB-REQUEST` | critical | You run a monitor site that offers owner requests |
+| `P4-HUB-MQTT` | must | You run a HEART Hub bridge, or your device reports through one |
+| `P4-HUB-DEVICE` | must | It reports to a monitor site |
 | `P5-FILTER`, `P5-UNCLASSIFIED` | must | Always |
 | `P5-NEVER` | **critical** | Always |
 | `P6-SURVIVE` | must | Always |
@@ -119,16 +126,28 @@ These are the tests from [Part 9](HEART-Part-9-Testing-and-Certification-1.0.md)
 
 That is up to 30 tests. Everything else in Part 9 is *not applicable* to a Track 1 product: write that on the test sheet, with the reason (Part 9, Section 5.1).
 
+**A medical device** that claims the `medical` profile of Part 8 also passes these (HEART Medical Robots 1.1):
+
+| Test | Weight | Applies to you when |
+|---|---|---|
+| `P8-MED-SURVIVE`, `P8-MED-LAST-WORD` | **critical** | You claim `medical` or `medical-robot` |
+| `P8-MED-ALL-AI-CUT` | **critical** | You claim `medical` or `medical-robot` and have any AI function |
+| `P8-MED-MONITOR-ONLY` | **critical** | You claim `medical` |
+| `P8-MED-THERAPY` | **critical** | Your `card.medical.lifeSustaining` is true |
+| `P8-MED-NOT-FAULT`, `P8-MED-PHI` | must | You claim `medical` or `medical-robot` |
+| `P8-MED-PROFILE` | must | Your Card has a `medical` block |
+| `P8-MED-CONSENT` | must | You claim `medical` or `medical-robot` and send data to a model provider |
+
 ---
 
 ## 7. You are done when
 
 - [ ] `GET /.well-known/heart-card.json` answers on port 43278 (or the port in its Card's `endpoints.api`) with no login, and the Card says `"featureSet": "basic"` and `"autonomy": {"level": 1}`.
 - [ ] Breaking the main job on purpose changes the Pulse and raises an alert with a standard fault code, within the time on your test sheet, **with the internet cut off**.
-- [ ] The alert explains in plain language what happened and what it means for the user.
+- [ ] The alert explains in plain language what happened and what it means for the main job (see HC 2.4(4)).
 - [ ] A person is told by the route the owner set, and a message held back while offline is delivered when the network returns.
-- [ ] Nothing above `public` ever leaves the product, and nothing `never-share` ever appears in a message.
+- [ ] No caller receives a field above its clearance (see HC 5.4.1(1)), and nothing `never-share` ever appears in a message.
 - [ ] Killing the HEART leaves the product working normally and safely.
-- [ ] Every test in Section 6 passes, or is *not applicable* with a reason. You have a HEART-Rating with its metrics version, and a Declaration (Part 9, Section 7).
+- [ ] Every test in Section 6 passes, or is *not applicable* with a reason (see HC 9.8(3) and HC 9.8.1(3) for what a claim needs). You have a HEART-Rating with its metrics version, and a Declaration (Part 9, Section 7).
 
 You can now say: **HEART Basic · A1 · self-tested**. Stop here, unless people need to log in to, change or approve things on your product. Then go on to [Track 2](HEART-Track-2.md).

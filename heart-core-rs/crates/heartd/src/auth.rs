@@ -252,6 +252,67 @@ mod tests {
     use super::only_gateways;
     use serde_json::json;
 
+    /// P4-TOOL-AUTH (HEART Agents 1.1, HC 16.15.2(3)): the MCP endpoint
+    /// takes its caller from this same check, so each token gets the caller
+    /// kind, scopes and clearance it gets at the API. Expired, and `aud`
+    /// naming only the MCP canonical URI: refused (401 at the endpoint).
+    #[test]
+    fn p4_tool_auth_tokens_on_the_mcp_route_are_api_tokens() {
+        use base64::engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD};
+        use base64::Engine;
+        use ed25519_dalek::{Signer, SigningKey};
+        use heart_core::{Kind, Level};
+        let key = SigningKey::from_bytes(&[11; 32]);
+        let v = super::Verifier_::new(
+            Some("https://login.example.com".to_string()),
+            Some(&STANDARD.encode(key.verifying_key().to_bytes())),
+            "org.example.pump",
+        )
+        .unwrap();
+        let now = 1_800_000_000;
+        let jwt = |claims: serde_json::Value| {
+            let mut c = json!({"iss": "https://login.example.com", "sub": "alice", "exp": now + 600,
+                "aud": "org.example.pump", "scope": "heart.read heart.invoke heart.approve",
+                "heart_clearance": "private", "heart_caller": "human"});
+            for (k, val) in claims.as_object().unwrap() {
+                c[k] = val.clone();
+            }
+            let head = URL_SAFE_NO_PAD.encode(br#"{"alg":"EdDSA","typ":"JWT"}"#);
+            let body = URL_SAFE_NO_PAD.encode(c.to_string());
+            let sig = URL_SAFE_NO_PAD.encode(key.sign(format!("{head}.{body}").as_bytes()).to_bytes());
+            format!("{head}.{body}.{sig}")
+        };
+        let check = |token: Option<String>| {
+            let mut h = std::collections::HashMap::new();
+            if let Some(t) = token {
+                h.insert("authorization".to_string(), format!("Bearer {t}"));
+            }
+            v.caller(&h, "POST", heart_core::mcp::MCP_PATH, now).map(|x| x.caller)
+        };
+        // No token: anonymous, which the MCP endpoint answers 401.
+        assert!(check(None).unwrap().principal.is_none());
+        // Expired.
+        assert!(check(Some(jwt(json!({"exp": now - 1})))).is_none());
+        // For the MCP canonical URI only, not this system.
+        assert!(check(Some(jwt(json!({"aud": "https://pump.example/heart/v1/mcp"})))).is_none());
+        // Both: accepted, as the note to HC 16.15.2(3) tells issuers.
+        assert!(check(Some(jwt(json!({"aud": ["https://pump.example/heart/v1/mcp", "org.example.pump"]})))).is_some());
+        // A person.
+        let p = check(Some(jwt(json!({})))).unwrap();
+        assert_eq!((p.kind, p.clearance), (Kind::Human, Level::Private));
+        assert!(p.has("heart.approve"));
+        // An agent, and an unmarked actor: `ai`, without heart.approve.
+        for claims in [json!({"heart_agent": true}), json!({"act": {"sub": "agent-7"}})] {
+            let a = check(Some(jwt(claims.clone()))).unwrap();
+            assert_eq!(a.kind, Kind::Ai, "{claims}");
+            assert!(!a.has("heart.approve"), "{claims}");
+            assert!(a.has("heart.invoke"));
+        }
+        // A public token stays public.
+        let pubc = check(Some(jwt(json!({"heart_clearance": "public"})))).unwrap();
+        assert_eq!(pubc.clearance, Level::Public);
+    }
+
     #[test]
     fn a_person_through_a_gateway_stays_a_person() {
         assert!(only_gateways(None));

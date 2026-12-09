@@ -5,18 +5,22 @@ SPDX-License-Identifier: Apache-2.0
 
   node website/build.mjs
   set -a; . ~/.config/heart/b2_etc.env; set +a      # CLOUDFLARE_EMAIL, CLOUDFLARE_API_KEY
-  python3 website/deploy.py
+  python3 website/deploy.py                         # uploads the big files to B2 first (publish-site-b2.mjs)
 
 It also makes sure the Turnstile widget, the Turnstile and SESSION_SECRET secrets and the 5-minute cron trigger exist.
 Pasting FrontEnd/worker.js into the dashboard by hand does the same for the code.
 """
 import json, os, pathlib, sys, urllib.request, uuid
 
-ROOT = pathlib.Path("/home/ubuntu/environment/heartpaper")
+ROOT = pathlib.Path(__file__).resolve().parent.parent   # the tree this script is in: it deploys that tree's build
 ENVF = pathlib.Path.home() / ".config/heart/b2_etc.env"
 WORKER = "heartaispec-org-prod"
 API = "https://api.cloudflare.com/client/v4"
 AUTH = {"X-Auth-Email": os.environ["CLOUDFLARE_EMAIL"], "X-Auth-Key": os.environ["CLOUDFLARE_API_KEY"]}
+
+# 0. The site's big files go to B2 first (website/publish-site-b2.mjs), so the new Worker never points at a missing file.
+import subprocess
+subprocess.run(["node", str(ROOT / "website/publish-site-b2.mjs")], check=True)
 
 def call(method, path, body=None, headers=None, raw=None):
     data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)

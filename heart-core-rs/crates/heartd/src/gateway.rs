@@ -126,7 +126,7 @@ fn json_response(status: u16, value: &Value) -> Response {
     Response {
         status,
         content_type: "application/json".to_string(),
-        headers: vec![("Heart-Version".to_string(), "1.0".to_string())],
+        headers: vec![("Heart-Version".to_string(), "1.1".to_string())],
         body: value.to_string().into_bytes(),
     }
 }
@@ -164,17 +164,29 @@ pub fn run(cfg: GatewayConfig) -> Result<(), String> {
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o660)).map_err(|e| e.to_string())?;
         let (gw, limit) = (gw.clone(), gw.cfg.server.max_connections);
-        std::thread::spawn(move || server::serve_unix(unix, gw, limit, None));
+        // Systems of other users join through this socket; who may use which
+        // name is checked when they join.
+        let peers = server::SocketPeers { only_uid: None, trust_headers: false };
+        std::thread::spawn(move || server::serve_unix(unix, gw, limit, peers));
     }
     if let Some(rx) = gw.outbox_rx.lock().unwrap_or_else(|e| e.into_inner()).take() {
         let gw = gw.clone();
+        // Retried with backoff for at least 24 hours, as for a direct
+        // system; then suspended (Part 4, HC 4.8.2(4)).
+        let policy =
+            webhooks::RetryPolicy::from_secs(gw.cfg.gateway.webhook_retry_for_sec, webhooks::RETRY_MAX_WAIT_SEC);
         std::thread::spawn(move || {
-            while let Ok((system, id, sink, message)) = rx.recv() {
-                // Three tries with backoff, as for a direct system; then suspended.
-                if !gw.sender.deliver(&sink, &message, 3) {
-                    gw.set_sub_status(&system, &id, "suspended");
-                }
-            }
+            webhooks::run_outbox(
+                policy,
+                |wait| match rx.recv_timeout(wait) {
+                    Ok((system, id, sink, message)) => Some(Some(((system, id), sink, message))),
+                    Err(mpsc::RecvTimeoutError::Timeout) => Some(None),
+                    Err(mpsc::RecvTimeoutError::Disconnected) => None,
+                },
+                |sink, message| gw.sender.deliver(sink, message),
+                |(system, id): &(String, String)| gw.sub_active(system, id),
+                |(system, id): &(String, String)| gw.set_sub_status(system, id, "suspended"),
+            );
         });
     }
     {
@@ -564,6 +576,14 @@ impl Gateway {
         let sub = api_path.strip_prefix("/heart/v1/subscriptions").unwrap_or("").trim_matches('/');
         let key = head.headers.get("idempotency-key").map(String::as_str);
         let new_id = self.new_id();
+        // A change by an AI or a peer waits for a person, as at a direct
+        // system (Part 6, HC 6.2.4(2); API Standard HC 14.5.1(2)): checked
+        // first on a copy, so a request that could never run is refused
+        // before anyone is asked; the Gateway keeps no allowlist.
+        let change = matches!(op, "createSubscription" | "patchSubscriptionsId" | "deleteSubscription");
+        if change && !matches!(caller.kind, heart_core::Kind::Human) {
+            return self.hold_subscription(id, op, &server::decode(sub), head, key, caller, new_id);
+        }
         let answer = {
             let mut reg = self.reg();
             let Some(h) = reg.systems.get_mut(id) else { return problem(404, "not-found", "No such system") };
@@ -586,6 +606,89 @@ impl Gateway {
             }
             Err((status, code, detail)) => problem(status, code, &detail),
         }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn hold_subscription(
+        &self,
+        id: &str,
+        op: &str,
+        sub: &str,
+        head: &server::Head,
+        key: Option<&str>,
+        caller: &Caller,
+        new_id: String,
+    ) -> Response {
+        let trial = {
+            let reg = self.reg();
+            let Some(h) = reg.systems.get(id) else { return problem(404, "not-found", "No such system") };
+            let mut copy = h.subs.clone();
+            copy.handle(op, sub, &head.body, key, caller, new_id.clone(), now_ms())
+        };
+        if let Err((status, code, detail)) = trial {
+            return problem(status, code, &detail);
+        }
+        let aid = self.new_id();
+        let now = now_ms();
+        let method = match op {
+            "createSubscription" => "POST",
+            "patchSubscriptionsId" => "PATCH",
+            _ => "DELETE",
+        };
+        let path = if sub.is_empty() {
+            "/heart/v1/subscriptions".to_string()
+        } else {
+            format!("/heart/v1/subscriptions/{sub}")
+        };
+        let operation = format!("{method} {path}");
+        let body: Value = serde_json::from_slice(&head.body).unwrap_or(json!({}));
+        let arguments = json!({"system": id, "body": body});
+        let approval = fleet::Approval {
+            id: aid.clone(),
+            fleet: String::new(),
+            purpose: "subscription".to_string(),
+            status: "awaiting-approval".to_string(),
+            risk: "write".to_string(),
+            digest: fleet::digest(&self.cfg.gateway.id, &aid, &operation, &arguments),
+            operation,
+            arguments,
+            initiator: json!({"kind": caller.kind.as_str(), "id": caller.principal}),
+            created_ms: now,
+            updated_ms: now,
+            expires_ms: now + 86_400_000,
+            decision: None,
+            physical: false,
+            pending: Some(json!({"system": id, "op": op, "sub": sub, "body": String::from_utf8_lossy(&head.body),
+                "key": key, "caller": caller, "newId": new_id})),
+        };
+        self.reg().approvals.insert(aid.clone(), approval);
+        self.save();
+        let data = self.reg().approvals.get(&aid).map(|a| a.data(heart_core::time::rfc3339)).unwrap_or_default();
+        let mut r = self.fleet_message("heart.action", data, caller.clearance);
+        r.status = 202;
+        r.headers.push(("Location".to_string(), format!("/heart/v1/actions/{aid}")));
+        r
+    }
+
+    /// Carries out an approved subscription change as the one who asked.
+    fn run_held_subscription(&self, pending: &Value) -> bool {
+        let Ok(caller) = serde_json::from_value::<Caller>(pending["caller"].clone()) else { return false };
+        let system = pending["system"].as_str().unwrap_or("");
+        let answer = {
+            let mut reg = self.reg();
+            let Some(h) = reg.systems.get_mut(system) else { return false };
+            h.subs.handle(
+                pending["op"].as_str().unwrap_or(""),
+                pending["sub"].as_str().unwrap_or(""),
+                pending["body"].as_str().unwrap_or("").as_bytes(),
+                pending["key"].as_str(),
+                &caller,
+                pending["newId"].as_str().unwrap_or("").to_string(),
+                now_ms(),
+            )
+        };
+        self.mark();
+        answer.is_ok()
     }
 
     /// Starts the CloudEvents handshake for new subscriptions of pushed
@@ -612,6 +715,11 @@ impl Gateway {
                 gw.validating.lock().unwrap_or_else(|e| e.into_inner()).remove(&id);
             });
         }
+    }
+
+    /// True while a pushed system's subscription is still active.
+    fn sub_active(&self, system: &str, id: &str) -> bool {
+        self.reg().systems.get(system).is_some_and(|h| h.subs.is_active(id))
     }
 
     fn set_sub_status(&self, system: &str, id: &str, status: &str) {
@@ -702,10 +810,14 @@ impl Gateway {
             call = call.set(k, v);
         }
         if caller.principal.is_some() {
-            let path = url.split_once("://").and_then(|(_, r)| r.find('/').map(|i| &r[i..])).unwrap_or("/");
-            let path = path.split('?').next().unwrap_or(path);
+            // Signed over the target URI exactly as it is sent (HC 4.9.4(1)).
+            let Ok(sent) = call.request_url() else {
+                return problem(502, "system-unreachable", "The system's address is not a valid URL");
+            };
+            let mut uri = sent.as_url().clone();
+            uri.set_fragment(None);
             let (input, signature) =
-                crypto::sign_caller_headers(&self.identity, &head.method, &server::decode(path), &headers, now_sec());
+                crypto::sign_caller_headers(&self.identity, &head.method, uri.as_str(), &headers, now_sec());
             call = call.set("Signature-Input", &input).set("Signature", &signature);
         }
         let reply = if head.body.is_empty() { call.call() } else { call.send_bytes(&head.body) };
@@ -715,7 +827,7 @@ impl Gateway {
         };
         let status = reply.status();
         let content_type = reply.content_type().to_string();
-        let mut headers = vec![("Heart-Version".to_string(), "1.0".to_string())];
+        let mut headers = vec![("Heart-Version".to_string(), "1.1".to_string())];
         if let Some(location) = reply.header("location") {
             headers.push(("Location".to_string(), relocate(location, reference)));
         }
@@ -922,7 +1034,7 @@ impl Gateway {
             .filter(|s| (100..600).contains(s))
             .unwrap_or(502);
         let content_type = reply["headers"]["content-type"].as_str().unwrap_or("application/json").to_string();
-        let mut headers = vec![("Heart-Version".to_string(), "1.0".to_string())];
+        let mut headers = vec![("Heart-Version".to_string(), "1.1".to_string())];
         if let Some(l) = reply["headers"]["location"].as_str() {
             headers.push(("Location".to_string(), relocate(l, reference)));
         }
@@ -1199,7 +1311,7 @@ impl Service for Gateway {
             }
             response.headers.extend(cors);
             if !response.headers.iter().any(|(k, _)| k.eq_ignore_ascii_case("heart-version")) {
-                response.headers.push(("Heart-Version".to_string(), "1.0".to_string()));
+                response.headers.push(("Heart-Version".to_string(), "1.1".to_string()));
             }
             write_response(&mut *stream, &response);
         }
@@ -1426,6 +1538,7 @@ impl Gateway {
             expires_ms: now + 86_400_000,
             decision: None,
             physical,
+            pending: None,
         };
         self.reg().approvals.insert(id.clone(), approval);
         id
@@ -1512,9 +1625,15 @@ impl Gateway {
         }
         let now = now_ms();
         let by = caller.principal.clone().unwrap_or_default();
+        // A held subscription change runs once approved; its result is the Action's.
+        let held_ok = match (&a.pending, decision) {
+            (Some(p), "approve") => Some(self.run_held_subscription(p)),
+            _ => None,
+        };
         {
             let mut reg = self.reg();
             let status = match decision {
+                "approve" if held_ok == Some(false) => "failed",
                 "approve" => "succeeded",
                 "deny" => "denied",
                 _ => "cancelled",
@@ -1551,7 +1670,11 @@ impl Gateway {
                 }
             }
         }
-        let what = format!("Fleet {} {decision}d by {by}", a.purpose).replace("cancel", "cancell");
+        let what = if a.pending.is_some() {
+            format!("Subscription change {decision}d by {by}").replace("cancel", "cancell")
+        } else {
+            format!("Fleet {} {decision}d by {by}", a.purpose).replace("cancel", "cancell")
+        };
         self.core().record("circulation.fleet.decided", "circulation", "warning", None, &what);
         self.save();
         self.approval_view(id, caller)
@@ -1727,6 +1850,7 @@ impl Gateway {
         let head = server::Head {
             method: "GET".to_string(),
             path: api_path.to_string(),
+            target: api_path.to_string(),
             query,
             headers: HashMap::new(),
             body: Vec::new(),
@@ -1873,7 +1997,8 @@ impl Gateway {
         let mut headers = HashMap::new();
         headers.insert("content-type".to_string(), "application/json".to_string());
         headers.insert("idempotency-key".to_string(), format!("fleet-{fleet_id}-{system}"));
-        let head = server::Head { method, path: api_path.clone(), query: Vec::new(), headers, body };
+        let head =
+            server::Head { method, target: api_path.clone(), path: api_path.clone(), query: Vec::new(), headers, body };
         let route = self.reg().systems.get(system).map(|h| h.route.clone());
         let reply = match route {
             None => return (404, json!("not-found")),

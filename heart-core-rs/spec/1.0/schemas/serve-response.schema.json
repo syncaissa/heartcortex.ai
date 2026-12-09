@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/serve-response.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/serve-response.schema.json",
   "title": "Serve response",
   "type": "object",
   "required": [

@@ -488,6 +488,30 @@ fn furnish(core: &mut Core) -> String {
     data(&r)["id"].as_str().unwrap().to_string()
 }
 
+/// Part 9 P3-CLAIM-OWNED (HC 3.14(8)): a claimed device refuses a second
+/// claim, by code or by key exchange, until it is released or reset.
+#[test]
+fn p3_claim_owned_a_second_claim_answers_409() {
+    let mut core = claimed();
+    let r = done(claim(&mut core, CODE, "owned-1"));
+    assert_eq!((r.status, r.json()["code"].clone()), (409, json!("conflict")), "{}", r.json());
+    let mut local = Caller::anonymous();
+    local.local = true;
+    let r = done(core.api(
+        send(
+            "POST",
+            "/heart/v1/provisioning/claim/start",
+            &json!({"sid": b64url(&[2; 16]), "share": b64url(&[1; 32]),
+            "ownerKey": {"kty": "OKP", "crv": "Ed25519", "x": OWNER_X}}),
+            local,
+            "owned-2",
+        ),
+        T0,
+    ));
+    assert_eq!(r.status, 409, "a key-exchange claim is refused too: {}", r.json());
+    assert!(core.owner_authority().is_some(), "the first owner keeps the system");
+}
+
 #[test]
 fn release_gives_the_system_up_and_takes_what_was_the_owners() {
     let mut core = new_core();

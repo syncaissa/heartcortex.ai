@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/rhythm.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/rhythm.schema.json",
   "title": "Rhythm event",
   "type": "object",
   "required": ["sequence", "name", "category"],

@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain.schema.json",
+  "title": "brain",
+  "description": "GET /heart/v1/brain (module brain, D36): whether this system may consult a brain now, under which lease, and if not, why.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state"
+  ],
+  "properties": {
+    "state": {
+      "enum": [
+        "leased",
+        "offline",
+        "brainless"
+      ],
+      "x-heart-privacy": "public",
+      "description": "leased: it holds an unexpired lease it has checked. offline: auto mode, the link is lost and an offline lease is in use, narrowing with time. brainless: it consults no brain, and runs only Recall, Playbooks a person adopted, Minimum Tending and Actions a person approved (Core Standard 7.8)."
+    },
+    "why": {
+      "enum": [
+        "no-lease",
+        "lease-expired",
+        "brain-off",
+        "revoked",
+        "cut",
+        "invalid-lease",
+        "moving",
+        "offline-ended",
+        "self-cut",
+        "state-rollback",
+        "memory-full",
+        "drill",
+        "warden-cut",
+        "warden-tamper",
+        "owner-changed"
+      ],
+      "x-heart-privacy": "public",
+      "description": "Why it is brainless. no-lease, lease-expired, invalid-lease: it holds no valid lease (a lease that ran out needs no Lift, only a renewal). brain-off: a brain-off cut is in force. revoked: revoke-model or revoke-use cuts cover every model or use the lease names. cut: another cut in force covers everything, until its own Lift (API Standard 7.4 rules 9 and 13). moving: the system's own cut while it moves to another Command Center (rule 18). offline-ended: auto mode reached its time. self-cut: the Core's own tripwire cut the brain (rule 12). state-rollback: its saved state was missing, unreadable or older than its kept generation (rule 9.3). memory-full: its saved state could not hold a new cut or seen ID (rule 9.4). drill: a fire drill cut it (HEART Warden 1.0, Section 13). warden-cut: the Warden cut the AI (a cut, the AI-off control, missed heartbeats or its own rules). warden-tamper: the Warden detected tamper. owner-changed: the system's own cut after a transfer or release, until the new owner confirms with proof of presence or moves the Command Center (HEART Model Lifecycle 1.1, Section 8.2 rule 4)."
+    },
+    "since": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal"
+    },
+    "lease": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "models",
+        "uses",
+        "expiresAt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/brainModel"
+          }
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/brainUse"
+          }
+        },
+        "expiresAt": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "description": "By the device's monotonic clock: the received length counted from when it arrived."
+        }
+      }
+    },
+    "commandCenter": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "keys"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(https://|http://127\\.0\\.0\\.1(:[0-9]+)?(/|$))",
+          "description": "https only; plain http only to 127.0.0.1, for local tests."
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lease",
+            "cut",
+            "lift",
+            "answer"
+          ],
+          "description": "The Command Center's Ed25519 public keys, base64url, one per job (API Standard 7.4 rule 17).",
+          "properties": {
+            "lease": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "cut": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "lift": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "answer": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "decision": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            }
+          }
+        }
+      }
+    },
+    "commandCenterNext": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "keys",
+        "since"
+      ],
+      "description": "The Command Center the owner moved this system to (PUT /heart/v1/brain/command-center), while the system's own moving cut is in force. Its keys are pinned with its first valid lease after its Lift ends that cut; until then commandCenter keeps the old pin, whose cuts are still accepted, and no lease signed by the old key is (API Standard 7.4 rule 18).",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(https://|http://127\\.0\\.0\\.1(:[0-9]+)?(/|$))"
+        },
+        "since": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lease",
+            "cut",
+            "lift",
+            "answer"
+          ],
+          "description": "The Command Center's Ed25519 public keys, base64url, one per job (API Standard 7.4 rule 17).",
+          "properties": {
+            "lease": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "cut": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "lift": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "answer": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "decision": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            }
+          }
+        }
+      }
+    },
+    "restoreNeedsOwner": {
+      "type": "boolean",
+      "x-heart-privacy": "internal",
+      "description": "true: a Lift of the system's own cuts also needs the owner, present (API Standard 7.4 rule 13). Always true on a system with any physical capability."
+    },
+    "cutEpoch": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "internal",
+      "description": "How many cuts the system has recorded. It never goes down; each lease must name it (API Standard 7.4 rule 3.2)."
+    },
+    "cuts": {
+      "type": "array",
+      "maxItems": 256,
+      "x-heart-privacy": "internal",
+      "description": "The cut set: every cut in force, each removed only by a Lift that names its id (API Standard 7.4 rules 9.3 and 13).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "scope",
+          "by"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/uuid"
+          },
+          "kind": {
+            "enum": [
+              "brain-off",
+              "revoke-model",
+              "revoke-use",
+              "autonomy-stop"
+            ]
+          },
+          "scope": {
+            "$ref": "common.schema.json#/$defs/brainScope"
+          },
+          "by": {
+            "enum": [
+              "owner",
+              "command-center",
+              "cut-authority",
+              "root",
+              "self"
+            ],
+            "description": "Who made it; it decides who may lift it."
+          },
+          "why": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "For the system's own cuts: self-cut, offline-ended, moving, state-rollback or memory-full."
+          },
+          "provisional": {
+            "type": "boolean",
+            "description": "true for a wide cut without its log proof, or beyond its signer's limits, for every Command Center cut and tripwire, and, with no root, for every cut but the owner's and the system's own: it lapses 24 hours after it was heard (rules 10.3, 10.5 and 11). Under a root every cut authority's cut is wide, whatever its scope."
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The cut's veto epoch: how many confirmations it has counted (API Standard 7.4 rule 10.4). A Lift and a restore must name it."
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "description": "The key that signed the cut; absent for the system's own cuts. Seen cut IDs are kept per signer key (API Standard 7.4 rule 9.4)."
+          }
+        }
+      }
+    },
+    "rejectedAnswers": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "internal",
+      "description": "Brain answers refused since start: unsigned, wrongly signed, for another request, outside the lease, or from a model or use the lease does not name."
+    },
+    "offline": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Auto mode is on: the owner allowed it with proof of presence."
+        },
+        "maxSec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "since": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "description": "When the link was lost, while state is offline."
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/brainUse"
+          },
+          "description": "The uses allowed now, after step-down."
+        },
+        "endsAt": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    },
+    "warden": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-heart-privacy": "internal",
+      "description": "The software or hardware Warden that holds the AI's power (HEART Warden 1.0), if the system has one. Its full signed status is in each lease renewal.",
+      "required": [
+        "key",
+        "class",
+        "state",
+        "power"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "class": {
+          "enum": [
+            "KS-1",
+            "KS-2",
+            "KS-3"
+          ]
+        },
+        "state": {
+          "enum": [
+            "on-lease",
+            "offline",
+            "cut",
+            "tampered",
+            "fault"
+          ]
+        },
+        "power": {
+          "type": "boolean",
+          "description": "The AI computer has power."
+        },
+        "keyReleased": {
+          "type": "boolean",
+          "description": "The model key is in the AI computer."
+        },
+        "drillFailed": {
+          "type": "boolean",
+          "description": "The last fire drill failed: the system is capped at A2 until one passes."
+        },
+        "light": {
+          "enum": [
+            "green",
+            "amber",
+            "red"
+          ],
+          "description": "The machine's light, driven by the Warden (HEART Warden 1.0, Section 14 rule 1): green while the AI is powered under a lease, amber while it is brainless (no lease, a lapse, or a cut by an authority, the owner, the Command Center or a drill), red for tamper, one of the Warden's own cuts or a failed output."
+        }
+      }
+    },
+    "pendingLifts": {
+      "type": "array",
+      "maxItems": 16,
+      "x-heart-privacy": "internal",
+      "description": "Lifts that wait for the owner's approval of POST /heart/v1/brain/lift (API Standard 7.4 rule 13).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "cut"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/uuid"
+          },
+          "cut": {
+            "$ref": "common.schema.json#/$defs/uuid"
+          }
+        }
+      }
+    }
+  }
+}

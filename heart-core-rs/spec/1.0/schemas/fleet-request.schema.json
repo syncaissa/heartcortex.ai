@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/fleet-request.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/fleet-request.schema.json",
   "title": "Fleet command",
   "type": "object",
   "required": [
@@ -77,6 +77,14 @@
         "pauseSec": {
           "type": "integer",
           "minimum": 0
+        },
+        "soakSec": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Model pin changes: how long each stage runs the new model before the next starts; default 86400 (HEART Model Lifecycle 1.1, Section 3.4)."
+        },
+        "soakReason": {
+          "type": "string"
         }
       }
     }

@@ -4,7 +4,7 @@
 
 One Python file, `thermostatSimulator.py`, with only the standard library. Run it, register it on [HEART Hub](https://heartcortex.ai/monitor) with the code it prints, and watch its health on your own private page while it lives a simulated life: day and night, cold and mild spells, sunshine, windows opened now and then, people coming and going, a boiler that cycles on and off. Faults come and go: strong sun overheating the room, a lost Wi-Fi link, a frozen room sensor, an impossible reading, a boiler that will not light, a boiler that short-cycles, and flat batteries in the wall unit.
 
-Unlike the [pacemaker simulator](../pacemakerSimulator/README.md), this HEART also **takes changes**. The owner can change the setpoint, the night temperature and the mode through the local HEART API. Heating acts on the physical world, so every change waits for a person to press the **thermostat's own button**. A clearly labelled **mock AI** suggests ways to save energy, and its suggestions wait for the same yes. They never run on their own.
+Unlike the [pacemaker simulator](../pacemakerSimulator/README.md), this HEART also **takes changes**. The owner can change the setpoint, the night temperature and the mode through the local HEART API. Heating acts on the physical world, so every change waits for a person to press the **thermostat's own button**. A clearly labelled **mock AI** suggests ways to save energy, and its suggestions wait for a yes too, but never from the button: the button proves presence only for a person's own request (HEART Part 6, HC 6.3.6(2)(d)). The owner approves an AI's suggestion in the **HEART app**, with a passkey over its digest (in this simulator: `echo <digest> > app.approve`), or on the monitor site if allowed. They never run on their own.
 
 The case study behind it, step by step for a real product, is [`guides/Thermostat.md`](../guides/Thermostat.md) (Guide 5).
 
@@ -50,11 +50,13 @@ Every 15 seconds it prints one line of what the simulated thermostat knows. When
 10:53:42 HEART resolved   system.main-function-lost: the boiler does not heat when the thermostat calls for heat
 ```
 
-And when a change is waiting for a yes, the thermostat's "display" shows it with a short code:
+When your own change is waiting for a yes, the thermostat's "display" shows it with a short code (`THERMOSTAT DISPLAY ... touch button.press`). The mock AI's suggestion goes to the owner's app instead:
 
 ```
-10:51:10 THERMOSTAT DISPLAY  Night temperature: 20 to 18 °C at night?  code 01ED72  (press the button within 900 s: touch button.press)
+10:51:10 HEART APP  Night temperature: 20 to 18 °C at night?  code 01ED72  (approve in the owner's app within 900 s: echo 01ed72…(the full digest) > app.approve)
 ```
+
+A press of the button while only the AI's suggestion waits approves nothing. In a real home the app shows the suggestion and the owner confirms it with a passkey, whose assertion covers exactly the Action's digest (`webauthn`); here `app.approve` holds that digest.
 
 Stop it with Ctrl-C. The device ID, claim code, key and the monitor site's signing key are kept in `thermostat-monitor.json` (readable only by you), so the same simulated device comes back next time. Delete that file to make a new device.
 
@@ -74,7 +76,7 @@ Until you register it, the site stores nothing. After registering, it can take u
 
 With `--monitor-approvals`, the HEART also offers a waiting change to its owner on the monitor site, as the Python template's `ask_owner()` does (HEART Hub, Section 7.1). The site sees only a **title** and a **change** in plain words, such as "Night temperature: 21 to 18 °C at night", never the hours of the night schedule or anything about who is home. The owner turns approvals on for the device on its page, presses **Approve…**, and types the code the site emails them. The device acts only after it has checked the site's **Ed25519 signature** on the decision with the key it pinned at its first hello, that the digest is the waiting Action's (API Standard 6.3), and that the decision is at most 300 seconds old. It records the approval as presence method `remote-site`.
 
-Every change on a thermostat is physical, and `remote-site` proves only that the owner could read their inbox, not that anyone stood in the house. So physical changes are offered on the site only with a second flag, `--monitor-approvals-physical` (the owner's `remoteSitePhysical` setting, Part 6 Section 3.2). Without it, the site never sees a thermostat change, and the button is the only way to say yes. Resuming after Stop is never offered on the site.
+Every change on a thermostat is physical, and `remote-site` proves only that the owner could read their inbox, not that anyone stood in the house. So physical changes are offered on the site only with a second flag, `--monitor-approvals-physical` (the owner's `remoteSitePhysical` setting, Part 6 Section 3.2). Without it, the site never sees a thermostat change: your own change is approved by the button, the AI's suggestion in the owner's app. Resuming after Stop is never offered on the site.
 
 **Note for heartcortex.ai.** Approvals need the site to have its signing key. The live `heartcortex.ai` must be redeployed with `SITE_SIGNING_KEY` set before approvals work there; until then the owner's page says approvals are not available, and everything else works. The local test site (`heart-monitor/test/serve.mjs`) has a test key, and `test_e2e.py` uses it.
 
@@ -137,7 +139,8 @@ P=http://127.0.0.1:43278/heart/v1/properties/org.heartaispec.demo.thermostat
 curl -X PUT -H "$A" -d '{"value": 21}' $P.setpoint             # 202: an Action waits; the display shows a code
 curl -X POST -H "$A" -d '{"decision":"approve"}' http://127.0.0.1:43278/heart/v1/actions/<id>/decision
                                                                  # 403 presence-required: a key is not a person
-touch button.press                                               # a press on the thermostat: it runs
+touch button.press                                               # a press on the thermostat: your own change runs
+echo <digest> > app.approve                                      # the owner's app: approves the AI's suggestion with that digest
 curl -X PUT -H "$A" -d '{"value": "eco"}' $P.mode              # heat, eco (setpoint - 3 °C) or off (frost protection only)
 curl -X PUT -H "$A" -d '{"value": 18}' $P.night_setpoint       # 23:00 to 06:00; null to turn it off
 curl -X POST -H "$A" -d '{"decision":"deny"}' http://127.0.0.1:43278/heart/v1/actions/<id>/decision   # no proof needed
@@ -151,7 +154,7 @@ curl -X PUT -H "$A" -d '{"max":3}' http://127.0.0.1:43278/heart/v1/tending/auton
 | `frost_protection`, `max_setpoint`, or anything the firmware or boiler owns | `409 conflict`: they are read-only, and HEART never overrides them |
 | The same setting again within 5 simulated minutes, or any change while the room sensor's reading is not good | `409 guard-failed`. The guards are the product's, checked when asked and again just before the change is applied, whoever asked |
 | A valid change | `202` with an Action, `awaiting-approval`, until the button is pressed (it runs), it is denied or cancelled, Stop is pressed (cancelled), a newer request replaces it, or `--approval-timeout` passes (expired, nothing changes) |
-| `approve` with the key, or any `presence` field in a request | `403 presence-required` or `403 presence-invalid`. Only the button (or a signed site decision, if allowed) proves a person |
+| `approve` with the key, or any `presence` field in a request | `403 presence-required` (no proof, or `device-button`: a press never approves another's Action) or `403 presence-invalid`. The button proves a person for their own change; the owner's app (or a signed site decision, if allowed) approves the AI's suggestion over its digest |
 | `PUT /heart/v1/tending/autonomy` with a `max` other than 0 to 2 or 3 | `400 invalid-request`: this HEART promises level 3 (mode `suggest`) and never acts on its own |
 
 **Autonomy.** A person sets the ceiling `max`; the current level is the lower of `max` and the promised level 3, and the mode follows from it: 3 is `suggest`, 2 or below is `observe`. Stop sets `max` to 2, and so does `PUT /heart/v1/tending/autonomy` with a `max` of 2 or below, at once. Raising it back to 3 is destructive and waits for the button. The owner's Pulse shows `autonomy` with `max`, `current`, and `limitedBy: stopped` while `max` is below 3.
@@ -212,7 +215,7 @@ For a real thermostat, HEART runs on the **hub**: the part with Wi-Fi, beside th
 
 2. **Your rules, thresholds and guards.** Edit `RULES` and `EXPLAIN` with your product's limits, keeping the standard fault codes (Part 3). Keep the guards (`guard()`) and limits (`apply()`) **in the firmware**, where HEART cannot remove them: HEART asks, the firmware decides.
 
-3. **Your presence and escalation routes.** Wire the "button" to a real press on the wall unit (and show the 6-character code on its display), and Stop to a long press. Change `escalate()` to notify the owner's app, and to show the problem on the thermostat itself, with no internet needed.
+3. **Your presence and escalation routes.** Wire the "button" to a real press on the wall unit (and show the 6-character code on its display), for the owner's own changes only, and Stop to a long press. Wire `app_approve()` to the HEART app's passkey approval over the digest, for the AI's suggestions. Change `escalate()` to notify the owner's app, and to show the problem on the thermostat itself, with no internet needed.
 
 4. **Your privacy table.** Go through `PROPS` and give every value its level (Step 3 of the case study). Occupancy, windows and the schedule are `private`; only status and fault codes are `public`.
 
@@ -232,8 +235,9 @@ It starts a HEART Hub site on this computer (port 8802), runs the simulator with
 - out-of-range setpoints are refused `422`, the firmware's limits `403`, and a second change too soon `409 guard-failed`;
 - a setpoint change waits: approving with the key is refused `403 presence-required`, it stays waiting with the setpoint unchanged, and runs after `touch button.press`;
 - a waiting change can be denied without the button;
-- the mock AI's suggestion is refused with the key, then expires, and nothing changes; its next one runs only after the owner approves it on the site, with an emailed code, and the device checks the signature (`remote-site`);
+- the mock AI's suggestion is refused with the key and with `device-button` (`403 presence-required`), a press of the button does not approve it, then it expires, and nothing changes; its next one runs only after the owner approves it on the site, with an emailed code, and the device checks the signature (`remote-site`);
 - Stop cancels a waiting change at once, and resuming needs the button;
+- after the owner's own night change (the button), the AI's third suggestion is not approved by the button nor by an app approval of another digest, and runs once the owner approves it in the app over its digest (`webauthn`);
 - the Card promises Autonomy Level A3, and every alert has a cause, a confidence and evidence that points to real Rhythm events;
 - every staged fault reaches the owner's page with its fault code, no temperature, occupancy or schedule reaches the site, and the page stays private.
 

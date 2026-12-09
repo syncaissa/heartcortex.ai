@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/metric.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/metric.schema.json",
   "title": "metric",
   "type": "object",
   "required": [

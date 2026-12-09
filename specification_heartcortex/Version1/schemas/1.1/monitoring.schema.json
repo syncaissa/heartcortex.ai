@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/monitoring.schema.json",
+  "title": "monitoring",
+  "description": "The HEART Hub this system reports to, and the site key it pinned (API Standard 13.2 rule 23; module monitoring; HEART Hub 1.0, Section 3). PUT /heart/v1/monitoring sends url, and may send siteKey and reason.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^(https://|http://127\\.0\\.0\\.1(:[0-9]+)?(/|$))",
+      "maxLength": 512,
+      "x-heart-privacy": "internal",
+      "description": "The Hub it reports to now. Missing: it reports to none."
+    },
+    "siteKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "x-heart-privacy": "internal",
+      "description": "The site key pinned at the first hello to url, which alone signs the approvals and setting requests the system accepts from the Hub. Missing: none pinned."
+    },
+    "pinnedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal"
+    },
+    "next": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "since"
+      ],
+      "description": "The Hub the owner moved the system to, until its first successful hello there. Until then the system keeps reporting with the old pin in force; at that hello it pins the new site's key and forgets the old one.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(https://|http://127\\.0\\.0\\.1(:[0-9]+)?(/|$))",
+          "maxLength": 512
+        },
+        "siteKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The key the new site must give at hello. A site that gives another key is not pinned, and the move waits."
+        },
+        "since": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "x-heart-privacy": "private"
+        }
+      }
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 2000,
+      "writeOnly": true
+    },
+    "actionId": {
+      "$ref": "common.schema.json#/$defs/actionId",
+      "writeOnly": true
+    },
+    "presence": {
+      "$ref": "common.schema.json#/$defs/presence",
+      "writeOnly": true
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    }
+  }
+}

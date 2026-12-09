@@ -235,7 +235,7 @@ def run_example(name, target, doc, rng, stats):
         # The reference Valve on valid messages.
         if not errs and target == "envelope.schema.json" and isinstance(m.get("data"), dict):
             for clearance in ("public", "internal", "private"):
-                if clearance == "public" and m["type"] in ("heart.proposal", "heart.trial"):
+                if clearance == "public" and m["type"] in ("heart.proposal", "heart.trial", "heart.agent", "heart.drift", "heart.learning", "heart.decommission"):
                     continue
                 try:
                     view = filter_message(m, clearance)

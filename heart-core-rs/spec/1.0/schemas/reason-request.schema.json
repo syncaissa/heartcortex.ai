@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/reason-request.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/reason-request.schema.json",
   "title": "Reason request",
   "description": "Provider-neutral reasoning call. Trusted instructions and untrusted context are structurally separate.",
   "type": "object",
@@ -45,6 +45,9 @@
               "object",
               "array"
             ]
+          },
+          "source": {
+            "$ref": "common.schema.json#/$defs/inputSource"
           }
         }
       }
@@ -149,6 +152,11 @@
       "description": "Salt for the Valve receipt's commitment, so the recipient can let an auditor check it (API Standard 4.5).",
       "type": "string",
       "pattern": "^[A-Za-z0-9_-]{43,}$"
+    },
+    "deadlineMs": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How long the caller waits for the answer; a late answer is not used (HEART Physical AI 1.1, Section 6.2)."
     }
   }
 }

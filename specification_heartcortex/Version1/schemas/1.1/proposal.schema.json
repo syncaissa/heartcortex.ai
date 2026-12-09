@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/proposal.schema.json",
+  "title": "proposal",
+  "description": "A change a brain suggests (Core Standard, Section 7.3), and the whole body of POST /heart/v1/tending/proposals. Never a command: the Core checks it, reads the current values itself, and it passes the gate as an Action with initiator 'ai'.",
+  "type": "object",
+  "required": [
+    "target",
+    "arguments",
+    "expect",
+    "undoIf",
+    "basis"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "description": "Optional when delivered: the Core assigns a UUID when it is absent. Always present once the Core holds the Proposal.",
+      "x-heart-privacy": "internal"
+    },
+    "consultationId": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "x-heart-privacy": "internal"
+    },
+    "problemCode": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "target": {
+      "type": "string",
+      "x-heart-privacy": "internal",
+      "description": "A capability in the System Map whose callers include 'ai'."
+    },
+    "arguments": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "The final value or values. The last step, if steps are given, MUST equal these."
+    },
+    "steps": {
+      "description": "How to get there in stages. Absent: one step.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "arguments"
+        ],
+        "properties": {
+          "arguments": {
+            "type": "object"
+          },
+          "waitSec": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400,
+            "description": "How long to wait after this step before the next one."
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-heart-privacy": "internal"
+    },
+    "expect": {
+      "description": "All must hold for the change to be kept.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "common.schema.json#/$defs/check"
+      },
+      "x-heart-privacy": "internal"
+    },
+    "undoIf": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "any": {
+          "description": "Undo if any of these holds while watching.",
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "common.schema.json#/$defs/check"
+          }
+        },
+        "newAlert": {
+          "description": "Undo if an alert of at least this severity appears.",
+          "$ref": "common.schema.json#/$defs/severity"
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "basis": {
+      "description": "Why, in plain language.",
+      "type": "string",
+      "maxLength": 1000,
+      "x-heart-privacy": "internal"
+    },
+    "confidence": {
+      "$ref": "common.schema.json#/$defs/confidence",
+      "x-heart-privacy": "internal"
+    },
+    "brain": {
+      "type": "object",
+      "properties": {
+        "tier": {
+          "description": "Where the brain is: local, gateway, cloud or fleet.",
+          "$ref": "common.schema.json#/$defs/tier"
+        },
+        "model": {
+          "type": "string"
+        },
+        "receiptId": {
+          "$ref": "common.schema.json#/$defs/uuid"
+        }
+      },
+      "x-heart-privacy": "internal",
+      "additionalProperties": false
+    },
+    "createdAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "description": "Set by the Core to the time it received the Proposal. A value in a delivered Proposal is ignored and overwritten. Always present once the Core holds the Proposal.",
+      "x-heart-privacy": "internal"
+    },
+    "signed": {
+      "$ref": "common.schema.json#/$defs/brainSignature",
+      "description": "Set by a Command Center: this Proposal is its signed answer to the Consultation consultationId (API Standard 7.4 rule 5). The answer digest covers the Proposal as delivered, without signed; the Core checks it before it assigns id or sets createdAt. A system with the brain module refuses a Proposal without it."
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    },
+    "confidenceScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "x-heart-privacy": "internal"
+    },
+    "ood": {
+      "$ref": "common.schema.json#/$defs/ood",
+      "x-heart-privacy": "internal"
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim"
+      },
+      "x-heart-privacy": "internal"
+    }
+  },
+  "additionalProperties": false
+}

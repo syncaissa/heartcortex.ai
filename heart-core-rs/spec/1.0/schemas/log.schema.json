@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/log.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/log.schema.json",
   "title": "log",
   "type": "object",
   "required": [

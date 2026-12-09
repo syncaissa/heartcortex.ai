@@ -299,8 +299,8 @@ def selftest():
         data = hashlib.sha512(b"b/%d" % i).digest()[: i % 65]
         check(H.b64u_decode(H.b64u_encode(data)) == data, "b64 round trip %d" % i)
     # the approval display template beside the schema is the one the code renders
-    with open(os.path.join(HERE, "..", "..", "schemas", "1.0", "approval-action.txt")) as f:
-        check(f.read() == H.APPROVAL_TEMPLATE, "schemas/1.0/approval-action.txt differs from heart_switch.APPROVAL_TEMPLATE")
+    with open(os.path.join(HERE, "..", "..", "schemas", "1.1", "approval-action.txt")) as f:
+        check(f.read() == H.APPROVAL_TEMPLATE, "schemas/1.1/approval-action.txt differs from heart_switch.APPROVAL_TEMPLATE")
     # the Warden's list of tests is in Part 9, and its named model properties are checked (Warden 1.0, Section 15)
     for why in test_part9_lists_the_warden_tests() + test_the_warden_proof_properties_are_model_checked():
         check(False, why)

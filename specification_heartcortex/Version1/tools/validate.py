@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the HEART 1.0 spec artefacts against each other.
+"""Checks the HEART spec (1.1 schemas) artefacts against each other.
 
   1. every schema is valid JSON Schema 2020-12
   2. every example validates against its schema
@@ -29,6 +29,13 @@
       P6-MISSION-PREAPPROVED test (API 13.2 rule 26.9); card.profiles takes
       standard and reverse-DNS names only
 
+Example signatures are NOT verified: the keys and signatures in examples/
+(warden-status.json, brain-lease*.json, brain-signal*.json, brain-lift*.json,
+log entries, certificates) are illustrative placeholders, not a verified
+set (warden-status.json does not verify).
+Signed data that verifies is in tools/killswitch/vectors.json
+(tools/killswitch/test_vectors.py).
+
 Usage: python validate.py   (needs: jsonschema[format] referencing)
 """
 import copy, json, pathlib, re, sys
@@ -38,10 +45,10 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SCHEMAS = ROOT / "schemas" / "1.0"
+SCHEMAS = ROOT / "schemas" / "1.1"
 EXAMPLES = ROOT / "examples"
 RANK = {"public": 0, "internal": 1, "private": 2, "never-share": 3}
-BASE = "https://heartcortex.ai/schemas/1.0/"
+BASE = "https://heartcortex.ai/schemas/1.1/"
 
 docs = {}
 for f in sorted(SCHEMAS.glob("*.json")):
@@ -140,6 +147,8 @@ def filter_message(msg, clearance):
     out = copy.deepcopy(msg)
     # A message's root is the classification baseline; fields say the rest.
     out["data"] = valve(msg["data"], docs[BASE + name], BASE + name, "public", clearance)
+    if out["data"] is DROP:
+        out["data"] = {}  # nothing of the data is visible at this clearance: an empty object, as the Core sends
     out["heartredacted"] = out["data"] != msg["data"]
     if not out["heartredacted"]:
         del out["heartredacted"]
@@ -167,7 +176,10 @@ PLAIN = {"reason-request": "reason-request", "reason-response": "reason-response
          "brain-signal": "brain-signal", "brain-offline-request": "brain-offline-request",
          "signer-certificate": "signer-certificate", "warden-status": "warden-status", "brain-lift": "brain-lift",
          "brain-renewal": "brain-renewal", "rollout-request": "rollout-request",
-         "presence-method": "presence-method", "approval-action": "approval-action"}
+         "presence-method": "presence-method", "approval-action": "approval-action",
+         # HEART-CORTEX 1.1 plain bodies
+         "agent-definition": "agent-definition", "agent-plan": "agent-plan", "motion-envelope": "motion-envelope",
+         "motion-chunk": "motion-chunk", "approval-brief": "approval-brief", "calibration-statement": "calibration-statement"}
 # Further examples of one plain body are named <body>-<what>.json; witnessed
 # log entries are log-entry-<kind>.json (common.schema.json#/$defs/logEntry).
 LOG_ENTRY = Draft202012Validator({"$ref": BASE + "common.schema.json#/$defs/logEntry"}, registry=registry,
@@ -198,7 +210,9 @@ print("privacy lint: done")
 
 # 4. Valve
 # Proposals and Trials are never public: a public caller gets no view at all.
-NEVER_PUBLIC = {"heart.proposal", "heart.trial"}
+NEVER_PUBLIC = {"heart.proposal", "heart.trial",
+                # HEART-CORTEX 1.1: agent records, drift, learning and decommissioning records
+                "heart.agent", "heart.drift", "heart.learning", "heart.decommission"}
 for stem, msg in messages.items():
     for clearance in ("public", "internal", "private"):
         if clearance == "public" and msg["type"] in NEVER_PUBLIC:
@@ -254,6 +268,8 @@ BAD_DATA = {
     "allowlist entry for nobody": ("control", lambda d: d["allowlist"][0].update(initiators=[])),
     "allowlist entry for a property's PUT route": ("control", lambda d: d["allowlist"][0].update(target="PUT /heart/v1/properties/com.acme.pump.outlet_setpoint")),
     "allowlist target with a space": ("control", lambda d: d["allowlist"][0].update(target="set ramp rate")),
+    # HEART AI Judgement and People 1.1, Section 2.3 rule 2: the owner may not let low confidence act alone.
+    "minAutoConfidence low": ("control", lambda d: d.update(judgement={"minAutoConfidence": "low"})),
 }
 for label, (stem, fn) in BAD_DATA.items():
     m = copy.deepcopy(messages[stem]); fn(m["data"])
@@ -393,7 +409,9 @@ p3_events = {e for row in re.findall(r"^\| (`[^|]+) \| .+? \|$", sec("### 5.8 Ev
              for e in re.findall(r"`([a-z0-9.-]+)`", row)}
 fc = json.loads((ROOT / "fault-codes" / "1.0" / "fault-codes.json").read_text())
 check(fc.get("format") == "heart-fault-codes/1", "fault-codes.json: format is not heart-fault-codes/1")
-strip_refs = lambda m: re.sub(r"\s*\((Part \d|HEART Core|API Standard|Core Standard)[^)]*\)", "", m).strip()
+# The meaning without its references and without a rule's HC tag and tier marker (tools/hc_register.py).
+strip_refs = lambda m: re.sub(r"\s*\((Part \d|HEART Core|API Standard|Core Standard|HEART [A-Za-z ]+ 1\.1)[^)]*\)", "",
+                              re.sub(r"\*\*HC [0-9.]+\([0-9.]+\)(?:\([a-z]\))?\*\*(?: \*\[[^\]]*\]\*)? ?", "", m)).strip()
 check([(a["area"], a["number"]) for a in fc["areas"]] == [(a, n) for a, n, _ in p3_areas], "fault-codes.json: areas differ from Part 3, Section 5.2")
 area_no = {a: n for a, n, _ in p3_areas}
 check(len(set(area_no.values())) == len(area_no), "Part 3: two areas share a number")
@@ -421,6 +439,21 @@ for c in fc["codes"]:
 check(not (known & p3_events), f"event types listed as fault codes: {known & p3_events}")
 check({"system.started", "component.recovered", "tending.stopped", "circulation.received"} <= p3_events, "Part 3, Section 5.8: event types missing")
 print(f"fault codes: {len(known)} codes in {len(area_no)} areas match Part 3; {len(p3_events)} event types kept apart")
+# every fault code an example carries ("code" of an Arrhythmia, "problemCode" of a Proposal) is a standard one
+# or a product code under x- (any dotted value of those fields)
+def _codes(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k in ("code", "problemCode") and isinstance(v, str) and "." in v:
+                yield v
+            else:
+                yield from _codes(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _codes(v)
+_bad = sorted({(f.name, c) for f in EXAMPLES.glob("*.json") for c in _codes(json.loads(f.read_text()))
+               if not c.startswith("x-") and c not in known})
+check(not _bad, f"examples carry unknown fault codes: {_bad}")
 
 # 12. the kill-switch traceability matrix (tools/trace_matrix.py) runs;
 #     rules with no evidence are reported, never a failure

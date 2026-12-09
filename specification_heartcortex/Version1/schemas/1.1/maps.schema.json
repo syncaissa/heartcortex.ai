@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/maps.schema.json",
+  "title": "maps",
+  "description": "GET /heart/v1/maps (Module maps: the machine's maps and how well it knows where it is. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "localization"
+  ],
+  "properties": {
+    "active": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-heart-privacy": "internal"
+    },
+    "maps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          },
+          "updatedAt": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "good",
+            "degraded",
+            "lost"
+          ]
+        },
+        "quality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "x-heart-privacy": "public"
+    }
+  }
+}

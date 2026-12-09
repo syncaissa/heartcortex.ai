@@ -1,0 +1,11 @@
+HEART-CORTEX approval
+Approve: {type}
+Subject: {subject}
+Scope: {scope}
+Devices: {devices}
+Kind: {kind}
+Wait before it acts: {wait} s
+Policy: {policy}
+Request: {request}
+Proposed by: {proposer}
+Code: {code}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/problem.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/problem.schema.json",
   "title": "Problem Details (RFC 9457) with HEART code",
   "type": "object",
   "required": [
@@ -63,12 +63,25 @@
         "arm-expired",
         "not-qualified",
         "expired",
-        "locked-out"
+        "locked-out",
+        "invariant-failed",
+        "lineage-exceeded",
+        "agent-ended",
+        "plan-required"
       ]
     },
     "retryAfterSec": {
       "type": "integer",
       "minimum": 0
+    },
+    "cap": {
+      "enum": [
+        "subject",
+        "requester",
+        "device",
+        "approver"
+      ],
+      "description": "With 409 conflict: which ask limit refused the request (HEART Command Center 1.0, Section 6.4 rule 6; HEART AI Judgement and People 1.1, Section 5.1)."
     }
   }
 }

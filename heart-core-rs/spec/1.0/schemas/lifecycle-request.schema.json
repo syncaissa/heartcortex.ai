@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/lifecycle-request.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/lifecycle-request.schema.json",
   "title": "lifecycle request",
   "description": "Body of POST /heart/v1/lifecycle/{operation} (API Standard 13.2 rule 3, decision D29). The operation in the path is the one carried out; operation in the body is optional and, if given, MUST equal it. Unknown fields are refused with 400 invalid-request. actionId and presence carry a person's proof of presence in the same request (API Standard 6.3); they are not part of the Action's arguments.",
   "type": "object",

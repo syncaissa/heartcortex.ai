@@ -27,7 +27,7 @@ const SEVERITIES: &[&str] = &["info", "warning", "error", "critical"];
 /// A problem answer: status, code and detail.
 pub type Problem = (u16, &'static str, String);
 
-#[derive(Debug, Default, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Subs {
     /// By ID. `_owner` and `_clearance` are kept with each and never shown.
     #[serde(default)]
@@ -157,6 +157,11 @@ impl Subs {
             .filter_map(|s| Some((s["id"].as_str()?.to_string(), s["sink"].as_str()?.to_string())))
             .filter(|(id, _)| !validating.contains(id))
             .collect()
+    }
+
+    /// True while the subscription exists, is active and is not paused.
+    pub fn is_active(&self, id: &str) -> bool {
+        self.items.get(id).is_some_and(|s| s["status"] == "active" && s["paused"] != true)
     }
 
     /// Sets a subscription's status: `active` after the handshake,

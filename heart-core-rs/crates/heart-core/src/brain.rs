@@ -1169,24 +1169,12 @@ impl Core {
         if !self.brain_on() {
             return Err(refused("this system has no brain module"));
         }
-        // On a system with a Warden, the Warden judges first (rule 20): it
-        // checks the nonce, the epoch, the pins and the date on its own
-        // trusted time itself. A lease this Core refuses as dated ahead of
-        // its synchronised clock never reaches it, so never powers the AI.
-        if self.warden.is_some() {
-            let wall = self.trusted_wall();
-            let issued = body["lease"]["issuedAt"].as_str().and_then(parse_rfc3339).unwrap_or(0);
-            if wall != 0 && issued > wall.saturating_add(crate::switch::ISSUED_AHEAD_MS) {
-                self.record(
-                    "ai.brain.refused",
-                    "ai",
-                    "info",
-                    None,
-                    "A lease was refused (error): it is dated in the future",
-                );
-                return Err(refused("The lease is dated in the future"));
-            }
-        }
+        // Every well-formed lease reaches the Warden first and unchanged,
+        // whatever this Core's own verdict (HC 14.7.4(51)(a); test
+        // P6-WARDEN-ISSUED): the Warden checks the nonce, the epoch, the pins
+        // and the date on its own trusted time itself. Only after it does
+        // this Core judge by its own rules (rule 3.3 on a synchronised clock
+        // among them), and it may still refuse.
         if let Some(w) = self.warden.as_mut() {
             w.offer_lease(body).map_err(|e| refused(&e))?;
         }
@@ -1214,23 +1202,44 @@ impl Core {
         let facts = self.brain_facts();
         let max = self.max_lease_ms();
         let warden = self.lease_warden();
-        let mut pins = self.brain_pins();
         let cuts = &self.st.brain.cuts;
-        let judged = match cuts.check_lease(&pins, &facts, body, wall, max, warden.as_deref()) {
-            Ok(j) => j,
-            // The next Command Center while moving, or a rotated lease key during its overlap.
-            Err(e) => match self
-                .brain_pins_next()
-                .into_iter()
-                .chain(self.brain_pins_old("lease"))
-                .find_map(|p| cuts.check_lease(&p, &facts, body, wall, max, warden.as_deref()).ok().map(|j| (p, j)))
-            {
-                Some((p, j)) => {
-                    pins = p;
-                    j
+        // While moving (rule 18, HC 14.7.4(45)(b), (c); test P6-MOVE-CC),
+        // leases come only under the next Command Center's lease key: the
+        // old Command Center's keys stay pinned for cuts alone (and their
+        // rows' Lifts), never for a lease, nor does a rotated old lease key
+        // still in its overlap. An old-key lease is an error (a key no
+        // longer pinned for leases, rule 20), never a forgery.
+        let (pins, judged) = if let Some(next) = self.brain_pins_next() {
+            match cuts.check_lease(&next, &facts, body, wall, max, warden.as_deref()) {
+                Ok(j) => (next, j),
+                Err(e) => {
+                    let old = self.brain_pins();
+                    let by_old = [Some(old), self.brain_pins_old("lease")]
+                        .into_iter()
+                        .flatten()
+                        .any(|p| cuts.check_lease(&p, &facts, body, wall, max, warden.as_deref()).is_ok());
+                    if by_old {
+                        return Err(refused(
+                            "The lease is signed by the old Command Center's key: while moving, only the new \
+                             Command Center's lease key is pinned for leases",
+                        ));
+                    }
+                    return Err(e);
                 }
-                None => return Err(e),
-            },
+            }
+        } else {
+            let pins = self.brain_pins();
+            match cuts.check_lease(&pins, &facts, body, wall, max, warden.as_deref()) {
+                Ok(j) => (pins, j),
+                // A rotated lease key during its overlap.
+                Err(e) => match self
+                    .brain_pins_old("lease")
+                    .and_then(|p| cuts.check_lease(&p, &facts, body, wall, max, warden.as_deref()).ok().map(|j| (p, j)))
+                {
+                    Some(pj) => pj,
+                    None => return Err(e),
+                },
+            }
         };
         let issued = lease["issuedAt"].as_str().and_then(parse_rfc3339).unwrap_or(0);
         // Under a root, the key certified for answers comes with the lease:
@@ -2244,8 +2253,11 @@ impl Core {
     /// approve it with proof of presence.
     ///
     /// # Errors
-    /// A lift that cannot be accepted at all.
-    pub(crate) fn brain_lift_needs_owner(&self, body: &Value) -> Result<bool, Refused> {
+    /// A lift that cannot be accepted at all. Such a Lift, when it is a
+    /// Lift at all, still reaches the Warden unchanged, which judges it by
+    /// its own pins and counts a forgery or an error (HC 14.7.4(51)(a), (e),
+    /// (f); test P6-WARDEN-ISSUED): this Core's refusal never hides it.
+    pub(crate) fn brain_lift_needs_owner(&mut self, body: &Value) -> Result<bool, Refused> {
         let pins = self.brain_pins();
         let next = self.brain_pins_next();
         let wall = self.trusted_wall();
@@ -2253,8 +2265,13 @@ impl Core {
         let check = self.st.brain.cuts.check_lift(&pins, &facts, body, false, wall).or_else(|e| match &next {
             Some(p) => self.st.brain.cuts.check_lift(p, &facts, body, false, wall),
             None => Err(e),
-        })?;
-        Ok(matches!(check, LiftCheck::NeedsOwner(_)))
+        });
+        if check.is_err() && body["lift"].is_object() {
+            if let Some(w) = self.warden.as_mut() {
+                let _ = w.offer_lift(body, None);
+            }
+        }
+        Ok(matches!(check?, LiftCheck::NeedsOwner(_)))
     }
 
     /// Whether a model and use may be consulted now (7.4 rule 7): a lease

@@ -120,7 +120,11 @@ fn approve(core: &mut Core, id: &str, who: Caller, now: u64) -> Step {
 
 fn execute(core: &mut Core, id: &str, who: Caller, now: u64) -> Step {
     let me = proved(core, id, who, now);
-    core.api(Request::json("POST", &format!("/heart/v1/actions/{id}/execute"), &json!({"presence": {}}), me), now)
+    core.api(
+        Request::json("POST", &format!("/heart/v1/actions/{id}/execute"), &json!({"presence": {}}), me)
+            .with_key(&fresh_key()),
+        now,
+    )
 }
 
 /// An AI asks for a lift: it waits for a person.
@@ -152,7 +156,11 @@ fn approval_arms_and_only_the_same_person_fires_in_time() {
     assert_eq!((r.status, r.json()["code"].as_str()), (403, Some("capability-not-allowed")));
     // Without fresh proof, not even the same person.
     let r = done(
-        c.api(Request::json("POST", &format!("/heart/v1/actions/{id}/execute"), &json!({}), person("alice")), T0 + 30),
+        c.api(
+            Request::json("POST", &format!("/heart/v1/actions/{id}/execute"), &json!({}), person("alice"))
+                .with_key(&fresh_key()),
+            T0 + 30,
+        ),
     );
     assert_eq!((r.status, r.json()["code"].as_str()), (403, Some("presence-required")));
     // The same person, in time: preconditions are read again, then it is sent.
@@ -357,4 +365,10 @@ fn heart_never_releases_the_safety_systems_stops() {
         done(c.api(Request::get("/heart/v1/safety", person("x")), T0 + 2)).json()["data"]["heartStop"]["state"],
         "released"
     );
+}
+
+/// A fresh Idempotency-Key: `/serve` and firing need one (HC 4.4.3(3)).
+fn fresh_key() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    format!("fresh-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
 }

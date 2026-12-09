@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/component.schema.json",
+  "title": "component",
+  "type": "object",
+  "required": [
+    "id",
+    "kind"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-heart-privacy": "public"
+    },
+    "kind": {
+      "enum": [
+        "service",
+        "process",
+        "sensor",
+        "actuator",
+        "board",
+        "module",
+        "library",
+        "store",
+        "network",
+        "other"
+      ],
+      "x-heart-privacy": "public"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status",
+      "x-heart-privacy": "public"
+    },
+    "name": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "parent": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "version": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "vendor": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "dependsOn": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-heart-privacy": "internal"
+    },
+    "calibratedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal",
+      "description": "When it was last calibrated (POST /heart/v1/components/{id}/service with kind calibrated, or the system's own records)."
+    },
+    "calibrationDueAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal",
+      "description": "When it must next be calibrated. Once this time has passed, the system raises sensors.calibration-overdue for the component, which a calibration resolves."
+    },
+    "calibratedBy": {
+      "type": "string",
+      "maxLength": 200,
+      "x-heart-privacy": "private",
+      "description": "Who calibrated it last."
+    },
+    "servicedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal",
+      "description": "When it was last inspected, repaired or replaced."
+    },
+    "serviceDueAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "internal",
+      "description": "When it is next due for service."
+    },
+    "service": {
+      "type": "array",
+      "maxItems": 20,
+      "x-heart-privacy": "internal",
+      "description": "Service records, newest first, at most 20 kept: each calibration, inspection, repair or replacement recorded with POST /heart/v1/components/{id}/service.",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "calibrated",
+              "inspected",
+              "repaired",
+              "replaced"
+            ]
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "x-heart-privacy": "private"
+          },
+          "part": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "serial": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "nextDueAt": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          }
+        }
+      }
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    }
+  }
+}

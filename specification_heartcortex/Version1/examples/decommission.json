@@ -1,0 +1,37 @@
+{
+  "specversion": "1.0",
+  "id": "00000904-0000-4000-8000-000000000000",
+  "source": "/heart/com.acme.pump-station/unit-7",
+  "type": "heart.decommission",
+  "time": "2026-12-09T10:00:00Z",
+  "datacontenttype": "application/json",
+  "dataschema": "https://heartcortex.ai/schemas/1.1/decommission.schema.json",
+  "heartversion": "1.0",
+  "heartprivacy": "internal",
+  "data": {
+    "system": "com.acme.pump-station",
+    "identityKey": "SHA256:3q2+7w",
+    "at": "2026-12-09T10:00:00Z",
+    "actionId": "c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f",
+    "models": [
+      {
+        "purpose": "propose",
+        "modelDigest": "9f2c4b1e8a7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d",
+        "aibomSha256": "9f2c4b1e8a7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d"
+      }
+    ],
+    "erased": [
+      {
+        "what": "learned state",
+        "how": "key-destroyed"
+      },
+      {
+        "what": "memory",
+        "how": "overwritten"
+      }
+    ],
+    "lastSequence": 20511,
+    "auditHead": "9f2c4b1e8a7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d",
+    "signature": "eyJhbGciOiJFZERTQSJ9..c2lnbmF0dXJl"
+  }
+}

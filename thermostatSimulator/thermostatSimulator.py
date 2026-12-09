@@ -19,7 +19,10 @@ What it does, in one process and with only the Python standard library:
     Monitor site. It also takes CHANGES through the gate: the owner may change the setpoint, the night setpoint and the
     mode with the owner key, but heating acts on the physical world, so every change waits for a press of the
     thermostat's own button (here: touch button.press in the working directory). A clearly labelled MOCK AI suggests
-    energy savings as Actions that also wait for a person's yes, and never run alone. HEART is not in the control loop.
+    energy savings as Actions that also wait for a person's yes, and never run alone. The button never approves the
+    AI's suggestion: it proves presence only for a person's own request (Part 6, HC 6.3.6(2)(d)). The owner approves
+    the suggestion in the HEART app with a passkey over its digest (here: echo <digest> > app.approve), or, if allowed,
+    on the monitor site. HEART is not in the control loop.
 
 Run it:
 
@@ -59,7 +62,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SYSTEM_ID = "org.heartaispec.demo.thermostat"
 NAME = "Smart Thermostat Simulator (demo, controls no real heating)"
-VERSION = "1.0.0"
+VERSION = "1.0.1"  # 1.0.1 (HEART-CORTEX 1.1 release, 9 Dec 2026): the button approves only a person's own request; an AI's or automatic request is approved over its digest in the HEART app (HC 6.3.6(2)(d))
 TEMPLATE = "heart/embeddedstandard/thermostat-simulator/v1.2611.2"
 PULSE_SEC = 30
 AUTONOMY_LEVEL = 3                 # the Card's autonomy.level, the promised level: A3, mode suggest; it never acts on its own
@@ -465,8 +468,12 @@ class Heart:
             self.actions = (self.actions + [a])[-50:]
             self.rhythm("tending.action.requested", "tending", "internal", f"{title}: {change}, asked by {kind}",
                         action=a["id"])
-            log(f"THERMOSTAT DISPLAY  {title}: {change}?  code {a['digest'][:6].upper()}  "
-                f"(press the button within {self.args.approval_timeout} s: touch button.press)")
+            if kind == "ai":       # the button never approves an AI's suggestion: the owner's app does, over the digest
+                log(f"HEART APP  {title}: {change}?  code {a['digest'][:6].upper()}  (approve in the owner's app within "
+                    f"{self.args.approval_timeout} s: echo {a['digest']} > app.approve)")
+            else:
+                log(f"THERMOSTAT DISPLAY  {title}: {change}?  code {a['digest'][:6].upper()}  "
+                    f"(press the button within {self.args.approval_timeout} s: touch button.press)")
             return a
 
     def finish(self, a, status, error=None):
@@ -517,7 +524,9 @@ class Heart:
                 self.finish(a, "expired", "Nobody said yes in time. Nothing changed.")
 
     def button(self, cwd="."):
-        """The thermostat's own button: a short press approves the one waiting Action; holding it stops HEART."""
+        """The thermostat's own button: a short press proves presence for the owner's own waiting request; holding it
+        stops HEART. It never approves the AI's suggestion (Part 6, HC 6.3.6(2)(d)): that needs a person's proof of
+        presence over its digest, here the owner's app (app.approve)."""
         if os.path.exists(os.path.join(cwd, "button.hold")):
             os.remove(os.path.join(cwd, "button.hold"))
             self.stop("the button was held")
@@ -526,10 +535,33 @@ class Heart:
             os.remove(p)
             with self.lock:
                 a = self.waiting()
-                if a:
+                if a and a["initiator"]["kind"] == "human":
                     self.decide(a, "approve", "device-button")
+                elif a:
+                    log("THERMOSTAT button pressed: the button never approves the AI's suggestion. Approve it in the "
+                        f"owner's app (simulator: echo {a['digest']} > app.approve)")
                 else:
                     log("THERMOSTAT button pressed: nothing is waiting")
+        p = os.path.join(cwd, "app.approve")
+        if os.path.exists(p):
+            self.app_approve(p)
+
+    def app_approve(self, p):
+        """The owner's HEART app (a file in the simulator): the owner reads the waiting Action in the app and confirms it
+        with a passkey whose assertion covers exactly its digest (method webauthn, Part 6 HC 6.3.6(2)). Here the file
+        holds the digest the app showed; it approves only the waiting Action with that digest."""
+        try:
+            with open(p) as f:
+                said = f.read().strip().lower()
+            os.remove(p)
+        except OSError:
+            return
+        with self.lock:
+            a = self.waiting()
+            if a and a["digest"] == said:
+                self.decide(a, "approve", "webauthn")
+            else:
+                log("HEART APP: the approval names no waiting Action's digest: nothing approved")
 
     def stop(self, why):
         """Stop needs no approval and no internet (Part 6, Section 6)."""
@@ -640,8 +672,9 @@ class Heart:
 class MockAI:
     """MOCK AI. A stand-in for a model, so the demo needs no network and no provider: a few plain rules over the
     private occupancy log. Whatever it suggests is an `ai`-initiated, physical Action, so the gate treats it as
-    destructive and it always waits for a person's yes (a press of the thermostat's button, or, if the owner allowed
-    it, a signed approval from the monitor site). It never applies anything itself."""
+    destructive and it always waits for a person's yes with proof of presence over its digest (the owner's app, or,
+    if the owner allowed it, a signed approval from the monitor site). The thermostat's button never approves it: a
+    press proves presence only for a person's own request. It never applies anything itself."""
 
     def __init__(self, heart, scenarios):
         self.h, self.next_at = heart, AI_FIRST_SEC if "ai" in scenarios else 1800
@@ -669,7 +702,7 @@ class MockAI:
                              f"{NIGHT_HOURS[0]:02d}:00-{NIGHT_HOURS[1]:02d}:00 on recent nights, so heating it to "
                              f"{num(now)} °C then is wasted. Lower the night temperature to 18 °C. This changes only the "
                              "night setpoint: the day setpoint, the mode, frost protection and the boiler's limits stay "
-                             "as they are. It waits for your yes: press the thermostat's button.")
+                             "as they are. It waits for your yes in the HEART app.")
             if a:
                 self.mine, self.next_at = a, t + self.again
                 h.rhythm("ai.suggestion.made", "ai", "private", "The mock AI suggested a lower night temperature",
@@ -989,6 +1022,12 @@ def handler(heart):
                 return status, {"type": f"https://heartcortex.ai/problems/{code}", "title": code.replace("-", " "),
                                 "status": status, "detail": detail, "code": code}
 
+            if path.endswith("/decision") and isinstance(body.get("presence"), dict) \
+                    and body["presence"].get("method") == "device-button":
+                # A button press proves presence only for a person's own request; as an approval of another's Action
+                # (the AI's suggestion included) it carries no proof (Part 6, HC 6.3.6(2)(d)).
+                return problem(403, "presence-required", "A button press never approves another's Action, such as the "
+                               "AI's suggestion: approve it with proof of presence over its digest, in the owner's app.")
             if "presence" in body:
                 return problem(403, "presence-invalid", "This thermostat accepts presence only as a press of its own "
                                "button (and, if allowed, a signed approval from its monitor site), never through the API")
@@ -1039,7 +1078,8 @@ def handler(heart):
                         return problem(409, "conflict", f"This action is no longer waiting: it is {a['status']}")
                     d = body.get("decision")
                     if d == "approve":
-                        return problem(403, "presence-required", "Approve by pressing the button on the thermostat. "
+                        return problem(403, "presence-required", "Approve with proof of presence: your own change by "
+                                       "pressing the button on the thermostat, the AI's suggestion in the owner's app. "
                                        "A key alone, or an AI that holds it, can never approve a physical change.")
                     if d not in ("deny", "cancel"):
                         return problem(400, "invalid-request", "decision: approve, deny or cancel")
@@ -1100,7 +1140,7 @@ def main():
     ap.add_argument("--monitor-approvals", action="store_true",
                     help="offer waiting changes to the owner on the monitor site (signed decisions, method remote-site)")
     ap.add_argument("--monitor-approvals-physical", action="store_true",
-                    help="also offer physical changes there (remoteSitePhysical). Off: they need the thermostat's button")
+                    help="also offer physical changes there (remoteSitePhysical). Off: they need the thermostat's button (a person's own change) or the owner's app")
     ap.add_argument("--approval-timeout", type=int, default=900, help="real seconds a change waits for a yes (at least 60)")
     ap.add_argument("--state-file", default="thermostat-monitor.json", help="the device ID, claim code, key and site key")
     ap.add_argument("--port", type=int, default=43278, help="local HEART API port (0: none)")
@@ -1133,7 +1173,8 @@ def main():
     print(f"""
   {NAME}
   A DEMONSTRATION. Simulated house, thermostat and boiler. HEART is not in the control loop and never overrides the
-  firmware's limits. Every change waits for a press of the thermostat's button: touch button.press here.
+  firmware's limits. Your own change waits for a press of the thermostat's button: touch button.press here.
+  The mock AI's suggestion waits for your yes in the owner's app: echo <digest> > app.approve (the digest is logged).
   Scenarios: {', '.join(sorted(scenarios)) or 'none (random life only)'} · speed {args.speed}x · approvals on the monitor site: \
 {'on, physical too' if args.monitor_approvals_physical else 'on, not physical' if args.monitor_approvals else 'off'}
 """, file=sys.stderr, flush=True)

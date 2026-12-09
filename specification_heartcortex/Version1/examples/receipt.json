@@ -5,7 +5,7 @@
   "type": "heart.receipt",
   "time": "2026-11-07T18:30:02Z",
   "datacontenttype": "application/json",
-  "dataschema": "https://heartcortex.ai/schemas/1.0/receipt.schema.json",
+  "dataschema": "https://heartcortex.ai/schemas/1.1/receipt.schema.json",
   "heartversion": "1.0",
   "heartprivacy": "internal",
   "data": {

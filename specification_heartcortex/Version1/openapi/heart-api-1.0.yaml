@@ -42,6 +42,8 @@ tags:
   description: Proof of what left the system.
 - name: Evolving
   description: Model pins and adoption.
+- name: Agents
+  description: Agent instances, their plans and definitions (HEART Agents 1.1).
 - name: Gateway
   description: One port, many systems. Routes by system ID.
 - name: Management
@@ -146,7 +148,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ../schemas/1.0/page.schema.json
+                $ref: ../schemas/1.1/page.schema.json
             text/event-stream:
               schema:
                 type: string
@@ -216,7 +218,7 @@ paths:
                   description: Fault code (Part 3), profile code or reverse-DNS product
                     code.
                 severity:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/severity
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/severity
                 summary:
                   type: string
                   maxLength: 200
@@ -309,7 +311,7 @@ paths:
       in: path
       required: true
       schema:
-        $ref: ../schemas/1.0/common.schema.json#/$defs/capabilityName
+        $ref: ../schemas/1.1/common.schema.json#/$defs/capabilityName
     post:
       operationId: invokeCapability
       tags:
@@ -336,7 +338,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/invoke-request.schema.json
+              $ref: ../schemas/1.1/invoke-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -351,7 +353,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       x-heart-risk: per-item
@@ -422,7 +424,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/decision-request.schema.json
+              $ref: ../schemas/1.1/decision-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -454,7 +456,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/ask-request.schema.json
+              $ref: ../schemas/1.1/ask-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/AskResult'
@@ -483,7 +485,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/reason-request.schema.json
+              $ref: ../schemas/1.1/reason-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/ReasonResult'
@@ -509,7 +511,7 @@ paths:
         content:
           application/cloudevents+json:
             schema:
-              $ref: ../schemas/1.0/envelope.schema.json
+              $ref: ../schemas/1.1/envelope.schema.json
       responses:
         '202':
           description: Accepted. Duplicates of source and id also return 202.
@@ -548,7 +550,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: ../schemas/1.0/subscription.schema.json
+                      $ref: ../schemas/1.1/subscription.schema.json
         default:
           $ref: '#/components/responses/Problem'
       parameters:
@@ -570,7 +572,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/subscription.schema.json
+              $ref: ../schemas/1.1/subscription.schema.json
       responses:
         '201':
           description: Created with status pending-validation.
@@ -580,7 +582,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ../schemas/1.0/subscription.schema.json
+                $ref: ../schemas/1.1/subscription.schema.json
         '202':
           $ref: '#/components/responses/Accepted'
         default:
@@ -789,7 +791,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: ../schemas/1.0/card.schema.json#/$defs/capability
+                      $ref: ../schemas/1.1/card.schema.json#/$defs/capability
                   nextCursor:
                     type:
                     - string
@@ -824,7 +826,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ../schemas/1.0/card.schema.json#/$defs/capability
+                $ref: ../schemas/1.1/card.schema.json#/$defs/capability
         default:
           $ref: '#/components/responses/Problem'
       security:
@@ -921,10 +923,10 @@ paths:
                   - repaired
                   - replaced
                 at:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/timestamp
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/timestamp
                   description: When the work was done, not in the future. Default now.
                 nextDueAt:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/timestamp
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/timestamp
                   description: When it is next due, after at.
                 part:
                   type: string
@@ -936,9 +938,9 @@ paths:
                   type: string
                   maxLength: 2000
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -1047,9 +1049,9 @@ paths:
                 value: {}
                 reason: *id001
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: &id002
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -1067,7 +1069,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       description: Write, and physical when the property, or any capability that writes
@@ -1129,7 +1131,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       parameters:
@@ -1243,9 +1245,9 @@ paths:
                   minimum: 0
                   description: The revision whose values are applied again, as a new revision.
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -1263,7 +1265,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/metrics:
@@ -1440,7 +1442,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       parameters:
@@ -1485,7 +1487,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       description: write if the test is disruptive, otherwise read.
@@ -1555,7 +1557,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/lifecycle-request.schema.json
+              $ref: ../schemas/1.1/lifecycle-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -1570,7 +1572,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         '202':
           description: Accepted. Poll Location or subscribe to heart.action.
           headers:
@@ -1582,7 +1584,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       description: 'Risk per request (API Standard 13.2 rule 3, D29): restart (graceful),
@@ -1708,9 +1710,9 @@ paths:
                   type: string
                   maxLength: 500
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -1728,7 +1730,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/software/updates/{id}:
@@ -1782,9 +1784,9 @@ paths:
                   type: string
                   maxLength: 500
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -1802,7 +1804,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/software/policy:
@@ -1860,18 +1862,18 @@ paths:
                   maxLength: 64
                   description: One of channels. Missing keeps the current channel.
                 auto:
-                  $ref: ../schemas/1.0/software.schema.json#/properties/updatePolicy/properties/auto
+                  $ref: ../schemas/1.1/software.schema.json#/properties/updatePolicy/properties/auto
                 window:
-                  $ref: ../schemas/1.0/software.schema.json#/properties/updatePolicy/properties/window
+                  $ref: ../schemas/1.1/software.schema.json#/properties/updatePolicy/properties/window
                 timezone:
-                  $ref: ../schemas/1.0/software.schema.json#/properties/updatePolicy/properties/timezone
+                  $ref: ../schemas/1.1/software.schema.json#/properties/updatePolicy/properties/timezone
                 reason:
                   type: string
                   maxLength: 500
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -1933,9 +1935,9 @@ paths:
               - content
               properties:
                 kind:
-                  $ref: ../schemas/1.0/artifact.schema.json#/properties/kind
+                  $ref: ../schemas/1.1/artifact.schema.json#/properties/kind
                 privacy:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/messageLevel
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/messageLevel
                 mediaType:
                   type: string
                   maxLength: 255
@@ -1948,11 +1950,11 @@ paths:
                   type: string
                   pattern: ^[a-f0-9]{64}$
                 expiresAt:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/timestamp
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/timestamp
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -1970,7 +1972,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         '202':
           description: Accepted. Poll Location or subscribe to heart.action.
           headers:
@@ -1982,7 +1984,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/artifacts/{id}:
@@ -2131,24 +2133,24 @@ paths:
               - kind
               properties:
                 kind:
-                  $ref: ../schemas/1.0/schedule.schema.json#/properties/kind
+                  $ref: ../schemas/1.1/schedule.schema.json#/properties/kind
                 enabled:
                   type: boolean
                 at:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/timestamp
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/timestamp
                 cron:
-                  $ref: ../schemas/1.0/schedule.schema.json#/properties/cron
+                  $ref: ../schemas/1.1/schedule.schema.json#/properties/cron
                 timezone:
                   type: string
                 durationSec:
                   type: integer
                   minimum: 1
                 operation:
-                  $ref: ../schemas/1.0/schedule.schema.json#/properties/operation
+                  $ref: ../schemas/1.1/schedule.schema.json#/properties/operation
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -2263,18 +2265,18 @@ paths:
                 - components
               properties:
                 codes:
-                  $ref: ../schemas/1.0/mute.schema.json#/properties/codes
+                  $ref: ../schemas/1.1/mute.schema.json#/properties/codes
                 components:
-                  $ref: ../schemas/1.0/mute.schema.json#/properties/components
+                  $ref: ../schemas/1.1/mute.schema.json#/properties/components
                 until:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/timestamp
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/timestamp
                 reason:
                   type: string
                   maxLength: 2000
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -2359,7 +2361,7 @@ paths:
                   maximum: 5
                 reason: *id001
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -2410,12 +2412,12 @@ paths:
               additionalProperties: false
               properties:
                 allowlist:
-                  $ref: ../schemas/1.0/control.schema.json#/properties/allowlist
+                  $ref: ../schemas/1.1/control.schema.json#/properties/allowlist
                 reason:
                   type: string
                   maxLength: 2000
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -2470,14 +2472,14 @@ paths:
               additionalProperties: false
               properties:
                 initiators:
-                  $ref: ../schemas/1.0/control.schema.json#/properties/allowlist/items/properties/initiators
+                  $ref: ../schemas/1.1/control.schema.json#/properties/allowlist/items/properties/initiators
                 envelope:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/changeEnvelope
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/changeEnvelope
                 reason:
                   type: string
                   maxLength: 2000
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -2588,7 +2590,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/rule.schema.json
+              $ref: ../schemas/1.1/rule.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -2652,7 +2654,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/proposal.schema.json
+              $ref: ../schemas/1.1/proposal.schema.json
       responses:
         '202':
           $ref: '#/components/responses/Accepted'
@@ -2664,7 +2666,7 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ../schemas/1.0/problem.schema.json
+                $ref: ../schemas/1.1/problem.schema.json
         '403':
           description: 'caller-not-allowed: the target''s callers lacks ai'
           headers:
@@ -2673,7 +2675,7 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ../schemas/1.0/problem.schema.json
+                $ref: ../schemas/1.1/problem.schema.json
         '404':
           description: 'not-found: no such target'
           headers:
@@ -2682,7 +2684,7 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ../schemas/1.0/problem.schema.json
+                $ref: ../schemas/1.1/problem.schema.json
         '409':
           description: conflict (a Trial is already running on the target; refused,
             not queued) or autonomy-stopped
@@ -2692,7 +2694,7 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ../schemas/1.0/problem.schema.json
+                $ref: ../schemas/1.1/problem.schema.json
         '422':
           description: out-of-range, or cannot-undo (destructive target, or current
             value unknown)
@@ -2702,7 +2704,7 @@ paths:
           content:
             application/problem+json:
               schema:
-                $ref: ../schemas/1.0/problem.schema.json
+                $ref: ../schemas/1.1/problem.schema.json
         default:
           $ref: '#/components/responses/Problem'
       parameters:
@@ -2773,20 +2775,20 @@ paths:
               additionalProperties: false
               properties:
                 llmCeiling:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/messageLevel
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/messageLevel
                 classifications:
                   type: array
                   maxItems: 500
                   items:
-                    $ref: ../schemas/1.0/card.schema.json#/$defs/classification
+                    $ref: ../schemas/1.1/card.schema.json#/$defs/classification
                 retentionDays:
                   type: integer
                   minimum: 1
                   maximum: 36500
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -2804,7 +2806,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       parameters:
@@ -2872,11 +2874,11 @@ paths:
                   maxLength: 200
                   description: The person who consents. By default the caller.
                 expiresAt:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/timestamp
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/timestamp
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -2964,7 +2966,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       parameters:
@@ -3004,7 +3006,7 @@ paths:
                     13.2).
                 reason: *id001
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -3023,7 +3025,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/brain:
@@ -3071,7 +3073,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/brain-signal.schema.json
+              $ref: ../schemas/1.1/brain-signal.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -3116,7 +3118,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/brain-lift.schema.json
+              $ref: ../schemas/1.1/brain-lift.schema.json
   /heart/v1/brain/offline:
     put:
       operationId: putBrainOffline
@@ -3143,7 +3145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/brain-offline-request.schema.json
+              $ref: ../schemas/1.1/brain-offline-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -3194,9 +3196,9 @@ paths:
               - keys
               properties:
                 url:
-                  $ref: ../schemas/1.0/brain.schema.json#/properties/commandCenter/properties/url
+                  $ref: ../schemas/1.1/brain.schema.json#/properties/commandCenter/properties/url
                 keys:
-                  $ref: ../schemas/1.0/brain.schema.json#/properties/commandCenter/properties/keys
+                  $ref: ../schemas/1.1/brain.schema.json#/properties/commandCenter/properties/keys
                 rotations:
                   type: array
                   minItems: 1
@@ -3237,7 +3239,7 @@ paths:
                             type: string
                             pattern: ^[A-Za-z0-9_-]{43}$
                           at:
-                            $ref: ../schemas/1.0/common.schema.json#/$defs/timestamp
+                            $ref: ../schemas/1.1/common.schema.json#/$defs/timestamp
                           overlapSec:
                             type: integer
                             minimum: 0
@@ -3249,16 +3251,16 @@ paths:
                         type: string
                         pattern: ^[A-Za-z0-9_-]{86}$
                       certificate:
-                        $ref: ../schemas/1.0/signer-certificate.schema.json
+                        $ref: ../schemas/1.1/signer-certificate.schema.json
                         description: Under a root, the logged signer certificate
                           for that job naming the new key.
                 reason:
                   type: string
                   maxLength: 500
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -3447,6 +3449,91 @@ paths:
                 type: string
             Heart-Version:
               $ref: '#/components/headers/HeartVersion'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/motion/envelopes:
+    get:
+      operationId: getMotionEnvelopes
+      tags:
+      - Tending
+      summary: 'Motion envelopes: the limits a motion policy moves within'
+      description: 'Each envelope with its digest (HEART Physical AI 1.1, Section 2.3).'
+      x-heart-feature-set: module-motion
+      security:
+      - {}
+      - oauth2:
+        - heart.read
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/cursor'
+      - $ref: '#/components/parameters/limit'
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '200':
+          $ref: '#/components/responses/Page'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/motion/envelopes/{id}:
+    put:
+      operationId: putMotionEnvelopesId
+      tags:
+      - Tending
+      summary: 'Add or change a motion envelope; adding or widening is destructive'
+      description: 'Creating or widening an envelope is destructive; narrowing is write. Beyond the safety limits is 422 out-of-range (HEART Physical AI 1.1, Section 2.3).'
+      x-heart-feature-set: module-motion
+      x-heart-risk: per-item
+      security:
+      - oauth2:
+        - heart.admin
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKeyOptional'
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/1.1/motion-envelope.schema.json
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+    delete:
+      operationId: deleteMotionEnvelopesId
+      tags:
+      - Tending
+      summary: 'Remove a motion envelope'
+      x-heart-feature-set: module-motion
+      x-heart-risk: write
+      security:
+      - oauth2:
+        - heart.admin
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKeyOptional'
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Heart-Version:
+              $ref: '#/components/headers/HeartVersion'
+        '202':
+          $ref: '#/components/responses/Accepted'
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/zones:
@@ -4211,7 +4298,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/mission.schema.json
+              $ref: ../schemas/1.1/mission.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4392,7 +4479,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/safety-stop-request.schema.json
+              $ref: ../schemas/1.1/safety-stop-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4428,9 +4515,9 @@ paths:
                   type: string
                   maxLength: 500
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4479,7 +4566,7 @@ paths:
               - presence
               properties:
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4526,7 +4613,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/authority-request.schema.json
+              $ref: ../schemas/1.1/authority-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4561,7 +4648,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/authority-request.schema.json
+              $ref: ../schemas/1.1/authority-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4588,7 +4675,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/authority-request.schema.json
+              $ref: ../schemas/1.1/authority-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4615,7 +4702,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/authority-request.schema.json
+              $ref: ../schemas/1.1/authority-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4642,7 +4729,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/authority-request.schema.json
+              $ref: ../schemas/1.1/authority-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -4697,16 +4784,16 @@ paths:
               - url
               properties:
                 url:
-                  $ref: ../schemas/1.0/monitoring.schema.json#/properties/url
+                  $ref: ../schemas/1.1/monitoring.schema.json#/properties/url
                 siteKey:
-                  $ref: ../schemas/1.0/monitoring.schema.json#/properties/next/properties/siteKey
+                  $ref: ../schemas/1.1/monitoring.schema.json#/properties/next/properties/siteKey
                 reason:
                   type: string
                   maxLength: 500
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -4794,9 +4881,9 @@ paths:
                 allowFallback:
                   type: boolean
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -4814,7 +4901,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
       parameters:
@@ -4966,9 +5053,29 @@ paths:
                   type: string
                 version:
                   type: string
+                regulatoryBasis:
+                  type: object
+                  description: Required on medical systems (HEART Medical Robots 1.1,
+                    Section 7).
+                  additionalProperties: false
+                  required:
+                  - kind
+                  properties:
+                    kind:
+                      enum:
+                      - pccp
+                      - new-authorisation
+                      - not-device-function
+                    plan:
+                      type: string
+                    modification:
+                      type: string
+                    reference:
+                      type: string
+                      maxLength: 200
                 reason: *id001
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -4987,7 +5094,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/evolution/rollback:
@@ -5020,9 +5127,9 @@ paths:
                   type: string
                   maxLength: 2000
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/presence
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
               dependentRequired:
                 presence:
                 - actionId
@@ -5040,7 +5147,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/evolution/lessons:
@@ -5064,6 +5171,258 @@ paths:
       - oauth2:
         - heart.read
       - mtls: []
+  /heart/v1/evolution/aibom/{modelDigest}:
+    get:
+      operationId: getEvolutionAibomModelDigest
+      tags:
+      - Evolving
+      summary: 'The AI bill of materials of a model version'
+      description: 'Needs internal clearance; 404 not-found for a fingerprint the system does not know (HEART Model Lifecycle 1.1, Section 7.1).'
+      x-heart-feature-set: module-evolving
+      security:
+      - oauth2:
+        - heart.read
+      - mtls: []
+      parameters:
+      - name: modelDigest
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/evolution/drift:
+    get:
+      operationId: getEvolutionDrift
+      tags:
+      - Evolving
+      summary: 'Drift metrics and records'
+      description: 'HEART Model Lifecycle 1.1, Section 5.'
+      x-heart-feature-set: module-evolving
+      security:
+      - {}
+      - oauth2:
+        - heart.read
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/evolution/drift/{id}:
+    delete:
+      operationId: deleteEvolutionDriftId
+      tags:
+      - Evolving
+      summary: 'Delete a drift record at least 90 days old'
+      description: 'heart.admin only; a record written less than 90 days before is refused with 409 conflict (HEART Model Lifecycle 1.1, Section 5.3 rule 1).'
+      x-heart-feature-set: module-evolving
+      x-heart-risk: write
+      security:
+      - oauth2:
+        - heart.admin
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKeyOptional'
+      - $ref: '#/components/parameters/id'
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Heart-Version:
+              $ref: '#/components/headers/HeartVersion'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/evolution/drift/clear:
+    post:
+      operationId: postEvolutionDriftClear
+      tags:
+      - Evolving
+      summary: 'Clear a drift limit'
+      description: 'Raises what the model may do alone, so it needs a human with proof of presence (HEART Model Lifecycle 1.1, Section 5.2 rule 4).'
+      x-heart-feature-set: module-evolving
+      x-heart-risk: destructive
+      security:
+      - oauth2:
+        - heart.admin
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKey'
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: The purpose whose drift limit to clear, and why.
+              required:
+              - purpose
+              - reason
+              properties:
+                purpose:
+                  type: string
+                reason:
+                  type: string
+                  maxLength: 2000
+                actionId:
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
+                presence:
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/evolution/restore:
+    post:
+      operationId: postEvolutionRestore
+      tags:
+      - Evolving
+      summary: 'Return a purpose to the factory model or a kept version'
+      description: 'To the factory model or the immediately previous version is write, needs only heart.tend and works with every network cut; to any other version is destructive (HEART Model Lifecycle 1.1, Section 6.5).'
+      x-heart-feature-set: module-evolving
+      x-heart-risk: per-item
+      security:
+      - oauth2:
+        - heart.tend
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKey'
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: The purpose, the version to return to, and why.
+              required:
+              - purpose
+              - to
+              - reason
+              properties:
+                purpose:
+                  type: string
+                to:
+                  type: string
+                  description: factory, or the modelDigest of a kept version.
+                reason:
+                  type: string
+                  maxLength: 2000
+                actionId:
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
+                presence:
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/presence
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/evolution/learning:
+    get:
+      operationId: getEvolutionLearning
+      tags:
+      - Evolving
+      summary: 'The learning envelope'
+      description: 'HEART Model Lifecycle 1.1, Section 6.2.'
+      x-heart-feature-set: module-evolving
+      security:
+      - {}
+      - oauth2:
+        - heart.read
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        default:
+          $ref: '#/components/responses/Problem'
+    put:
+      operationId: putEvolutionLearning
+      tags:
+      - Evolving
+      summary: 'Set the learning envelope; turning learning on or widening it is destructive'
+      description: 'Turning learning off or narrowing the envelope is write (HEART Model Lifecycle 1.1, Section 6.2 rule 3).'
+      x-heart-feature-set: module-evolving
+      x-heart-risk: per-item
+      security:
+      - oauth2:
+        - heart.admin
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKeyOptional'
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/1.1/learning.schema.json
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/evolution/learning/review:
+    post:
+      operationId: postEvolutionLearningReview
+      tags:
+      - Evolving
+      summary: 'Mark a batch of untrusted data for learning; human only'
+      description: 'Needs a human caller (403 capability-not-allowed otherwise) (HEART Model Lifecycle 1.1, Section 6.3 rule 2).'
+      x-heart-feature-set: module-evolving
+      x-heart-risk: write
+      security:
+      - oauth2:
+        - heart.admin
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKey'
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: The batch reviewed, the decision and why.
+              required:
+              - batch
+              - decision
+              - reason
+              properties:
+                batch:
+                  type: string
+                decision:
+                  type: string
+                  description: learn marks the batch for learning.
+                reason:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
   /heart/v1/feedback:
     post:
       operationId: postFeedback
@@ -5194,7 +5553,7 @@ paths:
                   default: identity
                 reason: *id001
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -5213,7 +5572,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/audit:
@@ -5229,11 +5588,11 @@ paths:
       - name: category
         in: query
         schema:
-          $ref: ../schemas/1.0/audit.schema.json#/properties/category
+          $ref: ../schemas/1.1/audit.schema.json#/properties/category
       - name: outcome
         in: query
         schema:
-          $ref: ../schemas/1.0/audit.schema.json#/properties/outcome
+          $ref: ../schemas/1.1/audit.schema.json#/properties/outcome
       - $ref: '#/components/parameters/dpop'
       responses:
         '200':
@@ -5276,7 +5635,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: ../schemas/1.0/presence-method.schema.json
+                      $ref: ../schemas/1.1/presence-method.schema.json
                   nextCursor:
                     type:
                     - string
@@ -5307,7 +5666,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/presence-method.schema.json
+              $ref: ../schemas/1.1/presence-method.schema.json
       responses:
         '201':
           description: Enrolled.
@@ -5316,7 +5675,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ../schemas/1.0/presence-method.schema.json
+                $ref: ../schemas/1.1/presence-method.schema.json
         '200':
           $ref: '#/components/responses/Message'
         '202':
@@ -5574,9 +5933,18 @@ paths:
                 issuer:
                   type: string
                   format: uri
+                keep:
+                  type: array
+                  description: What passes to the new owner. Without it, nothing of either
+                    passes (HEART Model Lifecycle 1.1, Section 8.2 rule 2).
+                  uniqueItems: true
+                  items:
+                    enum:
+                    - learned
+                    - memory
                 reason: *id001
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -5595,7 +5963,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/provisioning/release:
@@ -5631,7 +5999,7 @@ paths:
               properties:
                 reason: *id001
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -5676,7 +6044,7 @@ paths:
                   items:
                     type: array
                     items:
-                      $ref: ../schemas/1.0/envelope.schema.json
+                      $ref: ../schemas/1.1/envelope.schema.json
                   nextCursor:
                     type:
                     - string
@@ -5716,7 +6084,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/grant.schema.json
+              $ref: ../schemas/1.1/grant.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -5810,12 +6178,12 @@ paths:
                   - trusted
                   - blocked
                 clearance:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/messageLevel
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/messageLevel
                 types:
-                  $ref: ../schemas/1.0/peer.schema.json#/properties/types
+                  $ref: ../schemas/1.1/peer.schema.json#/properties/types
                 reason: *id001
                 actionId:
-                  $ref: ../schemas/1.0/common.schema.json#/$defs/actionId
+                  $ref: ../schemas/1.1/common.schema.json#/$defs/actionId
                 presence: *id002
               dependentRequired:
                 presence:
@@ -5834,7 +6202,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
     delete:
@@ -5886,7 +6254,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/batch-request.schema.json
+              $ref: ../schemas/1.1/batch-request.schema.json
       responses:
         '200':
           description: One result per item run, in order (API Standard 13.2 rule 9).
@@ -5963,7 +6331,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/fleet-request.schema.json
+              $ref: ../schemas/1.1/fleet-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -5978,7 +6346,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/fleet/commands/{id}:
@@ -6113,13 +6481,13 @@ paths:
             application/json:
               schema:
                 allOf:
-                - $ref: ../schemas/1.0/page.schema.json
+                - $ref: ../schemas/1.1/page.schema.json
                 - type: object
                   properties:
                     unreachable:
                       type: array
                       items:
-                        $ref: ../schemas/1.0/common.schema.json#/$defs/systemId
+                        $ref: ../schemas/1.1/common.schema.json#/$defs/systemId
         default:
           $ref: '#/components/responses/Problem'
       security:
@@ -6153,7 +6521,7 @@ paths:
             application/json:
               schema:
                 allOf:
-                - $ref: ../schemas/1.0/page.schema.json
+                - $ref: ../schemas/1.1/page.schema.json
                 - type: object
                   required:
                   - counts
@@ -6183,7 +6551,7 @@ paths:
                     flatlined:
                       type: array
                       items:
-                        $ref: ../schemas/1.0/common.schema.json#/$defs/systemId
+                        $ref: ../schemas/1.1/common.schema.json#/$defs/systemId
         default:
           $ref: '#/components/responses/Problem'
       security:
@@ -6260,7 +6628,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/custom-definition.schema.json
+              $ref: ../schemas/1.1/custom-definition.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -6275,7 +6643,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
     delete:
@@ -6331,7 +6699,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/invoke-request.schema.json
+              $ref: ../schemas/1.1/invoke-request.schema.json
       responses:
         '200':
           description: Result.
@@ -6369,7 +6737,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/native-request.schema.json
+              $ref: ../schemas/1.1/native-request.schema.json
       responses:
         '200':
           $ref: '#/components/responses/Message'
@@ -6384,7 +6752,7 @@ paths:
           content:
             application/cloudevents+json:
               schema:
-                $ref: ../schemas/1.0/envelope.schema.json
+                $ref: ../schemas/1.1/envelope.schema.json
         default:
           $ref: '#/components/responses/Problem'
   /heart/v1/serve:
@@ -6406,7 +6774,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: ../schemas/1.0/serve-request.schema.json
+              $ref: ../schemas/1.1/serve-request.schema.json
       responses:
         '200':
           description: Outcome.
@@ -6416,7 +6784,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ../schemas/1.0/serve-response.schema.json
+                $ref: ../schemas/1.1/serve-response.schema.json
         '202':
           $ref: '#/components/responses/Accepted'
         default:
@@ -6459,7 +6827,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ../schemas/1.0/api-index.schema.json
+                $ref: ../schemas/1.1/api-index.schema.json
         default:
           $ref: '#/components/responses/Problem'
       security:
@@ -6469,6 +6837,308 @@ paths:
       - mtls: []
       parameters:
       - $ref: '#/components/parameters/dpop'
+  /heart/v1/agents:
+    get:
+      operationId: getAgents
+      tags:
+      - Agents
+      summary: 'Agent instances, live and ended'
+      description: 'Needs internal clearance (HEART Agents 1.1, Section 1.3).'
+      x-heart-feature-set: module-agents
+      security:
+      - oauth2:
+        - heart.read
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/cursor'
+      - $ref: '#/components/parameters/limit'
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '200':
+          $ref: '#/components/responses/Page'
+        default:
+          $ref: '#/components/responses/Problem'
+    post:
+      operationId: postAgents
+      tags:
+      - Agents
+      summary: 'Start an agent instance'
+      description: 'A root starts only from a person or an adopted Playbook; a child only from its live parent, with no more than its parent holds (HEART Agents 1.1, Section 2.3).'
+      x-heart-feature-set: module-agents
+      x-heart-risk: write
+      security:
+      - oauth2:
+        - heart.operate
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKey'
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: The definition to run and, for a child, its parent; scopes, tools, budget and lease asked for (HEART Agents 1.1, Section 2.3).
+              required:
+              - definition
+              properties:
+                definition:
+                  type: string
+                parent:
+                  type: string
+                  description: The live parent instance. None for a root.
+                task:
+                  type: string
+                  description: The task, sent to the model as untrusted context, never as instructions.
+                reason:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/agents/definitions:
+    get:
+      operationId: getAgentsDefinitions
+      tags:
+      - Agents
+      summary: 'Agent definitions'
+      description: 'Needs internal clearance (HEART Agents 1.1, Sections 2.1 and 10).'
+      x-heart-feature-set: module-agents
+      security:
+      - oauth2:
+        - heart.read
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/cursor'
+      - $ref: '#/components/parameters/limit'
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '200':
+          $ref: '#/components/responses/Page'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/agents/definitions/{name}:
+    put:
+      operationId: putAgentsDefinitionsName
+      tags:
+      - Agents
+      summary: 'Add or change an agent definition; adding or widening is destructive'
+      description: 'Adding a definition or widening one is destructive; narrowing is write and applies at once to running instances. An agent never changes its own definition or its ancestors'' or descendants'' (HEART Agents 1.1, Section 10).'
+      x-heart-feature-set: module-agents
+      x-heart-risk: per-item
+      security:
+      - oauth2:
+        - heart.admin
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKeyOptional'
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/1.1/agent-definition.schema.json
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+    delete:
+      operationId: deleteAgentsDefinitionsName
+      tags:
+      - Agents
+      summary: 'Remove an agent definition'
+      x-heart-feature-set: module-agents
+      x-heart-risk: write
+      security:
+      - oauth2:
+        - heart.admin
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKeyOptional'
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Heart-Version:
+              $ref: '#/components/headers/HeartVersion'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/agents/plans/{planId}:
+    get:
+      operationId: getAgentsPlansPlanId
+      tags:
+      - Agents
+      summary: 'One plan, with its versions and step Actions'
+      description: 'Needs internal clearance (HEART Agents 1.1, Section 3).'
+      x-heart-feature-set: module-agents
+      security:
+      - oauth2:
+        - heart.read
+      - mtls: []
+      parameters:
+      - name: planId
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/agents/plans/{planId}/cancel:
+    post:
+      operationId: postAgentsPlansPlanIdCancel
+      tags:
+      - Agents
+      summary: 'Cancel a plan that is not in a final state; lowers risk, so it needs no approval and no proof'
+      description: 'A person with heart.tend, the plan''s principal or its own instance may send it (HEART Agents 1.1, Section 3.3).'
+      x-heart-feature-set: module-agents
+      x-heart-risk: read
+      security:
+      - oauth2:
+        - heart.tend
+      - mtls: []
+      parameters:
+      - name: planId
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Optional reason.
+              properties:
+                reason:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/agents/{id}:
+    get:
+      operationId: getAgentsId
+      tags:
+      - Agents
+      summary: 'One agent instance: its record and its plans'
+      description: 'Needs internal clearance; never public (HEART Agents 1.1, Section 2.2).'
+      x-heart-feature-set: module-agents
+      security:
+      - oauth2:
+        - heart.read
+      - mtls: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/agents/{id}/stop:
+    post:
+      operationId: postAgentsIdStop
+      tags:
+      - Agents
+      summary: 'End an agent instance and every descendant; lowers risk, so it needs no approval and no proof'
+      description: 'A person with heart.tend, the instance''s principal or any of its ancestors may send it (HEART Agents 1.1, Section 6.1).'
+      x-heart-feature-set: module-agents
+      x-heart-risk: read
+      security:
+      - oauth2:
+        - heart.tend
+      - mtls: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Optional reason.
+              properties:
+                reason:
+                  type: string
+                  maxLength: 2000
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        default:
+          $ref: '#/components/responses/Problem'
+  /heart/v1/agents/{id}/plans:
+    post:
+      operationId: postAgentsIdPlans
+      tags:
+      - Agents
+      summary: 'Submit a plan, or a new version of one'
+      description: 'Each step is an Action with its own risk; the plan as a whole may need a person (HEART Agents 1.1, Sections 3 and 5).'
+      x-heart-feature-set: module-agents
+      x-heart-risk: per-item
+      security:
+      - oauth2:
+        - heart.operate
+      - mtls: []
+      parameters:
+      - $ref: '#/components/parameters/idempotencyKey'
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/dpop'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/1.1/agent-plan.schema.json
+      responses:
+        '200':
+          $ref: '#/components/responses/Message'
+        '202':
+          $ref: '#/components/responses/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
 components:
   securitySchemes:
     oauth2:
@@ -6603,7 +7273,7 @@ components:
       content:
         application/cloudevents+json:
           schema:
-            $ref: ../schemas/1.0/envelope.schema.json
+            $ref: ../schemas/1.1/envelope.schema.json
     Page:
       description: A page of HEART messages.
       headers:
@@ -6614,7 +7284,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: ../schemas/1.0/page.schema.json
+            $ref: ../schemas/1.1/page.schema.json
     AskResult:
       description: The answer to a question. A Reason response without proposedActions.
       headers:
@@ -6624,7 +7294,7 @@ components:
         application/json:
           schema:
             allOf:
-            - $ref: ../schemas/1.0/reason-response.schema.json
+            - $ref: ../schemas/1.1/reason-response.schema.json
             - not:
                 required:
                 - proposedActions
@@ -6636,7 +7306,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: ../schemas/1.0/reason-response.schema.json
+            $ref: ../schemas/1.1/reason-response.schema.json
     Problem:
       description: RFC 9457 problem details with a HEART code.
       headers:
@@ -6645,7 +7315,7 @@ components:
       content:
         application/problem+json:
           schema:
-            $ref: ../schemas/1.0/problem.schema.json
+            $ref: ../schemas/1.1/problem.schema.json
     CardMessage:
       description: A HEART Card.
       headers:
@@ -6664,7 +7334,7 @@ components:
       content:
         application/cloudevents+json:
           schema:
-            $ref: ../schemas/1.0/envelope.schema.json
+            $ref: ../schemas/1.1/envelope.schema.json
     Accepted:
       description: 'Accepted: an Action was created that is running or awaiting approval
         (API Standard 6.3). Poll Location or subscribe to heart.action.'
@@ -6677,4 +7347,4 @@ components:
       content:
         application/cloudevents+json:
           schema:
-            $ref: ../schemas/1.0/envelope.schema.json
+            $ref: ../schemas/1.1/envelope.schema.json

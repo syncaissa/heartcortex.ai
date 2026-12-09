@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/rule.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/rule.schema.json",
   "title": "rule",
   "type": "object",
   "required": [

@@ -1,16 +1,16 @@
 {
- "passed": 83,
- "total": 83,
+ "passed": 84,
+ "total": 84,
  "measures": {
-  "pulse_tls_ms_p50": 3.6,
-  "pulse_tls_ms_p95": 3.79,
-  "rss_rest_kb": 14168,
-  "flood_req_per_sec": 2163,
+  "pulse_tls_ms_p50": 3.83,
+  "pulse_tls_ms_p95": 4.28,
+  "rss_rest_kb": 15024,
+  "flood_req_per_sec": 1749,
   "flood_errors": 0,
-  "rss_flood_before_kb": 8044,
-  "rss_flood_after_kb": 30924,
-  "binary_bytes": 5749104,
-  "wasm_bytes": 1900761
+  "rss_flood_before_kb": 8512,
+  "rss_flood_after_kb": 30528,
+  "binary_bytes": 5914408,
+  "wasm_bytes": 1970051
  },
  "tests": [
   {
@@ -87,6 +87,10 @@
   },
   {
    "name": "Webhooks: handshake, Ed25519 signature, Valve filtering",
+   "passed": true
+  },
+  {
+   "name": "P4-WEBHOOK (HC 4.8.2(4)): a failed delivery is retried with exponential backoff, then the subscription is suspended",
    "passed": true
   },
   {

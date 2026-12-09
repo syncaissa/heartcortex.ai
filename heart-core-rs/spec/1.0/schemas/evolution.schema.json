@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/evolution.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/evolution.schema.json",
   "title": "Evolution state",
   "type": "object",
   "required": [
@@ -40,6 +40,39 @@
           },
           "regression": {
             "$ref": "#/$defs/regression"
+          },
+          "modelDigest": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "The model fingerprint (HEART Model Lifecycle 1.1, Section 2)."
+          },
+          "opaque": {
+            "type": "boolean",
+            "description": "true when the weights cannot be hashed (a model at a provider)."
+          },
+          "origin": {
+            "enum": [
+              "maker",
+              "learned",
+              "federated"
+            ]
+          },
+          "declared": {
+            "type": "boolean",
+            "description": "A Declaration names this modelDigest, or it is a learned state inside a declared envelope (HEART Model Lifecycle 1.1, Section 4.2)."
+          },
+          "inherited": {
+            "type": "boolean",
+            "description": "Kept from a previous owner by a transfer with keep (HEART Model Lifecycle 1.1, Section 8.2)."
+          },
+          "aibom": {
+            "$ref": "common.schema.json#/$defs/aibomRef"
+          },
+          "manifestSha256": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "Learned states: the training set manifest (HEART Model Lifecycle 1.1, Section 6.3 rule 4)."
+          },
+          "regulatoryBasis": {
+            "$ref": "common.schema.json#/$defs/regulatoryBasis"
           }
         }
       }
@@ -80,6 +113,47 @@
           },
           "regression": {
             "$ref": "#/$defs/regression"
+          },
+          "modelDigest": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "The model fingerprint (HEART Model Lifecycle 1.1, Section 2)."
+          },
+          "opaque": {
+            "type": "boolean",
+            "description": "true when the weights cannot be hashed (a model at a provider)."
+          },
+          "origin": {
+            "enum": [
+              "maker",
+              "learned",
+              "federated"
+            ]
+          },
+          "declared": {
+            "type": "boolean",
+            "description": "A Declaration names this modelDigest, or it is a learned state inside a declared envelope (HEART Model Lifecycle 1.1, Section 4.2)."
+          },
+          "inherited": {
+            "type": "boolean",
+            "description": "Kept from a previous owner by a transfer with keep (HEART Model Lifecycle 1.1, Section 8.2)."
+          },
+          "aibom": {
+            "$ref": "common.schema.json#/$defs/aibomRef"
+          },
+          "manifestSha256": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "Learned states: the training set manifest (HEART Model Lifecycle 1.1, Section 6.3 rule 4)."
+          },
+          "regulatoryBasis": {
+            "$ref": "common.schema.json#/$defs/regulatoryBasis"
+          },
+          "rejectedBecause": {
+            "enum": [
+              "regression-failed",
+              "digest-mismatch",
+              "out-of-envelope",
+              "not-allowed"
+            ]
           }
         }
       }
@@ -93,6 +167,26 @@
     "ext": {
       "$ref": "common.schema.json#/$defs/ext",
       "x-heart-privacy": "private"
+    },
+    "factory": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "description": "The factory model of each purpose (HEART Model Lifecycle 1.1, Section 6.5).",
+      "items": {
+        "type": "object",
+        "required": [
+          "purpose",
+          "modelDigest"
+        ],
+        "properties": {
+          "purpose": {
+            "type": "string"
+          },
+          "modelDigest": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          }
+        }
+      }
     }
   },
   "$defs": {

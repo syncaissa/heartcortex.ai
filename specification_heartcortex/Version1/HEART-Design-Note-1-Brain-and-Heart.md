@@ -6,7 +6,7 @@
 **Track:** Track 3 (Stop 3B): Sections 1 to 5. Section 6 is background.
 
 > **Status:** HEART-CORTEX 1.0 Candidate. Informative: this document adds no requirements. The rules are in [Part 7, HEART Core](HEART-Core-Standard-1.0.md), Sections 7.1 to 7.7, and [Part 6](HEART-Part-6-Human-Control-and-Safety-1.0.md); this note explains why they are as they are. A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
-> **Conformance language:** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Sections marked *(informative)* contain no requirements.
+> **Conformance language:** "shall" and "shall not" state requirements, "should" and "should not" recommendations, and "may" permissions, as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause (`HC ...`). Notes and sections marked *(informative)* contain no requirements.
 
 ---
 
@@ -34,7 +34,7 @@ Rules, checks and the undo run on the device. A model may run on the device, a G
 
 An air conditioner overshoots its target temperature by 12% for three cycles in hot weather. Its controller runs the real-time loop; the HEART may only change supervisory settings, such as the ramp rate of the target.
 
-1. **Detect.** A threshold raises `process.overshoot`.
+1. **Detect.** A threshold raises `performance.overshoot`.
 2. **Rules first.** No Playbook covers it.
 3. **Summarise.** The HEART sends a Consultation: "overshoot 12%, 3 cycles, ambient 31 °C, current ramp rate 2.0 °C per minute, allowed range 1.0 to 3.0, largest step 0.2". It sends no raw readings and nothing about the people in the room.
 4. **Propose.** The model answers: "ramp rate 2.0 to 1.6 in two steps, 10 minutes apart. Expect overshoot below 5% within 3 cycles. Undo if overshoot goes above 15% or any new alert appears. Basis: on this model, a gentler ramp overshoots less in hot weather."

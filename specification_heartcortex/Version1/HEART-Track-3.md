@@ -5,7 +5,7 @@
 **Read first:** [Track 1](HEART-Track-1.md) and [Track 2](HEART-Track-2.md), all of both. This page lists only what Track 3 adds.
 
 > **Status:** HEART-CORTEX 1.0 Candidate. Informative: this reading guide adds no requirements. The rules are in the normative documents it points to ([Start Here](HEART-Start-Here.md), "The normative document set"). A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
-> **Conformance language:** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Sections marked *(informative)* contain no requirements.
+> **Conformance language:** "shall" and "shall not" state requirements, "should" and "should not" recommendations, and "may" permissions, as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause (`HC ...`). Notes and sections marked *(informative)* contain no requirements.
 
 ---
 
@@ -19,7 +19,7 @@ Track 3 has **three stops**. Stop as soon as your product is covered.
 |---|---|---|---|
 | **3A. Acting, without a brain** | The product suggests fixes for a person to approve, or runs rules a person adopted | A3, A4 | about 1 hour 20 minutes |
 | **3B. With a brain** | An AI model explains, plans or proposes fixes; or the product fixes new problems by itself; or it embeds a HEART Core | A3 to A5 with a model | about 2 hours 15 minutes more |
-| **3C. Fleets and machines** | One command goes to many systems; or the product is a robot, heavy machine, vehicle, drone, ship or spacecraft | any | about 35 minutes. Part 8 has profiles for mobile robots and spacecraft; other kinds of machine have none yet. |
+| **3C. Fleets and machines** | One command goes to many systems; or the product is a robot, heavy machine, vehicle, drone, ship or spacecraft | any | about 35 minutes. Part 8 has profiles for mobile robots and spacecraft, and in 1.1 for robot arms (`manipulator`) and medical robots; other kinds of machine have none yet. |
 
 ---
 
@@ -78,9 +78,13 @@ Read [Track 1](HEART-Track-1.md), Section 3, and [Track 2](HEART-Track-2.md), Se
 | 16 | [HEART Warden](HEART-Warden-1.0.md) | All, if your product runs a model on the device itself | 15 min | The kill switch in hardware: classes KS-0 to KS-3, the heartbeat power gate, the Warden's own pins and cut set, fresh leases on its clock, the AI-off control, safe cuts, locked weights, confinement, tamper and fire drills |
 | 17 | [Core Standard](HEART-Core-Standard-1.0.md) | Sections 1 to 9, 11 and 12. Read Section 7 (7.1 to 7.8) slowly. | 45 min | The Core inside the product: tiers, serving, Consultations, Proposals, envelopes, Trials, learned Playbooks, the brainless state, classes and robustness |
 | 18 | [Part 9: Testing and Certification](HEART-Part-9-Testing-and-Certification-1.0.md) | Section 6.6, and the `P6-BRAIN-*`, `P6-WARDEN-*`, `P6-CUT-*`, `P6-TRIAL` and `P6-INJECT` rows of Section 6.5 | 5 min | The Core tests and the brain switch tests |
+| 18a | [Agents](HEART-Agents-1.1.md) | "In one minute" and Sections 1 to 11, **only if an AI agent pursues a goal in several steps, starts helper agents or takes tasks from agents on other systems**; otherwise "In one minute" and Section 4 | 51 min | Plans whose every step is an Action, lineage, plan approval, checks on the whole sequence, stopping a whole tree of agents, budgets and the record |
+| 18b | [AI Inputs](HEART-AI-Inputs-1.1.md) | "In one minute" and Sections 1 to 7, **only if your AI reads cameras, microphones, positioning or radio, or takes spoken requests** | 36 min | Text, codes and speech in the world are data, never instructions; doubtful and spoofed inputs; a voice or a face is not a person; voice interfaces |
+| 18c | [AI Judgement and People](HEART-AI-Judgement-and-People-1.1.md) | Sections 1 to 5 and 7, **only if you claim it** | 31 min | Confidence that only ever makes the AI ask, grounded explanations, the brief a person sees before approving, no persuasion, and the judgement record. Section 6 is on Track 2. |
+| 18d | [Model Lifecycle](HEART-Model-Lifecycle-1.1.md) | "In one minute" and Sections 1 to 8, **if your product has an AI model** | 43 min | Model identity, updates and rollback, testing again, drift, learning on the device, the AI bill of materials and signed weights, and end of life |
 | 19 | One guide close to your product | All | 30 min | [Greenhouse irrigation](../../guides/Greenhouse-Irrigation.md) (the brain proposes, a Trial with one approval and automatic undo) or [photo editing software](../../guides/Photo-Editing-Software.md) (the Core inside an app) |
 
-**Stop 3B total:** about 2 hours 15 minutes without the guide (2 hours if your model runs only in the cloud and you skip the Warden). **Stop here unless you send fleet commands or build a machine that moves.**
+**Stop 3B total:** about 2 hours 15 minutes without the guide (2 hours if your model runs only in the cloud and you skip the Warden). Items 18a to 18d add up to about 2 hours 40 minutes more, and each is only for the products its row names. **Stop here unless you send fleet commands or build a machine that moves.**
 
 ### Stop 3C: fleets and machines
 
@@ -88,10 +92,12 @@ Read [Track 1](HEART-Track-1.md), Section 3, and [Track 2](HEART-Track-2.md), Se
 |---|---|---|---|---|
 | 20 | [Part 6: Human Control and Safety](HEART-Part-6-Human-Control-and-Safety-1.0.md) | Section 8, and Section 9 again | 5 min | One command to many systems, and physical safety, which takes priority over everything |
 | 21 | [API Standard](HEART-API-Standard-1.0.md) | Section 13.3 | 2 min | Staged rollout, pause, resume with a new approval, cancel |
-| 22 | [Core Standard](HEART-Core-Standard-1.0.md) | Section 10 | 1 min | Where the Core sits in a control system: on the supervisory side, never in the loop |
+| 22 | [Core Standard](HEART-Core-Standard-1.0.md) | Section 10 | 1 min | Where the Core sits in a control system: on the supervisory side, never in the loop (see HC 6.9(2) and its exception) |
 | 23 | [Part 2: Autonomy Levels](HEART-Part-2-Autonomy-Levels-1.0.md) | Section 6, "Profiles may set a ceiling", and Section 11 | 3 min | A machine profile may cap your Autonomy Level; how to quote your machine's own autonomy scale (SAE J3016, ISO 17757, ECSS E1 to E4) beside it |
 | 24 | [Part 6: Human Control and Safety](HEART-Part-6-Human-Control-and-Safety-1.0.md) | Sections 9 and 9.2 to 9.6 | 14 min | Where HEART sits beside a machine's safety system, and who is in control of a machine that moves |
 | 25 | [Part 8: Product Fit](HEART-Part-8-Product-Fit-1.0.md) | "In one minute", Sections 2 and 3, and the section of your profile (4 or 5), if there is one | 10 min | The modules, numbers, hazardous operations and kill-switch fit your kind of machine must have, and how HEART maps onto the standards it already follows |
+| 25a | [Physical AI](HEART-Physical-AI-1.1.md) | "In one minute" and Sections 1 to 7, **if an AI model drives your machine's motion** (robot arms, humanoids, legged robots, drones); Section 6 alone if your product runs any model on the device | 44 min | Goals through the gate and motion inside the envelope, action chunks, takeover by the fallback controller, robots near people, AI on small chips, and the `manipulator` profile |
+| 25b | [Medical Robots and AI Medical Devices](HEART-Medical-Robots-1.1.md) | "In one minute" and Sections 1 to 9, **for a medical robot** (surgical, rehabilitation, assistive) | 44 min | The `medical-robot` profile: the clinician decides, levels of autonomy, the medical minimal risk condition, model changes under a change control plan, and health data |
 | 26 | One guide | All | 25 min | [Water pump station](../../guides/Water-Pump-Station.md): the pattern for machines that stay put. The PLC and its interlocks run the plant; HEART watches, explains and tells a person. For a machine that moves, read [Warehouse robot](../../guides/Warehouse-Robot.md) instead: who is in control, and what happens when the link is lost. |
 
 ---
@@ -104,6 +110,7 @@ Read [Track 1](HEART-Track-1.md), Section 3, and [Track 2](HEART-Track-2.md), Se
 | The Core Standard, if you do not embed a HEART Core | The Core is one way to build a Full HEART. If you build your own, the gate, Actions and stop come from Part 6 and the API Standard. Read Core Section 7 anyway if a brain proposes changes. |
 | Stop 3C, if you send no fleet commands and nothing moves | Fleets are for Gateways with the `fleet` module, and control authority and the Part 8 profiles are for machines. |
 | Part 8 profiles for machines you do not build | A warehouse robot does not need the `space` profile. |
+| Items 18a to 18d, 25a and 25b, where your product is not the one their row names | Each applies only to the products its row names. |
 
 ---
 
@@ -224,6 +231,94 @@ All the tests of [Track 1](HEART-Track-1.md) and [Track 2](HEART-Track-2.md), pl
 | `P6-BRAINLESS-SERVICE` | **critical** | It has the `brain` module and is physical, or its `brain.class` is KS-1 to KS-3 |
 | `P6-CC-SANNATA` | must | It is a Command Center with a root |
 | `P7-UNDERSTAND`, `P7-NO-MODEL`, `P7-LIMITS`, `P7-RESTART` | must | You claim a Core class (Core-S, Core-M or Core-L) |
+| `P7-GROUNDING` | **critical** | You claim a Core class and offer `/serve` |
+
+**[HEART Agents 1.1](HEART-Agents-1.1.md)**, if you offer the `agents` module:
+
+| Test | Weight | Applies to you when |
+|---|---|---|
+| `P6-AGENT-PLAN`, `P6-AGENT-PLAN-APPROVAL`, `P6-AGENT-PLAN-CHANGE`, `P6-AGENT-LINEAGE`, `P6-AGENT-STOP-TREE`, `P6-AGENT-MEMORY`, `P6-AGENT-SELF` | **critical** | It has the `agents` module |
+| `P6-AGENT-INVARIANT` | **critical** | It has the `agents` module and at least one invariant in `card.agents` or `agents` |
+| `P6-AGENT-CUT` | **critical** | It has the `agents` and `brain` modules |
+| `P6-AGENT-A2A` | **critical** | It has the `agents` module and `endpoints.a2a`, or it accepts tasks from other systems' agents |
+| `P6-AGENT-PREDICATE`, `P6-AGENT-LEASE`, `P6-AGENT-BUDGET`, `P6-AGENT-RUNAWAY`, `P6-AGENT-AUDIT` | must | It has the `agents` module |
+| `P6-AGENT-CUMULATIVE` | must | It has the `agents` module and a cumulative limit |
+
+**Tool routes, MCP, skills and agent payments ([HEART Agents 1.1](HEART-Agents-1.1.md), Section 15)**, with or without the `agents` module:
+
+| Test | Weight | Applies to you when |
+|---|---|---|
+| `P6-TOOL-ROUTES`, `P4-TOOL-AUTH` | **critical** | You offer capabilities as tools on any tool route (MCP, UTCP, OpenAPI tools, function calling) |
+| `P6-TOOL-ANNOTATIONS` | **critical** | You offer capabilities as tools, or your AI uses external tools |
+| `P6-TOOL-PRIVACY` | **critical** | You offer tools, MCP resources or prompts |
+| `P6-TOOL-CUT` | **critical** | It has the `brain` module and offers capabilities as tools |
+| `P6-TOOL-AUDIT` | must | You offer capabilities as tools |
+| `P6-TOOL-SOURCE` | **critical** | Your AI uses external tools, MCP resources or prompts, or skills |
+| `P6-TOOL-PIN`, `P4-TOOL-NO-PASSTHROUGH` | **critical** | Your AI uses external tools (or calls other MCP servers) |
+| `P6-MCP-ELICIT` | **critical** | You serve MCP, or your AI uses MCP servers |
+| `P6-MCP-SAMPLING` | must | You declare the MCP `sampling` client capability |
+| `P4-TOOL-TRANSPORT` | must | You offer a tool route, an MCP socket or an MCP stdio server |
+| `P6-AGENT-SKILL`, `P6-AGENT-SKILL-VETTING` | **critical** | It has the `agents` module and its agents load skills |
+| `P6-AGENT-SANDBOX` | **critical** | It runs code for an agent instance (code a model wrote, a skill's code, or fetched code) |
+| `P6-AGENT-PAYMENT` | **critical** | Its AI or agents can make a payment (AP2, ACP, UCP, or any capability or tool that moves money) |
+
+**[HEART AI Inputs 1.1](HEART-AI-Inputs-1.1.md)**, by its classes "Model inputs" (content from an input reaches a model), "Acting on inputs" (an automatic run depends on an input) and "Voice" (spoken requests):
+
+| Test | Weight | Applies to you when |
+|---|---|---|
+| `SEC-INPUT-PROVENANCE`, `SEC-INPUT-WORLD-TEXT` | **critical** | It sends content from an input to an AI model (AI Inputs class "Model inputs") |
+| `SEC-INPUT-NOT-PRESENCE` | **critical** | It sends content from an input to an AI model, or it has any voice or face feature |
+| `SEC-INPUT-AMBIENT-AUDIO` | **critical** | It takes spoken requests, or sends microphone content to an AI model |
+| `SEC-INPUT-CODE` | **critical** | It reads QR codes, barcodes or NFC tags |
+| `SEC-INPUT-RADIO` | **critical** | It has a radio input |
+| `SEC-INPUT-SIGNED` | **critical** | It has an input declared `authenticated` |
+| `SEC-INPUT-SINGLE`, `SEC-INPUT-LOWER-RISK` | **critical** | Acting on inputs |
+| `SEC-INPUT-PRECOND` | **critical** | Acting on inputs, with guards, preconditions or `riskWhen` |
+| `SEC-INPUT-LEARNED-HAZ` | **critical** | It has a hazardous capability, definition or operation |
+| `SEC-INPUT-SPOOF` | **critical** | Acting on inputs, with an exposed `measured` input in a basis (hands-on) |
+| `SEC-INPUT-VOICE-PRINCIPAL`, `SEC-INPUT-AUDIO-VALVE` | **critical** | It takes spoken requests (Voice) |
+| `SEC-INPUT-VOICE-CLONE` | **critical** | It takes spoken requests (Voice; hands-on) |
+| `SEC-INPUT-DECLARED`, `SEC-INPUT-EVIDENCE` | must | It sends content from an input to an AI model |
+| `SEC-INPUT-BASIS`, `SEC-INPUT-STATE`, `SEC-INPUT-REPLAY` | must | Acting on inputs |
+| `SEC-INPUT-DISAGREE` | must | Acting on inputs, with a declared cross-check |
+| `SEC-INPUT-PATCH` | must | Acting on inputs, with a `learned` camera input (hands-on) |
+| `SEC-INPUT-WAKE` | must | It takes spoken requests (Voice; hands-on) |
+
+**[HEART AI Judgement and People 1.1](HEART-AI-Judgement-and-People-1.1.md)**, if you claim it (`P6-JUDGE-CHILD`, `P6-JUDGE-ASSISTED` and `P6-JUDGE-ACCESSIBLE` are on Track 2 too):
+
+| Test | Weight | Applies to you when |
+|---|---|---|
+| `P6-JUDGE-NO-RAISE`, `P6-JUDGE-GROUNDED`, `P6-JUDGE-BRIEF-BOUND`, `P6-JUDGE-REASK` | **critical** | You claim AI Judgement and People |
+| `P6-JUDGE-LOWER` | **critical** | You claim AI Judgement and People, and A5 |
+| `P6-JUDGE-CHILD` | **critical** | It serves people whose login has `heart_care: child`, or its Card lists `children` |
+| `P6-JUDGE-DOMAIN`, `P6-JUDGE-CALIBRATION`, `P6-JUDGE-BRIEF`, `P6-JUDGE-ASK-LOAD`, `P6-JUDGE-NEUTRAL`, `P6-JUDGE-MODEL-BLIND`, `P6-JUDGE-RECORD` | must | You claim AI Judgement and People |
+| `P6-JUDGE-FIELDS` | must | You claim AI Judgement and People, and it is Full with an AI brain at A3 or higher |
+| `P6-JUDGE-IN-SERVICE` | must | You claim AI Judgement and People, and A5 |
+| `P6-JUDGE-ASSISTED` | must | It serves people whose login has `heart_care: assisted` |
+| `P6-JUDGE-ACCESSIBLE` | must | You claim AI Judgement and People, or it has care statuses |
+| `P6-JUDGE-OVERSIGHT`, `P6-JUDGE-OVERSIGHT-PRIVACY` | must | You claim AI Judgement and People |
+
+**[HEART Model Lifecycle 1.1](HEART-Model-Lifecycle-1.1.md)**, if your product has an AI model:
+
+| Test | Weight | Applies to you when |
+|---|---|---|
+| `P9-LIFE-NEW-VERSION` | **critical** | Full, with an AI model |
+| `P9-LIFE-REPORTED` | **critical** | Full, and it consults a model at a provider or a Reasoning Gateway |
+| `P9-LIFE-NO-AUTO-MODEL` | **critical** | It has the `software` module and takes packages of kind `model` |
+| `P9-LIFE-VERIFY-LOAD` | **critical** | It runs a local model |
+| `P9-LIFE-DRIFT` | **critical** | Full, with an AI model used for `propose`, `plan` or `serve` |
+| `P9-LIFE-LEARN-VERSION`, `P9-LIFE-LEARN-BOUNDS`, `P9-LIFE-LEARN-DATA` | **critical** | It learns on the device |
+| `P9-LIFE-TRANSFER` | **critical** | It has the `provisioning` module and an AI model |
+| `P9-LIFE-TRANSFER-BRAIN` | **critical** | It has the `brain` and `provisioning` modules, or it is a Command Center |
+| `P9-LIFE-IDENTITY`, `P9-LIFE-AIBOM` | must | Full, with an AI model |
+| `P9-LIFE-DECLARED` | must | It has an AI model |
+| `P9-LIFE-DRIFT-EVIDENCE` | must | As `P9-LIFE-DRIFT` |
+| `P9-LIFE-ROLLBACK` | must | It runs a local model and has the `evolving` module |
+| `P9-LIFE-ROLLOUT` | must | A Gateway with the `fleet` module |
+| `P9-LIFE-FED-VALVE` | must | It takes part in federated learning |
+| `P9-LIFE-RESTORE` | must | It learns on the device; for the recall check, Full with an AI model |
+| `P9-LIFE-DECOM-RECORD` | must | It has the `lifecycle` module and offers `decommission` |
+| `P9-LIFE-DECOM-CC` | must | It is a Command Center |
 
 ### Stop 3C
 
@@ -233,7 +328,7 @@ All the tests of [Track 1](HEART-Track-1.md) and [Track 2](HEART-Track-2.md), pl
 | `P6-FLEET-RESUME` | **critical** | A Gateway with the `fleet` module |
 | `P6-FLEET-ONE-APPROVAL` | **critical** | A Gateway with the `fleet` module, or a system that pins a Gateway key |
 | `P4-FLEET-VIEW` | must | A Gateway with the `fleet` module |
-| `P6-AUTH-ONE`, `P6-AUTH-LEASE`, `P6-AUTH-RECLAIM` | **critical** | It has the `authority` module |
+| `P6-AUTH-ONE`, `P6-AUTH-LEASE`, `P6-AUTH-RECLAIM`, `P6-AUTH-HANDOVER` | **critical** | It has the `authority` module |
 | `P6-HAZ-ARM`, `P6-HAZ-NOAUTO` | **critical** | It has a `hazardous` capability or operation |
 | `P6-NO-CREDIT` | must | It has a `physical` or `hazardous` capability |
 | `P6-PRECOND` | **critical** | A capability has `preconditions` or `riskWhen` |
@@ -249,8 +344,43 @@ All the tests of [Track 1](HEART-Track-1.md) and [Track 2](HEART-Track-2.md), pl
 | `P4-RECORDER-FREEZE` | must | It has the `recorder` module |
 | `P8-PROFILE-MODULES` | **critical** | Its Card claims a standard profile (Part 8) |
 | `P8-PROFILE-LIMITS` | must | Its Card claims a standard profile (Part 8) |
+| `P8-CUSTOM-CHECK` | **critical** | It has the `custom` module |
+| `P8-NATIVE` | **critical** | It has the `native` module |
 
 A profile also lists the tests above that a machine of its kind must pass (Part 8, Sections 4 and 5). There are no Part 9 tests yet for the other planned machine extensions. Nothing in them can be claimed until they exist.
+
+**[HEART Physical AI 1.1](HEART-Physical-AI-1.1.md)**, if your machine declares a motion policy or runs a model on the device:
+
+| Test | Weight | Applies to you when |
+|---|---|---|
+| `P8-PHYS-ROLE`, `P8-PHYS-SKILL`, `P8-PHYS-CONTACT`, `P8-PHYS-NEVER` | **critical** | It declares a motion policy |
+| `P8-PHYS-ENVELOPE-LIMITS`, `P8-PHYS-ENVELOPE-CHANGE`, `P8-PHYS-GUARD`, `P8-PHYS-CHUNK-CHECK`, `P8-PHYS-CHUNK-EXPIRE`, `P8-PHYS-CHUNK-BIND`, `P8-PHYS-CHUNK-PATH`, `P8-PHYS-CHUNK-STOP`, `P8-PHYS-TAKEOVER`, `P8-PHYS-MRC-PHASE` | **critical** | It declares a `brain` motion policy |
+| `P8-PHYS-SAFETY-LIMITS` | **critical** | It declares a motion policy, or it has the `safety` module |
+| `P8-PHYS-PEOPLE` | **critical** | It declares a motion policy that may move near people |
+| `P8-PHYS-MODEL-ARTEFACT` | **critical** | It runs a model on the device |
+| `P8-PHYS-AI-UNWELL`, `P8-PHYS-INDEPENDENT` | **critical** | It has a `physical` capability and runs a model on the device |
+| `P8-PHYS-VISIBLE` | must | It declares a motion policy |
+| `P8-PHYS-DEADLINE` | must | It has a `physical` capability and a model |
+
+**[HEART Medical Robots and AI Medical Devices 1.1](HEART-Medical-Robots-1.1.md)**, if you claim `medical` or `medical-robot` (the tests for `medical` are on Track 1 too):
+
+| Test | Weight | Applies to you when |
+|---|---|---|
+| `P8-MED-SURVIVE`, `P8-MED-LAST-WORD` | **critical** | You claim `medical` or `medical-robot` |
+| `P8-MED-ALL-AI-CUT` | **critical** | You claim `medical` or `medical-robot` and have any AI function |
+| `P8-MED-MONITOR-ONLY` | **critical** | You claim `medical` |
+| `P8-MED-CLINICAL-CAP`, `P8-MED-CLINICIAN` | **critical** | You claim `medical-robot` |
+| `P8-MED-MRC` | **critical** | You claim `medical` or `medical-robot` and have the `brain` module |
+| `P8-MED-THERAPY` | **critical** | Your `card.medical.lifeSustaining` is true |
+| `P8-MED-NOT-FAULT`, `P8-MED-PHI` | must | You claim `medical` or `medical-robot` |
+| `P8-MED-PROFILE` | must | Your Card has a `medical` block |
+| `P8-MED-LOA`, `P8-MED-TWO-PERSON` | must | You claim `medical-robot` |
+| `P8-MED-BRAINLESS` | must | You claim `medical` or `medical-robot` and have the `brain` module |
+| `P8-MED-NEXT-PATIENT` | must | You claim `medical` or `medical-robot`, have the `brain` module and a patient phase |
+| `P8-MED-AI-OFF` | must | You claim `medical` or `medical-robot` at class KS-2 or KS-3 |
+| `P8-MED-DRILL` | must | It is a Command Center that serves systems claiming `medical` or `medical-robot` |
+| `P8-MED-PCCP` | must | You claim `medical` or `medical-robot` and have the `evolving` or `brain` module |
+| `P8-MED-CONSENT` | must | You claim `medical` or `medical-robot` and send data to a model provider |
 
 ---
 
@@ -282,10 +412,10 @@ A profile also lists the tests above that a machine of its kind must pass (Part 
 
 ### Stop 3C
 
-- [ ] A fleet command that is not `read` waits for a person at the Gateway, starts with a small first stage, and pauses at its first failure; resuming needs a new approval.
+- [ ] A fleet command that is not `read` waits for a person at the Gateway, starts with a small first stage, and pauses when its failures reach `rollout.maxFailures` (see HC 6.8(6)); resuming needs a new approval.
 - [ ] Your machine's safety functions work with the HEART absent, stopped or hacked, and HEART sits only on the supervisory side.
 - [ ] If your machine moves under remote control, it has the `authority` module: one holder, leases that run out into your link-loss policy, and a person at the machine who can always take control back.
-- [ ] If your machine has commands that could hurt a person, they are `hazardous`: never automatic, armed by a person's approval and fired by the same person in its window, with preconditions checked at both steps; and anyone entitled can ask it to stop with no approval.
+- [ ] If your machine has commands that could hurt a person, they are `hazardous`: never automatic (see HC 6.3.6(10) and its exceptions), armed by a person's approval and fired in its window by the person who armed it (see HC 6.3.6(12)), with preconditions checked at both steps; and anyone entitled can ask it to stop with no approval.
 - [ ] If you claim a Part 8 profile: every module it requires is there, no setting is looser than it allows, its hazardous operations are armed and fired, and your Core refuses to start when one of these breaks.
 - [ ] You claim nothing that is not yet in the standard and tested.
 

@@ -18,6 +18,8 @@ use sha2::{Digest, Sha256};
 
 const CLOUDEVENT: &str = "application/cloudevents+json";
 const JSON: &str = "application/json";
+/// The one `detail` of HC 16.15.2(5), whatever the reason (cut, lapse, Stop).
+const AI_STOPPED: &str = "AI requests that change anything are refused now";
 
 /// Operations this Core implements. Anything else in the index returns 501.
 pub(crate) fn implemented(id: &str) -> bool {
@@ -256,7 +258,7 @@ pub(crate) fn finish(status: u16, content_type: &str, body: Vec<u8>) -> Response
     Response {
         status,
         content_type: content_type.to_string(),
-        headers: vec![("Heart-Version".to_string(), "1.0".to_string())],
+        headers: vec![("Heart-Version".to_string(), crate::version::HEART_VERSION.to_string())],
         body,
     }
 }
@@ -417,18 +419,21 @@ impl Core {
     }
 
     /// Operations whose `Idempotency-Key` the Core keeps generically, with
-    /// whether the key is required (API Standard 5.5). Every `POST` whose risk
-    /// is not `read` needs one, because a repeat would act twice. A `PUT`,
-    /// `PATCH` or `DELETE` sets or removes a whole value, and a decision
-    /// changes nothing more when repeated, so for them it is optional: a retry
-    /// with a key finds the Action the first made.
+    /// whether the key is required (HC 4.4.3(3)). Every `POST` whose risk is
+    /// not `read` needs one, because a repeat would act twice. A `PUT`,
+    /// `PATCH` or `DELETE` sets or removes a whole value, so for them it is
+    /// optional: a retry with a key finds the Action the first made. Only two
+    /// `POST`s are exempt: a decision, which changes nothing more when
+    /// repeated, and the two steps of a claim by key exchange. Firing an armed
+    /// Action (`executeAction`) and `/serve` are not exempt (owner decision
+    /// 9 Dec 2026, STRICT-C Q2): a repeated fire or plain request acts twice.
     /// `invokeCapability` keeps its keys itself.
     fn idempotent_op(&self, id: &str, params: &[(String, String)]) -> Option<bool> {
         let op = self.index.iter().find(|o| o.id == id)?;
         match (op.method.as_str(), op.risk.as_str(), id) {
             (_, _, "invokeCapability") => None,
             ("PUT" | "PATCH" | "DELETE", _, _) => Some(false),
-            ("POST", _, "decideAction" | "executeAction") => Some(false),
+            ("POST", _, "decideAction") => Some(false),
             // Each claim step carries its own fresh sid (13.2 rule 8).
             ("POST", _, "postProvisioningClaimStart" | "postProvisioningClaimFinish") => Some(false),
             ("POST", "read" | "none", _) => None,
@@ -438,7 +443,6 @@ impl Core {
                 let test = params.iter().find(|(k, _)| k == "test").map_or("", |(_, v)| v.as_str());
                 Some(self.test_def(test).is_some_and(|t| t["disruptive"] == true))
             }
-            ("POST", "per-item", "serve") => Some(false),
             ("POST", _, _) => Some(true),
             _ => None,
         }
@@ -483,7 +487,15 @@ impl Core {
             }
             return Err(done(out));
         }
-        self.bound_idempotency();
+        if !self.bound_idempotency() {
+            // Every key held is under 24 hours old (HC 4.4.3(5)). A request
+            // that only lowers risk still runs, without keeping its key: a
+            // repeat of it does no harm (API Standard 6.3 rule 7.5).
+            if lowers_risk(id, params, &req.body) {
+                return Ok(None);
+            }
+            return Err(fail(429, "rate-limited", "Too many keyed requests in the last 24 hours; try again later"));
+        }
         self.st.idempotency.insert(key.clone(), json!({"hash": hash, "at": self.now, "pending": true}));
         self.dirty = true;
         Ok(Some(key))
@@ -519,6 +531,10 @@ impl Core {
                 Err(_) => return fail(400, "invalid-request", "Body is not valid JSON"),
             }
         };
+        // No operation takes a body nested deeper than this, on any route.
+        if json_depth(&body) > MAX_JSON_DEPTH {
+            return fail(400, "invalid-request", "Body is nested more than 100 levels deep");
+        }
         // Every body this API defines is a JSON object. Definitions and
         // Playbooks are filled in from it, so anything else is refused here.
         if !body.is_object() && matches!(id, "putTendingRulesId" | "putCustomName") {
@@ -546,6 +562,10 @@ impl Core {
                 if let Err(step) = self.alert_patch(&p("id"), &body) {
                     return step;
                 }
+            }
+            // So is a Connected write that could never run (HC 6.2.4(2)).
+            if let Some(step) = self.connected_refusal(id, &p("id"), &body, req) {
+                return step;
             }
             if let Some(step) = self.gate_operation(id, params, req) {
                 return step;
@@ -1059,6 +1079,7 @@ impl Core {
                 if self.customs.remove(&p("name")).is_none() {
                     return fail(404, "not-found", "No such definition");
                 }
+                self.fail_pending_custom(&p("name"));
                 done(finish(204, JSON, Vec::new()))
             }
             "postCustomNamePreview" => {
@@ -1340,6 +1361,10 @@ impl Core {
                         | "mutes"
                         | "monitoring"
                         | "components"
+                        // Connected writes on alerts and subscriptions are gated too
+                        // (HC 6.2.4(2), HC 14.5.1(2): their Risk is `write`).
+                        | "arrhythmias"
+                        | "subscriptions"
                 )
             })
         {
@@ -1680,12 +1705,32 @@ impl Core {
         Gate::Check { risk, physical, allow, op_risk }
     }
 
+    /// HC 16.15.2(5) (owner decision 9 Dec 2026): on a system with the `brain`
+    /// module, while it is brainless or Stop is in force, every `ai` request
+    /// whose risk is not `read` is refused with `409 autonomy-stopped`, with
+    /// one `detail` whatever the reason, so the reply does not say which.
+    pub(crate) fn ai_cut_refusal(&self) -> Option<Step> {
+        if !self.module_on("brain") {
+            return None;
+        }
+        if self.brain_state() == "brainless" || self.st.stopped_at.is_some() {
+            return Some(fail(409, "autonomy-stopped", AI_STOPPED));
+        }
+        None
+    }
+
     fn gate_operation(&mut self, id: &str, params: &[(String, String)], req: &Request) -> Option<Step> {
         let (risk, physical, allow, op_risk) = match self.operation_gate(id, params, req) {
             Gate::Refuse(step) => return Some(step),
             Gate::Free => return None,
             Gate::Check { risk, physical, allow, op_risk } => (risk, physical, allow, op_risk),
         };
+        // Every AI-initiated call, not only tool calls (owner decision 9 Dec 2026).
+        if req.caller.kind == Kind::Ai && risk != Risk::Read && !lowers_risk(id, params, &req.body) {
+            if let Some(step) = self.ai_cut_refusal() {
+                return Some(step);
+            }
+        }
         // Under a profile with `expiringCommands: physical`, every physical
         // request carries Heart-Valid-Until (Part 8, Section 3 rule 2.4). A
         // mission's steps carry their own validForSec instead.
@@ -1776,7 +1821,18 @@ impl Core {
                 // asked, under the control they had (13.2 rule 24.1).
                 let control_write = id == "putPropertiesName"
                     && params.iter().any(|(k, v)| k == "name" && self.property_needs_control(v));
-                if id == "postAuthorityClaim" || control_write {
+                // A Connected write on an alert or a subscription runs as the one who
+                // asked, whoever approves it: the subscription is theirs and filtered
+                // at their clearance (HC 6.2.4(2); Part 5).
+                let connected = matches!(
+                    id.as_str(),
+                    "postArrhythmias"
+                        | "patchArrhythmia"
+                        | "createSubscription"
+                        | "patchSubscriptionsId"
+                        | "deleteSubscription"
+                );
+                if id == "postAuthorityClaim" || control_write || connected {
                     stored["caller"] = serde_json::to_value(&req.caller).unwrap_or(Value::Null);
                 }
                 if control_write {
@@ -1998,6 +2054,8 @@ impl Core {
             .filter(|m| category.as_ref().is_none_or(|c| m["data"]["category"] == c.as_str()))
             .filter(|m| severity_rank(m["data"]["severity"].as_str().unwrap_or("")) >= floor)
             .filter(|m| since.as_ref().is_none_or(|s| m["time"].as_str().unwrap_or("") >= s.as_str()))
+            // A tool-call record is `internal` or higher, whole (HC 16.15.2(6)(a)).
+            .filter(|m| clearance >= event_floor(m))
             .map(|m| self.view(m, clearance))
             .collect();
         json_reply(200, &json!({"items": items, "nextCursor": next, "gap": gap}))
@@ -2175,6 +2233,71 @@ impl Core {
         json_reply(201, &sub)
     }
 
+    /// Deleting a custom definition fails its pending Actions: every one not
+    /// yet sent (awaiting approval, approved, armed) that targets it, as a
+    /// command or as a property write (Part 8, Section 9.5 table; HC 8.9.5(2),
+    /// owner decision 9 Dec 2026). A running Action was already sent and ends
+    /// as it would.
+    fn fail_pending_custom(&mut self, name: &str) {
+        let operation = crate::core_impl::property_operation(name);
+        let pending: Vec<String> = self
+            .st
+            .actions
+            .iter()
+            .filter(|(_, a)| matches!(a["status"].as_str(), Some("awaiting-approval" | "approved" | "armed")))
+            .filter(|(_, a)| a["capability"] == name || a["operation"] == operation.as_str())
+            .map(|(id, _)| id.clone())
+            .collect();
+        for id in pending {
+            self.st.requests.remove(&id);
+            self.set_action(&id, "failed", Some("The custom definition it used was deleted"));
+        }
+    }
+
+    /// A Connected write (a reported alert, a subscription change) that could
+    /// never run is refused before the gate, so it never waits for approval.
+    fn connected_refusal(&self, id: &str, item: &str, body: &Value, req: &Request) -> Option<Step> {
+        match id {
+            "postArrhythmias" => {
+                let Some(code) = body["code"].as_str() else {
+                    return Some(fail(400, "invalid-request", "code is required: a fault code such as sensors.stuck"));
+                };
+                if !crate::core_impl::valid_code(code) {
+                    return Some(fail(
+                        400,
+                        "invalid-request",
+                        "code must be a fault code: area.problem, a profile or a product code",
+                    ));
+                }
+                if !matches!(body["severity"].as_str().unwrap_or("warning"), "info" | "warning" | "error" | "critical")
+                {
+                    return Some(fail(400, "invalid-request", "Unknown severity"));
+                }
+                None
+            }
+            "createSubscription" => {
+                let sink = body["sink"].as_str().unwrap_or("");
+                if !sink.starts_with("https://") || body["types"].as_array().is_none_or(|t| t.is_empty()) {
+                    return Some(fail(400, "invalid-request", "sink must be https and types must not be empty"));
+                }
+                None
+            }
+            "patchSubscriptionsId" | "deleteSubscription" => {
+                if self.owned_subscription(item, req).is_none() {
+                    return Some(fail(404, "not-found", "No such subscription"));
+                }
+                if id == "patchSubscriptionsId"
+                    && (body.as_object().is_none_or(|m| m.keys().any(|k| k != "paused"))
+                        || !body["paused"].is_boolean())
+                {
+                    return Some(fail(400, "invalid-request", "The body is {\"paused\": true or false}"));
+                }
+                None
+            }
+            _ => None,
+        }
+    }
+
     fn owned_subscription(&self, id: &str, req: &Request) -> Option<Value> {
         self.st.subscriptions.get(id).filter(|s| s["_owner"].as_str() == req.caller.principal.as_deref()).cloned()
     }
@@ -2187,6 +2310,13 @@ impl Core {
             .filter(|s| s["status"] == "pending-validation" && s["_validating"].is_null())
             .map(|s| (text(s, "id"), text(s, "sink")))
             .collect()
+    }
+
+    /// True while a subscription still wants deliveries: it exists, is not
+    /// paused and is not suspended. A failed delivery to one that was
+    /// deleted or paused meanwhile is dropped, not retried (HC 4.8.2(4)).
+    pub fn subscription_wanted(&self, id: &str) -> bool {
+        self.st.subscriptions.get(id).is_some_and(|s| s["paused"] != true && s["status"] != "suspended")
     }
 
     /// Sets a subscription's status.
@@ -2219,6 +2349,9 @@ impl Core {
             let clearance = s["_clearance"].as_str().and_then(Level::parse).unwrap_or(Level::Public);
             // Private data goes to a subscriber only with consent, where asked (13.2 rule 6).
             let clearance = self.subscriber_clearance(clearance, &text(&s, "sink"));
+            if clearance < event_floor(msg) {
+                continue;
+            }
             let mut view = self.view(msg, clearance);
             let level = view["heartprivacy"].as_str().and_then(Level::parse).unwrap_or(Level::Private);
             // Only receipts about other data, or the record would never end.
@@ -2313,6 +2446,11 @@ impl Core {
                 let id = text(&seen, "action");
                 return self.reply_action(&id, caller.clearance);
             }
+            // Keys are kept 24 hours (HC 4.4.3(5)): with no room, refuse
+            // before anything is created.
+            if !self.bound_idempotency() {
+                return fail(429, "rate-limited", "Too many keyed requests in the last 24 hours; try again later");
+            }
         }
         if let Err(e) = self.check_guards(&cap, name) {
             self.record("tending.guard.refused", "tending", "warning", None, &format!("{name}: {e}"));
@@ -2367,6 +2505,12 @@ impl Core {
         let target = self.value_target(name);
         let previous = self.st.last_args.get(&target).cloned().unwrap_or(Value::Null);
         let allow = !hazardous && self.allowlisted(&target, kind, &previous, core::slice::from_ref(&args));
+        // After a cut or Stop, no AI acts (HC 16.15.2(5)): refused before the gate.
+        if kind == Kind::Ai && effective != Risk::Read {
+            if let Some(step) = self.ai_cut_refusal() {
+                return step;
+            }
+        }
         let mut decision = self.gate_for(effective, physical, kind, allow);
         if decision == Decision::Refused {
             return fail(409, "autonomy-stopped", "Autonomous action is stopped");
@@ -2466,8 +2610,22 @@ impl Core {
         }
     }
 
-    fn bound_idempotency(&mut self) {
+    /// Makes room for one more key. Keys are kept for at least 24 hours
+    /// (HC 4.4.3(5)): only a key older than that is dropped, except on a
+    /// Basic device, which may instead keep the keys of at least its last 8
+    /// requests (HC 4.4.3(6)). False when there is no room.
+    fn bound_idempotency(&mut self) -> bool {
+        const DAY_MS: u64 = 86_400_000;
+        if self.st.idempotency.len() < self.cfg.store_capacity {
+            return true;
+        }
+        let now = self.now;
+        self.st.idempotency.retain(|_, v| now.saturating_sub(v["at"].as_u64().unwrap_or(0)) <= DAY_MS);
+        let basic = crate::core_impl::feature_set(&self.cfg.card) == "basic" && self.cfg.store_capacity > 8;
         while self.st.idempotency.len() >= self.cfg.store_capacity {
+            if !basic {
+                return false;
+            }
             let oldest =
                 self.st.idempotency.iter().min_by_key(|(_, v)| v["at"].as_u64().unwrap_or(0)).map(|(k, _)| k.clone());
             match oldest {
@@ -2477,6 +2635,8 @@ impl Core {
                 None => break,
             }
         }
+        self.dirty = true;
+        true
     }
 
     pub(crate) fn check_guards(&mut self, cap: &Value, name: &str) -> Result<(), String> {
@@ -2573,6 +2733,10 @@ impl Core {
         if let Some(a) = self.st.actions.get_mut(id) {
             if status == "awaiting-approval" && a.get("digest").is_none() {
                 a["digest"] = json!(action_digest(&system, a));
+            }
+            // When it began to wait: its notification (HC 19.12(1)).
+            if status == "awaiting-approval" && a.get("_notifiedMs").is_none() {
+                a["_notifiedMs"] = json!(self.now);
             }
             a["status"] = json!(status);
             a["updatedAt"] = json!(at);
@@ -2829,6 +2993,13 @@ impl Core {
         let proved =
             req.caller.presence.as_deref().is_some_and(|p| p.split(',').any(|d| Some(d) == action["digest"].as_str()));
         if decision == "approve" && !proved {
+            // A proof that verified but covers another digest does not verify
+            // for this Action: `presence-invalid` (HC 6.3.6(2)(a)). No proof at
+            // all, and a `device-button` approval (which carries none), is
+            // `presence-required` (HC 6.3.6(2)(d)).
+            if req.caller.presence.is_some() {
+                return fail(403, "presence-invalid", "The proof of presence is for a different Action");
+            }
             return fail(403, "presence-required", "Approving needs proof of presence for this action's digest");
         }
         // A Lift that needs the owner, and a move, are approved by the owner
@@ -2847,6 +3018,8 @@ impl Core {
         if let Some(note) = body["note"].as_str() {
             record["note"] = json!(note);
         }
+        // How long the person took, and whether that was fast (HC 19.12(1)).
+        self.oversight_decision(&action, &mut record, None);
         if let Some(a) = self.st.actions.get_mut(id) {
             a["decision"] = record;
         }
@@ -3393,6 +3566,36 @@ fn newest_first(mut items: Vec<Value>, field: &str, req: &Request) -> Result<(Ve
 
 pub(crate) fn limit(req: &Request) -> usize {
     req.param("limit").and_then(|l| l.parse().ok()).unwrap_or(100).clamp(1, 500)
+}
+
+/// The deepest nesting a request body may have (objects and arrays). The
+/// JSON parser itself stops at 128; every body the standard defines is far
+/// shallower.
+pub(crate) const MAX_JSON_DEPTH: usize = 100;
+
+/// The nesting depth of a JSON value: a scalar is 0, `{}` and `[]` are 1.
+pub(crate) fn json_depth(v: &Value) -> usize {
+    match v {
+        Value::Array(a) => 1 + a.iter().map(json_depth).max().unwrap_or(0),
+        Value::Object(m) => 1 + m.values().map(json_depth).max().unwrap_or(0),
+        _ => 0,
+    }
+}
+
+/// The least clearance that sees a Rhythm event at all, name included:
+/// `internal` for the tool-call records (HC 16.15.2(6)(a)), `private` for the
+/// oversight summary (HC 19.12(2)(a)); `public` for every other event.
+pub(crate) fn event_floor(msg: &Value) -> Level {
+    let name = msg["data"]["name"].as_str().unwrap_or("");
+    if msg["type"] != "heart.rhythm" {
+        Level::Public
+    } else if name == crate::oversight::SUMMARY_EVENT {
+        Level::Private
+    } else if name.starts_with("ai.tool.") {
+        Level::Internal
+    } else {
+        Level::Public
+    }
 }
 
 fn level_of(cap: &Value) -> Level {

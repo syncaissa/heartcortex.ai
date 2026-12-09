@@ -18,6 +18,8 @@ import { zip } from "./zip.js";
 import { rate, RESULTS } from "./rating.js";
 
 const MAX_BODY = 256 * 1024;
+// Published metrics grew past 256 KiB with the 1.1 rows (9 Dec 2026); only the admin's PUT may be larger.
+const MAX_METRICS_BODY = 1024 * 1024;
 const VERSION_RE = /^\d{4}\.\d{1,2}\.\d{1,4}$/;
 const REQUIREMENTS = new Set(["critical", "must", "should", "may"]);
 const KINDS = new Set(["http", "builtin", "manual"]);
@@ -75,11 +77,11 @@ async function safeEqual(a, b) {
   return diff === 0;
 }
 
-async function readBody(request) {
+async function readBody(request, max = MAX_BODY) {
   const len = Number(request.headers.get("Content-Length") ?? 0);
-  if (len > MAX_BODY) return { error: problem(413, "too-large", `Body over ${MAX_BODY} bytes`) };
+  if (len > max) return { error: problem(413, "too-large", `Body over ${max} bytes`) };
   const text = await request.text();
-  if (text.length > MAX_BODY) return { error: problem(413, "too-large", `Body over ${MAX_BODY} bytes`) };
+  if (text.length > max) return { error: problem(413, "too-large", `Body over ${max} bytes`) };
   try {
     return { value: JSON.parse(text), text };
   } catch {
@@ -222,7 +224,7 @@ async function publish(request, env) {
   if (!auth.startsWith("Bearer ") || !(await safeEqual(auth.slice(7), env.ADMIN_TOKEN))) {
     return problem(401, "unauthorized", "A valid admin token is required");
   }
-  const body = await readBody(request);
+  const body = await readBody(request, MAX_METRICS_BODY);
   if (body.error) return body.error;
   const m = body.value;
   const errors = validateMetrics(m);

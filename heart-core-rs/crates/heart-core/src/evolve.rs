@@ -329,9 +329,10 @@ impl Core {
             "allowFallback",
             "currency",
             "timezone",
+            "tools",
         ];
         if !only_keys(body, &keys) {
-            return bad("The body is {modes, providers, regions, uses, dailyBudgetUsd, monthlyBudgetUsd, maxCallUsd, allowFallback, currency, timezone}");
+            return bad("The body is {modes, providers, regions, uses, dailyBudgetUsd, monthlyBudgetUsd, maxCallUsd, allowFallback, currency, timezone, tools}");
         }
         let modes = match body.get("modes") {
             None => vec_of(&["org-proxy"]),
@@ -388,6 +389,14 @@ impl Core {
                 None => return bad(TZ_RULE),
             }
         }
+        // External tools the system's AI may call, pinned by digest (HEART
+        // Agents 1.1, HC 16.15.3(2)). A change to the policy is destructive.
+        if let Some(t) = body.get("tools") {
+            match crate::mcp::valid_policy_tools(t) {
+                Ok(list) => p["tools"] = json!(list),
+                Err(e) => return bad(&e),
+            }
+        }
         Ok(p)
     }
 
@@ -399,6 +408,7 @@ impl Core {
             || list_loosens(&old["uses"], &new["uses"], false)
             || ["dailyBudgetUsd", "monthlyBudgetUsd", "maxCallUsd"].iter().any(|k| number_loosens(&old[*k], &new[*k]))
             || (old["allowFallback"] == false && new["allowFallback"] != false)
+            || tools_loosen(&old["tools"], &new["tools"])
             // Another currency or time zone changes what every amount and day means.
             || old["currency"].as_str().unwrap_or(DEFAULT_CURRENCY) != new["currency"].as_str().unwrap_or(DEFAULT_CURRENCY)
             || old["timezone"].as_str().unwrap_or("UTC") != new["timezone"].as_str().unwrap_or("UTC")
@@ -866,6 +876,23 @@ impl Core {
 
 fn vec_of(items: &[&str]) -> Vec<String> {
     items.iter().map(ToString::to_string).collect()
+}
+
+/// True if a tool list adds an entry, changes a digest or raises a risk
+/// (HEART Agents 1.1, HC 16.15.3(2)(a)).
+fn tools_loosen(old: &Value, new: &Value) -> bool {
+    let empty = alloc::vec::Vec::new();
+    let before = old.as_array().unwrap_or(&empty);
+    new.as_array().unwrap_or(&empty).iter().any(|t| {
+        match before.iter().find(|o| o["source"] == t["source"] && o["name"] == t["name"]) {
+            None => true,
+            Some(o) => {
+                o["digest"] != t["digest"]
+                    || crate::gate::Risk::parse(t["risk"].as_str().unwrap_or("")).rank()
+                        > crate::gate::Risk::parse(o["risk"].as_str().unwrap_or("")).rank()
+            }
+        }
+    })
 }
 
 #[cfg(test)]

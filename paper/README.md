@@ -12,6 +12,8 @@ One repository holds the book and every piece of evidence it rests on. The evide
 | `red-team/` | AI attackers against the kill switch, measured |
 | `shared/` | `numbers.tex` (generated), `references.bib`, `figures/` |
 
+**Corrections** to the published papers are in [`CORRECTIONS.md`](CORRECTIONS.md); the papers' own files are not changed.
+
 Each topic's `README.md` lists its questions, how each is checked (the script) and where the result is.
 
 **Rules.**

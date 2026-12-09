@@ -7,7 +7,7 @@ use crate::vocab::{severity_rank, Kind, Level};
 use crate::{custom, API_INDEX, PRIVACY_TABLE};
 use alloc::borrow::ToOwned;
 use alloc::{
-    collections::{BTreeMap, VecDeque},
+    collections::{BTreeMap, BTreeSet, VecDeque},
     format,
     string::{String, ToString},
     vec,
@@ -381,7 +381,11 @@ pub struct Config {
     pub log_capacity: usize,
     /// Alerts, Actions and receipts to keep, each.
     pub store_capacity: usize,
-    /// Escalate an unresolved alert after this many seconds.
+    /// How long an automatic fix may work on an alert before the alert goes
+    /// to a person: at most the time to notice on the test sheet, less the
+    /// time to detect the fault and deliver to the owner's route (HC 2.4(5)).
+    /// An alert with no automatic fix under way goes to a person at once,
+    /// whatever its severity.
     pub escalate_after_sec: u64,
     /// Where escalations go.
     pub escalate_to: Option<String>,
@@ -491,6 +495,16 @@ pub(crate) struct State {
     #[serde(default = "full_ceiling")]
     pub max: u8,
     pub stopped_at: Option<String>,
+    /// External tools whose definition changed, by `source#name`, with the
+    /// new digest already recorded as `ai.tool.changed` (HC 16.15.3(2)(c)).
+    #[serde(default)]
+    pub tool_changes: BTreeMap<String, String>,
+    /// Decisions on waiting Actions, for the oversight figures (HC 19.12).
+    #[serde(default)]
+    pub oversight: VecDeque<Value>,
+    /// When the last daily oversight summary was recorded.
+    #[serde(default)]
+    pub oversight_summary_ms: u64,
     pub subscriptions: BTreeMap<String, Value>,
     pub idempotency: BTreeMap<String, Value>,
     pub seen: VecDeque<String>,
@@ -881,7 +895,23 @@ impl Core {
         {
             return Err(format!("brain.offline.maxSec is at most {offline_ceiling} for this Card's profiles"));
         }
-        let table = serde_json::from_str(PRIVACY_TABLE).map_err(|e| e.to_string())?;
+        let mut table: Value = serde_json::from_str(PRIVACY_TABLE).map_err(|e| e.to_string())?;
+        // Redaction Validity: no classification may raise a required field
+        // above its parent's level (Part 5, next to HC 5.4.3(4)).
+        let required: Value = serde_json::from_str(privacy::REQUIRED_FIELDS).map_err(|e| e.to_string())?;
+        for row in cfg.card.pointer("/valve/classifications").and_then(Value::as_array).into_iter().flatten() {
+            if let (Some(path), Some(level)) = (row["path"].as_str(), row["level"].as_str().and_then(Level::parse)) {
+                privacy::classification_check(&table, &required, path, level)
+                    .map_err(|e| format!("card.valve.classifications: {e}"))?;
+            }
+        }
+        // HC 19.12(2)(a): a decision's review time and `fast` are private
+        // (the row the 1.1 privacy table adds; a no-op once it has it).
+        if let Some(props) = table.pointer_mut("/heart.action/props/decision/props").and_then(Value::as_object_mut) {
+            for k in ["decisionMs", "fast"] {
+                props.entry(k.to_string()).or_insert_with(|| json!({"level": "private"}));
+            }
+        }
         let index: Value = serde_json::from_str(API_INDEX).map_err(|e| e.to_string())?;
         let ops = index["operations"]
             .as_array()
@@ -926,6 +956,9 @@ impl Core {
             receipts: BoundedLog::new(cfg.store_capacity),
             max: cfg.autonomy_max.min(5),
             stopped_at: None,
+            tool_changes: BTreeMap::new(),
+            oversight: VecDeque::new(),
+            oversight_summary_ms: 0,
             subscriptions: BTreeMap::new(),
             idempotency: BTreeMap::new(),
             seen: VecDeque::new(),
@@ -1294,11 +1327,27 @@ impl Core {
         component: Option<&str>,
         summary: &str,
     ) -> u64 {
+        self.record_with(name, category, severity, component, summary, None)
+    }
+
+    /// As [`Core::record`], with `attributes` (private in the privacy table).
+    pub fn record_with(
+        &mut self,
+        name: &str,
+        category: &str,
+        severity: &str,
+        component: Option<&str>,
+        summary: &str,
+        attributes: Option<Value>,
+    ) -> u64 {
         let sequence = self.st.rhythm.next_sequence();
         let mut data =
             json!({"sequence": sequence, "name": name, "category": category, "severity": severity, "summary": summary});
         if let Some(c) = component {
             data["component"] = json!(c);
+        }
+        if let Some(a) = attributes {
+            data["attributes"] = a;
         }
         let msg = self.envelope("heart.rhythm", data);
         self.outbox.push(msg.clone());
@@ -1382,6 +1431,7 @@ impl Core {
         let mut data = json!({
             "id": id, "code": code, "severity": severity, "status": "open",
             "detectedAt": rfc3339(self.now),
+            "_detectedMs": self.now,
             "summary": summary.unwrap_or(code),
             "explanation": explain(code, component),
             "actions": [],
@@ -1398,6 +1448,8 @@ impl Core {
         // A silenced or muted alert is listed but not notified (API
         // Standard 5.1, 13.2 rule 22).
         if muted.is_none() {
+            let mut data = data;
+            strip_internal(&mut data);
             let msg = self.envelope("heart.arrhythmia", data);
             self.outbox.push(msg);
         }
@@ -1497,6 +1549,7 @@ impl Core {
         self.authority_tick();
         self.hazard_tick();
         self.mission_tick();
+        self.oversight_tick();
         let interval = self.pulse_interval_ms();
         if now >= self.next_pulse {
             self.next_pulse = now + interval;
@@ -1504,12 +1557,39 @@ impl Core {
             let msg = self.pulse();
             self.outbox.push(msg);
         }
+        // Tell a person (HC 2.4(5), (5)(a); Part 3, Section 3.4): every alert
+        // the system does not fix without a person goes to the owner's route,
+        // whatever its severity and level.
+        // An alert a person acknowledged has reached a person; a silenced or
+        // muted one is the owner's choice not to be told (13.2 rule 22).
         let after = self.cfg.escalate_after_sec * 1000;
         let at = rfc3339(now);
+        let fixes_nothing = self.autonomy().0 <= 2;
+        let fixing: BTreeSet<String> = self
+            .st
+            .actions
+            .values()
+            .filter(|x| matches!(x["status"].as_str(), Some("approved" | "running" | "cancelling" | "succeeded")))
+            .filter(|x| x.pointer("/initiator/kind").and_then(Value::as_str) != Some("human"))
+            .filter_map(|x| x["arrhythmiaId"].as_str().map(ToString::to_string))
+            .collect();
+        // Silenced or muted now: every silence and mute has an end, at most
+        // 30 days ahead (alert_patch, mute_check); when it ends, the alert
+        // escalates as usual (owner decision 9 Dec 2026).
+        let muted_now: BTreeSet<String> = self
+            .st
+            .arrhythmias
+            .iter()
+            .filter(|(_, a)| {
+                self.muted_until(&text(a, "code"), a["component"].as_str(), a["severity"].as_str().unwrap_or(""))
+                    .is_some()
+            })
+            .map(|(id, _)| id.clone())
+            .collect();
         let mut escalated = Vec::new();
-        for a in self.st.arrhythmias.values_mut() {
+        for (id, a) in &mut self.st.arrhythmias {
             let open = matches!(a["status"].as_str(), Some("open" | "tending"));
-            let serious = severity_rank(a["severity"].as_str().unwrap_or("")) >= 2;
+            let muted = muted_now.contains(id);
             let age = a.get("_detectedMs").and_then(Value::as_u64).map_or_else(
                 || {
                     a["_detectedMs"] = json!(now);
@@ -1517,14 +1597,31 @@ impl Core {
                 },
                 |t| now.saturating_sub(t),
             );
-            if open && serious && age >= after {
-                a["status"] = json!("escalated");
-                a["escalation"] = json!({"at": at, "reason": "Not resolved in time"});
-                if let Some(to) = &self.cfg.escalate_to {
-                    a["escalation"]["to"] = json!(to);
-                }
-                escalated.push(a.clone());
+            if !open || muted {
+                continue;
             }
+            // Every unfixed alert goes when `escalate_after_sec` has passed:
+            // a product sets it no longer than the time to notice on its test
+            // sheet, less detection and delivery time, so the alert reaches the
+            // route in time; until then a person may acknowledge it or an
+            // automatic fix may resolve it.
+            if age < after {
+                continue;
+            }
+            let automatic = a["status"] == "tending" && fixing.contains(id);
+            let reason = if fixes_nothing {
+                "This system fixes nothing on its own at its current level: a person is needed"
+            } else if automatic {
+                "The automatic fix did not resolve it in time"
+            } else {
+                "No automatic fix resolved it: a person is needed"
+            };
+            a["status"] = json!("escalated");
+            a["escalation"] = json!({"at": at, "reason": reason});
+            if let Some(to) = &self.cfg.escalate_to {
+                a["escalation"]["to"] = json!(to);
+            }
+            escalated.push(a.clone());
         }
         for mut data in escalated {
             strip_internal(&mut data);
@@ -1581,6 +1678,9 @@ impl Core {
             .map(|(k, _)| k.clone())
             .collect();
         for id in ids {
+            if let Some(a) = self.st.actions.get(&id).cloned() {
+                self.oversight_expired(&a);
+            }
             self.set_action(&id, "expired", None);
         }
     }
@@ -1644,12 +1744,16 @@ impl Core {
             ai["model"] = json!(model);
         }
         let vitals = json!({"uptimeSec": (self.now - self.started.min(self.now)) / 1000});
+        // The last event anyone may see: not a tool-call record or an
+        // oversight summary (HC 16.15.2(6)(a), HC 19.12(2)(a)).
         let last = self
             .st
             .rhythm
-            .after(self.st.rhythm.next_sequence().checked_sub(2), 1)
+            .after(self.st.rhythm.next_sequence().checked_sub(65), 64)
             .0
-            .first()
+            .into_iter()
+            .rev()
+            .find(|m| crate::api::event_floor(m) == Level::Public)
             .map(|m| text(&m["data"], "name"));
         let mut rec = json!({"state": self.state_name, "vitals": vitals});
         if let Some(name) = last {
@@ -1722,7 +1826,7 @@ impl Core {
             "source": format!("/heart/{system}/{}", self.cfg.instance),
             "type": kind, "time": rfc3339(self.now),
             "datacontenttype": "application/json",
-            "dataschema": format!("https://heartcortex.ai/schemas/1.0/{short}.schema.json"),
+            "dataschema": format!("https://heartcortex.ai/schemas/1.1/{short}.schema.json"),
             "heartversion": "1.0", "heartprivacy": "public", "data": data,
         });
         if self.clock_unsynced() {

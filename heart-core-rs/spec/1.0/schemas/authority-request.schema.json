@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/authority-request.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/authority-request.schema.json",
   "title": "authority-request",
   "description": "Body of POST /heart/v1/authority/{claim, renew, handover, release, reclaim} (API Standard 13.2 rule 24). claim takes kind, leaseSec and reason; renew and release take lease; handover takes lease, to and withinSec; reclaim takes reason or nothing. Unknown fields answer 400 invalid-request.",
   "type": "object",

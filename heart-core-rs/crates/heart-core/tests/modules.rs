@@ -167,7 +167,11 @@ fn every_operation_is_501_when_its_module_is_not_offered() {
     }
     // Plain language does not reach them either.
     let r = done(
-        core.api(Request::json("POST", "/heart/v1/serve", &json!({"text": "Show the configuration"}), operator()), T0),
+        core.api(
+            Request::json("POST", "/heart/v1/serve", &json!({"text": "Show the configuration"}), operator())
+                .with_key(&fresh_key()),
+            T0,
+        ),
     );
     assert!(!String::from_utf8_lossy(&r.body).contains("revision"), "{}", String::from_utf8_lossy(&r.body));
 }
@@ -775,4 +779,10 @@ fn module_state_survives_a_restart() {
     third.restore(&saved).unwrap();
     let (t, _) = effect(patch(&mut third, json!({"setpoint": 28}), operator(), "restart-k2"));
     assert_eq!(done(third.resume(t, Ok(json!({})), T0)).status, 200);
+}
+
+/// A fresh Idempotency-Key: `/serve` and firing need one (HC 4.4.3(3)).
+fn fresh_key() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    format!("fresh-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
 }

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/redundancy.schema.json",
+  "title": "redundancy",
+  "description": "GET /heart/v1/redundancy (Module redundancy: spare units, which is prime, and their health (FDIR). API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "degraded"
+  ],
+  "properties": {
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+          },
+          "group": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "role": {
+            "enum": [
+              "prime",
+              "backup"
+            ]
+          },
+          "status": {
+            "$ref": "common.schema.json#/$defs/status"
+          },
+          "isolated": {
+            "type": "boolean"
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "degraded": {
+      "type": "boolean",
+      "description": "True while a group runs without a healthy backup.",
+      "x-heart-privacy": "public"
+    }
+  }
+}

@@ -41,6 +41,8 @@ pub struct Runtime {
     pub presence: Option<Presence>,
     /// The Gateway's public key, for signed caller headers.
     pub gateway_key: Option<[u8; 32]>,
+    /// The pinned Gateway key that verifies signed caller headers.
+    pub gateway_header_key: Option<Vec<u8>>,
     token: Option<String>,
     workers: AtomicUsize,
     hub: Mutex<Vec<SyncSender<Value>>>,
@@ -68,14 +70,16 @@ impl Runtime {
         // Configured passkeys are seeded into the Core, which keeps every
         // passkey that may prove presence (API Standard 13.2 rule 13).
         let presence = cfg.presence.as_ref().map(|p| Presence::new(&p.rp_id, p.origins.clone(), Vec::new()));
-        let gateway_key = match &cfg.server.gateway_public_key {
+        // The pinned Gateway key: Ed25519 (32 bytes), or P-256 (65 bytes,
+        // uncompressed), which verifies only signed caller headers (HC 4.9.4(1)).
+        let gateway_header_key = match &cfg.server.gateway_public_key {
             Some(k) => {
                 use base64::Engine;
-                let bytes = base64::engine::general_purpose::STANDARD.decode(k).map_err(|e| e.to_string())?;
-                Some(<[u8; 32]>::try_from(bytes).map_err(|_| "gateway_public_key must be 32 bytes")?)
+                Some(base64::engine::general_purpose::STANDARD.decode(k).map_err(|e| e.to_string())?)
             }
             None => None,
         };
+        let gateway_key = gateway_header_key.as_ref().and_then(|b| <[u8; 32]>::try_from(b.as_slice()).ok());
         let mut upstream_keys = std::collections::HashMap::new();
         for u in cfg.reasoning_gateway.iter().flat_map(|r| &r.upstreams) {
             let key = match (&u.api_key_env, &u.api_key_file) {
@@ -103,6 +107,7 @@ impl Runtime {
             upstream_keys,
             presence,
             gateway_key,
+            gateway_header_key,
             token,
             workers: AtomicUsize::new(0),
             hub: Mutex::new(Vec::new()),
@@ -862,11 +867,20 @@ impl Runtime {
         }
         let model = self.cfg.model.as_ref().ok_or("no model configured")?;
         let url = format!("{}/heart/v1/reason", model.gateway_url.trim_end_matches('/'));
-        let mut call = ureq::post(&url).timeout(Duration::from_millis(model.timeout_ms)).set("Heart-Version", "1.0");
+        let mut call = ureq::post(&url)
+            .timeout(Duration::from_millis(model.timeout_ms))
+            .set("Heart-Version", heart_core::version::HEART_VERSION);
         if let Some(token) = &self.token {
             call = call.set("Authorization", &format!("Bearer {token}"));
         }
         let reply = call.send_json(request).map_err(|e| e.to_string())?;
+        // A request that relies on a 1.1 behaviour is answered only by a
+        // gateway that says 1.1 or later (HC 4.4.1(3), (3)(a)).
+        if heart_core::version::relies_on_1_1(request)
+            && !heart_core::version::at_least_1_1(reply.header("Heart-Version"))
+        {
+            return Err("the Reasoning Gateway does not answer as HEART-CORTEX 1.1".to_string());
+        }
         reply.into_json().map_err(|e| e.to_string())
     }
 
@@ -1049,6 +1063,11 @@ impl Runtime {
         if let Some(path) = &self.cfg.supervisor.heartbeat_file {
             let _ = fs::write(path, b"");
         }
+    }
+
+    /// True while a direct-system subscription still wants deliveries.
+    pub fn subscription_wanted(&self, id: &str) -> bool {
+        self.lock().subscription_wanted(id)
     }
 
     pub fn suspend(&self, id: &str) {
@@ -1297,6 +1316,35 @@ impl Runtime {
 
     pub fn set_endpoint(&self, name: &str, value: &str) {
         self.lock().set_endpoint(name, value);
+    }
+
+    /// One MCP message: the Core turns a `tools/call` or `resources/read`
+    /// into its API request, which runs here exactly as the same request to
+    /// the API would (one gate, HC 6.2.4(1)), and then into the MCP answer.
+    pub fn mcp(self: &Arc<Self>, request: heart_core::mcp::McpRequest) -> Response {
+        let step = self.lock().mcp(request, now_ms());
+        match step {
+            heart_core::mcp::McpStep::Reply(r) => r,
+            heart_core::mcp::McpStep::Call { request, pending } => {
+                let answer = crate::server::wait_for(self, request);
+                let mut core = self.lock();
+                let r = core.mcp_finish(pending, answer, now_ms());
+                self.persist(&mut core);
+                r
+            }
+        }
+    }
+
+    /// The RFC 9728 metadata of the MCP endpoint `resource`.
+    /// A Card without `auth.issuer` names the issuer whose tokens heartd checks.
+    pub fn mcp_resource_metadata(&self, resource: &str) -> Value {
+        let mut m = self.lock().mcp_resource_metadata(resource);
+        if m["authorization_servers"].as_array().is_some_and(Vec::is_empty) {
+            if let Some(i) = &self.cfg.auth.issuer {
+                m["authorization_servers"] = serde_json::json!([i]);
+            }
+        }
+        m
     }
 }
 

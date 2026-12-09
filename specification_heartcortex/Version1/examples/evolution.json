@@ -5,7 +5,7 @@
   "type": "heart.evolution",
   "time": "2026-11-07T18:00:00Z",
   "datacontenttype": "application/json",
-  "dataschema": "https://heartcortex.ai/schemas/1.0/evolution.schema.json",
+  "dataschema": "https://heartcortex.ai/schemas/1.1/evolution.schema.json",
   "heartversion": "1.0",
   "heartprivacy": "internal",
   "data": {

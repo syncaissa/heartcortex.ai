@@ -1,0 +1,52 @@
+{
+  "id": "acme-cal-2026-11",
+  "date": "2026-11-30",
+  "by": "Acme Pumps test lab",
+  "model": {
+    "provider": "acme",
+    "model": "acme-llm-7b",
+    "version": "2026.11",
+    "modelDigest": "9f2c4b1e8a7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d"
+  },
+  "predicts": "kept",
+  "judgedBy": "Trial kept by its expect checks",
+  "dataset": {
+    "description": "Bench faults of the pump station simulator",
+    "n": 300,
+    "source": "bench"
+  },
+  "bands": {
+    "low": {
+      "n": 60,
+      "successes": 30,
+      "floor": 0.37
+    },
+    "medium": {
+      "n": 120,
+      "successes": 90,
+      "floor": 0.67
+    },
+    "high": {
+      "n": 120,
+      "successes": 114,
+      "floor": 0.9
+    }
+  },
+  "domain": {
+    "problems": [
+      "sensors.no-reading",
+      "actuators.not-responding"
+    ],
+    "signals": {
+      "tank.level": {
+        "min": 0,
+        "max": 200
+      }
+    }
+  },
+  "metrics": {
+    "ece": 0.04,
+    "bins": 10,
+    "binning": "equal-width"
+  }
+}

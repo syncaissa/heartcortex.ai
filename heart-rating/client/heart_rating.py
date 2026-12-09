@@ -20,7 +20,7 @@ Needs only Python 3.9 or later. Installing `cryptography` lets it verify Card si
 import argparse, base64, datetime, hashlib, http.client, ipaddress, json, math, os, re
 import socket, ssl, sys, urllib.parse, urllib.request, uuid
 
-CLIENT_VERSION = "1.1.0"
+CLIENT_VERSION = "1.2.0"
 FORMAT = "heart-metrics/1"
 LEVELS = {"basic": 1, "connected": 2, "full": 3}
 PASS, FAIL, UNTESTED, NA = "pass", "fail", "untested", "not-applicable"
@@ -481,6 +481,21 @@ def b_authority(r, args):
     return out
 
 
+def b_version_header(r, args):
+    """P3-VERSION-HEADER: Heart-Version is 1.x; a product whose Card shows a member
+    introduced in 1.1 answers 1.1 or a higher 1.x (HC 4.4.1(1), HC 4.4.1(1)(a))."""
+    st, hdrs, raw, js = r.card_response
+    v = hdrs.get("heart-version", "")
+    m = re.fullmatch(r"1\.([0-9]+)", v.strip())
+    if not m:
+        return {"*": (FAIL, f"Card response carries Heart-Version '{v}', not 1.x")}
+    card = r.card or {}
+    used = [k for k in args.get("members11", []) if k in card]
+    if used and int(m.group(1)) < 1:
+        return {"*": (FAIL, f"Card shows 1.1 members ({', '.join(used)}) but Heart-Version is {v}")}
+    return {"*": (PASS, f"Heart-Version {v}")}
+
+
 BUILTINS = {
     "unclaimed-module-501": b_unclaimed_module,
     "fault-codes": b_fault_codes,
@@ -489,6 +504,7 @@ BUILTINS = {
     "signed-card": b_signed_card,
     "receipts": b_receipts,
     "authority-and-approval": b_authority,
+    "version-header": b_version_header,
 }
 
 

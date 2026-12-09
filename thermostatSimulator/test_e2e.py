@@ -4,15 +4,19 @@
 
 Starts the monitor site (heart-monitor/test/serve.mjs, with an in-memory database and an email outbox), runs the
 simulator with every staged fault at 5x speed, signs in with an emailed code, registers the device through the
-site's own form, turns approvals on, and checks for about five minutes that:
+site's own form, turns approvals on, and checks for about seven minutes that:
   * every message the simulator serves is valid against the official schemas (specification_heartcortex/Version1/schemas/1.0);
   * the public views hold nothing but public data, and private views need the owner key;
   * guards refuse what they must: out-of-range setpoints (422), read-only limits (409), a repeat too soon (409);
   * a setpoint change waits for the thermostat's button: an approval with only the key is refused 403
     presence-required, the change stays waiting, and runs after `touch button.press`;
-  * the mock AI's suggestion never runs without a yes: refused with the key, then it expires and nothing changes;
-    its next suggestion runs only after the owner approves it on the monitor site (signed, remote-site);
-  * Stop cancels a waiting change at once, and resuming needs the button;
+  * the mock AI's suggestion never runs without a yes: refused with the key, a press of the button does not approve
+    it, an approval with device-button is refused 403 presence-required (HC 6.3.6(2)(d)), then it expires and
+    nothing changes; its next suggestion runs only after the owner approves it on the monitor site (signed,
+    remote-site);
+  * Stop cancels a waiting change at once, and resuming needs the button (the owner's own request);
+  * after the owner's own night change (the button), a third suggestion runs only after the owner approves it in
+    the HEART app, over its digest (webauthn; in the simulator: app.approve), and a press of the button again does not;
   * every staged fault shows on the owner's page with its standard fault code;
   * no temperature, occupancy or schedule reaches the site, and the page is private until shared.
 
@@ -37,7 +41,7 @@ import e2e  # noqa: E402  the monitor site's own end-to-end helpers (sign in, fo
 import jsonschema  # noqa: E402
 from referencing import Registry, Resource  # noqa: E402
 
-SITE_PORT, API_PORT, RUN_SEC = 8802, 43302, 300
+SITE_PORT, API_PORT, RUN_SEC = 8802, 43302, 420
 e2e.SITE_PORT, e2e.SITE = SITE_PORT, f"http://127.0.0.1:{SITE_PORT}"
 SYS = "org.heartaispec.demo.thermostat"
 STAGED = ["performance.overshoot", "connectivity.link-lost", "power.battery-low", "sensors.stuck", "sensors.out-of-range",
@@ -93,7 +97,7 @@ def main():
         e2e.until(site_up, 20, "the monitor site")
         with open(log_path, "w") as log:
             sim = subprocess.Popen([sys.executable, str(HERE / "thermostatSimulator.py"), "--monitor-url", e2e.SITE,
-                                    "--scenario", "all", "--speed", "5", "--seed", "7", "--duration", str(RUN_SEC),
+                                    "--scenario", "all", "--speed", "5", "--seed", "7", "--duration", str(RUN_SEC + 180),
                                     "--port", str(API_PORT), "--state-file", str(work / "thermostat-monitor.json"),
                                     "--approval-timeout", "60", "--monitor-approvals", "--monitor-approvals-physical"],
                                    stdout=log, stderr=log, cwd=work)
@@ -200,6 +204,16 @@ def main():
         ai1 = ai1 or {"id": "x"}
         s, p = call("POST", f"/heart/v1/actions/{ai1['id']}/decision", {"decision": "approve"}, key)
         check("approving the AI's suggestion with only the key is refused 403 presence-required", s == 403, s)
+        s, p = call("POST", f"/heart/v1/actions/{ai1['id']}/decision",
+                    {"decision": "approve", "presence": {"method": "device-button"}}, key)
+        check("approving the AI's suggestion with device-button is refused 403 presence-required (HC 6.3.6(2)(d))",
+              s == 403 and p.get("code") == "presence-required", f"{s} {p}")
+        if ai1["id"] != "x":
+            (work / "button.press").write_text("")
+            wait(lambda: False, 3)
+        check("a press of the thermostat's button does not approve the AI's suggestion: it still waits",
+              ai1["id"] != "x" and action(ai1["id"])["status"] == "awaiting-approval" and prop("night_setpoint") is None
+              and "never approves the AI's suggestion" in log_path.read_text(), action(ai1["id"]) if ai1["id"] != "x" else "")
         gone = wait(lambda: action(ai1["id"])["status"] == "expired", 90)
         check("unanswered, the AI's suggestion expires and the night temperature is unchanged",
               gone and prop("night_setpoint") is None, action(ai1["id"]) if ai1["id"] != "x" else "no suggestion")
@@ -238,6 +252,34 @@ def main():
         check("after the button, the HEART suggests again",
               wait(lambda: get("/heart/v1/tending/autonomy")["data"]["mode"] == "suggest", 15) and action(resume)["status"] == "succeeded")
 
+        # ---- the owner's own night change (the button), then the AI's next suggestion, approved in the owner's app
+        def own_night():
+            s_, a_ = call("PUT", f"/heart/v1/properties/{SYS}.night_setpoint", {"value": 21}, key)
+            return a_["data"] if s_ == 202 else None
+        mine = wait(own_night, 90) or {"id": "x"}
+        t_own = time.time()
+        (work / "button.press").write_text("")
+        check("the owner's own night change runs after a press of the button (device-button)",
+              wait(lambda: action(mine["id"])["status"] == "succeeded", 15) and prop("night_setpoint") == 21
+              and action(mine["id"])["decision"]["presenceMethod"] == "device-button", mine)
+        ai3 = wait(lambda: ai_waiting(ai2["id"]), 60) or {"id": "x"}
+        if ai3["id"] != "x":
+            (work / "button.press").write_text("")
+            (work / "app.approve").write_text("0" * 64)          # the app approving another digest approves nothing
+            wait(lambda: False, 3)
+        still = action(ai3["id"]) if ai3["id"] != "x" else {}
+        check("the AI's third suggestion: neither the button nor an approval of another digest approves it",
+              still.get("status") == "awaiting-approval" and prop("night_setpoint") == 21, still)
+        # The night setpoint's own guard (one change per 300 simulated s, 60 s here) still applies after any approval:
+        # wait it out, then approve the suggestion then waiting (the AI asks again when one lapses).
+        wait(lambda: False, max(0.0, 64 - (time.time() - t_own)))
+        ai4 = wait(ai_waiting, 60) or {"id": "x"}
+        (work / "app.approve").write_text(ai4.get("digest", "") + "\n")
+        ran = wait(lambda: action(ai4["id"])["status"] == "succeeded", 15) if ai4["id"] != "x" else False
+        a = action(ai4["id"]) if ai4["id"] != "x" else {}
+        check("approved in the owner's app over its digest, it runs, recorded as webauthn",
+              ran and a.get("decision", {}).get("presenceMethod") == "webauthn" and prop("night_setpoint") == 18, a)
+
         # ---- watch until the end
         wait(lambda: False, RUN_SEC - 10 - (time.time() - started))
         invalid = []
@@ -266,8 +308,9 @@ def main():
         check("the device page is private until shared", public_page in (403, 404), f"status {public_page}")
     finally:
         if sim:
+            sim.terminate()           # its --duration leaves slack for the checks above; stop it now they are done
             try:
-                sim.wait(timeout=RUN_SEC + 60)
+                sim.wait(timeout=30)
             except subprocess.TimeoutExpired:
                 sim.kill()
         site.terminate()

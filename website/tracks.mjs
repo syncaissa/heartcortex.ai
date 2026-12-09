@@ -35,7 +35,7 @@ export const TRACK_LINES = {
   "spec/HEART-Warden-1.0.md": "Track 3 only (Stop 3B, and Stop 3C for machines): all of it, if your product runs an AI model on the device itself.",
   "spec/HEART-Security-Rules-Explained-1.0.md": "Track 2: \"In one minute\", \"How to read this\", S3, S4, S5 and S6. Track 3 adds S1 and S2. Section 7 is background.",
   "spec/HEART-Design-Note-1-Brain-and-Heart.md": "Track 3 (Stop 3B): Sections 1 to 5. Section 6 is background.",
-  "spec/KILL-SWITCH-TRACEABILITY.md": "Track 3 (Stop 3B): reference. Every MUST of the kill switch's three documents, with the tests that cite it.",
+  "spec/KILL-SWITCH-TRACEABILITY.md": "Track 3 (Stop 3B): reference. Every rule of the kill switch's three documents, with the tests that cite it.",
 
   // The worked guides
   "guides/README.md": "Every track: pick the guide closest to your product.",
@@ -52,6 +52,12 @@ export const TRACK_LINES = {
   "guides/AC-Temperature-Controller.md": "Track 3 (Stop 3A): HEART Full with heartd beside the control firmware.",
   "guides/Greenhouse-Irrigation.md": "Track 3 (Stop 3B): the brain proposes, a Trial with one approval and automatic undo.",
   "guides/Photo-Editing-Software.md": "Track 3 (Stop 3B): the HEART Core inside an app.",
+};
+
+// The published 1.0 documents (/spec/1.0/), where their 1.0 line differs from the line above. A 1.0 document's own
+// "**Track:**" line still wins.
+export const TRACK_LINES_1_0 = {
+  "spec/KILL-SWITCH-TRACEABILITY.md": "Track 3 (Stop 3B): reference. Every MUST of the kill switch's three documents, with the tests that cite it.",
 };
 
 // The Rust HEART Core serves HEART Full: all of its documents are for Track 3.

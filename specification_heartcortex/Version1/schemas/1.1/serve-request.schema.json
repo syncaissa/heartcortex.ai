@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/serve-request.schema.json",
+  "title": "Serve request",
+  "type": "object",
+  "required": [
+    "text"
+  ],
+  "properties": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "language": {
+      "type": "string"
+    },
+    "dryRun": {
+      "type": "boolean",
+      "default": false
+    },
+    "conversationId": {
+      "type": "string"
+    }
+  }
+}

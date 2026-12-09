@@ -4,7 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, writeFileSync, rmSync, readFileSync, readdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readFileSync, readdirSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import worker from "../FrontEnd/worker.js";
@@ -26,6 +27,9 @@ function publish(bucket, built, old = null, opts = {}) {
 }
 const built = buildArtifacts();
 const first = publish(BUCKET, built);
+// The site's big files, uploaded as website/publish-site-b2.mjs does.
+const siteB2 = JSON.parse(readFileSync(new URL("../FrontEnd/site-b2.json", import.meta.url), "utf8"));
+for (const f of siteB2) b2.put(BUCKET, { name: f.name, type: f.type, data: readFileSync(new URL(`../${f.src}`, import.meta.url)) });
 const env = { ...B2_TEST, B2_BUCKET_NAME: BUCKET,
   SITE_URL: SITE, DEV_LOG_LINKS: "1", AWS_ACCESS_KEY_ID: "AKIATESTTESTTESTTEST", AWS_SECRET_ACCESS_KEY: "test", AWS_REGION: "us-east-1",
   DYNAMODB_ENDPOINT: ENDPOINT, DYNAMODB_TABLE_PREFIX: "heartaispec-", SESSION_SECRET: "test-session-secret-0123456789abcdef",
@@ -63,7 +67,7 @@ test("the home page: what HEART is, the four ways in, and the hamburger menu", a
 
 test("signed in, the menu adds the account and devices on every page, documents included", async () => {
   const cookie = await signIn("reader@example.com");
-  for (const path of ["/", "/spec", "/spec/HEART-API-Standard-1.0.md", "/downloads", "/monitor", "/devices"]) {
+  for (const path of ["/", "/spec", "/spec/1.1/HEART-API-Standard-1.0.md", "/downloads", "/monitor", "/devices"]) {
     const r = await get(path, { Cookie: cookie });
     assert.equal(r.status, 200, path);
     assert.ok(r.text.includes("Signed in as<br><strong>reader@example.com") && r.text.includes('action="/logout"') && r.text.includes('href="/account"'), path);
@@ -80,21 +84,22 @@ test("every document is rendered, with headings, tables and code, and its source
     assert.match(r.text, /<h1 id="/, d);
     assert.doesNotMatch(r.text.replace(/<pre>[\s\S]*?<\/pre>/g, ""), /\]\(|\*\*\w|^#{1,6} /m, `${d}: Markdown left unrendered`);
   }
-  const api = (await get("/spec/HEART-API-Standard-1.0.md")).text;
+  const api = (await get("/spec/1.1/HEART-API-Standard-1.0.md")).text;
   assert.match(api, /<table><thead><tr><th>Code<\/th><th>HTTP<\/th><th>Meaning<\/th>/);
   assert.match(api, /<pre><code>\{\n  &quot;type&quot;: &quot;https:\/\/heartcortex.ai\/problems\/insufficient-clearance&quot;/);
   assert.match(api, /<h3 id="56-errors">/);
-  const raw = await get("/spec/HEART-API-Standard-1.0.md?raw=1");
+  const raw = await get("/spec/1.1/HEART-API-Standard-1.0.md?raw=1");
   assert.match(raw.headers.get("Content-Type"), /text\/markdown/);
   assert.ok(raw.text.startsWith("# "));
 });
 
 test("every link inside every document leads somewhere on the site", async () => {
   const index = await get("/spec");
+  const index10 = await get("/spec/1.0");
   const docsPage = await get("/docs");
   const faults = await get("/faults");
-  const pages = ["/", "/spec", "/docs", "/downloads", "/problems", "/faults", "/system-code", "/system-code/H-04", "/system-code/H-99",
-    ...new Set([...index.text.matchAll(/href="(\/(?:spec|guides)\/[^"]+\.md)"/g), ...docsPage.text.matchAll(/href="(\/[^"#]+\.md)"/g),
+  const pages = ["/", "/spec", "/spec/1.0", "/docs", "/downloads", "/problems", "/problems/1.0", "/problems/plan-required", "/problems/invalid-request", "/faults", "/system-code", "/system-code/H-04", "/system-code/H-99",
+    ...new Set([...index.text.matchAll(/href="(\/(?:spec|guides)\/[^"]+\.md)"/g), ...index10.text.matchAll(/href="(\/spec\/1\.0\/[^"]+\.md)"/g), ...docsPage.text.matchAll(/href="(\/[^"#]+\.md)"/g),
       ...faults.text.matchAll(/href="(\/faults\/[^"]+)"/g)].map((m) => m[1]))];
   assert.ok(docsPage.text.includes('href="/system-code"') && pages.length > 120, "the fault-code pages are reached from /docs, and crawled");
   const broken = new Set(), seen = new Map();
@@ -117,7 +122,7 @@ test("Documentation: every manual is listed, the menu links to it, and the owner
   assert.equal(docs.status, 200);
   for (const f of ["/docs/Understanding-HEART.md", "/docs/Quick-Start.md", "/docs/HEART-Monitor-Owner-Manual.md", "/docs/real-devices/README.md", "/docs/real-devices/Birdhouse-Camera.md", "/docs/real-devices/Pacemaker.md", "/docs/real-devices/Water-Pump-Station.md", "/heart-templates/README.md", "/heart-core-rs/README.md",
     "/heart-rating/README.md", "/ownMonitorServer/README.md", "/heart-monitor/README.md", "/experimentalDocker/REPLICATE.md", "/guides/Thermostat.md",
-    "/thermostatSimulator/README.md", "/spec/HEART-Monitor-1.0.md", "/docs/HEART-for-IoT.md", "/iot-examples/README.md"]) assert.ok(docs.text.includes(`href="${f}"`), f);
+    "/thermostatSimulator/README.md", "/spec/1.1/HEART-Monitor-1.0.md", "/docs/HEART-for-IoT.md", "/iot-examples/README.md"]) assert.ok(docs.text.includes(`href="${f}"`), f);
   assert.match((await get("/")).text, /<a href="\/docs">Documentation<\/a>/, "the menu");
   assert.match((await get("/")).text, /<section class="why"[^>]*><p><strong>Are you building a product with AI inside it\?<\/strong>/, "the opening question on the home page");
   assert.match(docs.text, /<h2 id="u-1-the-problem-heart-solves">1\. The problem HEART solves/, "the seventeen sections are on the page itself");
@@ -137,15 +142,15 @@ test("Documentation: every manual is listed, the menu links to it, and the owner
 });
 
 test("reading tracks: the home page and the standard start with three tracks, and /start leads to the chooser", async () => {
-  const tracks = ["/spec/HEART-Track-1.md", "/spec/HEART-Track-2.md", "/spec/HEART-Track-3.md"];
+  const tracks = ["/spec/1.1/HEART-Track-1.md", "/spec/1.1/HEART-Track-2.md", "/spec/1.1/HEART-Track-3.md"];
   const home = (await get("/")).text;
   assert.ok(home.includes('href="/start"'), "a Start here button");
   assert.match(home, /<h2 id="start">Start here: pick your track<\/h2>/);
   for (const t of tracks) assert.ok(home.includes(`href="${t}"`), t);
   const start = await get("/start");
   assert.equal(start.status, 303);
-  assert.equal(start.headers.get("Location"), "/spec/HEART-Start-Here.md");
-  const chooser = (await get("/spec/HEART-Start-Here.md")).text;
+  assert.equal(start.headers.get("Location"), "/spec/1.1/HEART-Start-Here.md");
+  const chooser = (await get("/spec/1.1/HEART-Start-Here.md")).text;
   for (const t of tracks) assert.ok(chooser.includes(`href="${t.split("/").pop()}"`), `the chooser links to ${t}`);
   assert.match(chooser, /<h2 id="find-your-track">Find your track</);
   const index = (await get("/spec")).text;
@@ -172,15 +177,15 @@ test("every document says which reading tracks read it, and /spec?track=N lists 
   const only = async (n) => (await get(`/spec?track=${n}`)).text;
   const t1 = await only(1), t2 = await only(2), t3 = await only(3);
   assert.match(t1, /<h1>Track 1, the documents<\/h1>/);
-  assert.ok(t1.includes('href="/spec/HEART-Part-1-Basics-1.0.md"') && !t1.includes('href="/spec/HEART-Command-Center-1.0.md"'));
-  assert.ok(t2.includes('href="/spec/HEART-Signal-Tables-1.0.md"') && !t2.includes('href="/spec/HEART-Core-Standard-1.0.md"'));
-  assert.ok(t3.includes('href="/spec/HEART-Command-Center-1.0.md"') && t3.includes('href="/heart-core-rs/README.md"') && !t3.includes('href="/guides/Pacemaker.md"'));
+  assert.ok(t1.includes('href="/spec/1.1/HEART-Part-1-Basics-1.0.md"') && !t1.includes('href="/spec/1.1/HEART-Command-Center-1.0.md"'));
+  assert.ok(t2.includes('href="/spec/1.1/HEART-Signal-Tables-1.0.md"') && !t2.includes('href="/spec/1.1/HEART-Core-Standard-1.0.md"'));
+  assert.ok(t3.includes('href="/spec/1.1/HEART-Command-Center-1.0.md"') && t3.includes('href="/heart-core-rs/README.md"') && !t3.includes('href="/guides/Pacemaker.md"'));
   assert.match(t1, /<span class="trackline">Track 1: &quot;In one minute&quot;, Sections 1, 2, 4 to 7 and 10\./, "each document says which of its sections the track reads");
   assert.equal((await get("/spec?track=7")).text.includes("<h2>Standard</h2>"), true, "an unknown track shows everything");
   // Each document page says which tracks read it, and which of its sections.
-  const cc = (await get("/spec/HEART-Command-Center-1.0.md")).text.match(/<div class="trackbar">[\s\S]*?<\/div>/)[0];
+  const cc = (await get("/spec/1.1/HEART-Command-Center-1.0.md")).text.match(/<div class="trackbar">[\s\S]*?<\/div>/)[0];
   assert.match(cc, /class="trk t3"/); assert.doesNotMatch(cc, /class="trk t[12]"/); assert.ok(cc.includes('href="/start"'));
-  const p1 = (await get("/spec/HEART-Part-1-Basics-1.0.md")).text.match(/<div class="trackbar">[\s\S]*?<\/div>/)[0];
+  const p1 = (await get("/spec/1.1/HEART-Part-1-Basics-1.0.md")).text.match(/<div class="trackbar">[\s\S]*?<\/div>/)[0];
   for (const n of [1, 2, 3]) assert.match(p1, new RegExp(`class="trk t${n}"`));
   // A document's own "**Track:**" line wins over the table in website/tracks.mjs.
   assert.equal(trackLine("spec/HEART-Part-1-Basics-1.0.md", "# Part 1\n\n**Track:** Track 2, all of it.\n"), "Track 2, all of it.");
@@ -273,11 +278,11 @@ test("fault codes: a page for every code in Part 3, found by name or by H-number
     assert.ok(r.text.includes(`HEART <code>${c.code}</code> <span class="tag">${c.h}</span>`), `${c.code}: heading`);
     for (const h of ["Likely causes", "How to fix or prevent it", "What the HEART does by itself", "When to call service", "Related codes"]) assert.ok(r.text.includes(`>${h}</h2>`), `${c.code}: ${h}`);
     for (const rel of c.related) assert.ok(r.text.includes(`href="/faults/${rel}"`), `${c.code}: related ${rel}`);
-    assert.ok(r.text.includes('href="/spec/HEART-Part-3-Information-Model-1.0.md#58-event-types-not-fault-codes"') && r.text.includes('href="/spec/HEART-Part-3-Information-Model-1.0.md#54-the-standard-fault-codes"'), `${c.code}: links to Part 3`);
+    assert.ok(r.text.includes('href="/spec/1.1/HEART-Part-3-Information-Model-1.0.md#58-event-types-not-fault-codes"') && r.text.includes('href="/spec/1.1/HEART-Part-3-Information-Model-1.0.md#54-the-standard-fault-codes"'), `${c.code}: links to Part 3`);
     assert.doesNotMatch(r.text, /<script/);
   }
   // The anchors those links use exist in Part 3's page.
-  const p3 = (await get("/spec/HEART-Part-3-Information-Model-1.0.md")).text;
+  const p3 = (await get("/spec/1.1/HEART-Part-3-Information-Model-1.0.md")).text;
   for (const id of ["54-the-standard-fault-codes", "56-writing-a-code-outside-messages", "57-h-numbers", "58-event-types-not-fault-codes"]) assert.ok(p3.includes(`id="${id}"`), id);
   // An event type is not a fault; an unknown code is not found.
   const ev = await get("/faults/system.started");
@@ -320,7 +325,7 @@ test("fault codes: a page for every code in Part 3, found by name or by H-number
   assert.match((await get("/problems")).text, /href="\/system-code"/);
   assert.match((await get("/")).text, /<a href="\/faults">Fault codes<\/a>/);
   // The data file is served too.
-  const json = await get("/spec/fault-codes/1.0/fault-codes.json");
+  const json = await get("/spec/1.1/fault-codes/1.0/fault-codes.json");
   assert.equal(json.status, 200); assert.equal(JSON.parse(json.text).format, "heart-fault-codes/1");
 });
 
@@ -497,7 +502,7 @@ test("robots.txt, the Monitor's own home, and not-found", async () => {
 });
 
 test("Markdown cannot smuggle in markup or script links", async () => {
-  const r = await get("/spec/HEART-Core-Standard-1.0.md");
+  const r = await get("/spec/1.1/HEART-Core-Standard-1.0.md");
   assert.doesNotMatch(r.text, /<script|javascript:/i);
 });
 
@@ -610,8 +615,18 @@ test("demo simulated devices: every device has a card, a live page with its stor
     assert.match((await get("/monitor/demos/thermostat")).text, /awaiting-approval: the display shows a code/);
     Date.now = () => hour + 9 * 60e3;                         // then a person pressed it
     assert.match((await get("/monitor/demos/thermostat")).text, /a person pressed the thermostat&#39;s button \(device-button\)/);
+    // An AI's suggestion is never approved by the button (Part 6, HC 6.3.6(2)(d)): the owner's app, over its digest.
+    Date.now = () => hour + 31 * 60e3;
+    assert.match((await get("/monitor/demos/thermostat")).text, /a press of the thermostat&#39;s button never approves an AI&#39;s suggestion/);
+    Date.now = () => hour + 45 * 60e3;
+    const th = (await get("/monitor/demos/thermostat")).text;
+    assert.match(th, /approved by the owner in the HEART app, with a passkey over the Action&#39;s digest \(webauthn\)/);
+    assert.equal((th.match(/device-button/g) || []).length, 1, "thermostat: device-button only for the owner's own setpoint change");
+    Date.now = () => hour + 6 * 60e3;
+    assert.match((await get("/monitor/demos/greenhouse")).text, /approved by the owner in the HEART app, with a passkey over the digest \(webauthn\): the Trial starts/);
     Date.now = () => hour + 59 * 60e3;
     const gh = (await get("/monitor/demos/greenhouse")).text;
+    assert.doesNotMatch(gh, /device-button/, "greenhouse: the brain's Proposal is never approved by the button");
     assert.match(gh, /kept: the soil is back/); assert.match(gh, /undone: the stored previous value/); assert.match(gh, /proposed: it never runs/);
     const shop = (await get("/monitor/demos/online-shop")).text;
     assert.match(shop, /denied: maxPerDay/); assert.match(shop, /refused 403 capability-not-allowed/);
@@ -686,4 +701,216 @@ test("demo: the rover is silent between passes, reports its faults at the next p
   } finally {
     Date.now = real;
   }
+});
+
+test("big files come from B2 at their usual addresses, and the Worker stays small", async () => {
+  const vec = await get("/spec/1.1/tools/killswitch/vectors.json");
+  assert.equal(vec.status, 200);
+  assert.match(vec.headers.get("Content-Type"), /^application\/json/);
+  assert.equal(vec.buf.length, readFileSync(new URL("../specification_heartcortex/Version1/tools/killswitch/vectors.json", import.meta.url)).length);
+  assert.ok(JSON.parse(vec.text));
+  const img = await get("/docs/img/11-ask-ai-answer.webp");
+  assert.equal(img.status, 200);
+  assert.equal(img.buf.subarray(0, 4).toString("hex"), "52494646");
+  // The killswitch folder still lists vectors.json, and its README's link to it is kept.
+  const folder = await get("/spec/1.1/tools/killswitch/");
+  assert.match(folder.text, /href="\/spec\/1\.1\/tools\/killswitch\/vectors\.json"/);
+  // Each B2 name carries the file's SHA-1, so a stored file never changes.
+  for (const f of siteB2) assert.match(f.name, new RegExp(`^site/${f.sha1}/[^/]+$`), f.name);
+  const code = readFileSync(new URL("../FrontEnd/worker.js", import.meta.url), "utf8");
+  assert.ok(!code.includes('"spec/1.1/tools/killswitch/vectors.json":"'), "vectors.json is inlined again");
+  // A file missing from B2 is a clean error, not a crash.
+  const e = { ...env, B2_BUCKET_NAME: "empty-bucket" };
+  const r = await worker.fetch(new Request(SITE + "/docs/img/11-ask-ai-answer.webp?x=1", { headers: { "CF-Connecting-IP": "10.0.0.2" } }), e);
+  assert.equal(r.status, 500);
+});
+
+test("documents come from B2: shown as pages, raw on ?raw, a clean page when B2 is down, and the Worker stays small", async () => {
+  const doc = await get("/guides/Birdhouse-Camera.md");
+  assert.equal(doc.status, 200);
+  assert.match(doc.text, /<article class="md">/);
+  const raw = await get("/guides/Birdhouse-Camera.md?raw=1");
+  assert.equal(raw.status, 200);
+  assert.match(raw.headers.get("Content-Type"), /^text\/markdown/);
+  assert.equal(raw.text, readFileSync(new URL("../guides/Birdhouse-Camera.md", import.meta.url), "utf8"));
+  const schema = await get("/schemas/1.0/reason-request.schema.json");
+  assert.equal(schema.status, 200);
+  assert.equal(schema.headers.get("Content-Type"), "application/schema+json");
+  assert.equal(schema.headers.get("Access-Control-Allow-Origin"), "*");
+  const py = await get("/dogCollarSimulator/dogCollarSimulator.py");
+  assert.equal(py.status, 200);
+  assert.match(py.headers.get("Content-Type"), /^text\/plain/);
+  // The Documentation page still names every document by its title, with no call to B2.
+  const before = b2.calls.download;
+  const index = await get("/docs");
+  assert.equal(index.status, 200);
+  assert.match(index.text, /Birdhouse/);
+  assert.equal(b2.calls.download, before, "the Documentation page read from B2");
+  // B2 down (a bucket with nothing in it): a page that says to try again, not a crash.
+  const e = { ...env, B2_BUCKET_NAME: "empty-bucket" };
+  const down = await worker.fetch(new Request(SITE + "/guides/Water-Pump-Station.md", { headers: { "CF-Connecting-IP": "10.0.0.3" } }), e);
+  assert.equal(down.status, 503);
+  assert.match(await down.text(), /Try again in a minute/);
+  // The size guard: the Worker must stay well under Cloudflare's 3 MB (gzipped) free-plan limit.
+  const { gzipSync } = await import("node:zlib");
+  const gz = gzipSync(readFileSync(new URL("../FrontEnd/worker.js", import.meta.url))).length;
+  assert.ok(gz < 1536 * 1024, `FrontEnd/worker.js is ${Math.round(gz / 1024)} KB gzipped: move more files to B2 (website/build.mjs)`);
+});
+
+test("/heart-api and /heart-api/ open the HEART API's README", async () => {
+  for (const p of ["/heart-api", "/heart-api/"]) {
+    const r = await get(p);
+    assert.equal(r.status, 303, p);
+    assert.equal(r.headers.get("Location"), "/heart-api/README.md");
+  }
+  const readme = await get("/heart-api/README.md");
+  assert.equal(readme.status, 200);
+  assert.match(readme.text, /<article class="md">/);
+});
+
+// ---- HEART-CORTEX 1.0 and 1.1 side by side (release of 1.1, 9 Dec 2026)
+
+// The published 1.0 standard, read-only: the frozen 1.0 repository beside this tree, or HEART_SPEC_1_0.
+const SPEC10 = process.env.HEART_SPEC_1_0 ? `${process.env.HEART_SPEC_1_0.replace(/\/$/, "")}/` : fileURLToPath(new URL("../../forGithub/specification_heartcortex/Version1/", import.meta.url));
+const SPEC11 = fileURLToPath(new URL("../specification_heartcortex/Version1/", import.meta.url));
+const filesUnder = (base, dir = "") => readdirSync(join(base, dir), { withFileTypes: true }).flatMap((e) =>
+  /^(__pycache__|node_modules|target|\.git|\.venv)$/.test(e.name) || e.name.endsWith(".pyc") ? [] : e.isDirectory() ? filesUnder(base, dir ? `${dir}/${e.name}` : e.name) : [dir ? `${dir}/${e.name}` : e.name]);
+
+test("versions: every file of 1.0 and of 1.1 is served at /spec/<version>/, byte for byte as in its repository", async () => {
+  for (const [v, base] of [["1.0", SPEC10], ["1.1", SPEC11]]) {
+    const list = filesUnder(base);
+    assert.ok(list.length > (v === "1.0" ? 200 : 300), `${v}: ${list.length} files`);
+    for (const f of list) {
+      const r = await get(`/spec/${v}/${f}${f.endsWith(".md") ? "?raw=1" : ""}`);
+      assert.equal(r.status, 200, `${v}/${f}`);
+      assert.ok(r.buf.equals(readFileSync(join(base, f))), `/spec/${v}/${f} differs from the repository`);
+    }
+  }
+  assert.ok(readFileSync(join(SPEC11, "HC-RULES.md")).length > 0);
+  const rules = await get("/spec/1.1/HC-RULES.md");
+  assert.equal(rules.status, 200); assert.match(rules.text, /<h1 id="[^"]*">HEART-CORTEX rules: the HC register/);
+  assert.equal((await get("/spec/1.0/HC-RULES.md")).status, 404, "1.0 had no HC register");
+  assert.equal((await get("/spec/1.2/README.md")).status, 404);
+});
+
+test("versions: each document of the standard says which version it is, and links to the same document in the other one", async () => {
+  const docs10 = [...(await get("/spec/1.0")).text.matchAll(/href="\/spec\/1\.0\/([^"]+\.md)"/g)].map((m) => m[1]);
+  const docs11 = [...(await get("/spec")).text.matchAll(/href="\/spec\/1\.1\/([^"]+\.md)"/g)].map((m) => m[1]);
+  assert.ok(docs10.length >= 25 && docs11.length > docs10.length, `${docs10.length} and ${docs11.length} documents`);
+  assert.ok(!(await get("/spec/1.0")).text.includes('href="/spec/1.1/HEART-Agents-1.1.md"'), "the 1.0 index lists only 1.0");
+  for (const f of new Set([...docs10, ...docs11])) {
+    for (const v of ["1.0", "1.1"]) {
+      const has = existsSync(join(v === "1.0" ? SPEC10 : SPEC11, f)), r = await get(`/spec/${v}/${f}`);
+      if (!has) { assert.equal(r.status, 404, `${v}/${f}`); continue; }
+      assert.equal(r.status, 200, `${v}/${f}`);
+      const bar = (r.text.match(/<div class="verbar[^"]*">[\s\S]*?<\/div>/) || [""])[0];
+      assert.match(bar, new RegExp(`<b>HEART-CORTEX ${v.replace(".", "\\.")} Candidate</b> ${v === "1.1" ? "current" : "an earlier version, exactly as published"}`), `${v}/${f}: its version`);
+      const other = v === "1.0" ? "1.1" : "1.0", otherHas = existsSync(join(other === "1.0" ? SPEC10 : SPEC11, f));
+      if (otherHas) assert.ok(bar.includes(`href="/spec/${other}/${f}"`), `${v}/${f}: the switch to ${other}`);
+      else assert.match(bar, /New in 1\.1: not in <a href="\/spec\/1\.0">HEART-CORTEX 1\.0 Candidate<\/a>/, `${v}/${f}: new in 1.1`);
+      assert.ok(bar.includes('href="/spec/1.1/HEART-Start-Here.md#changes-from-10-informative"'), `${v}/${f}: Changes from 1.0`);
+      if (v === "1.0") assert.match(r.text, /<title>[^<]*\(HEART-CORTEX 1\.0 Candidate\) · HEART-CORTEX<\/title>/, `${v}/${f}: the title says 1.0`);
+    }
+  }
+  // The changes section the switch links to is there.
+  assert.match((await get("/spec/1.1/HEART-Start-Here.md")).text, /<h2 id="changes-from-10-informative">Changes from 1\.0/);
+  // 1.0's reading tracks lead to 1.0's own track pages.
+  const t10 = (await get("/spec/1.0")).text;
+  for (const n of [1, 2, 3]) assert.ok(t10.includes(`href="/spec/1.0/HEART-Track-${n}.md"`) && t10.includes(`href="/spec/1.0?track=${n}"`), `1.0 track ${n}`);
+  assert.match((await get("/spec/1.0?track=1")).text, /<h1>Track 1, the documents \(HEART-CORTEX 1\.0 Candidate\)<\/h1>/);
+  assert.match((await get("/spec/1.0/KILL-SWITCH-TRACEABILITY.md")).text, /Every MUST of the kill switch/, "1.0 keeps its own track line");
+});
+
+test("versions: the old /spec/<file> addresses lead to the current version, with their query, and /start opens 1.1", async () => {
+  for (const [from, to] of [["/spec/HEART-Part-1-Basics-1.0.md", "/spec/1.1/HEART-Part-1-Basics-1.0.md"], ["/spec/HEART-API-Standard-1.0.md?raw=1", "/spec/1.1/HEART-API-Standard-1.0.md?raw=1"],
+    ["/spec/HC-RULES.md", "/spec/1.1/HC-RULES.md"], ["/spec/README.md", "/spec/1.1/README.md"], ["/spec/openapi/heart-api-1.0.yaml", "/spec/1.1/openapi/heart-api-1.0.yaml"],
+    ["/spec/fault-codes/1.0/fault-codes.json", "/spec/1.1/fault-codes/1.0/fault-codes.json"], ["/spec/schemas/1.0/card.schema.json", "/spec/1.1/schemas/1.0/card.schema.json"],
+    ["/spec/tools/killswitch", "/spec/1.1/tools/killswitch"], ["/spec/HEART-Track-2.md?x=1", "/spec/1.1/HEART-Track-2.md?x=1"]]) {
+    const r = await get(from);
+    assert.equal(r.status, 302, from);
+    assert.equal(r.headers.get("Location"), to, from);
+    assert.equal((await get(to)).status, 200, to);
+  }
+  assert.equal((await get("/spec/HEART-Nothing-1.0.md")).status, 404);
+  const start = await get("/start");
+  assert.equal(start.status, 303); assert.equal(start.headers.get("Location"), "/spec/1.1/HEART-Start-Here.md");
+  for (const p of ["/spec", "/spec/1.1", "/spec/1.1/"]) assert.match((await get(p)).text, /<b>HEART-CORTEX 1\.1 Candidate<\/b> current/, p);
+  assert.match((await get("/spec/1.0/")).text, /<b>HEART-CORTEX 1\.0 Candidate<\/b> an earlier version/);
+});
+
+test("versions: schemas 1.0 and 1.1 at their $ids; the 1.0 schemas are the published ones, unchanged", async () => {
+  for (const [v, base] of [["1.0", join(SPEC10, "schemas/1.0")], ["1.1", join(SPEC11, "schemas/1.1")]]) {
+    const names = readdirSync(base).filter((f) => f.endsWith(".json"));
+    assert.ok(names.length >= 50, `${v}: ${names.length}`);
+    const index = (await get("/spec")).text;
+    for (const n of names) {
+      assert.ok(index.includes(`href="/schemas/${v}/${n}"`), `/spec lists ${v}/${n}`);
+      const r = await get(`/schemas/${v}/${n}`);
+      assert.equal(r.status, 200, `${v}/${n}`);
+      assert.equal(r.headers.get("Content-Type"), "application/schema+json");
+      assert.ok(r.buf.equals(readFileSync(join(base, n))), `${v}/${n}: the bytes`);
+      const id = JSON.parse(r.text).$id;
+      if (id) assert.equal(id, `https://heartcortex.ai/schemas/${v}/${n}`, `${v}/${n}: $id`);
+    }
+  }
+  // This tree's schemas/1.0 is the published 1.0, file for file (the build also stops if not).
+  const here = readdirSync(join(SPEC11, "schemas/1.0")).sort(), there = readdirSync(join(SPEC10, "schemas/1.0")).sort();
+  assert.deepEqual(here, there);
+  for (const n of here) assert.ok(readFileSync(join(SPEC11, "schemas/1.0", n)).equals(readFileSync(join(SPEC10, "schemas/1.0", n))), n);
+  assert.ok(!(await get("/spec/1.0")).text.includes('href="/schemas/1.1/'), "the 1.0 index lists only 1.0 schemas");
+  assert.equal((await get("/schemas/1.1/nope.schema.json")).status, 404);
+  assert.equal((await get("/schemas/1.2/card.schema.json")).status, 404);
+});
+
+test("versions: problem types of 1.1, with 1.0's meaning where it differs, and 1.0's own list", async () => {
+  const cur = (await get("/problems")).text, old = (await get("/problems/1.0")).text;
+  assert.match(cur, /href="\/problems\/1\.0"/); assert.match(old, /href="\/problems"/);
+  const codes = (t) => [...t.matchAll(/href="\/problems\/([a-z-]+)"><code>/g)].map((m) => m[1]);
+  assert.ok(codes(cur).includes("plan-required") && !codes(old).includes("plan-required"));
+  for (const c of codes(old)) assert.ok(codes(cur).includes(c), `${c} is still a problem type`);
+  const plan = (await get("/problems/plan-required")).text;
+  assert.match(plan, /New in HEART-CORTEX 1\.1 Candidate/);
+  const inv = (await get("/problems/invalid-request")).text;
+  assert.match(inv, /<th>In HEART-CORTEX 1\.0 Candidate<\/th><td>HTTP 400: Body or parameters fail the schema\./);
+  assert.doesNotMatch((await get("/problems/not-found")).text, /In HEART-CORTEX 1\.0|New in/, "unchanged: one meaning");
+  for (const c of ["not-implemented", "insufficient-clearance"]) assert.equal((await get(`/problems/${c}`)).status, 200, `${c}: cited by the papers`);
+});
+
+test("versions: the home page and Documentation say 1.1 is current, with Changes from 1.0 and a link to 1.0", async () => {
+  for (const p of ["/", "/docs"]) {
+    const t = (await get(p)).text;
+    assert.match(t, /Current: HEART-CORTEX 1\.1 Candidate\./, p);
+    assert.ok(t.includes('href="/spec/1.1/HEART-Start-Here.md#changes-from-10-informative"'), `${p}: Changes from 1.0`);
+    assert.ok(t.includes('href="/spec/1.0"'), `${p}: the 1.0 standard`);
+  }
+});
+
+test("pre-rendered: no page renders a document's Markdown when asked for it; big files go into the page as stored bytes", async () => {
+  // website/build.mjs renders every document and escapes every demo program; a page adds only its bars. Any Markdown a
+  // page still renders on a request (a demo's README sections) must stay small. Measured CPU: node --expose-gc website/measure-cpu.mjs
+  const LIMIT = 16 * 1024;
+  const pages = new Set(["/", "/spec", "/spec/1.0", "/docs", "/problems", "/problems/1.0", "/faults", "/monitor/demos"]);
+  for (const p of ["/spec", "/spec/1.0", "/docs", "/monitor/demos"]) for (const [, h] of (await get(p)).text.matchAll(/href="(\/[^"#?]+)"/g)) if (/\.md$|^\/monitor\/demos\/[a-z0-9-]+(\/inside)?$/.test(h)) pages.add(h);
+  assert.ok(pages.size > 120, `${pages.size} pages`);
+  const big = [];
+  for (const p of pages) {
+    await get(p);                                                                   // B2 read and cached first
+    globalThis.__heartMarkdownLog = [];
+    const r = await get(p);
+    const rendered = globalThis.__heartMarkdownLog; delete globalThis.__heartMarkdownLog;
+    assert.equal(r.status, 200, p);
+    if (/\.md$/.test(p) && rendered.length) big.push(`${p}: a document rendered on request (${rendered.join(", ")} bytes)`);
+    for (const n of rendered) if (n > LIMIT) big.push(`${p}: ${n} bytes of Markdown rendered on request`);
+  }
+  assert.deepEqual(big, []);
+  // The same page as rendering it then: HC-RULES.md, with its title, version bar, contents and last rule.
+  const rules = (await get("/spec/1.1/HC-RULES.md")).text, md = readFileSync(join(SPEC11, "HC-RULES.md"), "utf8");
+  assert.match(rules, /<\/h1><div class="verbar">/);
+  assert.match(rules, /<nav class="toc" aria-label="On this page"><b>On this page<\/b><a class="l2" href="#/);
+  assert.ok(rules.endsWith("</footer></body></html>") && !rules.includes("\u0000"), "the stored bytes sit inside the page");
+  const lastRule = [...md.matchAll(/\*\*(HC [0-9.]+\([0-9a-z()]+\))\*\*/g)].at(-1)[1];
+  assert.ok(rules.includes(lastRule), lastRule);
+  const inside = (await get("/monitor/demos/greenhouse/inside")).text;
+  assert.match(inside, /<pre class="code">#!\/usr\/bin\/env python3|<pre class="code">[^<]*&quot;|<pre class="code">/);
+  assert.ok(inside.includes(readFileSync(new URL("../greenhouseSimulator/greenhouseSimulator.py", import.meta.url), "utf8").split("\n").slice(-3).join("\n").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;")), "the whole program, escaped");
 });

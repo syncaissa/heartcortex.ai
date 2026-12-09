@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/software.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/software.schema.json",
   "title": "software",
   "type": "object",
   "required": [],
@@ -28,6 +28,13 @@
               "model",
               "library"
             ]
+          },
+          "modelDigest": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "For a package of kind model: the fingerprint it installs (HEART Model Lifecycle 1.1, Section 3.1)."
+          },
+          "aibomSha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
           }
         }
       },
@@ -92,6 +99,17 @@
           "security": {
             "type": "boolean",
             "description": "True if it fixes a security problem."
+          },
+          "modelDigest": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "For a package of kind model: the fingerprint it installs (HEART Model Lifecycle 1.1, Section 3.1)."
+          },
+          "aibomSha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          },
+          "recalled": {
+            "type": "boolean",
+            "description": "The maker recalled this version (HEART Model Lifecycle 1.1, Section 3.5)."
           }
         }
       }

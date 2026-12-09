@@ -9,6 +9,7 @@ authors.workspace = true
 repository.workspace = true
 keywords.workspace = true
 categories = ["embedded", "network-programming"]
+default-run = "heartd"
 
 [dependencies]
 heart-core = { path = "../heart-core" }

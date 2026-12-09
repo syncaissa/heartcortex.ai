@@ -38,8 +38,10 @@ pub mod lifecycle;
 pub mod log;
 pub mod machine;
 mod manage;
+pub mod mcp;
 mod mission;
 mod modules;
+pub mod oversight;
 pub mod pake;
 mod presence;
 pub mod privacy;
@@ -55,6 +57,7 @@ mod timing;
 pub mod trial;
 mod trust;
 pub mod upkeep;
+pub mod version;
 pub mod vocab;
 pub mod warden;
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/signer-certificate.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/signer-certificate.schema.json",
   "title": "signer certificate",
   "description": "A short-lived (24 hours), logged certificate for an online key of a Command Center or cut authority, or a certificate for a witness key (one year, no log proof needed), signed by a threshold root key (API Standard 7.4 rule 16; HEART Command Center 1.0, Section 4.2). The root signature is an ordinary Ed25519 signature made together by k of the root's n key holders with FROST (RFC 9591), so a device checks it like any other.",
   "type": "object",
@@ -61,10 +61,11 @@
               "lift",
               "answer",
               "decision",
-              "witness"
+              "witness",
+              "release"
             ]
           },
-          "description": "Exactly one job per key (API Standard 7.4 rules 16 and 17): lease, cut (device: and owner: scopes only), wide-cut (broad scopes; a key in a hardware token that signs only after a person's touch), lift, answer, decision (Monitor decisions) or witness. A system refuses a key certified for one job while it holds, or has seen in a message, a certificate naming that key for another.",
+          "description": "Exactly one job per key (API Standard 7.4 rules 16 and 17): lease, cut (device: and owner: scopes only), wide-cut (broad scopes; a key in a hardware token that signs only after a person's touch), lift, answer, decision (Monitor decisions), witness, or release (a maker's release key, HEART Command Center 1.0, Section 6.5). A system refuses a key certified for one job while it holds, or has seen in a message, a certificate naming that key for another.",
           "maxItems": 1
         },
         "scopes": {

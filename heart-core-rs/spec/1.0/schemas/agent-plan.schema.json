@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/agent-plan.schema.json",
+  "title": "Agent plan",
+  "description": "An AI agent's Plan (HEART Agents 1.1, Section 3.1): the body of POST /heart/v1/agents/{id}/plans and the answer of GET /heart/v1/agents/plans/{planId}. Never public.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "steps",
+    "approval",
+    "expiresAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "agent": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "onBehalfOf": {
+      "type": "string",
+      "x-heart-privacy": "private"
+    },
+    "goal": {
+      "type": "string",
+      "maxLength": 2000,
+      "x-heart-privacy": "private",
+      "description": "Text a model wrote; shown as such, never authority."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "target"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "actionId": {
+            "$ref": "common.schema.json#/$defs/uuid"
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "arguments": {
+            "type": "object"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "bounds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "requires": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "$ref": "common.schema.json#/$defs/check"
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "actionId",
+              "arguments"
+            ]
+          },
+          {
+            "required": [
+              "reason"
+            ],
+            "not": {
+              "required": [
+                "actionId"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "endState": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "common.schema.json#/$defs/check"
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxSteps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxToolCalls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxWallSec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxEnergyWh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxModelCost": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "expiresAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "approval": {
+      "enum": [
+        "plan",
+        "per-step"
+      ]
+    },
+    "digest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "awaiting-approval",
+        "approved",
+        "completed",
+        "failed",
+        "superseded",
+        "expired",
+        "stopped",
+        "cancelled"
+      ]
+    },
+    "approvedBy": {
+      "type": "string",
+      "x-heart-privacy": "private"
+    }
+  }
+}

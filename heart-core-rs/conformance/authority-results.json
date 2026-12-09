@@ -2,7 +2,7 @@
  "passed": 7,
  "total": 7,
  "measures": {
-  "authority_link_loss_s": 0.501
+  "authority_link_loss_s": 0.601
  },
  "tests": [
   {

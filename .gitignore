@@ -13,3 +13,6 @@ heart-core-rs/examples/pump-station/state.json
 heart-core-rs/examples/pump-station/state.tmp
 .env
 *.env
+
+# The site's files for B2, written by website/build.mjs (uploaded by website/publish-site-b2.mjs, not published here)
+FrontEnd/site-b2-files/

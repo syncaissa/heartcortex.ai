@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/drift.schema.json",
+  "title": "Drift record",
+  "description": "A model's drift metrics and record (HEART Model Lifecycle 1.1, Section 5.3), message type heart.drift. Never public.",
+  "type": "object",
+  "x-heart-privacy": "internal",
+  "required": [
+    "id",
+    "purpose",
+    "modelDigest",
+    "state"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "modelDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "state": {
+      "enum": [
+        "warn",
+        "limit",
+        "cleared"
+      ]
+    },
+    "baseline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "warn": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "window": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "to": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "values": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/uuid"
+      }
+    },
+    "probes": {
+      "type": "array",
+      "x-heart-privacy": "private",
+      "items": {
+        "type": "object",
+        "properties": {
+          "input": {},
+          "answer": {},
+          "score": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "keptUntil": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "clearedBy": {
+      "type": "string",
+      "x-heart-privacy": "private"
+    }
+  }
+}

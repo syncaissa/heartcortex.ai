@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/log.schema.json",
+  "title": "log",
+  "type": "object",
+  "required": [
+    "sequence",
+    "time"
+  ],
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "x-heart-privacy": "public"
+    },
+    "time": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "public"
+    },
+    "severity": {
+      "$ref": "common.schema.json#/$defs/severity",
+      "x-heart-privacy": "public"
+    },
+    "component": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "message": {
+      "type": "string",
+      "x-heart-privacy": "internal"
+    },
+    "attributes": {
+      "type": "object",
+      "x-heart-privacy": "private"
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    }
+  }
+}

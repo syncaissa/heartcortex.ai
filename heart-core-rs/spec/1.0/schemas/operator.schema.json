@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/operator.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/operator.schema.json",
   "title": "operator",
   "description": "GET /heart/v1/operator (Module operator: who is at the controls. Everything about a person is private. API Standard 13.2 rule 27).",
   "type": "object",

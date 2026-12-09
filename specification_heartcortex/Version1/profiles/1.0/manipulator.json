@@ -1,0 +1,154 @@
+{
+  "name": "manipulator",
+  "version": "1.0",
+  "title": "Manipulators and humanoids driven by a motion policy",
+  "kinds": [
+    "Collaborative robot arms driven by a motion policy",
+    "Mobile manipulators",
+    "Humanoid robots",
+    "Legged robots with arms"
+  ],
+  "requiredModules": [
+    "authority",
+    "safety",
+    "motion",
+    "zones",
+    "permits",
+    "recorder",
+    "tools"
+  ],
+  "recommendedModules": [
+    "mission",
+    "power",
+    "maps",
+    "operator",
+    "environment"
+  ],
+  "limits": {
+    "maxLeaseSec": 1,
+    "maxValidSec": 1,
+    "armWindowSec": 30
+  },
+  "expiringCommands": "physical",
+  "hazardous": [
+    "postLocalizationReset"
+  ],
+  "missions": {
+    "hazardousSteps": "live"
+  },
+  "onLinkLoss": {
+    "remote": "hold",
+    "fleet": "hold",
+    "autonomy": "hold"
+  },
+  "stopCategory": 2,
+  "brain": {
+    "minWardenClass": "KS-3",
+    "maxLeaseSec": 60,
+    "offlineMaxSec": 300,
+    "minimalRiskCondition": "Ends the motion policy; its own controller keeps balance and grip, holds or sets down its load, and reaches a stable posture with power kept on",
+    "brainlessService": "Keeps balance, holds or sets down what it carries, stops for people, obeys stop requests, remote driving and lockout, and runs approved skills that use no motion policy"
+  },
+  "physicalAI": {
+    "maxChunkMs": 1000,
+    "maxTakeoverMs": 100,
+    "offlineMotion": false,
+    "people": [
+      "ssm",
+      "pfl",
+      "ssm-pfl"
+    ],
+    "phases": [
+      "standing",
+      "walking",
+      "carrying",
+      "holding",
+      "reaching",
+      "contact-task"
+    ]
+  },
+  "mappings": [
+    {
+      "standard": "ISO 10218-1:2025",
+      "item": "safety-rated limits of the robot",
+      "heart": "outside HEART: the safety limits (Physical AI 1.1, Section 2.4 rule 5)"
+    },
+    {
+      "standard": "ISO 10218-2:2025",
+      "item": "collaborative applications: monitored stop, hand guiding, speed and separation monitoring, power and force limiting",
+      "heart": "outside HEART; a motion envelope's people member names which apply (Physical AI 1.1, Section 5.1)"
+    },
+    {
+      "standard": "ISO/TS 15066:2016",
+      "item": "protective separation distance; body-region limits for power and force",
+      "heart": "computed and enforced by the machine; envelope force and power within them",
+      "note": "never by the AI (Physical AI 1.1, Section 5.2)"
+    },
+    {
+      "standard": "ISO 13482:2014",
+      "item": "personal care robots",
+      "heart": "outside HEART"
+    },
+    {
+      "standard": "IEC 60204-1",
+      "item": "stop categories 0, 1, 2",
+      "heart": "stopCategory 2 by default; the controller decides how a dynamically stable machine stops"
+    },
+    {
+      "standard": "ISO 13849-1:2023, IEC 62061, IEC 61508",
+      "item": "performance level, safety integrity level",
+      "heart": "required of the envelope guard only where the hazard analysis credits it",
+      "note": "never of HEART (Part 6, Section 9 rule 1)"
+    },
+    {
+      "standard": "ASTM F3269-21",
+      "item": "run-time assurance: monitor, recovery control function, switch",
+      "heart": "envelope guard, fallback controller, takeover"
+    },
+    {
+      "standard": "ISO 25785-1 (in development)",
+      "item": "industrial mobile robots with actively controlled stability",
+      "heart": "dynamically stable machines (Physical AI 1.1, Section 4)",
+      "note": "cited for direction only"
+    }
+  ],
+  "tests": [
+    "P6-AUTH-ONE",
+    "P6-AUTH-LEASE",
+    "P6-AUTH-RECLAIM",
+    "P6-STOP-PASS",
+    "P6-STOP-NORELEASE",
+    "P6-LOCKOUT",
+    "P6-ZONE-WIDEN",
+    "P6-HAZ-ARM",
+    "P6-HAZ-NOAUTO",
+    "P4-TIME-EXPIRED",
+    "P4-RECORDER-FREEZE",
+    "P6-SAFE-CUT",
+    "P6-AI-CONFINED",
+    "P6-NO-CREDIT",
+    "P8-PROFILE-MODULES",
+    "P8-PROFILE-LIMITS",
+    "P8-PHYS-ROLE",
+    "P8-PHYS-SKILL",
+    "P8-PHYS-VISIBLE",
+    "P8-PHYS-ENVELOPE-LIMITS",
+    "P8-PHYS-ENVELOPE-CHANGE",
+    "P8-PHYS-GUARD",
+    "P8-PHYS-SAFETY-LIMITS",
+    "P8-PHYS-CHUNK-CHECK",
+    "P8-PHYS-CHUNK-EXPIRE",
+    "P8-PHYS-CHUNK-BIND",
+    "P8-PHYS-CHUNK-PATH",
+    "P8-PHYS-CHUNK-STOP",
+    "P8-PHYS-TAKEOVER",
+    "P8-PHYS-MRC-PHASE",
+    "P8-PHYS-PEOPLE",
+    "P8-PHYS-CONTACT",
+    "P8-PHYS-NEVER",
+    "P8-PHYS-MODEL-ARTEFACT",
+    "P8-PHYS-DEADLINE",
+    "P8-PHYS-AI-UNWELL",
+    "P8-PHYS-INDEPENDENT"
+  ]
+}

@@ -1,12 +1,12 @@
 {
- "passed": 26,
- "total": 26,
+ "passed": 28,
+ "total": 28,
  "measures": {
-  "join_messages_per_sec": 185,
+  "join_messages_per_sec": 532,
   "systems": 2000,
-  "pushed_pulse_tls_ms_p50": 4.12,
-  "gateway_rss_before_kb": 22104,
-  "gateway_rss_2000_kb": 114808
+  "pushed_pulse_tls_ms_p50": 3.67,
+  "gateway_rss_before_kb": 12472,
+  "gateway_rss_2000_kb": 105540
  },
  "tests": [
   {
@@ -38,6 +38,10 @@
    "passed": true
   },
   {
+   "name": "P4-GATEWAY-HEADER-AGE (HC 4.9.4(1)): a correctly signed set of caller headers more than 60 s old is refused with 401",
+   "passed": true
+  },
+  {
    "name": "Pushed: a browser-style system is served from what it sent",
    "passed": true
   },
@@ -47,6 +51,10 @@
   },
   {
    "name": "Pushed: the Gateway serves its subscriptions, with the handshake, signed deliveries at each subscriber's clearance, pause and removal",
+   "passed": true
+  },
+  {
+   "name": "Pushed: a subscription change by an AI or a peer waits for a person's approval at the Gateway (P6-GATE; HC 6.2.4(2), HC 14.5.1(2))",
    "passed": true
   },
   {

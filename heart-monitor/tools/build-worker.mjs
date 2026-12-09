@@ -8,7 +8,7 @@ const root = new URL("../", import.meta.url);
 const part3 = readFileSync(new URL("../specification_heartcortex/Version1/HEART-Part-3-Information-Model-1.0.md", root), "utf8");
 // Only the fault-code tables (Section 5.4, rows "code | H-number | meaning"): event types (Section 5.8) are not faults.
 const codes = {};
-for (const m of part3.matchAll(/^\| `([a-z0-9]+\.[a-z0-9-]+)` \| H-\d{5} \| (.+?) \|\s*$/gm)) codes[m[1]] = m[2].replace(/\s*\((Part \d+|HEART Core|API Standard)[^)]*\)/g, "").trim();
+for (const m of part3.matchAll(/^\| `([a-z0-9]+\.[a-z0-9-]+)` \| H-\d{5} \| (.+?) \|\s*$/gm)) codes[m[1]] = m[2].replace(/\*\*HC [0-9.]+\([0-9.]+\)(?:\([a-z]\))?\*\*(?: \*\[[^\]]*\]\*)? ?/g, "").replace(/\s*\((Part \d+|HEART Core|API Standard)[^)]*\)/g, "").trim();
 if (Object.keys(codes).length < 50) throw new Error("could not read the fault-code tables in Part 3");
 const src = readFileSync(new URL("src/worker.src.js", root), "utf8");
 if (!src.includes("/*FAULT_CODES*/ {}")) throw new Error("marker missing");

@@ -2,7 +2,7 @@
 
 Reference implementation of the [HEART Core Standard](spec/README.md): a small embedded AI runtime that understands the whole HEART API and uses it to serve people, other systems and the product it lives in.
 
-> **Status: early reference implementation (0.12.0).** It passes its own conformance suite against simulated devices and a mock model. It has not been tested on physical hardware, with a real language model, or by an independent party. Do not use it in a safety function or a real-time control loop.
+> **Status: early reference implementation (0.13.0, HEART-CORTEX 1.1).** It passes its own conformance suite against simulated devices and a mock model. It has not been tested on physical hardware, with a real language model, or by an independent party. Do not use it in a safety function or a real-time control loop.
 
 ## What it does
 
@@ -19,6 +19,7 @@ Reference implementation of the [HEART Core Standard](spec/README.md): a small e
 - Keeps **hazardous commands** to people, with `[safety]`: never automatic, armed by approval and fired by the same person within a window, preconditions read live at both steps, two people and qualifications where needed; stop requests go to the controller with no approval, and HEART never releases the safety system's own stops (API Standard 6.3 rule 6, 13.2 rule 25).
 - Carries out **missions**, with `[mission]`: a plan approved once, tried first on the machine's twin, run step by step with every step still checked and hazardous steps still waiting for a person, and kept across restarts. Under a profile that selects it (`space`), a hazardous step is pre-approved: two people approve that step on the ground after the twin's simulation, and the mission fires it at its time, once, only inside its window and only if its preconditions still hold (13.2 rule 26.9); and refuses **commands that arrive too late** (`Heart-Valid-Until`) (API Standard 6.3 rules 7 and 8, 13.2 rule 26).
 - Enforces **product profiles** (Part 8): a Card that claims `mobile-robot` or `space` and breaks it is refused at start with the requirement and the value (`heartd check` lists every problem); the profile's limits and link-loss policy fill what the Card leaves out; its hazardous operations are armed, then fired; under `space` every physical request must expire.
+- Offers its capabilities as **MCP tools** (Model Context Protocol, revision 2026-07-28) at `/heart/v1/mcp`, published as `endpoints.mcp`. Every `tools/call` is the same `invoke` request, so it passes the same gate, approval and audit. A call that needs approval answers with the Action `id`. Nothing of the kill switch is reachable through MCP. `heart-mcp-stdio` serves local stdio clients with the token in `HEART_TOKEN`. See [`docs/MCP.md`](docs/MCP.md) (HEART Agents 1.1, Section 15).
 - Gives machines **standard modules**, with `[machine]`: motion, zones, maps, tools, power, redundancy, a black box, the operator, lockouts and the environment, with one rule above all: while a lockout is in place, nothing physical runs (API Standard 13.2 rule 27).
 
 ## Layout
@@ -70,6 +71,7 @@ Other commands:
 | `heartd check <config>` | Validate a configuration |
 | `heartd supervise <config>` | Run under the built-in watchdog |
 | `heartd gateway <config>` | Run a HEART Gateway (see `examples/gateway`) |
+| `heart-mcp-stdio [url]` | MCP stdio server for local clients: relays to `endpoints.mcp` with `HEART_TOKEN` ([`docs/MCP.md`](docs/MCP.md)) |
 
 ## Results
 
@@ -77,9 +79,10 @@ From the suites in `conformance/` on a 2-core Linux x86-64 virtual machine. Full
 
 | Measure | Result |
 |---|---|
-| Unit, behaviour and property tests (`cargo test --workspace`) | 651 passed |
-| End-to-end tests, daemon | 83 of 83 passed |
-| End-to-end tests, Gateway | 26 of 26 passed |
+| Unit, behaviour and property tests (`cargo test --workspace`) | 709 passed |
+| End-to-end tests, daemon | 84 of 84 passed |
+| End-to-end: MCP server (`conformance/mcp.py`) | 8 of 8 |
+| End-to-end tests, Gateway | 28 of 28 passed |
 | End-to-end: brain switch, governance | 8 of 8 each |
 | End-to-end: kill switch against a hostile Command Center | 9 of 9 |
 | End-to-end: the Sannata Syndrome | 18 of 18 |
@@ -122,6 +125,7 @@ python3 conformance/run.py
 python3 conformance/gateway.py
 python3 conformance/brain.py && python3 conformance/warden.py && python3 conformance/governance.py
 python3 conformance/killswitch.py && python3 conformance/sannata.py   # sannata.py needs libfaketime
+python3 conformance/mcp.py
 sh formal/trace/run.sh
 TLA2TOOLS=/path/to/tla2tools.jar formal/check.sh
 node conformance/wasm.mjs

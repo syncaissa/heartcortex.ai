@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/profile.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/profile.schema.json",
   "title": "profile",
   "description": "A product profile (Part 8, Section 2): what HEART means for one kind of machine. A profile only tightens HEART: it never loosens a rule of the API Standard or of Parts 1 to 6, and never puts HEART in a safety chain. It may select a mechanism the API Standard defines for long-delay operation (missions.hazardousSteps), never invent or loosen one. The maxima below are the standard's own, so a profile file cannot ask for more.",
   "type": "object",
@@ -235,6 +235,19 @@
               }
             }
           }
+        },
+        "ccCutCategory": {
+          "enum": [
+            "soft",
+            "controlled"
+          ],
+          "description": "The one category of every cut the Command Center sends a system claiming the profile, drills and tripwires included (HEART Command Center 1.0, Section 12 rule 7). Default controlled. A Command Center cut is never hard."
+        },
+        "lapseEraseSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600,
+          "description": "A lapse of the lease longer than this erases the brain's store (API Standard 7.4 rule 24). Only lowers the standard's 1 hour."
         }
       }
     },
@@ -277,6 +290,49 @@
         "pattern": "^(P[2-9]|SEC)-[A-Z0-9-]+$"
       },
       "description": "Part 9 tests a system claiming the profile MUST pass, where they apply to it."
+    },
+    "physicalAI": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Optional physical AI fit (Part 8, Section 2; HEART Physical AI 1.1). Every member only tightens.",
+      "properties": {
+        "maxChunkMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "maxTakeoverMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "offlineMotion": {
+          "type": "boolean"
+        },
+        "people": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "absent",
+              "ssm",
+              "pfl",
+              "ssm-pfl"
+            ]
+          }
+        },
+        "phases": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,31}$"
+          }
+        }
+      }
     }
   }
 }

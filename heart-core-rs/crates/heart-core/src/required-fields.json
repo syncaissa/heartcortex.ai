@@ -1,0 +1,572 @@
+{
+  "action": [
+    "/agent/id",
+    "/agent/lineage",
+    "/allowlistEntry/envelope/arguments",
+    "/allowlistEntry/initiators",
+    "/allowlistEntry/target",
+    "/approvals/*/at",
+    "/approvals/*/by",
+    "/awaitingPresence/method",
+    "/awaitingPresence/until",
+    "/basisCheck/checkedAt",
+    "/basisCheck/confirmed",
+    "/basisCheck/inputs",
+    "/basisCheck/inputs/*/group",
+    "/basisCheck/inputs/*/id",
+    "/basisCheck/inputs/*/kind",
+    "/basisCheck/inputs/*/state",
+    "/brief/aiText",
+    "/brief/aiText/withheld",
+    "/brief/alternatives",
+    "/brief/alternatives/*/kind",
+    "/brief/alternatives/*/line",
+    "/brief/digest",
+    "/brief/expect/*/check/op",
+    "/brief/expect/*/check/signal",
+    "/brief/expect/*/check/value",
+    "/brief/judgement",
+    "/brief/template",
+    "/brief/undo",
+    "/brief/what",
+    "/brief/what/risk",
+    "/brief/what/target",
+    "/brief/who",
+    "/brief/why",
+    "/brief/why/claims/*/kind",
+    "/brief/why/claims/*/text",
+    "/createdAt",
+    "/decision/at",
+    "/decision/decision",
+    "/id",
+    "/initiator/kind",
+    "/risk",
+    "/stages/*/at",
+    "/stages/*/stage",
+    "/status",
+    "/vetting/tools/*/name",
+    "/vetting/tools/*/outsideDefinition"
+  ],
+  "agent": [
+    "/definition",
+    "/id",
+    "/lineage",
+    "/principal",
+    "/status"
+  ],
+  "aipolicy": [
+    "/tools/*/digest",
+    "/tools/*/name",
+    "/tools/*/risk",
+    "/tools/*/route",
+    "/tools/*/source"
+  ],
+  "arrhythmia": [
+    "/cause/confidence",
+    "/cause/text",
+    "/code",
+    "/detectedAt",
+    "/escalation/at",
+    "/escalation/reason",
+    "/id",
+    "/severity",
+    "/status"
+  ],
+  "artifact": [
+    "/id",
+    "/kind",
+    "/privacy"
+  ],
+  "audit": [
+    "/category",
+    "/sequence",
+    "/time"
+  ],
+  "authority": [
+    "/holder/kind",
+    "/holder/leased",
+    "/lastLoss/at",
+    "/lastLoss/kind",
+    "/lastLoss/policy",
+    "/offer/to",
+    "/offer/to/kind",
+    "/offer/to/principal",
+    "/offer/until",
+    "/state"
+  ],
+  "brain": [
+    "/commandCenter/keys",
+    "/commandCenter/keys/answer",
+    "/commandCenter/keys/cut",
+    "/commandCenter/keys/lease",
+    "/commandCenter/keys/lift",
+    "/commandCenter/url",
+    "/commandCenterNext/keys",
+    "/commandCenterNext/keys/answer",
+    "/commandCenterNext/keys/cut",
+    "/commandCenterNext/keys/lease",
+    "/commandCenterNext/keys/lift",
+    "/commandCenterNext/since",
+    "/commandCenterNext/url",
+    "/cuts/*/by",
+    "/cuts/*/id",
+    "/cuts/*/kind",
+    "/cuts/*/scope",
+    "/lease/expiresAt",
+    "/lease/id",
+    "/lease/models",
+    "/lease/models/*/id",
+    "/lease/models/*/version",
+    "/lease/uses",
+    "/offline/enabled",
+    "/pendingLifts/*/cut",
+    "/pendingLifts/*/id",
+    "/state",
+    "/warden/class",
+    "/warden/key",
+    "/warden/power",
+    "/warden/state"
+  ],
+  "card": [
+    "/agents/cumulative/*/argument",
+    "/agents/cumulative/*/target",
+    "/agents/cumulative/*/windowSec",
+    "/agents/invariants/*/forbid",
+    "/agents/invariants/*/forbid/*/op",
+    "/agents/invariants/*/forbid/*/signal",
+    "/agents/invariants/*/forbid/*/value",
+    "/agents/invariants/*/id",
+    "/ai/models/*/aibom/sha256",
+    "/ai/models/*/modelDigest",
+    "/ai/models/*/purpose",
+    "/autonomy/higher/*/areas",
+    "/autonomy/higher/*/level",
+    "/autonomy/level",
+    "/bindings",
+    "/brain/commandCenter",
+    "/brain/commandCenter/keys",
+    "/brain/commandCenter/keys/answer",
+    "/brain/commandCenter/keys/cut",
+    "/brain/commandCenter/keys/lease",
+    "/brain/commandCenter/keys/lift",
+    "/brain/commandCenter/url",
+    "/brain/cutAuthorities/*/by",
+    "/brain/cutAuthorities/*/id",
+    "/brain/cutAuthorities/*/key",
+    "/brain/models/*/id",
+    "/brain/offline/maxSec",
+    "/brain/root/k",
+    "/brain/root/key",
+    "/brain/root/n",
+    "/brain/root/witnessCertificates/*/certificate",
+    "/brain/root/witnessCertificates/*/certificate/for",
+    "/brain/root/witnessCertificates/*/certificate/key",
+    "/brain/root/witnessCertificates/*/certificate/notAfter",
+    "/brain/root/witnessCertificates/*/certificate/notBefore",
+    "/brain/root/witnessCertificates/*/certificate/root",
+    "/brain/root/witnessCertificates/*/certificate/scopes",
+    "/brain/root/witnessCertificates/*/certificate/serial",
+    "/brain/root/witnessCertificates/*/log/entry",
+    "/brain/root/witnessCertificates/*/log/head",
+    "/brain/root/witnessCertificates/*/log/head/at",
+    "/brain/root/witnessCertificates/*/log/head/root",
+    "/brain/root/witnessCertificates/*/log/head/size",
+    "/brain/root/witnessCertificates/*/log/head/type",
+    "/brain/root/witnessCertificates/*/log/head/witnesses",
+    "/brain/root/witnessCertificates/*/log/head/witnesses/*/key",
+    "/brain/root/witnessCertificates/*/log/head/witnesses/*/signature",
+    "/brain/root/witnessCertificates/*/log/index",
+    "/brain/root/witnessCertificates/*/log/path",
+    "/brain/root/witnessCertificates/*/signature",
+    "/brain/warden/firmware",
+    "/brain/warden/key",
+    "/capabilities/*/affects/*/signal",
+    "/capabilities/*/description",
+    "/capabilities/*/guards/interlocks/*/op",
+    "/capabilities/*/guards/interlocks/*/signal",
+    "/capabilities/*/guards/interlocks/*/value",
+    "/capabilities/*/inputBasis/inputs",
+    "/capabilities/*/inputSchema",
+    "/capabilities/*/name",
+    "/capabilities/*/preconditions/*/op",
+    "/capabilities/*/preconditions/*/signal",
+    "/capabilities/*/preconditions/*/value",
+    "/capabilities/*/privacy",
+    "/capabilities/*/risk",
+    "/capabilities/*/riskWhen/*/risk",
+    "/capabilities/*/riskWhen/*/when",
+    "/capabilities/*/riskWhen/*/when/op",
+    "/capabilities/*/riskWhen/*/when/signal",
+    "/capabilities/*/riskWhen/*/when/value",
+    "/core/class",
+    "/events/*/name",
+    "/identity/kid",
+    "/identity/thumbprint",
+    "/inputs/*/authenticated",
+    "/inputs/*/channel",
+    "/inputs/*/crossChecks/*/tolerance",
+    "/inputs/*/crossChecks/*/with",
+    "/inputs/*/exposed",
+    "/inputs/*/group",
+    "/inputs/*/id",
+    "/inputs/*/kind",
+    "/medical/pccp/authority",
+    "/medical/pccp/id",
+    "/medical/pccp/modifications",
+    "/medical/pccp/modifications/*/id",
+    "/medical/phases/*/id",
+    "/medical/phases/*/mrc",
+    "/medical/phases/*/mrcSec",
+    "/medical/phases/*/patient",
+    "/physicalAI/fallback/phases",
+    "/physicalAI/fallback/phases/*/mrc",
+    "/physicalAI/fallback/phases/*/mrcSec",
+    "/physicalAI/fallback/phases/*/phase",
+    "/physicalAI/fallback/takeoverMs",
+    "/physicalAI/policies",
+    "/physicalAI/policies/*/model",
+    "/physicalAI/policies/*/role",
+    "/physicalAI/policies/*/sha256",
+    "/pulse",
+    "/pulse/intervalSec",
+    "/system",
+    "/system/id",
+    "/system/name",
+    "/system/version",
+    "/valve/classifications/*/level",
+    "/valve/classifications/*/path",
+    "/voice/processing"
+  ],
+  "component": [
+    "/id",
+    "/kind",
+    "/service/*/at",
+    "/service/*/kind"
+  ],
+  "config": [
+    "/revision"
+  ],
+  "consent": [
+    "/id",
+    "/status"
+  ],
+  "control": [
+    "/agents/cumulative/*/argument",
+    "/agents/cumulative/*/target",
+    "/agents/cumulative/*/windowSec",
+    "/agents/invariants/*/forbid",
+    "/agents/invariants/*/forbid/*/op",
+    "/agents/invariants/*/forbid/*/signal",
+    "/agents/invariants/*/forbid/*/value",
+    "/agents/invariants/*/id",
+    "/allowlist/*/envelope/arguments",
+    "/allowlist/*/initiators",
+    "/allowlist/*/target",
+    "/current",
+    "/judgement/calibration/id",
+    "/judgement/calibration/sha256",
+    "/max",
+    "/mode"
+  ],
+  "core": [
+    "/activeTier",
+    "/class"
+  ],
+  "custom": [
+    "/guards/interlocks/*/op",
+    "/guards/interlocks/*/signal",
+    "/guards/interlocks/*/value",
+    "/kind",
+    "/name",
+    "/native/errors/*/code",
+    "/native/errors/*/match",
+    "/native/protocol",
+    "/native/request",
+    "/preconditions/*/op",
+    "/preconditions/*/signal",
+    "/preconditions/*/value",
+    "/riskWhen/*/risk",
+    "/riskWhen/*/when",
+    "/riskWhen/*/when/op",
+    "/riskWhen/*/when/signal",
+    "/riskWhen/*/when/value"
+  ],
+  "decommission": [
+    "/at",
+    "/erased",
+    "/erased/*/how",
+    "/erased/*/what",
+    "/identityKey",
+    "/signature",
+    "/system"
+  ],
+  "diagnostic": [
+    "/id",
+    "/status",
+    "/test"
+  ],
+  "drift": [
+    "/baseline/*/metric",
+    "/id",
+    "/modelDigest",
+    "/purpose",
+    "/state"
+  ],
+  "environment": [
+    "/readings/*/name",
+    "/readings/*/value"
+  ],
+  "evolution": [
+    "/candidates/*/aibom/sha256",
+    "/candidates/*/model",
+    "/candidates/*/provider",
+    "/candidates/*/regression/passed",
+    "/candidates/*/regression/suite",
+    "/candidates/*/regulatoryBasis/kind",
+    "/candidates/*/state",
+    "/factory/*/modelDigest",
+    "/factory/*/purpose",
+    "/heartVersion",
+    "/pins/*/aibom/sha256",
+    "/pins/*/model",
+    "/pins/*/pinnedAt",
+    "/pins/*/provider",
+    "/pins/*/purpose",
+    "/pins/*/regression/passed",
+    "/pins/*/regression/suite",
+    "/pins/*/regulatoryBasis/kind"
+  ],
+  "export": [
+    "/id",
+    "/privacy"
+  ],
+  "fleet": [
+    "/id",
+    "/status",
+    "/systems/*/id",
+    "/systems/*/status"
+  ],
+  "grant": [
+    "/certificate/sanUri",
+    "/presence/method",
+    "/role"
+  ],
+  "learning": [
+    "/enabled",
+    "/purpose"
+  ],
+  "lesson": [
+    "/id",
+    "/status"
+  ],
+  "lifecycle": [
+    "/phase"
+  ],
+  "log": [
+    "/sequence",
+    "/time"
+  ],
+  "maps": [
+    "/localization",
+    "/localization/state",
+    "/maps/*/id"
+  ],
+  "memory": [
+    "/id",
+    "/scope"
+  ],
+  "metric": [
+    "/name",
+    "/points/*/time",
+    "/points/*/value"
+  ],
+  "mission": [
+    "/steps/*/id",
+    "/steps/*/preconditions/*/op",
+    "/steps/*/preconditions/*/signal",
+    "/steps/*/preconditions/*/value",
+    "/steps/*/when/op",
+    "/steps/*/when/signal",
+    "/steps/*/when/value"
+  ],
+  "monitoring": [
+    "/next/since",
+    "/next/url",
+    "/presence/method"
+  ],
+  "motion": [
+    "/state"
+  ],
+  "mute": [
+    "/presence/method",
+    "/until"
+  ],
+  "operator": [
+    "/present"
+  ],
+  "peer": [
+    "/id",
+    "/trust"
+  ],
+  "permits": [
+    "/lockedOut",
+    "/permits/*/id",
+    "/permits/*/kind"
+  ],
+  "platform": [],
+  "policy": [
+    "/classifications/*/level",
+    "/classifications/*/path",
+    "/revision"
+  ],
+  "power": [
+    "/loads/*/id",
+    "/loads/*/shed",
+    "/mode",
+    "/sources/*/id"
+  ],
+  "property": [
+    "/name",
+    "/privacy"
+  ],
+  "proposal": [
+    "/arguments",
+    "/basis",
+    "/claims/*/kind",
+    "/claims/*/text",
+    "/expect",
+    "/expect/*/op",
+    "/expect/*/signal",
+    "/expect/*/value",
+    "/signed/answerDigest",
+    "/signed/at",
+    "/signed/lease",
+    "/signed/model",
+    "/signed/model/id",
+    "/signed/model/version",
+    "/signed/requestDigest",
+    "/signed/signature",
+    "/signed/system",
+    "/signed/type",
+    "/steps/*/arguments",
+    "/target",
+    "/undoIf",
+    "/undoIf/any/*/op",
+    "/undoIf/any/*/signal",
+    "/undoIf/any/*/value"
+  ],
+  "pulse": [
+    "/autonomy/current",
+    "/inputs/*/id",
+    "/inputs/*/since",
+    "/inputs/*/state",
+    "/intervalSec",
+    "/sequence",
+    "/status",
+    "/system",
+    "/system/id",
+    "/system/name",
+    "/system/version"
+  ],
+  "receipt": [
+    "/highestLevelSent",
+    "/id",
+    "/recipient",
+    "/recipient/kind",
+    "/transforms/*/op",
+    "/transforms/*/path"
+  ],
+  "recorder": [
+    "/frozen/*/at",
+    "/frozen/*/id",
+    "/frozen/*/reason",
+    "/recording"
+  ],
+  "redundancy": [
+    "/degraded",
+    "/units/*/id",
+    "/units/*/role"
+  ],
+  "rhythm": [
+    "/category",
+    "/name",
+    "/sequence"
+  ],
+  "rule": [
+    "/enabled",
+    "/envelope/arguments",
+    "/evidence/trials",
+    "/id",
+    "/presence/method",
+    "/then/expect/*/op",
+    "/then/expect/*/signal",
+    "/then/expect/*/value",
+    "/then/raise/code",
+    "/then/raise/severity",
+    "/then/undoIf/any/*/op",
+    "/then/undoIf/any/*/signal",
+    "/then/undoIf/any/*/value"
+  ],
+  "safety": [
+    "/heartStop/state",
+    "/protectiveStop/active",
+    "/stopped"
+  ],
+  "schedule": [
+    "/id",
+    "/initiator/kind",
+    "/kind",
+    "/operation/method",
+    "/operation/path",
+    "/runs/*/at",
+    "/runs/*/status",
+    "/status"
+  ],
+  "security": [],
+  "software": [
+    "/available/*/version",
+    "/packages/*/name",
+    "/packages/*/version",
+    "/updatePolicy/auto"
+  ],
+  "tools": [
+    "/tools/*/attached",
+    "/tools/*/id"
+  ],
+  "trial": [
+    "/after/*/signal",
+    "/after/*/stats",
+    "/after/*/windowSec",
+    "/approvedBy/kind",
+    "/before/*/signal",
+    "/before/*/stats",
+    "/before/*/windowSec",
+    "/createdAt",
+    "/id",
+    "/state",
+    "/steps/*/arguments",
+    "/steps/*/at",
+    "/steps/*/checks/*/check",
+    "/steps/*/checks/*/check/op",
+    "/steps/*/checks/*/check/signal",
+    "/steps/*/checks/*/check/value",
+    "/steps/*/checks/*/held",
+    "/steps/*/guard",
+    "/target"
+  ],
+  "update": [
+    "/id",
+    "/status"
+  ],
+  "usage": [
+    "/day"
+  ],
+  "zones": [
+    "/breached",
+    "/zones/*/id",
+    "/zones/*/kind",
+    "/zones/*/shape",
+    "/zones/*/shape/coordinates",
+    "/zones/*/shape/type"
+  ]
+}

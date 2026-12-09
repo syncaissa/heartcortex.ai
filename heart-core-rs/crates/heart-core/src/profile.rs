@@ -84,6 +84,9 @@ pub struct Profile {
     /// A lapse of the lease longer than this erases the brain's store
     /// (`brain.lapseEraseSec`, 1 to 3,600; API Standard 7.4 rule 24).
     pub lapse_erase_sec: Option<u64>,
+    /// The user-assigned region codes the profile defines (`brain.regionCodes`,
+    /// each entry's `code`; HC 8.3(2)(k)).
+    pub region_codes: Vec<String>,
 }
 
 /// The rank of a kill switch class: `KS-0` is 0, `KS-3` is 3.
@@ -167,6 +170,13 @@ impl Profile {
             brain_max_lease_sec: v.pointer("/brain/maxLeaseSec").and_then(Value::as_u64),
             offline_max_sec: v.pointer("/brain/offlineMaxSec").and_then(Value::as_u64),
             lapse_erase_sec: v.pointer("/brain/lapseEraseSec").and_then(Value::as_u64),
+            region_codes: v
+                .pointer("/brain/regionCodes")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(|r| r["code"].as_str().map(ToString::to_string))
+                .collect(),
             device_cap,
             name,
         })
@@ -242,9 +252,49 @@ fn num(v: &Value) -> String {
     }
 }
 
+/// True for a code in the user-assigned range of ISO 3166-1 alpha-2: `AA`,
+/// `QM` to `QZ`, `XA` to `XZ` and `ZZ`.
+pub fn is_user_assigned_region(code: &str) -> bool {
+    let b = code.as_bytes();
+    if b.len() != 2 || !b.iter().all(u8::is_ascii_uppercase) {
+        return false;
+    }
+    matches!((b[0], b[1]), (b'A', b'A') | (b'Q', b'M'..=b'Z') | (b'X', _) | (b'Z', b'Z'))
+}
+
+/// HC 8.3(2)(k): a user-assigned `card.brain.region` must be one of the
+/// `brain.regionCodes` of a profile the Card claims. `ZZ` is exempt: it is
+/// what "no region" means (HEART Command Center 1.0, Section 2). With a
+/// claimed profile this Core does not know, the code cannot be checked, so
+/// the problem is reported without refusing to start.
+fn region_problem(card: &Value, known: &[Profile]) -> Option<Problem> {
+    let region = card.pointer("/brain/region").and_then(Value::as_str)?;
+    if region == "ZZ" || !is_user_assigned_region(region) {
+        return None;
+    }
+    let claimed = claimed_names(card);
+    let defined = claimed
+        .iter()
+        .filter_map(|n| known.iter().find(|p| p.name == *n))
+        .any(|p| p.region_codes.iter().any(|c| c == region));
+    if defined {
+        return None;
+    }
+    let unchecked = claimed.iter().any(|n| !known.iter().any(|p| p.name == *n));
+    Some(Problem {
+        profile: if claimed.is_empty() { "(none)".into() } else { claimed.join(", ") },
+        requirement: "brain.regionCodes".into(),
+        detail: format!(
+            "card.brain.region is {region}, a user-assigned ISO 3166 code that no claimed profile defines in brain.regionCodes (HC 8.3(2)(k))"
+        ),
+        refuses_start: !unchecked,
+    })
+}
+
 /// [`profile_problems`] for a Card against a given list of known profiles.
 pub fn problems_with(card: &Value, known: &[Profile]) -> Vec<Problem> {
     let mut out = Vec::new();
+    out.extend(region_problem(card, known));
     for name in unknown_names(card, known) {
         out.push(Problem {
             profile: name,

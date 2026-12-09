@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/tools.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/tools.schema.json",
   "title": "tools",
   "description": "GET /heart/v1/tools (Module tools: end effectors, implements, attachments and instruments. API Standard 13.2 rule 27).",
   "type": "object",
@@ -36,6 +36,10 @@
           },
           "status": {
             "$ref": "common.schema.json#/$defs/status"
+          },
+          "hazardousTool": {
+            "type": "boolean",
+            "description": "A tool a motion policy may never use without a person (HEART Physical AI 1.1, Section 5.4 item 4)."
           }
         }
       },

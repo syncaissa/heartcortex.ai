@@ -132,7 +132,7 @@ This is where a thermostat differs from the pacemaker of Guide 4. Its owner **sh
 |---|---|---|
 | The owner, with the owner key | Setpoint, night temperature, mode: **physical** | Checks range and guards, then answers `202` with an **Action** that waits for **proof of presence**: a press of the thermostat's button. The display shows a 6-character code from the Action's digest, so the person can see which change they approve |
 | The owner, approving over the network with only the key | Any | `403 presence-required`. A key is not a person |
-| The mock AI | Any of the above | An `ai` Action. Physical and started by an AI, so treated as **destructive**: it **always** waits for a person, whatever any setting says |
+| The mock AI | Any of the above | An `ai` Action. Physical and started by an AI, so treated as **destructive**: it **always** waits for a person, whatever any setting says, and only for proof of presence over its digest: the owner's yes in the HEART app (a passkey), or a signed site approval if allowed. **The button never approves it**: a press proves presence only for a person's own request (Part 6, HC 6.3.6(2)(d)); an approval with `device-button` is refused `403 presence-required` |
 | Anyone | Frost protection, the maximum, the boiler, the anti-short-cycle timers | `409 conflict`: they are read-only. HEART never overrides the firmware's limits |
 | Anyone | Outside 10 to 28 °C | `422 out-of-range` |
 | Anyone | The same setting again within 5 minutes, or while the room sensor's reading is not good | `409 guard-failed`. The guards are the firmware's own, checked when asked and again just before the change is applied |
@@ -147,9 +147,9 @@ Only one change waits at a time, so one press can never approve the wrong thing.
 
 **Stop.** `POST /heart/v1/tending/stop`, or holding the thermostat's button, takes effect at once, needs no approval and no internet, and cancels every waiting change (Part 6, Section 6). After Stop the HEART still notices and explains, the mock AI suggests nothing, and the owner's own changes still pass the gate as before. Resuming suggestions raises autonomy, so it is destructive: it waits for the button.
 
-**Every action is recorded** in the private Rhythm: what was asked, by whom, the outcome, and how it was approved (`device-button` or `remote-site`).
+**Every action is recorded** in the private Rhythm: what was asked, by whom, the outcome, and how it was approved (`device-button` for the owner's own change, `webauthn` in the owner's app, or `remote-site`).
 
-*Simulated:* the button is a file, `button.press`, as in the ESP32 Full starter's Linux port. The press is the `device-button` proof of API Standard 6.3: nothing about it travels over the network. The standard's form is a request sent with `actionId` and `presence: {"method": "device-button"}`, which waits up to `card.presence.buttonWindowSec` for the press; the simulator approves the waiting Action on the press instead. For a setpoint changed from work, the owner can approve a **human envelope** once (a range and a largest step), so routine changes inside it need no press at all (API Standard 6.3). *A real product needs:* a real button on the wall unit, with the code on its display, and an `Idempotency-Key` required on every change (the simulator accepts one but does not insist).
+*Simulated:* the button is a file, `button.press`, as in the ESP32 Full starter's Linux port. The press is the `device-button` proof of API Standard 6.3: nothing about it travels over the network. The standard's form is a request sent with `actionId` and `presence: {"method": "device-button"}`, which waits up to `card.presence.buttonWindowSec` for the press; the simulator approves the owner's own waiting change on the press instead. The owner's app is a file too: `echo <digest> > app.approve` approves the waiting Action with that digest, as a passkey assertion over it would. For a setpoint changed from work, the owner can approve a **human envelope** once (a range and a largest step), so routine changes inside it need no press at all (API Standard 6.3). *A real product needs:* a real button on the wall unit, with the code on its display, and an `Idempotency-Key` required on every change (the simulator accepts one but does not insist).
 
 ---
 
@@ -196,7 +196,7 @@ curl -X PUT -H "Authorization: Bearer $KEY" -d '{"value": 21}' \
 touch button.press                                                                       # it runs
 ```
 
-After about five minutes the mock AI suggests a lower night temperature, and waits for the same press. Details and every option are in [`thermostatSimulator/README.md`](../thermostatSimulator/README.md).
+After about five minutes the mock AI suggests a lower night temperature, and waits for the owner's yes in the app (`echo <digest> > app.approve`, with the digest it logs); a press of the button does not approve it. Details and every option are in [`thermostatSimulator/README.md`](../thermostatSimulator/README.md).
 
 ---
 

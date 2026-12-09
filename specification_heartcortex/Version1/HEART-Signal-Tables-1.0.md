@@ -5,11 +5,11 @@
 **Author:** Milind K. Patil, Syncaissa Systems Inc.
 **Part of:** [Part 8 (Product Fit)](HEART-Part-8-Product-Fit-1.0.md) of the [HEART-CORTEX Standards Family](HEART-Standards-Family.md), as its own document.
 **Version:** 1.0 Candidate
-**Schema:** [`schemas/1.0/signal-table.schema.json`](schemas/1.0/signal-table.schema.json) · **Example:** [`examples/signal-table.json`](examples/signal-table.json)
+**Schema:** [`schemas/1.1/signal-table.schema.json`](schemas/1.1/signal-table.schema.json) · **Example:** [`examples/signal-table.json`](examples/signal-table.json)
 **Track:** Track 2: all of it, if your product serves many signals (Modbus, CAN, firmware variables).
 
 > **Status:** HEART-CORTEX 1.0 Candidate. Normative, except "In one minute" and Sections 3, 4 and 5 (informative). A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
-> **Conformance language:** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Sections marked *(informative)* contain no requirements.
+> **Conformance language:** "shall" and "shall not" state requirements, "should" and "should not" recommendations, and "may" permissions, as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause (`HC ...`). Notes and sections marked *(informative)* contain no requirements.
 
 ---
 
@@ -47,13 +47,17 @@ A signal table is what control engineers call a point list (an I/O list); Part 1
 | `derive` | Summaries to keep, from the shared statistic list: `value` (latest), `min`, `max`, `mean`, `stddev`, `trend` (units per minute, least squares), `overshoot` (% of the setpoint step), `count` (events in the window) | `["mean", "trend"]` |
 | `alerts` | When to raise a fault code by itself | out of range, `sensors.out-of-range` |
 
-A table MAY also carry `$comment`, free text for people such as a licence line. HEART ignores it.
+A table also has `format` (`heart-signals/1`), `system` (the system ID) and, once a person has reviewed it, `reviewed`: `{"by", "at"}`, who reviewed every signal and on which date. A signal is a **draft** while its `draft` member is `true`; the generator marks every signal it drafts that way.
+
+**HC 15.1(1)** *[Advanced]* A table may also carry `$comment`, free text for people such as a licence line (at most 500 characters).
+
+> *Note (informative).* A HEART gives `$comment` no meaning.
 
 ### Where signals can come from
 
 | `protocol` | Fields | Example |
 |---|---|---|
-| `modbus-tcp`, `modbus-rtu` | `table` (`holding`, `input`, `coil`, `discrete`), `register` (the 0-based protocol address within `table`, as sent on the wire; old reference numbers such as 30001 or 40021 MUST NOT be used), `scale`, `offset` | An air conditioner's control board |
+| `modbus-tcp`, `modbus-rtu` | **HC 15.1(2)** *[Advanced]* `table` (`holding`, `input`, `coil`, `discrete`), `scale`, `offset`, and `register`, which shall be the 0-based protocol address within `table`, as sent on the wire, never an old reference number such as 30001 or 40021 (no test yet) | An air conditioner's control board |
 | `can` | `frameId`, `startBit`, `bits`, `byteOrder`, `signed`, `scale`, `offset` | A vehicle, a chiller, a battery |
 | `on-chip` | `symbol` (a firmware variable) or `channel` (an ADC channel or pin) | A microcontroller reading its own sensors |
 | Any adapter of API Standard 14.3 | Following that adapter's request format | BACnet, OPC UA, I²C |
@@ -62,13 +66,21 @@ A table MAY also carry `$comment`, free text for people such as a licence line. 
 
 ## 2. The rules
 
-1. **Declared or invisible.** A HEART MUST NOT read, serve or send a signal that is not in its table (test `P8-SIGNAL-DECLARED`).
-2. **Reviewed before use.** A HEART MUST NOT load a table that has no `reviewed` entry (who, and when) or that still has a signal marked `draft` (test `P8-SIGNAL-REVIEWED`).
-3. **Writable only on purpose.** `writable` defaults to `false`. A writable signal MUST be written as its property, `PUT /heart/v1/properties/{name}`, whatever route the change takes: it passes the approval gate like any action (Part 6), its one allowlist target is `property:<name>` with an envelope on `value`, and writing a `physical` signal counts as a physical action (API Standard 6.3, "One value, one target"; test `P6-PROPERTY-ROUTES`).
-4. **Safety signals are read-only.** A signal marked `safety` MUST NOT be writable, and the schema rejects one that is. HEART watches safety signals; it never controls them (Part 6, Section 9; test `P8-SIGNAL-SAFETY`).
-5. **Watching never disturbs control.** A HEART MUST NOT read signals from inside a control loop, and MUST read them at low priority, so that the controller's cycle time stays within its limits. It SHOULD read from copies or shadow registers where the device has them (test `P8-SIGNAL-QUIET`).
-6. **Personal signals are private.** A signal about a person, such as occupancy, location, voice or camera, MUST be `private` or `never-share` (test `P8-SIGNAL-PERSONAL`).
-7. **Budgets are fixed.** Sampling and history MUST stay within fixed ceilings that the product states, so that watching never fills the device's memory or wears out its flash (test `P8-SIGNAL-BUDGET`).
+1. **HC 15.2(1)** *[Advanced]* **Declared or invisible.** A HEART that has loaded a signal table shall not read from the device, serve or send any signal that the table does not declare (test `P8-SIGNAL-DECLARED`).
+2. **HC 15.2(2)** *[Advanced]* **Reviewed before use.** A HEART shall not load a signal table that has no `reviewed` entry, or that still has a signal marked `draft` (test `P8-SIGNAL-REVIEWED`). **HC 15.2(2)(a)** *[Advanced]* When it refuses a table, the HEART shall serve none of its signals and shall say why, at start-up or in a `software.config-invalid` alert (test `P8-SIGNAL-REVIEWED`).
+3. **HC 15.2(3)** *[Advanced; upgrades HC 6.2.3(7)]* **Writable only on purpose.** A HEART shall write a signal only when its `writable` is `true` (absent means `false`), and only as its property, `PUT /heart/v1/properties/{name}`, whatever route the change takes: through the approval gate of Part 6 like any action, with `property:<name>` as its one allowlist target and an envelope on `value`, and as a physical action when the signal is `physical` (test `P6-PROPERTY-ROUTES`).
+
+   > *Note (informative).* This is the rule "One value, one target" of Part 6 (HC 6.2.3(7) to HC 6.2.3(9)) applied to signals.
+4. **HC 15.2(4)** *[Advanced; upgrades HC 6.9(7)]* **Safety signals are read-only.** A HEART shall not load a signal table in which a signal marked `safety` is `writable` (test `P8-SIGNAL-SAFETY`). **HC 15.2(4)(a)** *[Advanced; upgrades HC 6.9(7)]* A HEART shall refuse every write of a signal marked `safety`, by every route, and send nothing to the device (test `P8-SIGNAL-SAFETY`).
+
+   > *Note (informative).* The schema also rejects such a table. HEART watches safety signals; it never controls them (Part 6, Section 9).
+5. **HC 15.2(5)** *[Advanced; upgrades HC 6.9(2)]* **Watching never disturbs control.** A HEART shall not read signals from inside a control loop (test `P8-SIGNAL-QUIET`). **HC 15.2(5)(a)** *[Advanced]* While the HEART reads every signal of its table at its `sampleSec`, the controller's cycle time and jitter shall stay within the limits that the test sheet states for the controller (test `P8-SIGNAL-QUIET`). **HC 15.2(5)(b)** *[Advanced]* A HEART shall read each address of its table at most once per that signal's `sampleSec` (test `P8-SIGNAL-QUIET`). **HC 15.2(5)(c)** *[Advanced]* A HEART should read from copies or shadow registers where the device has them.
+
+   > *Note (informative).* Reading at a priority below the control loop's is the usual way to meet HC 15.2(5)(a).
+6. **HC 15.2(6)** *[Advanced; upgrades HC 5.4.1(1)]* **Personal signals are private.** A signal table shall mark every signal about a person (one that says whether a person is present, where a person is, or what a person says or looks like, such as occupancy, location, voice or camera) `private` or `never-share` (test `P8-SIGNAL-PERSONAL`).
+7. **HC 15.2(7)** *[Advanced]* **Budgets are fixed.** A HEART's memory for signals, its stored history and its flash writes per hour shall stay at or below the ceilings that the product states in its test sheet (test `P8-SIGNAL-BUDGET`). **HC 15.2(7)(a)** *[Advanced]* A HEART given a signal table whose sampling and history would pass those ceilings shall refuse the table, or hold its history to the ceilings, and say which (test `P8-SIGNAL-BUDGET`).
+
+   > *Note (informative).* Fixed ceilings keep watching from filling the device's memory or wearing out its flash.
 
 ---
 

@@ -5,7 +5,7 @@
   "type": "heart.pulse",
   "time": "2026-11-07T18:40:00Z",
   "datacontenttype": "application/json",
-  "dataschema": "https://heartcortex.ai/schemas/1.0/pulse.schema.json",
+  "dataschema": "https://heartcortex.ai/schemas/1.1/pulse.schema.json",
   "heartversion": "1.0",
   "heartprivacy": "internal",
   "data": {

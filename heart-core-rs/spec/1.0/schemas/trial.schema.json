@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/trial.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/trial.schema.json",
   "title": "trial",
   "description": "A Proposal being tried, watched and kept or undone (Core Standard, Section 7.5). Created when the Proposal is accepted. Its final state is the Outcome.",
   "type": "object",

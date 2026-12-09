@@ -1,0 +1,42 @@
+{
+  "id": "pick-cell-a",
+  "frame": "base",
+  "workspace": {
+    "allowed": [
+      {
+        "shape": "box",
+        "min": [
+          -0.6,
+          -0.6,
+          0.0
+        ],
+        "max": [
+          0.6,
+          0.6,
+          1.2
+        ]
+      }
+    ],
+    "keepOut": [
+      {
+        "shape": "box",
+        "min": [
+          0.3,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          0.6,
+          0.1,
+          0.4
+        ]
+      }
+    ]
+  },
+  "maxSpeed": 0.25,
+  "maxAccel": 1.0,
+  "maxForce": 50,
+  "people": "ssm-pfl",
+  "contactAllowed": false,
+  "maxChunkMs": 1000
+}

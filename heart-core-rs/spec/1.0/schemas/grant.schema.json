@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/grant.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/grant.schema.json",
   "title": "grant",
   "description": "Who may call the system (API Standard 8.2 and 13.2 rule 21; module access). A grant gives one principal a role, and each role is a fixed set of scopes and a clearance. With certificate, the grant is also the principal's row in the mutual-TLS table. PUT /heart/v1/access/grants/{principal} sends role, and may send callerKind, certificate, expiresAt, reason, actionId and presence; scopes and clearance follow from the role.",
   "type": "object",

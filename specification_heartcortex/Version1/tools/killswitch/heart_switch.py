@@ -1381,7 +1381,7 @@ def apply_witness_certificates(pins, state, inp):
 _SUBJECT = re.compile(r"^[A-Za-z0-9._:@/-]{1,200}$")
 _ACTION_KIND = re.compile(r"^[a-z][a-z-]{0,39}$")
 
-# The fixed display template of a canonical action (schemas/1.0/approval-action.txt):
+# The fixed display template of a canonical action (schemas/1.1/approval-action.txt):
 # the trusted display shows exactly this text, so the person reads what the digest
 # covers. The Policy line is left out when the action has no policy.
 APPROVAL_TEMPLATE = (

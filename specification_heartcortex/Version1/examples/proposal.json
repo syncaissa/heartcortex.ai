@@ -5,13 +5,13 @@
   "type": "heart.proposal",
   "time": "2026-11-12T14:30:00Z",
   "datacontenttype": "application/json",
-  "dataschema": "https://heartcortex.ai/schemas/1.0/proposal.schema.json",
+  "dataschema": "https://heartcortex.ai/schemas/1.1/proposal.schema.json",
   "heartversion": "1.0",
   "heartprivacy": "internal",
   "data": {
     "id": "7a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
     "consultationId": "6f1c2a90-3b4d-4e5f-8a6b-7c8d9e0f1a2b",
-    "problemCode": "process.overshoot",
+    "problemCode": "performance.overshoot",
     "target": "set_ramp_rate",
     "arguments": {
       "ramp_rate": 1.6

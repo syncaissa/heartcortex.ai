@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/brain-lift.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain-lift.schema.json",
   "title": "brain lift",
   "description": "A Lift (API Standard 7.4 rules 13 to 15): removes one cut, named by its ID, and nothing else. Body of POST /heart/v1/brain/lift, or carried in a renewal's reply. The system checks it against the who-may-lift table for the cut's recorded signer. Every row beyond the owner's own cut names two parties, and a complete Lift is held for 1 hour on the system's monotonic clock before it acts: the system answers 202 with coolingSec, the seconds left, and keeps at most 16 held Lifts (rule 13.1). Signed as \"HEART-v1/lift\", a zero byte, and the RFC 8785 JSON of lift.",
   "type": "object",
@@ -80,7 +80,7 @@
         },
         "drill": {
           "$ref": "common.schema.json#/$defs/b64u32",
-          "description": "The drill's 32-byte salt. Only with by: command-center, for the Command Center's cut whose mark is its SHA-256 (API Standard 7.4 rule 9.7): the Lift then needs no owner's part and no cooling-off, and the first such Lift in 24 hours also takes the cut off the per-system cap. A salt that does not match is refused."
+          "description": "The drill's 32-byte salt. Only with by: command-center, for the Command Center's cut whose mark is its SHA-256 (API Standard 7.4 rule 9.7): the Lift then needs no owner's part; under a root it carries its liftLog like any other Lift, and is held for the cooling-off like any other Lift. Every drill ended by its salt leaves the count of rule 10.5; the first 2 in any 30 days also leave the per-system cap. A salt that does not match is refused."
         },
         "at": {
           "$ref": "common.schema.json#/$defs/timestamp"
@@ -179,11 +179,34 @@
     "certificate": {
       "$ref": "signer-certificate.schema.json",
       "description": "With a root pinned: the signer certificate of the key that signed this object, for that key's one purpose. Its window must contain this object's at (API Standard 7.4 rule 16)."
+    },
+    "liftLog": {
+      "$ref": "common.schema.json#/$defs/logInclusion",
+      "description": "Under a root, required for every Lift but the owner's own cut, the system's offline-ended and moving cuts and the root path (whose liftLog is in restore); a drill's salt Lift carries it too: the inclusion of {kind: \"lift\", at, cut, lift, approvals?} under a head at most 1 hour old on the system's trusted time (rule 10.6). Without it, or under an older head, the Lift waits (202, proof: \"stale\")."
+    },
+    "approvals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "common.schema.json#/$defs/approval"
+      },
+      "description": "The people's signed approvals of this Lift's action (HEART Command Center 1.0, Section 6.4 rule 5): each challenge is action's digest; no two from one account, none from the proposer. Under a root the system checks each one against its passkey entry; an owner's approval is the owner's part, and an operator's is the person at the Command Center for a safety cut (rule 13.2)."
+    },
+    "action": {
+      "$ref": "approval-action.schema.json",
+      "description": "The canonical action the approvals sign: type lift, subject the cut's id, scope the cut's scope."
     }
   },
   "dependentRequired": {
     "presence": [
       "actionId"
+    ],
+    "approvals": [
+      "action"
+    ],
+    "action": [
+      "approvals"
     ]
   }
 }

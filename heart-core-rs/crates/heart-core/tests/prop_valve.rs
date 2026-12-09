@@ -210,7 +210,12 @@ proptest! {
         let view = view_message(table(), &card, &msg, clearance);
         let shown = &view["data"];
 
-        let root = if node.is_some() { Level::Public } else { Level::Private };
+        // A type's root starts at the table's `level` (Part 5; the 1.1 Valve
+        // vectors: `heart.agent` is `internal` whole), else `public`.
+        let root = match node {
+            Some(n) => n.get("level").and_then(Value::as_str).and_then(Level::parse).unwrap_or(Level::Public),
+            None => Level::Private,
+        };
         let mut want = expected(&data, node, root, clearance, &extra, "").unwrap_or(json!({}));
         // A Card lists only the capabilities the caller may see (their own
         // `privacy`, private when missing or not a level).
@@ -226,7 +231,14 @@ proptest! {
         }
         prop_assert_eq!(view["heartredacted"] == json!(true), shown != &data, "heartredacted is not honest");
         let hp = Level::parse(view["heartprivacy"].as_str().unwrap()).unwrap();
-        prop_assert!(hp <= clearance, "heartprivacy {:?} above the clearance {:?}", hp, clearance);
+        // A message hidden whole by its root names its root's level, as the
+        // 1.1 vectors do (`agent@public` says `internal`, with empty data).
+        if root > clearance && node.is_some() {
+            prop_assert_eq!(hp, root);
+            prop_assert_eq!(shown, &json!({}));
+        } else {
+            prop_assert!(hp <= clearance, "heartprivacy {:?} above the clearance {:?}", hp, clearance);
+        }
         prop_assert!(rank(hp) < rank(Level::NeverShare));
         // Everything else in the envelope is kept as it was.
         for k in ["specversion", "id", "source", "type"] {

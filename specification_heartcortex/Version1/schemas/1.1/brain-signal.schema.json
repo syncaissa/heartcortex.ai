@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain-signal.schema.json",
+  "title": "brain signal",
+  "description": "A Cut (API Standard 7.4 rules 8 to 11): body of POST /heart/v1/brain/signal, also carried in a renewal's reply, relayed unchanged by anyone, or received by a Warden's cut-only receiver. A valid, unseen cut is applied at once with no time check, kept in the system's saved cut set, and raises its cut epoch. It only lowers risk, and it stays until its own Lift.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signal",
+    "signature"
+  ],
+  "properties": {
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "scope",
+        "at"
+      ],
+      "properties": {
+        "type": {
+          "const": "cut",
+          "description": "Signed as \"HEART-v1/cut\", a zero byte, and the RFC 8785 JSON of this object."
+        },
+        "system": {
+          "$ref": "common.schema.json#/$defs/systemId",
+          "description": "The one system this cut is for. Absent only in a broadcast signal, which names a scope instead."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/uuid",
+          "description": "The cut's ID. A Lift names it. IDs are per signer: a repeat from the same signer is a duplicate, while an ID another signer used is a new cut; an ID in force from another signer is refused with 409 and not recorded. A system keeps at most 4,096 seen IDs per signer, oldest forgotten first, and a replay of a forgotten cut only cuts again (API Standard 7.4 rule 9.4)."
+        },
+        "kind": {
+          "enum": [
+            "brain-off",
+            "revoke-model",
+            "revoke-use",
+            "autonomy-stop"
+          ],
+          "description": "brain-off: the whole brain, whatever the scope (the scope says only which systems the cut reaches). revoke-model: one model, every version or one. revoke-use: one use. autonomy-stop: the same as POST /heart/v1/tending/stop; not a brain cut, not kept in the cut set, and accepted only from the system's own Command Center or its owner, for itself. Broadcasts carry brain-off only."
+        },
+        "model": {
+          "$ref": "common.schema.json#/$defs/brainModel",
+          "description": "For revoke-model."
+        },
+        "use": {
+          "$ref": "common.schema.json#/$defs/brainUse",
+          "description": "For revoke-use."
+        },
+        "scope": {
+          "$ref": "common.schema.json#/$defs/brainScope",
+          "description": "Required and normative: a system obeys the cut only when its own facts fall inside both this scope and the signer's pinned or certified scopes (API Standard 7.4 rule 9.2)."
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Why, for people. At most 500 UTF-8 bytes: every length limit of the switch's signed objects counts bytes, and this character limit is only the looser bound JSON Schema can state (API Standard 7.4 rule 17)."
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "by": {
+          "enum": [
+            "owner",
+            "command-center",
+            "cut-authority",
+            "root"
+          ],
+          "description": "Optional. Who signed it; when present it must match the role of the key that signed it, or the cut is refused (API Standard 7.4 rule 8)."
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The public key that signed it, so a Warden can pick it from those it pinned without trying each."
+        },
+        "broadcast": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "notAfter"
+          ],
+          "description": "Marks a cut for every system its scope reaches, with no system named: brain-off only, from a cut authority or the root only (API Standard 7.4 rule 8). signal.scope says where it reaches. Anyone may repeat it, because it only lowers risk.",
+          "properties": {
+            "notAfter": {
+              "$ref": "common.schema.json#/$defs/timestamp",
+              "description": "At most 7 days after at. A system that has not yet heard the broadcast refuses it after this time only when its clock is synchronised."
+            }
+          }
+        },
+        "cut": {
+          "enum": [
+            "soft",
+            "controlled",
+            "hard"
+          ],
+          "default": "controlled",
+          "description": "How the AI is stopped (HEART Warden 1.0, Section 7). soft: it stops proposing and loses its lease; nothing physical changes. controlled: the machine reaches its minimal risk condition, then the AI loses power. hard: power off now. A system never does less than soft, and a Warden may always do more than asked. A cut wider than one owner's devices, and every cut by a cut authority whatever its scope, is never hard: a system treats it as controlled (API Standard 7.4 rule 11)."
+        },
+        "stage": {
+          "enum": [
+            "unconfirmed",
+            "confirmed"
+          ],
+          "description": "Informative: unconfirmed, or confirmed once any one authority other than its signer has confirmed it, which adds the lift's wait. Both cut the same way; the system counts confirmations itself."
+        },
+        "confirms": {
+          "$ref": "common.schema.json#/$defs/uuid",
+          "description": "The id of the wide cut this one confirms: only a wide cut made by another cut authority is confirmed; a confirmation naming any other cut the system holds is refused with 409 and changes nothing (API Standard 7.4 rule 10.4). A confirmation is not a cut of its own: it raises that cut's veto epoch and the system's cut epoch by one. Only cut authorities may confirm, with the confirmed cut's exact scope. It must be logged, may not come from the cut's own signer, and counts once per confirmer. A confirmation of a cut the system does not hold is applied as an ordinary cut; under a root it lasts only with the log proof of a cut entry for itself, never its confirm entry (API Standard 7.4 rule 10.4)."
+        },
+        "drill": {
+          "type": "boolean",
+          "description": "true for a fire drill the old way: a brain-off for this one system from its Command Center, not kept in the cut set and not raising the cut epoch; the system is brainless until its next valid lease. Accepted only from a Command Center that has never sent a lease with policy (API Standard 7.4 rules 3.5 and 9.7); refused from any other signer. A Command Center that sends policy drills with an ordinary cut whose mark is a drill mark."
+        },
+        "trip": {
+          "type": "boolean",
+          "description": "true marks a Command Center tripwire's cut, lifted by the tripwire row of API Standard 7.4 rule 13. Ignored from any signer but the system's Command Center."
+        },
+        "mark": {
+          "$ref": "common.schema.json#/$defs/b64u32",
+          "description": "32 bytes. Required on every cut by the Command Center's cut key from a Command Center that sends policy in its leases. For a drill: SHA-256(\"HEART-v1/drill\" || 0x00 || salt); otherwise 32 fresh random bytes, so a drill and a cut look the same (API Standard 7.4 rule 9.7). A system never refuses a cut for a missing mark."
+        },
+        "safety": {
+          "type": "boolean",
+          "description": "true: a safety cut (API Standard 7.4 rule 13.2). The owner sets it when they cut because they suspect tampering, a fault or danger. Its Lift needs two parties, or on a system whose Card states no second owner credential, the owner alone after 24 hours. It never makes the cut harder to place."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "revoke-model"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "model"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "revoke-use"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "use"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "broadcast"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "system"
+              ]
+            },
+            "properties": {
+              "kind": {
+                "const": "brain-off"
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "system"
+            ]
+          }
+        }
+      ]
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "base64url Ed25519 signature over \"HEART-v1/cut\", a zero byte, and the RFC 8785 JSON of signal, with the key named in by and key (API Standard 7.4 rule 17)."
+    },
+    "log": {
+      "$ref": "common.schema.json#/$defs/logInclusion",
+      "description": "Outside the signed object: the place of the log entry {kind: \"cut\", signal, signature} in the witnessed public log. Required for a lasting wide cut; a wide cut without it is provisional and lapses after 24 hours (API Standard 7.4 rule 10)."
+    },
+    "certificate": {
+      "$ref": "signer-certificate.schema.json",
+      "description": "With a root pinned: the signer certificate of the key that signed this object, for that key's one purpose. Its window must contain this object's at, and its notAfter must be less than 30 days before the system's trusted time. The Command Center's pinned cut key needs it too: without a logged, unrevoked certificate for cut covering the scope, its cut is refused with 403 (API Standard 7.4 rule 16)."
+    },
+    "rollout": {
+      "$ref": "common.schema.json#/$defs/logInclusion",
+      "description": "Outside the signed object: the inclusion of {kind: \"rollout\", at, cut, key, step} under a witnessed head, for a broad cut at step 2 or 3. The system obeys a broad cut from anyone but the owner only when its bucket is below 100 (step 1), below 1,000 with a step-2 rollout, or at any bucket with a step-3 rollout, whose at is at least 30 or 60 minutes after the at of the head that proves the cut's own log. Without log only step 1 counts. A rollout that does not fit is ignored; a system the step does not reach answers 200 with staged: true and records nothing (API Standard 7.4 rule 9.8)."
+    },
+    "reach": {
+      "$ref": "common.schema.json#/$defs/merkleInclusion",
+      "description": "This system's d in the entry's reachRoot: the cut log entry's, or at a later step the rollout entry's (API Standard 7.4 rule 9.9). On a system in the registry, a wide cut without it is provisional."
+    },
+    "approvals": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "common.schema.json#/$defs/approval"
+      },
+      "description": "The signed approval of the person who signed a wide cut another asked for (HEART Command Center 1.0, Section 6.4 rule 5). Witnesses check it; a system never refuses a cut for it."
+    }
+  }
+}

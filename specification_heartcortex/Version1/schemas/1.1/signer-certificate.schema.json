@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/signer-certificate.schema.json",
+  "title": "signer certificate",
+  "description": "A short-lived (24 hours), logged certificate for an online key of a Command Center or cut authority, or a certificate for a witness key (one year, no log proof needed), signed by a threshold root key (API Standard 7.4 rule 16; HEART Command Center 1.0, Section 4.2). The root signature is an ordinary Ed25519 signature made together by k of the root's n key holders with FROST (RFC 9591), so a device checks it like any other.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "certificate",
+    "signature"
+  ],
+  "if": {
+    "properties": {
+      "certificate": {
+        "properties": {
+          "for": {
+            "contains": {
+              "const": "witness"
+            }
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "log"
+    ]
+  },
+  "properties": {
+    "certificate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serial",
+        "key",
+        "for",
+        "scopes",
+        "notBefore",
+        "notAfter",
+        "root"
+      ],
+      "properties": {
+        "serial": {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The online Ed25519 key this certificate vouches for."
+        },
+        "for": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "lease",
+              "cut",
+              "wide-cut",
+              "lift",
+              "answer",
+              "decision",
+              "witness",
+              "release"
+            ]
+          },
+          "description": "Exactly one job per key (API Standard 7.4 rules 16 and 17): lease, cut (device: and owner: scopes only), wide-cut (broad scopes; a key in a hardware token that signs only after a person's touch), lift, answer, decision (Monitor decisions), witness, or release (a maker's release key, HEART Command Center 1.0, Section 6.5). A system refuses a key certified for one job while it holds, or has seen in a message, a certificate naming that key for another.",
+          "maxItems": 1
+        },
+        "scopes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "$ref": "common.schema.json#/$defs/brainScope"
+          },
+          "description": "Where it may act: all, profile:<name>, model:<id>, use:<use>, maker:<id>, fleet:<label>, owner:<id> or device:<id>. A certificate for cut names only device: and owner: scopes; a broad scope needs wide-cut (API Standard 7.4 rule 16)."
+        },
+        "holder": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The organisation that runs the key, for the log. At most 200 UTF-8 bytes (API Standard 7.4 rule 17)."
+        },
+        "notBefore": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "notAfter": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "description": "At most 24 hours after notBefore for lease, cut, lift, answer and decision keys; 365 days for witness keys. A system also refuses a lease, lift or answer certificate once this is before its trusted time: its synchronised clock, or its saved time floor, which witnessed heads raise and its monotonic clock advances (API Standard 7.4 rule 16)."
+        },
+        "root": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The threshold root key that signed it: the group public key in card.brain.root.key."
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "base64url Ed25519 signature by the root group key (FROST(Ed25519, SHA-512), RFC 9591) over \"HEART-v1/certificate\", a zero byte, and the RFC 8785 JSON of certificate. An untyped signature is refused."
+    },
+    "log": {
+      "$ref": "common.schema.json#/$defs/logInclusion",
+      "description": "The certificate's place in the witnessed public log, as the entry {kind: \"certificate\", at, certificate, signature}: the certificate object and its root signature, without this log member. Required for every job but witness: a system accepts only certificates that are logged. A witness certificate pinned with the root needs no log proof, because the log's proofs rest on witnessed heads; one that arrives later in a renewal reply (witnessCertificates) carries its log proof, under a head that counts with the certificates the system already holds. A revocation is a later {kind: \"revoke\", at, serial, notAfter} entry, notAfter being this certificate's own (API Standard 7.4 rule 16)."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "certificate": {
+            "properties": {
+              "for": {
+                "const": [
+                  "cut"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "certificate": {
+            "properties": {
+              "scopes": {
+                "items": {
+                  "pattern": "^(device|owner):"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

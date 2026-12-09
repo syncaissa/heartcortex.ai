@@ -3542,6 +3542,41 @@ test("CC-3.10: a cut naming a system ID over 128 bytes is refused with 400 inval
   const r = await cutPost(deviceCut(a, SYS129, { scope: "owner:someone" }), e);
   assert.equal(r.status, 400, r.text); assert.equal(r.json.code, "invalid-request");
 });
+// P6-CC-RATE, HC 11.3(10)(c): a Warden status, an offline audit and a restore whose system ID is empty, malformed or over
+// 128 bytes are refused with 400 invalid-request (they were 403 "for another system" before), checked before the signature.
+test("P6-CC-RATE (HC 11.3(10)(c)): a Warden status, an offline audit and a restore with an empty, a malformed or an over-long system ID are refused with 400 invalid-request", async () => {
+  const BAD = ["", "Not A System", "nodots", SYS129];
+  // A Warden status, in a renewal whose own system ID is right.
+  const d = await owned(env, carol);
+  await setBrain(env, d, carol);
+  const w = wardenOf(d.system), D = new Device(env, d, keys);
+  for (const system of BAD) {
+    const st = w.status({ system });
+    const r = await D.renew({ warden: st, nonce: st.status.nonce });
+    assert.equal(r.status, 400, `Warden status, system ${JSON.stringify(system)}: ${r.text}`); assert.equal(r.json.code, "invalid-request");
+  }
+  const other = w.status({ system: "org.example.another" });
+  assert.equal((await D.renew({ warden: other, nonce: other.status.nonce })).status, 403, "a well-formed system ID of another system stays a 403");
+  // An offline audit, signed with the identity key the device pinned at hello.
+  const me = keyPair(), d2 = newDevice();
+  await hello(env, d2, { identityKey: me.pub });
+  await call(env, "POST", "/register", { cookie: carol.cookie, form: { id: d2.id, code: d2.code, name: "Audit" } });
+  await setBrain(env, d2, carol);
+  const lease = (await new Device(env, d2, keys).renew()).json.lease.lease;
+  const audit = (system) => { const a = { system, lease: lease.lease, from: iso(now() - 600e3), to: iso(now() - 60e3), entries: [] }; return { audit: a, signature: me.sign("renewal-audit", a) }; };
+  for (const system of [...BAD, undefined]) {
+    const r = await dev(env, d2, "offline-log", audit(system));
+    assert.equal(r.status, 400, `audit, system ${JSON.stringify(system)}: ${r.text}`); assert.equal(r.json.code, "invalid-request");
+  }
+  assert.equal((await dev(env, d2, "offline-log", audit("org.example.another"))).status, 403, "a well-formed system ID of another system stays a 403");
+  assert.equal((await dev(env, d2, "offline-log", audit(d2.system))).status, 202, "its own system ID: stored");
+  // A restore names no system: one that carries a system ID, empty, malformed or too long, is refused with 400.
+  await rootReady();
+  for (const system of BAD) {
+    const r = await call(rootEnv, "POST", "/cc/v1/restore", { body: restoreOf(randomUUID(), "all", 0, 72 * 3600e3, { system }) });
+    assert.equal(r.status, 400, `restore, system ${JSON.stringify(system)}: ${r.text}`); assert.equal(r.json.code, "invalid-request");
+  }
+});
 
 // CC-4.6.9, CC-3.10: GET /cc/v1/sannata, in a store of its own with no root, so every count is exact.
 const G_DB = "http://dynamodb-sannata.test/";
@@ -4141,9 +4176,15 @@ test("CC-12.6 (P6-DRILL-HIDDEN): a protocol-2 drill looks like an operator's cut
     const entry = log.find((e) => e.kind === "cut" && e.cut && e.mark === w.signal.mark);
     assert.ok(entry && entry.by === "command-center" && !log.some((e) => e.kind === "drill" && e.cut === entry.cut), "logged as our cut; no drill entry yet");
     seen.push(JSON.stringify(log));
-    // The device holds it: the next renewal ends it with the salt.
-    const end = (await D.renew()).json;
-    const lift = end.lifts.find((x) => x.lift.cut === w.signal.id);
+    // The device holds it: a renewal 1 to 4 hours after the cut ends it with the salt (HC 11.12(7)(a); was: the next renewal).
+    let lift = null;
+    for (let k = 0; k < 10 && !lift; k++) {
+      if (k) { offset += 30 * 60e3; await p2Certs(); await p2Witness(); }
+      const end = (await D.renew()).json;
+      lift = end.lifts.find((x) => x.lift.cut === w.signal.id);
+      if (!lift) { assert.ok(now() - Date.parse(w.signal.at) < 4 * 3600e3 + 1000, "the salt Lift comes by 4 hours after the cut"); seen.push(JSON.stringify(end)); }
+      else assert.ok(now() - Date.parse(w.signal.at) >= 3600e3 - 1000, "and not before 1 hour");
+    }
     assert.ok(lift && lift.lift.drill, "the Lift carries the salt");
     assert.equal(createHash("sha256").update(Buffer.concat([Buffer.from("HEART-v1/drill"), Buffer.from([0]), Buffer.from(lift.lift.drill, "base64url")])).digest("base64url"), w.signal.mark);
     log = await p2Log();
@@ -4568,7 +4609,7 @@ test("CC-6.5.1, CC-6.5.3, CC-6.5.4 (P6-RELEASE-LOG): a release is logged only wi
   await p3Witness();
 });
 
-test("CC-12.7, API-7.4.9.7 (P6-DRILL-TIME, P6-DRILL): a drill has the one category; its salt Lift waits its drawn time (at most 3 hours), then comes with liftLog like a real cut's, and the drill entry follows", async () => {
+test("CC-12.7, API-7.4.9.7 (P6-DRILL-TIME, P6-DRILL): a drill has the one category; its salt Lift waits its drawn time (1 to 4 hours, HC 11.12(7)(a)), then comes with liftLog like a real cut's, and the drill entry follows", async () => {
   const who = await p3Owner();
   const { d, D } = await p3Device(who);
   await p3Witness(); await D.renew();
@@ -4577,9 +4618,10 @@ test("CC-12.7, API-7.4.9.7 (P6-DRILL-TIME, P6-DRILL): a drill has the one catego
   const w = (await D.renew()).json.cuts.find((x) => x.signal.by === "command-center");
   assert.ok(w && w.signal.mark && w.signal.cut === "controlled" && w.signal.drill === undefined);
   const salt = (await p3dyn.snapshot())["heartaispec-monitor"].find((r) => r[1].pk === "CCSALT" && r[1].sk === `CUT#${w.signal.id}`)[1];
-  assert.ok(salt.liftAt - Date.parse(w.signal.at) <= 3 * 3600e3 + 1000);
+  // HC 11.12(7)(a), HC 14.7.4(32)(k): at least 1 hour and at most 4 hours after the cut (was: at most 3 hours).
+  assert.ok(salt.liftAt - Date.parse(w.signal.at) >= 3600e3 - 1000 && salt.liftAt - Date.parse(w.signal.at) <= 4 * 3600e3 + 1000, String(salt.liftAt - Date.parse(w.signal.at)));
   let ended = null;
-  for (let k = 0; k < 8 && !ended; k++) {
+  for (let k = 0; k < 10 && !ended; k++) {
     const got = await D.renew();
     ended = got.json.lifts.find((x) => x.lift.cut === w.signal.id);
     if (!ended) { assert.ok(now() < salt.liftAt + 3600e3, "no Lift before its time"); offset += 30 * 60e3; await p3Certs(); await p3Witness(); }

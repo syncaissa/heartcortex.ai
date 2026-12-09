@@ -42,6 +42,14 @@ DOCS = [
     ("W", "HEART-Warden-1.0.md", "HEART Warden 1.0"),
     ("Part6", "HEART-Part-6-Human-Control-and-Safety-1.0.md",
      "Part 6, Section 6.2 (cutting the brain)"),
+    # HEART-CORTEX 1.1 documents: every numbered rule is listed; specified, not built, so
+    # none has an executable test yet.
+    ("AGT", "HEART-Agents-1.1.md", "HEART Agents 1.1"),
+    ("INP", "HEART-AI-Inputs-1.1.md", "HEART AI Inputs 1.1"),
+    ("PHY", "HEART-Physical-AI-1.1.md", "HEART Physical AI 1.1"),
+    ("JDG", "HEART-AI-Judgement-and-People-1.1.md", "HEART AI Judgement and People 1.1"),
+    ("LIF", "HEART-Model-Lifecycle-1.1.md", "HEART Model Lifecycle 1.1"),
+    ("MED", "HEART-Medical-Robots-1.1.md", "HEART Medical Robots 1.1"),
 ]
 PART9 = "HEART-Part-9-Testing-and-Certification-1.0.md"
 
@@ -53,12 +61,25 @@ SEP = r"(?:\s*(?:,\s*and|,|and|to|-|–)\s*)"
 LIST = NUM + r"(?:" + SEP + NUM + r")*"
 
 
+# A clause tag and tier marker of the HC rule register (tools/hc_register.py), printed at the start of each rule:
+# "**HC 6.2.3(5)** *[Advanced; upgrades HC 6.2.3(1)]* ". The rules here are parsed from the text without them.
+HC_TAG = re.compile(r"\*\*HC \d+\.[0-9.]+\(\d+(?:\.\d+)?\)(?:\([a-z]\))?\*\*"
+                    r"(?:[ \t]+\*\[(?:Basic|Advanced)(?:; upgrades [^\]]*)?\]\*)?[ \t]*")
+
+
+def strip_hc_tags(text):
+    return HC_TAG.sub("", text)
+
+
 def read(path):
     try:
         with open(path, encoding="utf-8") as f:
-            return f.read()
+            text = f.read()
     except OSError:
         return None
+    if path.endswith(".md") and os.path.abspath(path).startswith(SPEC + os.sep):
+        text = strip_hc_tags(text)
+    return text
 
 
 def rel(path):

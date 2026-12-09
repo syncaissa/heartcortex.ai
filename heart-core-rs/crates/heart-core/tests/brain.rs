@@ -1797,7 +1797,9 @@ fn put_offline(c: &mut Core, body: &Value, caller: Caller) -> heart_core::Respon
 fn auto_mode_is_the_owners_decision_narrows_with_time_and_ends_with_a_cut_of_its_own() {
     let cc = Cc::default();
     let mut c = core_with(&cc, false, 600);
-    assert_eq!(put_offline(&mut c, &json!({"enabled": true, "maxSec": 120}), agent()).status, 202);
+    // Brainless (no lease yet): an AI's request is refused outright, not held
+    // for a person (HC 16.15.2(5), owner decision 9 Dec 2026; was 202).
+    assert_eq!(put_offline(&mut c, &json!({"enabled": true, "maxSec": 120}), agent()).status, 409);
     assert_eq!(put_offline(&mut c, &json!({"enabled": true, "maxSec": 9999}), person()).status, 422);
     let (body, me) = with_proof(
         &json!({"enabled": true, "maxSec": 120}),
@@ -2149,6 +2151,53 @@ fn moving_to_another_command_center_is_the_owners_and_its_lift_pins_it() {
     let mut again = core(&cc);
     again.restore(&saved).unwrap();
     assert_eq!(brain(&mut again)["commandCenter"]["keys"], next.keys());
+}
+
+/// P6-MOVE-CC (HC 14.7.4(45)(b), (c); API Standard 7.4 rule 18): while
+/// the move's `moving` cut stands, the old Command Center's cut key stays
+/// pinned for cuts only. A lease signed by the old lease key, answering a
+/// fresh renewal nonce, is refused as an error (a key no longer pinned for
+/// leases), never a forgery; the new Command Center's lease is accepted but
+/// the brain stays off until the new Command Center's Lift of the move pins
+/// its keys. After that the old cut key cuts nothing.
+#[test]
+fn p6_move_cc_an_old_key_lease_with_a_fresh_nonce_is_refused_while_moving() {
+    let cc = Cc::default();
+    let mut next = Cc::default();
+    for (i, k) in
+        [&mut next.lease, &mut next.cut, &mut next.lift, &mut next.answer, &mut next.decision].into_iter().enumerate()
+    {
+        *k = key(70 + i as u8);
+    }
+    let mut c = core(&cc);
+    leased(&mut c, &cc, T0, 60, &["explain"]);
+    let body = json!({"url": "https://cc.new.example", "keys": next.keys()});
+    let (proved, me) = with_proof(&body, "PUT /heart/v1/brain/command-center", "5d0c1e2f-3a4b-4c5d-8e6f-7a8b9c0d1e31");
+    let Step::Done(r) = c.api(Request::json("PUT", "/heart/v1/brain/command-center", &proved, me), T0) else {
+        panic!()
+    };
+    assert_eq!(r.status, 200, "{}", String::from_utf8_lossy(&r.body));
+    let moving = cut_ids(&mut c)[0].clone();
+    let forged = |c: &Core| c.brain_switch_state()["forged"]["lease"].as_u64().unwrap_or(0);
+    // The old lease key, on a fresh nonce and the current epoch: refused.
+    let e = lease_at(&mut c, &cc, 2, T0 + SEC, 60, &["explain"]).unwrap_err();
+    assert!(e.contains("old Command Center"), "{e}");
+    assert_eq!(forged(&c), 0, "a key no longer pinned for leases is an error, not a forgery");
+    // The old cut key still cuts while moving.
+    c.brain_signal(&cc.cut_by(&cc.cut, &uid(2, 7), "autonomy-stop", DEV, T0, json!({})), T0).unwrap();
+    // The new Command Center's lease is accepted, but the move's cut stands.
+    lease_at(&mut c, &next, 3, T0 + 2 * SEC, 60, &["explain"]).unwrap();
+    assert_eq!(brain(&mut c)["state"], "brainless");
+    assert_eq!(brain(&mut c)["commandCenter"]["keys"], cc.keys(), "the old keys stay pinned until the Lift");
+    // The old key's lease is still refused after the new one came.
+    assert!(lease_at(&mut c, &cc, 4, T0 + 3 * SEC, 60, &["explain"]).is_err());
+    // And the old cut key still cuts until the move's Lift.
+    c.brain_signal(&cc.cut(&uid(2, 8), T0 + 3 * SEC), T0 + 3 * SEC).unwrap();
+    assert_eq!(c.brain_lift(&next.lift(&uid(4, 2), &moving, DEV, T0), false), Ok("lifted"));
+    assert_eq!(brain(&mut c)["commandCenter"]["keys"], next.keys());
+    // From now on the old cut key cuts nothing.
+    assert_eq!(c.brain_signal(&cc.cut(&uid(2, 9), T0 + 4 * SEC), T0 + 4 * SEC).unwrap_err().0, 403);
+    assert!(lease_at(&mut c, &cc, 5, T0 + 4 * SEC, 60, &["explain"]).is_err());
 }
 
 // ================================================================ with a root: certificates
@@ -3869,4 +3918,80 @@ fn an_ed25519_passkey_takes_only_a_64_byte_signature() {
     let sig: p256::ecdsa::Signature = sk.sign(&msg);
     assert_eq!(verify_passkey(Ed25519, &[9; 32], &msg, sig.to_der().as_bytes()), Err(PasskeyFail::Form));
     assert!(verify_passkey(Ed25519, &[9; 32], &msg, &[0; 64]).is_err());
+}
+
+/// Part 9 P6-TOOL-CUT (Agents 1.1, HC 16.15.2(5); owner decision 9 Dec 2026):
+/// while brainless or under Stop, every `ai` request that is not `read` is
+/// refused `409 autonomy-stopped`, with one `detail` for every reason; an
+/// AI's read, a person's command and an adopted Playbook behave as before.
+#[test]
+fn p6_tool_cut_no_ai_acts_after_a_cut_or_stop() {
+    let cc = Cc::default();
+    let invoke = |c: &mut Core, who: Caller, rate: f64, now: u64| -> (u16, Value) {
+        static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let key = format!("cut-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed));
+        let req = Request::json(
+            "POST",
+            &format!("/heart/v1/capabilities/{RAMP}/invoke"),
+            &json!({"arguments": {"ramp_rate": rate}}),
+            who,
+        )
+        .with_key(&key);
+        match c.api(req, now) {
+            Step::Done(r) => (r.status, r.json()),
+            Step::Effect { .. } => (200, json!({"sent": true})),
+        }
+    };
+    // Leased: the allowlisted AI command runs.
+    let mut c = core(&cc);
+    leased(&mut c, &cc, T0, 60, &["propose"]);
+    let (s, _) = invoke(&mut c, agent(), 2.5, T0 + SEC);
+    assert!(s < 300, "leased, allowlisted: runs ({s})");
+    // The lease lapses: brainless. Refused, even allowlisted.
+    let later = T0 + 61 * SEC;
+    c.tick(later);
+    assert_eq!(c.brain_state(), "brainless");
+    let (s, lapse) = invoke(&mut c, agent(), 2.0, later);
+    assert_eq!((s, lapse["code"].as_str()), (409, Some("autonomy-stopped")), "{lapse}");
+    // Every AI-initiated change, also an operation, not only invoke.
+    let r = post(&mut c, "/heart/v1/arrhythmias", &json!({"code": "sensors.stuck", "summary": "x"}), agent(), later);
+    assert_eq!(r.status, 409, "{}", r.json());
+    // An AI's read still answers; a person's command is not refused.
+    match c.api(Request::get("/heart/v1/pulse", agent()), later) {
+        Step::Done(r) => assert_eq!(r.status, 200),
+        Step::Effect { .. } => panic!("a read needs no effect"),
+    }
+    let (s, b) = invoke(&mut c, person(), 2.0, later);
+    assert!(s < 400, "a person's command: {s} {b}");
+    // Stop while leased: the same refusal, with the same detail.
+    let mut c = core(&cc);
+    leased(&mut c, &cc, T0, 600, &["propose"]);
+    let r = post(&mut c, "/heart/v1/tending/stop", &json!({}), person(), T0 + SEC);
+    assert!(r.status < 300, "{}", r.json());
+    let (s, stop) = invoke(&mut c, agent(), 2.0, T0 + 2 * SEC);
+    assert_eq!((s, stop["code"].as_str()), (409, Some("autonomy-stopped")));
+    assert_eq!(stop["detail"], lapse["detail"], "one detail whatever the reason");
+}
+
+/// P6-TOOL-CUT, the other side: an adopted Playbook (initiator `rule`) is not
+/// an AI, so a lapse does not refuse it; its own allowlist entry still lets it run.
+#[test]
+fn p6_tool_cut_a_playbook_is_not_refused_by_a_lapse() {
+    let cc = Cc::default();
+    let mut cfg = Config::example();
+    cfg.card["modules"] = json!(["control", "properties", "custom", "core", "brain"]);
+    cfg.card["labels"] = json!({"fleet": FLEET});
+    cfg.card["profiles"] = json!(["greenhouse"]);
+    cfg.card["brain"] = cc.card_brain(false, &["all"]);
+    cfg.custom = vec![ramp(false)];
+    cfg.rules = vec![json!({"id": "r", "enabled": true, "status": "adopted", "when": {"event": "x.happened"},
+        "then": {"capability": RAMP, "arguments": {"ramp_rate": 2.0}}})];
+    cfg.autonomy_level = 5;
+    let mut c = Core::new(cfg, [3; 32], T0).unwrap();
+    assert_eq!(c.brain_state(), "brainless");
+    c.record("x.happened", "domain", "info", None, "trigger");
+    let list = get(&mut c, "/heart/v1/actions", T0);
+    let a = &list["items"][0]["data"];
+    assert_eq!(a["initiator"]["kind"], "rule", "{a}");
+    assert_eq!(a["status"], "running", "the Playbook runs on its own entry: {a}");
 }

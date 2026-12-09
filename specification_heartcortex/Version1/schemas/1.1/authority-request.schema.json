@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/authority-request.schema.json",
+  "title": "authority-request",
+  "description": "Body of POST /heart/v1/authority/{claim, renew, handover, release, reclaim} (API Standard 13.2 rule 24). claim takes kind, leaseSec and reason; renew and release take lease; handover takes lease, to and withinSec; reclaim takes reason or nothing. Unknown fields answer 400 invalid-request.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "local",
+        "remote",
+        "fleet",
+        "autonomy"
+      ]
+    },
+    "leaseSec": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 86400,
+      "description": "Required for remote, fleet and autonomy claims; within card limits.minLeaseSec to limits.maxLeaseSec."
+    },
+    "lease": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "to": {
+      "$ref": "authority.schema.json#/$defs/claimer"
+    },
+    "withinSec": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 30
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "actionId": {
+      "$ref": "common.schema.json#/$defs/actionId"
+    },
+    "presence": {
+      "$ref": "common.schema.json#/$defs/presence"
+    }
+  },
+  "dependentRequired": {
+    "presence": [
+      "actionId"
+    ]
+  }
+}

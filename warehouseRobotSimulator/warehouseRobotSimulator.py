@@ -23,7 +23,8 @@ What it does, in one process and with only the Python standard library:
     the robot, of kind local, remote, fleet or autonomy. Commands that move it (robot.drive, robot.goto: physical,
     needsAuthority) come only from the holder, and anyone else is refused with 409 not-control-holder before any
     approval. remote, fleet and autonomy claims are leases, and destructive, so a person approves them (in this
-    simulator: touch button.press). A person at the robot reclaims at once from anyone (its pendant: touch
+    simulator: touch button.press for a person's own claim; the order runner's claim, which is not a person's own
+    request, is approved in the HEART app over its digest: echo <digest> > app.approve; Part 6, HC 6.3.6(2)(d)). A person at the robot reclaims at once from anyone (its pendant: touch
     pendant.press, or the local interface heart.sock). A lease that is not renewed ends by itself, counted on this
     process's monotonic clock: the robot then applies the link-loss policy set in its Card (remote: hold, fleet:
     stop, autonomy: return-home), HEART raises connectivity.control-lost, and a late command is refused;
@@ -46,7 +47,8 @@ What it does, in one process and with only the Python standard library:
     nothing is sent. The remote operator's commands are valid for 2 s. Every Action records its stages: accepted,
     started, completed or failed;
   * MISSIONS (module mission, API Standard 13.2 rule 26): a pallet order is a plan, go to the aisle, lift, go to the
-    dock, approved once by a person (touch button.press). The robot's twin predicts each step first (simulate). The
+    dock, approved once by a person (the order runner's plan in the HEART app: echo <digest> > app.approve; a
+    person's own plan also by touch button.press). The robot's twin predicts each step first (simulate). The
     mission holds autonomy control until its endsBy; each step still passes its own checks, and the lift still waits
     for its own two people, arming and firing. A step that fails follows its onFailure. Stop and a reclaim at the
     robot pause it; resuming after resumeWithinSec needs a new approval. Missions are saved, and go on after a
@@ -108,7 +110,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SYSTEM_ID = "org.heartaispec.demo.warehouse-robot"
 NAME = "Warehouse Robot Simulator (demo)"
-VERSION = "1.0.0"
+VERSION = "1.0.1"  # 1.0.1 (HEART-CORTEX 1.1 release, 9 Dec 2026): the button approves only a person's own request; an AI's or automatic request is approved over its digest in the HEART app (HC 6.3.6(2)(d))
 TEMPLATE = "heart/embeddedstandard/warehouse-robot-simulator/v1.2611.2"
 PULSE_SEC = 30
 CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
@@ -1273,6 +1275,11 @@ class Heart:
                    f"not the one who asked, {'approve' if two else 'approves'} code {code} with proof of presence. That arms it for {ARM_WINDOW} s; "
                    f"{'the second approver' if two else 'the approver'} then fires it with fresh proof (in this "
                    "simulator: echo <name> > presence.press, with name owner, operator, lead or temp).")
+        elif a["initiator"]["kind"] != "human":
+            # The button proves presence only for a person's own request (Part 6, HC 6.3.6(2)(d)): an automatic
+            # request is approved with proof over its digest, in the HEART app.
+            how = (f"Waiting for a person to confirm code {code} with proof of presence over its digest, in the HEART "
+                   f"app (in this simulator: echo {a['digest']} > app.approve). The button never approves it.")
         else:
             how = (f"Waiting for a person to confirm code {code} with proof of presence (in this simulator: touch "
                    "button.press).")
@@ -1575,7 +1582,9 @@ class Heart:
             log(f"HEART approval   {what}: {who} approved with proof of presence (1 of {need}). Waiting for a second, "
                 "different person")
             return 202, "heart.action", a
-        a["decision"] = {"decision": "approve", "at": utc(), "by": who, "presenceMethod": "device-button"}
+        # presence.press stands for this named person's passkey tap on their own device, over the Action's digest
+        # (webauthn): the robot's button never approves another's request (Part 6, HC 6.3.6(2)(d)).
+        a["decision"] = {"decision": "approve", "at": utc(), "by": who, "presenceMethod": "webauthn"}
         log(f"HEART approval   {what}: {who} approved with proof of presence"
             + (f" ({len(a['approvals'])} of {need}: two different people)" if need > 1 else ""))
         return self.begin_arm(a, who)
@@ -1915,18 +1924,31 @@ class Heart:
                                                                  f"{caller.principal} > presence.press).")
                 return 403, "problem", ("presence-invalid", "This simulator verifies no passkeys: echo "
                                                             f"{caller.principal} > presence.press")
-            if "presence" not in body:
-                return 403, "problem", ("presence-required", "This needs a person's proof of presence. The key alone "
-                                                             "cannot approve it (in this simulator: touch button.press).")
+            if "presence" not in body or (isinstance(body["presence"], dict)
+                                          and body["presence"].get("method") == "device-button"):
+                # A button press proves presence only for a person's own request; as an approval of another's Action
+                # it carries no proof (Part 6, HC 6.3.6(2)(d)).
+                return 403, "problem", ("presence-required", "This needs a person's proof of presence. The key alone, "
+                                                             "or a button press, cannot approve it (in this simulator: "
+                                                             "touch button.press for a person's own request, "
+                                                             "echo <digest> > app.approve otherwise).")
             return 403, "problem", ("presence-invalid", "This simulator verifies no passkeys: touch button.press")
 
     def button_press(self, aid=""):
-        """The simulator's stand-in for a person's proof of presence: approves the newest waiting Action, or the one
-        whose id is written in button.press."""
+        """The simulator's stand-in for the robot's button: proof of presence for a person's own request only (Part 6,
+        HC 6.3.6(2)(d)). Approves the newest waiting Action a person asked for, or the one whose id is written in
+        button.press. An automatic request (the order runner's) is never approved by it: see app_approve."""
         with self.lock:
             self.auth.tick()
-            a = next((x for x in reversed(self.actions) if x["status"] == "awaiting-approval"
-                      and x["risk"] != "hazardous" and (not aid or x["id"] == aid)), None)
+            waiting = [x for x in self.actions if x["status"] == "awaiting-approval" and x["risk"] != "hazardous"
+                       and (not aid or x["id"] == aid)]
+            a = next((x for x in reversed(waiting) if x["initiator"]["kind"] == "human"), None) or \
+                next(reversed(waiting), None)
+            if a is not None and a["initiator"]["kind"] != "human":
+                log(f"button pressed: {a.get('capability') or a.get('operation')} was asked by the "
+                    f"{a['initiator'].get('id') or a['initiator']['kind']}, not by a person: the button proves presence "
+                    f"only for a person's own request. Approve it in the HEART app: echo {a['digest']} > app.approve")
+                return
             if a is None:
                 if any(x["status"] == "awaiting-approval" for x in self.actions):
                     log("button pressed: only a hazardous Action waits, and it needs a named person with proof of "
@@ -1935,43 +1957,61 @@ class Heart:
                     log("button pressed: nothing is waiting")
                 return
             # device-button, because that is what this simulator really checks: a file, not a passkey.
-            self.mark(a, "approved", decision={"decision": "approve", "at": utc(), "by": "a person",
-                                               "presenceMethod": "device-button"})
-            what = a.get("capability") or a.get("operation")
-            if what == "POST /heart/v1/authority/claim":
-                view, bad = self.auth.claim_run(a["arguments"], a["_caller"])
-                if bad:
-                    self.mark(a, "failed", error=f"{bad[1]}: {bad[2]}")
-                    log(f"HEART action     claim approved, but refused when it ran: {bad[1]}")
-                else:
-                    self.mark(a, "succeeded", result=view)
-            elif what == "PUT /heart/v1/tending/autonomy":
-                self.max, self.stopped_at, self.stop_reason = a["arguments"]["max"], None, None
-                self.record("tending.started", "tending", "info", "A person started automatic action again")
-                self.mark(a, "succeeded", result={"max": self.max, "current": self.current, "mode": "observe"})
-                log("HEART action     automatic action started again by a person")
-            elif what == "POST /heart/v1/missions":
-                m = self.mission_create(a)
-                self.mark(a, "succeeded", result=self.mission_view(m, True))
-                log(f"HEART mission    a person approved the whole plan once: {m['title']} ({len(m['steps'])} steps, "
-                    f"risk {m['risk']}, ends by {m['endsBy']}). Mission {m['id'][:8]}... is approved")
-            elif what.startswith("POST /heart/v1/missions/"):
-                m = self.missions.get(a.get("missionId"))
-                st, _, out = self.mission_resume(m, a["_caller"]) if m else (404, "problem", ("not-found", "No such mission"))
-                if st == 200:
-                    self.mark(a, "succeeded", result=self.mission_view(m, True))
-                else:
-                    self.mark(a, "failed", error=f"{out[0]}: {out[1]}")
-                log(f"HEART action     resuming the mission after a long pause, approved: "
-                    + ("resumed" if st == 200 else f"refused ({out[0]})"))
-            elif "_run" in a:
-                st, _, out = self.run_waiting(a)
-                log(f"HEART action     {what} {json.dumps(a['arguments'])} approved: "
-                    + ("carried out" if st == 200 else f"refused ({out[0]})"))
+            self.approved(a, "device-button")
+
+    def app_approve(self, said):
+        """The HEART app (a file in the simulator): a person reads the waiting Action in the app and confirms it with a
+        passkey whose assertion covers exactly its digest (method webauthn, Part 6 HC 6.3.6(2)). Here app.approve holds
+        that digest; it approves only the waiting Action with that digest (not a hazardous one: those are armed by a
+        named person, presence.press)."""
+        with self.lock:
+            self.auth.tick()
+            a = next((x for x in self.actions if x["status"] == "awaiting-approval" and x["risk"] != "hazardous"
+                      and x.get("digest") == said.strip().lower()), None)
+            if a is None:
+                log("app approval: it names no waiting Action's digest: nothing approved")
+                return
+            self.approved(a, "webauthn")
+
+    def approved(self, a, method):
+        """A person approved the waiting Action a with proof of presence (method): it runs now. Call with the lock."""
+        self.mark(a, "approved", decision={"decision": "approve", "at": utc(), "by": "a person",
+                                           "presenceMethod": method})
+        what = a.get("capability") or a.get("operation")
+        if what == "POST /heart/v1/authority/claim":
+            view, bad = self.auth.claim_run(a["arguments"], a["_caller"])
+            if bad:
+                self.mark(a, "failed", error=f"{bad[1]}: {bad[2]}")
+                log(f"HEART action     claim approved, but refused when it ran: {bad[1]}")
             else:
-                st, _, out = self.carry_out(a)
-                log(f"HEART action     {what} {json.dumps(a['arguments'])} approved: "
-                    + ("carried out" if st == 200 else f"refused ({out[0]})"))
+                self.mark(a, "succeeded", result=view)
+        elif what == "PUT /heart/v1/tending/autonomy":
+            self.max, self.stopped_at, self.stop_reason = a["arguments"]["max"], None, None
+            self.record("tending.started", "tending", "info", "A person started automatic action again")
+            self.mark(a, "succeeded", result={"max": self.max, "current": self.current, "mode": "observe"})
+            log("HEART action     automatic action started again by a person")
+        elif what == "POST /heart/v1/missions":
+            m = self.mission_create(a)
+            self.mark(a, "succeeded", result=self.mission_view(m, True))
+            log(f"HEART mission    a person approved the whole plan once: {m['title']} ({len(m['steps'])} steps, "
+                f"risk {m['risk']}, ends by {m['endsBy']}). Mission {m['id'][:8]}... is approved")
+        elif what.startswith("POST /heart/v1/missions/"):
+            m = self.missions.get(a.get("missionId"))
+            st, _, out = self.mission_resume(m, a["_caller"]) if m else (404, "problem", ("not-found", "No such mission"))
+            if st == 200:
+                self.mark(a, "succeeded", result=self.mission_view(m, True))
+            else:
+                self.mark(a, "failed", error=f"{out[0]}: {out[1]}")
+            log(f"HEART action     resuming the mission after a long pause, approved: "
+                + ("resumed" if st == 200 else f"refused ({out[0]})"))
+        elif "_run" in a:
+            st, _, out = self.run_waiting(a)
+            log(f"HEART action     {what} {json.dumps(a['arguments'])} approved: "
+                + ("carried out" if st == 200 else f"refused ({out[0]})"))
+        else:
+            st, _, out = self.carry_out(a)
+            log(f"HEART action     {what} {json.dumps(a['arguments'])} approved: "
+                + ("carried out" if st == 200 else f"refused ({out[0]})"))
 
     # ---- missions (module mission, API Standard 13.2 rule 26; Part 6, Section 9.5)
     #
@@ -3283,7 +3323,7 @@ class OrderRunner:
             if st == 202:
                 self.claim_id = out["id"]
                 log(f"robot: the order runner asks to take control (autonomy, {RUNNER_LEASE:g} s lease, renewed every "
-                    f"{RUNNER_RENEW:g} s). A person must approve: touch button.press")
+                    f"{RUNNER_RENEW:g} s). A person must approve in the HEART app: echo {out['digest']} > app.approve")
             elif out[0] == "autonomy-stopped":
                 if not self.said_stopped:
                     log("robot: the order runner may not take control: automatic action is stopped (409 autonomy-stopped)")
@@ -3327,7 +3367,7 @@ class OrderRunner:
             self.mjob = {"order": o, "action": out["id"], "mission": None}
             log(f"robot: the order runner plans pallet order {o['id']} as a mission: go to aisle-{o['aisle']}, lift to "
                 f"{o['heightM']} m, go to the dock (onFailure of the lift: {o['onFailure']}). POST /heart/v1/missions -> "
-                "202: a person approves the whole plan once (touch button.press)")
+                f"202: a person approves the whole plan once, in the HEART app (echo {out['digest']} > app.approve)")
             return True
         if j["mission"] is None:
             act = next((x for x in h.actions if x["id"] == j["action"]), None)
@@ -3552,7 +3592,9 @@ CREW_LEASE, CREW_RENEW = 1.0, 0.25      # the remote operator's lease for a lift
 
 class Stage:
     """The staged day (--scenario): what the people in the warehouse do, at set simulated times. Every approval here
-    is a person's press of the button (it touches button.press, as you would), or, for a hazardous command, a named
+    is a person's press of the button for a person's own request (it touches button.press, as you would), a person's
+    approval in the HEART app over the digest for the order runner's requests (it writes the digest to app.approve:
+    the button never approves an automatic request, Part 6 HC 6.3.6(2)(d)), or, for a hazardous command, a named
     person's proof of presence (it writes their name to presence.press)."""
 
     def __init__(self, heart, robot, operator, scenarios):
@@ -4112,9 +4154,17 @@ class Stage:
                 or (which == "power" and a.get("operation") == "PUT /heart/v1/power/mode"))]
         if not waiting:
             return False                          # not yet: try again at the next step
+        a = waiting[-1]
+        if a["initiator"]["kind"] != "human":     # not a person's own request: the HEART app, over its digest
+            if os.path.exists("app.approve"):
+                return False
+            log(f"world: (staged) {what}, in the HEART app: echo {a['digest']} > app.approve")
+            with open("app.approve", "w") as f:
+                f.write(a["digest"])
+            return True
         log(f"world: (staged) {what}: touch button.press")
         with open("button.press", "w") as f:
-            f.write(waiting[-1]["id"])
+            f.write(a["id"])
         return True
 
     def pendant(self, content, what):
@@ -4582,7 +4632,8 @@ def main():
   {NAME}
   DEMONSTRATION ONLY. Simulated warehouse, robot and people. Not safety equipment; never connect it to a real machine.
   HEART watches the robot's health and says who is in control. Its own safety scanner stays outside HEART.
-  Only the control holder may move it; claiming remote or autonomy control needs a person (touch button.press);
+  Only the control holder may move it; claiming remote or autonomy control needs a person (touch button.press for
+  a person's own claim; the order runner's claim and plans in the HEART app: echo <digest> > app.approve);
   a person at the robot takes control at once (echo > pendant.press, or the local interface heart.sock).
   Hazardous commands (robot.lift, or a drive with a person within 3 m) are armed by a named person's proof of
   presence and then fired (echo owner > presence.press). The robot's e-stop: touch estop.press, estop.release.
@@ -4655,6 +4706,11 @@ def main():
                     which = f.read().strip()
                 os.unlink("button.press")
                 heart.button_press(which)
+            if os.path.exists("app.approve"):             # the HEART app: a passkey over a waiting Action's digest
+                with open("app.approve") as f:
+                    said = f.read().strip()
+                os.unlink("app.approve")
+                heart.app_approve(said)
             if os.path.exists("pendant.press"):
                 with open("pendant.press") as f:
                     what = f.read().strip()

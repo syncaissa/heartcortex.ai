@@ -14,6 +14,8 @@
  *                          keyed by it. Changing it signs everyone out.
  *   RESEND_API_KEY         secret, to email sign-in codes and Flatline notices
  *   RESEND_FROM            such as "HEART Hub <monitor@heartcortex.ai>"
+ *   SSO_SECRET, SSO_DOMAIN optional: one sign-in shared with the HEART API on the same domain (see "one sign-in" below);
+ *                          HEART_API_URL its address for the Ask AI tab of the demos (default https://api.heartcortex.ai)
  * Optional:
  *   AWS_REGION             default us-east-1
  *   ADMIN_EMAILS           addresses whose accounts are administrators, separated by commas or spaces
@@ -40,12 +42,12 @@
  */
 
 const FAULT_CODES = {
- "system.main-function-lost": "The system cannot do its main job. Every HEART MUST be able to detect this.",
+ "system.main-function-lost": "The system cannot do its main job. Every HEART notices it.",
  "system.main-function-degraded": "The main job works, but less well than normal.",
  "system.flatline": "No Pulse for three intervals. Raised by whoever is watching, not by the system itself.",
  "system.unexpected-restart": "The system restarted without being asked to.",
  "system.heart-unwell": "The HEART itself has a problem. The product may be fine.",
- "system.undo-failed": "A change the HEART made could not be undone, so the system is left changed. A person must look.",
+ "system.undo-failed": "A change the HEART made could not be undone, so the system is left changed. A person has to look.",
  "system.mission-failed": "A mission ended without finishing: a step failed, its time ran out, or it was aborted.",
  "system.zone-breach": "The machine is somewhere its zones do not allow.",
  "system.redundancy-switched": "A unit failed and the machine switched to its backup, so it now runs without a spare.",
@@ -81,12 +83,19 @@ const FAULT_CODES = {
  "ai.cost-spike": "AI spending is rising much faster than normal.",
  "ai.budget-near-limit": "AI spending has reached 80% of the budget.",
  "ai.budget-exceeded": "The AI budget is used up. AI calls are stopped.",
- "ai.model-drift": "The AI model's answers have changed in quality or behaviour.",
+ "ai.model-drift": "The AI model's answers have changed in quality or behaviour (HEART Model Lifecycle 1.1, Section 5.2, says when it is raised).",
  "ai.output-rejected": "AI suggestions keep failing the HEART's checks.",
  "ai.lease-expired": "The brain lease ran out without a renewal, so the system is brainless.",
  "ai.brain-revoked": "The brain was cut: by the Command Center, the owner, a cut authority, or the system itself. It stays cut until that cut's own Lift.",
  "ai.answer-rejected": "A brain answer was refused: unsigned, wrongly signed, for another request, outside the lease, or under a cut.",
  "ai.disagreement": "The brain's answer disagreed with the system's own checks on something safety-relevant.",
+ "ai.agent-runaway": "An AI agent kept repeating failing or identical steps, and the HEART ended it and its helpers (HEART Agents 1.1, Section 9.2).",
+ "ai.agent-budget-exceeded": "An AI agent or its plan used up its budget of steps, tool calls, time, energy or model spend, and was stopped (HEART Agents 1.1, Section 9.1).",
+ "ai.answer-late": "A model's answer or a motion chunk arrived after its deadline and was not used (HEART Physical AI 1.1, Section 6.2).",
+ "ai.miscalibrated": "The AI's confidence is clearly worse in service than its calibration statement promises, so the Core trusts it less (HEART AI Judgement and People 1.1, Section 2.6).",
+ "ai.model-unverified": "A model's signature, weights, settings or reported version did not match its AIBOM or its pin, so it was not loaded or its answer was not used (HEART Model Lifecycle 1.1, Sections 2 and 7.3).",
+ "ai.out-of-domain": "Most of the AI's recent Actions were in situations outside the domain it was tested for, so they asked a person (HEART AI Judgement and People 1.1, Section 2.3).",
+ "ai.oversight-weak": "One approver's decisions in the last 7 days suggest weak oversight: 5 or more fast decisions, or 20 or more approvals of AI Actions with no override. It changes nothing in the gate (HEART AI Judgement and People 1.1, Section 12).",
  "sensors.no-reading": "A sensor gives no value.",
  "sensors.out-of-range": "A reading is outside what is physically possible.",
  "sensors.stuck": "A reading has not changed when it should have.",
@@ -95,12 +104,15 @@ const FAULT_CODES = {
  "sensors.disagree": "Two sensors that should agree do not.",
  "sensors.calibration-overdue": "A part is past the date by which it had to be calibrated again (`calibrationDueAt`).",
  "sensors.localization-lost": "The machine no longer knows reliably where it is.",
+ "sensors.implausible": "A reading is possible on its own but breaks the input's declared limits: it changes faster than physics allows, or jumps where it cannot (HEART AI Inputs 1.1, Section 4.1).",
+ "sensors.spoofing-suspected": "An input shows signs of being fed false or replayed signals (HEART AI Inputs 1.1, Section 4.1).",
  "actuators.not-responding": "A motor, valve or similar part does not react to commands.",
  "actuators.position-mismatch": "It ended up somewhere other than where it was told to go.",
  "actuators.stalled": "It is blocked or cannot move.",
  "actuators.short-cycling": "It switches on and off far too often.",
  "actuators.overcurrent": "It is drawing more current than it should.",
  "actuators.motion-blocked": "The machine cannot reach its goal because its way is blocked.",
+ "actuators.unexpected-contact": "The machine touched something, or someone, it did not plan to; the motion that caused it was stopped (HEART Physical AI 1.1, Section 5.3).",
  "data.invalid": "Data fails its checks.",
  "data.missing": "Expected data has not arrived.",
  "data.out-of-sync": "Two copies of the same data disagree.",
@@ -112,7 +124,8 @@ const FAULT_CODES = {
  "security.certificate-expired": "A security certificate has expired.",
  "security.tamper-detected": "Someone may have opened or altered the device or its software.",
  "security.policy-violation": "Something broke the owner's rules, such as data that should not have left.",
- "security.anomaly": "Unusual activity that may be an attack."
+ "security.anomaly": "Unusual activity that may be an attack.",
+ "security.synthetic-media-suspected": "A voice, face or video presented to the system shows signs of being synthetic or replayed (HEART AI Inputs 1.1, Section 5)."
 };
 const SITE = null;
 const siteRoute = null;
@@ -177,7 +190,11 @@ export default {
       if (missing.length) return text(500, `This site is not set up: it needs ${missing.join(", ")}.`);
       const gate = await siteGate(request, env);
       if (gate) return gate;
-      return await route(request, { ...env, SITE_URL: (env.SITE_URL || new URL(request.url).origin).replace(/\/+$/, "") });
+      const e2 = { ...env, SITE_URL: (env.SITE_URL || new URL(request.url).origin).replace(/\/+$/, "") };
+      if (!ssoOn(e2, request)) return await route(request, e2);
+      const early = await ssoSignIn(request, e2);
+      if (early) return early;
+      return await ssoAfter(e2, await route(request, e2));
     } catch (e) {
       console.error(e && e.stack || e);
       return problem(500, "internal-error", "Something went wrong");
@@ -242,6 +259,7 @@ async function siteGate(request, env) {
 
 const clock = (env) => (env.TEST_CLOCK ? env.TEST_CLOCK() : Date.now());
 const sec = (ms) => Math.floor(ms / 1000);       // DynamoDB TTL is in seconds
+const ttlAt = (ms) => Math.ceil(ms / 1000);      // a TTL at a lapse time: never before it
 
 // ------------------------------------------------------------------ small helpers
 
@@ -372,6 +390,7 @@ tr:last-child>td,tbody tr:last-child td{border-bottom:0} tbody tr:hover td{backg
 footer.foot{border-top:1px solid var(--border);background:var(--subtle)}
 footer.foot .in{max-width:80rem;margin:0 auto;padding:1.6rem 1.25rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.88rem}
 footer.foot .in a{color:var(--muted)} footer.foot .sp{flex:1}
+footer.foot .disc{flex-basis:100%;margin:0;font-size:.8rem;line-height:1.45}
 `;
 
 // The HEART mark: a heart with a pulse line.
@@ -383,7 +402,7 @@ const LOGO = `<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"
 // The hamburger menu is a <details> element, so it works without any script.
 function menu(user) {
   const site = SITE
-    ? `<a href="/">Home</a><a href="/start">Start here</a><a href="/spec">The standard</a><a href="/docs">Documentation</a><a href="/downloads">Download a template</a><a href="/monitor">HEART Hub</a><hr>`
+    ? `<a href="/">Home</a><a href="/start">Start here</a><a href="/spec">The standard</a><a href="/docs">Documentation</a><a href="/downloads">Download a template</a><a href="/monitor">HEART Hub</a><a href="/errata">Book errata</a><hr>`
     : `<a href="/monitor">About HEART Hub</a>`;
   const items = user
     ? `<p class="who">Signed in as<br><strong>${esc(user.email)}</strong></p>${SITE ? site : ""}
@@ -401,8 +420,8 @@ function page(status, title, body, user, extra = {}, opts = {}) {
   const links = SITE ? `<nav class="links" aria-label="Site"><a href="/spec">Standard</a><a href="/docs">Documentation</a><a href="/downloads">Downloads</a><a href="/monitor">Hub</a></nav>` : "";
   const footer = SITE
     ? `<span>${LOGO.replace('width="28" height="28"', 'width="18" height="18"')} HEART-CORTEX · heartcortex.ai</span><a href="/spec">The standard</a><a href="/docs">Documentation</a><a href="/downloads">Downloads</a>
-<a href="/problems">Problem types</a><a href="/faults">Fault codes</a><a href="/monitor">HEART Hub</a><span class="sp"></span><span>Open standard and code: Apache-2.0</span>`
-    : `<span>Open code (Apache-2.0). Run your own: see the HEART Hub profile.</span>`;
+<a href="/problems">Problem types</a><a href="/faults">Fault codes</a><a href="/monitor">HEART Hub</a><span class="sp"></span><span>Open standard and code: Apache-2.0</span><p class="disc"><strong>Disclaimer.</strong> HEART-CORTEX, its code, templates, proofs and results are provided as is, without warranty of any kind. Products, environments and conditions vary: anyone who uses it is solely responsible for testing it thoroughly for their own product, environment and regulations, and liability for any use lies solely with the user.</p>`
+    : `<span>Open code (Apache-2.0). Run your own: see the HEART Hub profile.</span><p class="disc"><strong>Disclaimer.</strong> HEART-CORTEX, its code, templates, proofs and results are provided as is, without warranty of any kind. Products, environments and conditions vary: anyone who uses it is solely responsible for testing it thoroughly for their own product, environment and regulations, and liability for any use lies solely with the user.</p>`;
   const assets = SITE && SITE.assets;
   const icons = assets
     ? `<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
@@ -410,14 +429,21 @@ function page(status, title, body, user, extra = {}, opts = {}) {
     : "";
   // The company logo, in the usual place: top left, linking home.
   const mark = assets ? `<img src="/logo/heart.png" width="38" height="38" alt="HEART-CORTEX logo">` : LOGO;
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>${esc(title)} · ${name}</title>${icons}<style>${STYLE}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="/">${mark}<span>${brandText}</span></a>${links}
 <div class="right">${user ? "" : `<a href="/login">Sign in</a>`}${menu(user)}</div></div></header>
 <main class="wrap${opts.wide ? " wide" : ""}">${opts.noTitle ? "" : `<h1>${esc(title)}</h1>`}${body}</main>
-<footer class="foot"><div class="in">${footer}</div></footer></body></html>`,
-    { status, headers: { ...SECURITY_HEADERS, ...extra } });
+<footer class="foot"><div class="in">${footer}</div></footer></body></html>`;
+  // opts.splice: bytes (UTF-8 HTML, from the site's file store) put where the body says PAGE_SPLICE, as they are: a big
+  // pre-rendered document is never decoded, copied into a string or encoded again.
+  if (opts.splice) {
+    const k = html.indexOf(PAGE_SPLICE);
+    return new Response(new Blob([html.slice(0, k), opts.splice, html.slice(k + PAGE_SPLICE.length)]), { status, headers: { ...SECURITY_HEADERS, ...extra } });
+  }
+  return new Response(html, { status, headers: { ...SECURITY_HEADERS, ...extra } });
 }
+const PAGE_SPLICE = "\u0000heart-splice\u0000";
 
 // A fault code on a page. Built into the whole site (SITE is set), a standard code links to its page there, /faults/<code>.
 // The HEART Hub on its own shows the code as plain text.
@@ -822,6 +848,7 @@ const PURPOSE_TEXT = {
   signin: "sign in to HEART Hub",
   add: "add this address to a HEART Hub account",
   approve: "approve a change on your device",
+  primary: "make another address the primary address of your HEART Hub account",
 };
 
 // Emails a new code. Returns { ok } or { status, error }. Some refusals are silent ({ ok, silent }).
@@ -905,7 +932,7 @@ async function authStart(env, ctx, rawEmail, turnstile) {
   return issueCode(env, "signin", email, ctx);
 }
 
-async function createUser(env, email, ctx) {
+async function createUser(env, email, ctx, trusted = false) {
   const U = tables(env).user, canon = canonEmail(email), now = ctx.now;
   for (let i = 0; i < 5; i++) {
     const c = await getItem(env, U, `CANON#${canon}`, "CANON");
@@ -913,8 +940,8 @@ async function createUser(env, email, ctx) {
       const winner = await userForEmail(env, email);       // a parallel sign-up for this same address
       return winner ? { uid: winner, created: false } : fail(409, `An account already exists for this address (${mask(c.email)}). Sign in with that address.`);
     }
-    const ok = await getItem(env, U, `NEWOK#${email}`, "NEWOK");
-    if (!ok || now - ok.at > NEWOK_MS) return fail(400, "Please ask for a new code and try again.");
+    const ok = trusted || await getItem(env, U, `NEWOK#${email}`, "NEWOK");
+    if (!ok || (!trusted && now - ok.at > NEWOK_MS)) return fail(400, "Please ask for a new code and try again.");
     const uid = newUserId();
     const r = await transact(env, [
       { Put: expr({ TableName: U, Item: { pk: `CANON#${canon}`, sk: "CANON", user_id: uid, email, at: now }, ConditionExpression: "attribute_not_exists(#pk)" }) },
@@ -924,7 +951,7 @@ async function createUser(env, email, ctx) {
       { Put: expr({ TableName: U, Item: { pk: `USER#${uid}`, sk: `EMAIL#${email}`, user_id: uid, email, added_at: now, verified_at: now } }) },
     ]);
     if (r.ok) {
-      await deleteItem(env, U, `NEWOK#${email}`, "NEWOK");
+      if (!trusted) await deleteItem(env, U, `NEWOK#${email}`, "NEWOK");
       return { uid, created: true };
     }
     if (r.reasons[2] === "ConditionalCheckFailed") {
@@ -1006,7 +1033,80 @@ async function currentUser(request, env) {
   const s = await getItem(env, tables(env).user, `SESSION#${hash}`, "SESSION");
   if (!s || s.expires_at <= clock(env)) return null;
   const p = await profileOf(env, s.user_id);
+  if (p && ssoOn(env, request)) {     // one sign-in across the domain: this session lasts while the shared one names this person
+    const c = await ssoCookie(env, request);
+    if (!c || (normEmail(c.e) !== p.primary_email && await userForEmail(env, normEmail(c.e)) !== s.user_id)) return null;
+  }
   return p ? { id: s.user_id, email: p.primary_email, hash } : null;
+}
+
+// ------------------------------------------------------------------ one sign-in across the domain (SSO_SECRET, SSO_DOMAIN)
+// heartcortex.ai and api.heartcortex.ai (the HEART API) share one sign-in: a signed cookie on the whole domain, hc_sso =
+// {e: email, aud: "site", exp}, HMAC-SHA256 with SSO_SECRET, which only the two sites hold. Signing in on either sets it;
+// signing out of either clears it, and a session on either lasts only while it names the same person. The same secret
+// signs the short tokens (aud "reason", 2 minutes) with which this site asks the HEART API for its visitors' simulated
+// devices (the Ask AI tab of the demos). Without SSO_SECRET and SSO_DOMAIN, nothing here changes.
+const SSO_DAYS = 30;
+function ssoOn(env, request) {
+  const host = new URL(request.url).hostname, d = String(env.SSO_DOMAIN || "").toLowerCase();
+  return !!(env.SSO_SECRET && d && (host === d || host.endsWith("." + d)));
+}
+async function ssoMac(env, data) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(`heartcortex-sso-v1\0${env.SSO_SECRET}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(data))));
+}
+async function ssoSign(env, claim) { const body = b64u(new TextEncoder().encode(JSON.stringify(claim))); return `${body}.${await ssoMac(env, body)}`; }
+async function ssoRead(env, value) {
+  if (!env.SSO_SECRET) return null;
+  const [body, mac] = String(value || "").split(".");
+  if (!body || !mac) return null;
+  const want = await ssoMac(env, body);
+  if (want.length !== mac.length) return null;
+  let diff = 0; for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ mac.charCodeAt(i);
+  if (diff) return null;
+  try { const c = JSON.parse(new TextDecoder().decode(unb64u(body))); return c && typeof c.e === "string" && normEmail(c.e) && c.exp > clock(env) ? c : null; }
+  catch { return null; }
+}
+async function ssoCookie(env, request) {
+  const m = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)hc_sso=([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)/);
+  const c = m ? await ssoRead(env, m[1]) : null;
+  return c && c.aud === "site" ? c : null;
+}
+async function ssoSetCookie(env, email) {
+  return `hc_sso=${await ssoSign(env, { e: email, aud: "site", exp: clock(env) + SSO_DAYS * 86400e3 })}; Domain=${env.SSO_DOMAIN}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SSO_DAYS * 86400}`;
+}
+// A token for one call to the HEART API on behalf of a signed-in person (Authorization: Bearer hcs_...).
+async function ssoReasonToken(env, email) { return `hcs_${await ssoSign(env, { e: email, aud: "reason", exp: clock(env) + 60e3 })}`; }
+// Signed in on the other site: sign in here too (making the account for the address it proved), then show the page.
+async function ssoSignIn(request, env) {
+  const m = request.method, p = new URL(request.url).pathname;
+  if ((m !== "GET" && m !== "HEAD") || /^\/(v1|cc\/v1|api)\//.test(p) || !/(?:^|;\s*)hc_sso=/.test(request.headers.get("Cookie") || "")) return null;
+  if (await currentUser(request, env)) return null;
+  const c = await ssoCookie(env, request);
+  if (!c) return null;
+  const email = normEmail(c.e), ctx = context(request, env);
+  let uid = await userForEmail(env, email);
+  if (!uid) { const r = await createUser(env, email, ctx, true); if (r.error) return null; uid = r.uid; }
+  const t = await createSession(env, uid, ctx);
+  const url = new URL(request.url);
+  return redirect(url.pathname + url.search, { "Set-Cookie": sessionCookie(t) });
+}
+// After a page: a new session sets the shared sign-in for its person; signing out clears it.
+async function ssoAfter(env, res) {
+  const set = res.headers.get("Set-Cookie") || "";
+  let add = null;
+  if (set.startsWith(CLEAR_COOKIE.split(";")[0] + ";")) add = `hc_sso=; Domain=${env.SSO_DOMAIN}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+  else {
+    const m = set.match(new RegExp(`^${COOKIE}=([A-Za-z0-9_-]{20,});`));
+    if (m) {
+      const s = await getItem(env, tables(env).user, `SESSION#${await tokenHash(env, m[1])}`, "SESSION");
+      const p = s && await profileOf(env, s.user_id);
+      if (p) add = await ssoSetCookie(env, p.primary_email);
+    }
+  }
+  if (!add) return res;
+  const h = new Headers(res.headers); h.append("Set-Cookie", add);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
 
 async function signOut(request, env) {
@@ -1074,17 +1174,40 @@ async function addEmailVerify(env, ctx, user, raw, code) {
     { Update: expr({ TableName: U, Key: { pk: `USER#${user.id}`, sk: "PROFILE" }, UpdateExpression: "ADD #email_count :one",
       ConditionExpression: "#email_count < :max", values: { ":one": 1, ":max": MAX_EMAILS } }) },
   ]);
-  if (r.ok) return { ok: true };
+  if (r.ok) {
+    const p = await profileOf(env, user.id);
+    if (p) await sendEmail(env, p.primary_email, "An address was added to your HEART Hub account",
+      `${email} was added to your HEART Hub account from ${ctx.ip} (${where(ctx)}), ${ctx.label}, at ${utc(ctx.now)}. It can now sign in.\n\n` +
+      `If this was not you, sign in, remove it, and use "Sign out everywhere else".\n`).catch((e) => console.error(e));
+    return { ok: true };
+  }
   if (r.reasons[0] === "ConditionalCheckFailed") return (await userForEmail(env, email)) === user.id ? { ok: true } : taken;
   if (r.reasons[2] === "ConditionalCheckFailed") return fail(400, `An account can have at most ${MAX_EMAILS} addresses. Remove one first.`);
   return fail(500, "We could not add the address just now. Try again.");
 }
 
-async function setPrimary(env, user, raw) {
+// Changing the primary address moves every approval code to the new address, so it needs a code sent to the CURRENT
+// primary address: a stolen session alone cannot add its own address and make it primary. The old address is told.
+async function setPrimary(env, ctx, user, raw, code) {
   const email = normEmail(raw);
   const U = tables(env).user;
   if (!email || !(await getItem(env, U, `USER#${user.id}`, `EMAIL#${email}`))) return fail(404, "That address is not on your account.");
-  await updateItem(env, U, `USER#${user.id}`, "PROFILE", "SET #primary_email = :e", { ":e": email });
+  const p = await profileOf(env, user.id), old = p.primary_email;
+  if (old === email) return { ok: true };
+  const purpose = `primary:${user.id}:${email}`;
+  if (!String(code ?? "").trim()) {
+    const r = await issueCode(env, purpose, old, ctx,
+      `The change: make ${email} the primary address. Codes to approve changes on your devices will then go to ${email}.`);
+    return r.error ? r : { ok: true, codeSent: true, to: old };
+  }
+  const bad = await checkCode(env, purpose, old, code, ctx.now);
+  if (bad) return fail(401, bad);
+  const done = await updateItem(env, U, `USER#${user.id}`, "PROFILE", "SET #primary_email = :e", { ":e": email, ":old": old }, "#primary_email = :old");
+  if (!done) return fail(409, "Your addresses changed at the same moment. Look again and retry.");
+  await sendEmail(env, old, "Your HEART Hub primary address changed",
+    `The primary address of your HEART Hub account is now ${email}, from ${ctx.ip} (${where(ctx)}), ${ctx.label}, at ${utc(ctx.now)}.\n` +
+    `Codes to approve changes on your devices now go to ${email}.\n\nIf this was not you, sign in, make this address primary again ` +
+    `and use "Sign out everywhere else".\n`).catch((e) => console.error(e));
   return { ok: true };
 }
 
@@ -1094,7 +1217,9 @@ async function removeEmail(env, user, raw) {
   if (!email || !(await getItem(env, U, `USER#${user.id}`, `EMAIL#${email}`))) return fail(404, "That address is not on your account.");
   const [p, emails] = await Promise.all([profileOf(env, user.id), emailsOf(env, user.id)]);
   if (emails.length <= 1) return fail(400, "You cannot remove your only address. Add another one first.");
-  const next = p.primary_email === email ? emails.find((e) => e.email !== email).email : p.primary_email;
+  // Removing the primary would make another address primary without the code setPrimary asks for.
+  if (p.primary_email === email) return fail(400, "You cannot remove your primary address. Make another address primary first.");
+  const next = p.primary_email;
   const r = await transact(env, [
     { Delete: expr({ TableName: U, Key: { pk: `EMAIL#${email}`, sk: "EMAIL" }, ConditionExpression: "#user_id = :u", values: { ":u": user.id } }) },
     { Delete: expr({ TableName: U, Key: { pk: `USER#${user.id}`, sk: `EMAIL#${email}` } }) },
@@ -1136,6 +1261,10 @@ async function route(request, env) {
   const user = await getUser();
   const ctx = () => context(request, env);
 
+  if (p === "/errata" || p === "/errata.json" || p.startsWith("/errata/")) {
+    const r = await errataRoute(request, env, p, m, user, url, () => redirect(`/login?next=${encodeURIComponent(url.pathname + url.search)}`));
+    if (r) return r;
+  }
   if ((p === "/" || p === "/monitor") && m === "GET") return home(user);
   if (p === "/login" && m === "GET") return user ? redirect(safeNext(url.searchParams.get("next"))) : loginPage(env, url.searchParams.get("next"));
   if (p === "/login" && m === "POST") return loginStart(request, env, ctx());
@@ -1168,6 +1297,180 @@ async function route(request, env) {
     return user ? (match[2] === "share" ? share(request, env, user, match[1]) : forget(request, env, user, match[1])) : redirect("/login");
   }
   return notFound(user);
+}
+
+// ------------------------------------------------------------------ book errata (/errata)
+// Corrections to the book HEART-CORTEX V1.1. Anyone may read them (/errata, /errata.json); only an administrator
+// (ADMIN_EMAILS) adds, edits, withdraws or restores one. They live in the monitor table under pk "ERRATA": one row per
+// entry (sk "E#000001"), and the numbering counter (sk "COUNTER"). Every change is kept in the entry's history: who and when.
+const ERRATA_BOOK = "HEART-CORTEX V1.1";
+const ERRATA_REPORT = "https://github.com/syncaissa/heartcortex.ai/issues";
+const ERRATA_PK = "ERRATA";
+const ERRATA_FIELDS = [   // [name, label, max length, required]
+  ["chapter", "Chapter", 80, true], ["section", "Section", 120, false], ["page", "Page", 40, false],
+  ["edition", "Edition and printing", 80, false], ["wrong", "What is wrong", 2000, true], ["correction", "The correction", 2000, true],
+];
+const ERRATA_WRITES_PER_HOUR = 120;
+const ERRATA_CSS = `<style>.erratum{border:1px solid var(--border);border-radius:.65rem;padding:.9rem 1.1rem;margin:1rem 0}
+.erratum h3{margin:0 0 .35rem}.erratum .txt{white-space:pre-wrap;word-break:break-word;margin:.2rem 0 .8rem}
+.erratum.withdrawn{opacity:.65}.ef label{display:block;margin:.8rem 0 .25rem}
+.ef textarea,.ef select,.ef input[type=number]{font:inherit;padding:.55rem .75rem;width:100%;max-width:40rem;border:1px solid var(--border);border-radius:.5rem;background:var(--bg);color:var(--fg);box-sizing:border-box}
+.ef textarea{min-height:7rem}.ef input[type=number]{max-width:8rem}select{font:inherit;padding:.35rem .5rem;border-radius:.5rem}</style>`;
+
+const errataSk = (n) => `E#${String(n).padStart(6, "0")}`;
+const errataDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+// Plain text: no control characters but new lines and tabs, Windows new lines made plain.
+const errataClean = (v) => String(v ?? "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim();
+
+async function errataList(env) {
+  const rows = await query(env, tables(env).mon, "#pk = :pk AND begins_with(#sk, :p)", { ":pk": ERRATA_PK, ":p": "E#" });
+  return rows.sort((a, b) => b.number - a.number);
+}
+
+async function errataAdmin(env, user) {
+  return Boolean(user) && isAdmin(env, (await emailsOf(env, user.id)).map((e) => e.email));
+}
+
+const errataStatus = (e) => (e.status === "fixed" ? `Fixed in printing ${e.fixed_in}` : "Confirmed");
+const errataWhere = (e) => [`Chapter ${e.chapter}`, e.section && `Section ${e.section}`, e.page && `page ${e.page}`].filter(Boolean).join(", ");
+
+function errataPublic(e) {
+  return { number: e.number, chapter: e.chapter, section: e.section || null, page: e.page || null, edition: e.edition || null,
+    wrong: e.wrong, correction: e.correction, status: e.status === "fixed" ? "fixed" : "confirmed", fixedInPrinting: e.status === "fixed" ? e.fixed_in : null,
+    added: errataDay(e.created_at), updated: new Date(e.updated_at).toISOString() };
+}
+
+async function errataJson(env) {
+  const list = (await errataList(env)).filter((e) => !e.withdrawn);
+  return json(200, { book: ERRATA_BOOK, report: ERRATA_REPORT, count: list.length, errata: list.map(errataPublic) },
+    { "Cache-Control": "public, max-age=60", "Access-Control-Allow-Origin": "*" });
+}
+
+async function errataPage(env, user, url, note = "") {
+  const admin = await errataAdmin(env, user);
+  const all = (await errataList(env)).filter((e) => admin || !e.withdrawn);
+  const chapters = [...new Set(all.map((e) => e.chapter))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  const chapter = url.searchParams.get("chapter") || "";
+  const shown = chapter ? all.filter((e) => e.chapter === chapter) : all;
+  const entry = (e) => `<article class="erratum${e.withdrawn ? " withdrawn" : ""}" id="e-${e.number}"><h3>No. ${e.number} · ${esc(errataWhere(e))}</h3>
+<p class="note">${e.edition ? `${esc(e.edition)} · ` : ""}Added ${errataDay(e.created_at)} · <span class="badge ${e.status === "fixed" ? "healthy" : "degraded"}">${esc(errataStatus(e))}</span>${e.withdrawn ? ' · <span class="badge failing">Withdrawn</span>' : ""}</p>
+<p><strong>What is wrong</strong></p><div class="txt">${esc(e.wrong)}</div><p><strong>Correction</strong></p><div class="txt">${esc(e.correction)}</div>
+${admin ? `<p><a class="btn" href="/errata/${e.number}/edit">Edit or withdraw</a></p>` : ""}</article>`;
+  const filter = chapters.length ? `<form method="get" action="/errata"><label for="chapter">Chapter</label> <select id="chapter" name="chapter"><option value="">All chapters</option>
+${chapters.map((c) => `<option value="${esc(c)}"${c === chapter ? " selected" : ""}>${esc(c)}</option>`).join("")}</select> <button>Show</button></form>` : "";
+  const empty = `<p class="box">${chapter ? "There are no errata for this chapter." : "There are no errata yet."}</p>`;
+  return page(200, "Book errata", `${ERRATA_CSS}${msg(note)}
+<p>Errors found in the book <strong>${esc(ERRATA_BOOK)}</strong>, and their corrections. Newest first.</p>
+<p>Found an error? Report it at <a href="${ERRATA_REPORT}">${ERRATA_REPORT}</a></p>
+${admin ? `<p><a class="btn primary" href="/errata/new">Add an entry</a> <span class="note">You are an administrator: withdrawn entries are shown to you only.</span></p>` : ""}
+${filter}${shown.length ? shown.map(entry).join("") : empty}
+<p class="note">For programs: <a href="/errata.json">errata.json</a></p>`, user);
+}
+
+function errataFormPage(status, user, e, error = "") {
+  const v = (k) => esc(e ? e[k] ?? "" : "");
+  const field = ([k, label, max, req]) => (max > 200
+    ? `<label for="${k}">${label}${req ? "" : " (optional)"}</label><textarea id="${k}" name="${k}" maxlength="${max}"${req ? " required" : ""}>${v(k)}</textarea>`
+    : `<label for="${k}">${label}${req ? "" : " (optional)"}</label><input type="text" id="${k}" name="${k}" maxlength="${max}"${req ? " required" : ""} value="${v(k)}">`);
+  const fixed = e && e.status === "fixed";
+  const editing = e && e.number;
+  const history = editing ? `<h2>History</h2><table><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody>
+${(e.history || []).slice().reverse().map((h) => `<tr><td>${esc(utc(h.at))}</td><td>${esc(h.by)}</td><td>${esc(h.action)}</td></tr>`).join("")}</tbody></table>` : "";
+  const withdraw = editing ? (e.withdrawn
+    ? `<h2>Withdrawn</h2><p>This entry is not shown to the public${e.withdrawn_reason ? `: ${esc(e.withdrawn_reason)}` : "."}</p>
+<form method="post" action="/errata/${e.number}/restore"><input type="hidden" name="rev" value="${e.rev}"><p><button>Restore it</button></p></form>`
+    : `<h2>Withdraw</h2><p>A withdrawn entry is no longer shown to the public, nor in errata.json. It is kept, and it can be restored.</p>
+<form method="post" action="/errata/${e.number}/withdraw" class="ef"><input type="hidden" name="rev" value="${e.rev}"><label for="reason">Why (optional)</label>
+<input type="text" id="reason" name="reason" maxlength="300"><p><button>Withdraw it</button></p></form>`) : "";
+  return page(status, editing ? `Edit erratum No. ${e.number}` : "Add an erratum", `${ERRATA_CSS}${msg(error, "error")}
+<form method="post" action="${editing ? `/errata/${e.number}/edit` : "/errata/new"}" class="ef">${editing ? `<input type="hidden" name="rev" value="${e.rev}">` : ""}
+${ERRATA_FIELDS.map(field).join("\n")}
+<label for="status">Status</label><select id="status" name="status"><option value="confirmed"${fixed ? "" : " selected"}>Confirmed</option><option value="fixed"${fixed ? " selected" : ""}>Fixed in a printing</option></select>
+<label for="fixed_in">Fixed in printing (only when fixed)</label><input type="number" id="fixed_in" name="fixed_in" min="1" max="999" value="${fixed ? e.fixed_in : ""}">
+<p><button>${editing ? "Save" : "Add"}</button> <a href="/errata">Cancel</a></p></form>${withdraw}${history}`, user);
+}
+
+// Reads a form of up to 32 KB; null when it is larger (nothing is cut short in silence).
+async function errataForm(request) {
+  if (!(request.headers.get("Content-Type") || "").startsWith("application/x-www-form-urlencoded")) return new URLSearchParams();
+  const raw = await request.text();
+  return raw.length > 32768 ? null : new URLSearchParams(raw);
+}
+
+function errataFields(f) {
+  const e = {};
+  for (const [k, label, max, req] of ERRATA_FIELDS) {
+    e[k] = errataClean(f.get(k));
+    if (req && !e[k]) return { e, error: `${label} is needed.` };
+    if (e[k].length > max) return { e, error: `${label} is at most ${max} characters.` };
+  }
+  e.status = f.get("status") === "fixed" ? "fixed" : "confirmed";
+  e.fixed_in = 0;
+  if (e.status === "fixed") {
+    const n = Number(f.get("fixed_in"));
+    if (!Number.isInteger(n) || n < 1 || n > 999) return { e, error: "Give the printing it was fixed in: a whole number from 1 to 999." };
+    e.fixed_in = n;
+  }
+  return { e };
+}
+
+const errataForbidden = (user) => page(403, "Only administrators", "<p>Only an administrator can change the errata. Anyone can read them at <a href=\"/errata\">Book errata</a>.</p>", user);
+
+async function errataRoute(request, env, p, m, user, url, signIn) {
+  if (p === "/errata.json" && (m === "GET" || m === "HEAD")) return errataJson(env);
+  if (p === "/errata" && (m === "GET" || m === "HEAD")) return errataPage(env, user, url);
+  const match = p.match(/^\/errata\/(?:new|([1-9]\d{0,5})\/(edit|withdraw|restore))$/);
+  if (!match) return null;
+  const [, num, act = "new"] = match;
+  if (m === "GET" && act !== "withdraw" && act !== "restore") {
+    if (!user) return signIn();
+    if (!(await errataAdmin(env, user))) return errataForbidden(user);
+    if (act === "new") return errataFormPage(200, user, null);
+    const e = await getItem(env, tables(env).mon, ERRATA_PK, errataSk(num));
+    return e ? errataFormPage(200, user, e) : notFound(user);
+  }
+  if (m !== "POST") return null;
+  // Every write: signed in, an administrator, sent from this site (checked in route()), and counted.
+  if (!user || !(await errataAdmin(env, user))) return errataForbidden(user);
+  const now = clock(env);
+  if (await hit(env, `errata:${user.id}`, ERRATA_WRITES_PER_HOUR, 3600e3, now)) {
+    return page(429, "Too many changes", "<p>Too many changes in an hour. Try again later.</p>", user, { "Retry-After": "600" });
+  }
+  const f = await errataForm(request);
+  if (!f) return page(413, "Too large", "<p>That form is too large.</p>", user);
+  const M = tables(env).mon, by = user.email;
+  if (act === "new") {
+    const { e, error } = errataFields(f);
+    if (error) return errataFormPage(400, user, e, error);
+    const { n } = await updateItem(env, M, ERRATA_PK, "COUNTER", "ADD #n :one", { ":one": 1 });
+    const item = { pk: ERRATA_PK, sk: errataSk(n), number: n, ...e, withdrawn: false, created_at: now, created_by: by, updated_at: now, updated_by: by, rev: 1,
+      history: [{ at: now, by, action: "added" }] };
+    if (!(await putItem(env, M, item, "attribute_not_exists(#pk)"))) return page(409, "Try again", "<p>Another change came first. Try again.</p>", user);
+    return redirect(`/errata#e-${n}`);
+  }
+  const old = await getItem(env, M, ERRATA_PK, errataSk(num));
+  if (!old) return notFound(user);
+  if (String(f.get("rev")) !== String(old.rev)) return errataFormPage(409, user, old, "Someone changed this entry since you opened it. Here it is as it is now.");
+  let next, action;
+  if (act === "edit") {
+    const { e, error } = errataFields(f);
+    if (error) return errataFormPage(400, user, { ...old, ...e }, error);
+    const changed = Object.keys(e).filter((k) => e[k] !== old[k]);
+    next = { ...old, ...e };
+    action = changed.length ? `edited: ${changed.join(", ")}` : "saved, nothing changed";
+  } else if (act === "withdraw") {
+    const reason = errataClean(f.get("reason")).slice(0, 300);
+    next = { ...old, withdrawn: true, withdrawn_reason: reason };
+    action = reason ? `withdrawn: ${reason}` : "withdrawn";
+  } else {
+    next = { ...old, withdrawn: false, withdrawn_reason: "" };
+    action = "restored";
+  }
+  next = { ...next, updated_at: now, updated_by: by, rev: old.rev + 1, history: [...(old.history || []), { at: now, by, action }].slice(-200) };
+  if (!(await putItem(env, M, next, "#rev = :rev", { ":rev": old.rev }))) {
+    return errataFormPage(409, user, await getItem(env, M, ERRATA_PK, errataSk(num)), "Someone changed this entry since you opened it. Here it is as it is now.");
+  }
+  return redirect(`/errata#e-${old.number}`);
 }
 
 // ---- JSON API (the same sign-in for programs and for pages that use script)
@@ -1209,12 +1512,14 @@ async function api(request, env, p) {
   const ops = {
     "/api/me/emails/start": () => addEmailStart(env, ctx, user, body.email),
     "/api/me/emails/verify": () => addEmailVerify(env, ctx, user, body.email, body.code),
-    "/api/me/emails/primary": () => setPrimary(env, user, body.email),
+    "/api/me/emails/primary": () => setPrimary(env, ctx, user, body.email, body.code),
     "/api/me/emails/remove": () => removeEmail(env, user, body.email),
   };
   if (ops[p] && m === "POST") {
     const r = await ops[p]();
-    return r.error ? apiFail(r) : json(200, p.endsWith("/start") ? { ok: true } : await profileJson(env, user.id));
+    if (r.error) return apiFail(r);
+    if (r.codeSent) return json(202, { ok: true, codeSent: true, to: r.to });
+    return json(200, p.endsWith("/start") ? { ok: true } : await profileJson(env, user.id));
   }
   return problem(404, "not-found", "No such API");
 }
@@ -1501,12 +1806,25 @@ async function report(request, env, id) {
 // never invents one: it relays the owner's choice, signed with its key, after the owner confirms it with an emailed code.
 // The device checks the signature, the age, the setting and the range, and applies it through its own gate, or refuses.
 
+// HC 13.8(3): an owner request, with its result, is deleted when it lapses (expires_ms, 10 minutes after it was
+// confirmed: HC 13.7.2(3)). Its row's TTL is that time; since DynamoDB's TTL may run late, every read deletes a lapsed
+// row itself and never shows it, and the scheduled sweep does the same for every registered device.
 async function requestsOf(env, id) {
   const rows = await query(env, tables(env).mon, "#pk = :pk AND begins_with(#sk, :r)", { ":pk": `DEVICE#${id}`, ":r": "REQUEST#" });
-  const now = clock(env);
-  return rows.map((r) => ({ ...r, requestId: r.sk.slice(8), status: ["waiting", "sent"].includes(r.status) && r.expires_ms <= now ? "expired" : r.status }))
-    .sort((a, b) => b.created - a.created);
+  const live = await dropLapsed(env, rows, clock(env));
+  return live.map((r) => ({ ...r, requestId: r.sk.slice(8) })).sort((a, b) => b.created - a.created);
 }
+// Deletes the rows whose expires_ms has passed (approval requests and owner requests lapse then: HC 13.8(3)); returns the rest.
+async function dropLapsed(env, rows, now) {
+  const M = tables(env).mon, lapsed = rows.filter((r) => !(r.expires_ms > now));
+  await Promise.all(lapsed.map((r) => deleteItem(env, M, r.pk, r.sk)));
+  return rows.filter((r) => r.expires_ms > now);
+}
+// The 30-a-day limit on owner requests (HC 13.7.2(3)) counts in any 24 hours, so it cannot count the requests
+// themselves, which are gone 10 minutes after confirmation: each confirmed request leaves a row holding only its time,
+// deleted 24 hours later (no setting, value, result or person).
+const requestsToday = async (env, id, now) => (await query(env, tables(env).mon, "#pk = :pk AND begins_with(#sk, :r)",
+  { ":pk": `DEVICE#${id}`, ":r": "REQCOUNT#" })).filter((r) => now - r.at < DAY).length;
 
 // `list`: the device's requests, read before its results were applied (null when changes from the site are off).
 async function takeRequests(env, d, results, settings, now, list) {
@@ -1578,11 +1896,12 @@ async function requestAction(request, env, user, ctx, id, action) {
   }
   const bad = await checkCode(env, purpose, user.email, f.get("code"), ctx.now);
   if (bad) return again(bad, pending);
-  const today = (await requestsOf(env, id)).filter((r) => ctx.now - r.created < DAY).length;
+  const today = await requestsToday(env, id, ctx.now);
   if (today >= NEW_REQUESTS_PER_DAY) return again("Too many changes today for this device. Try again tomorrow.");
   const requestId = crypto.randomUUID();
   await putItem(env, M, { pk: `DEVICE#${id}`, sk: `REQUEST#${requestId}`, setting: setting.name, title: setting.title, unit: setting.unit, value,
-    status: "waiting", created: ctx.now, expires_ms: ctx.now + REQUEST_MS, by: user.id, ttl: sec(ctx.now + 30 * DAY) });
+    status: "waiting", created: ctx.now, expires_ms: ctx.now + REQUEST_MS, by: user.id, ttl: ttlAt(ctx.now + REQUEST_MS) });
+  await putItem(env, M, { pk: `DEVICE#${id}`, sk: `REQCOUNT#${String(ctx.now).padStart(15, "0")}#${requestId}`, at: ctx.now, ttl: ttlAt(ctx.now + DAY) });
   await openFast(env, d, FAST_AFTER_MS, ctx.now);
   return again(`Sent: ${setting.title} to ${value} ${setting.unit}. The device picks it up at its next report, and the result shows below.`);
 }
@@ -1592,11 +1911,12 @@ async function requestAction(request, env, user, ctx, id, action) {
 // a title and the change in plain words, never the Proposal itself. The owner approves with a fresh emailed code
 // bound to that Action's digest, or denies. The decision travels back in the answer to the device's next report.
 
+// HC 13.8(3): an approval request, with its decision, is deleted when it lapses (expires_ms: its expiresAt, at most
+// 7 days after it arrived), whether or not it was decided; a decision is sent (HC 13.7.1(6)) only until then.
 async function approvalsOf(env, id) {
-  const now = clock(env);
   const rows = await query(env, tables(env).mon, "#pk = :pk AND begins_with(#sk, :a)", { ":pk": `DEVICE#${id}`, ":a": "APPROVAL#" });
-  return rows.map((r) => ({ ...r, actionId: r.sk.slice(9), status: r.status === "waiting" && r.expires_ms <= now ? "expired" : r.status }))
-    .sort((a, b) => b.created - a.created);
+  const live = await dropLapsed(env, rows, clock(env));
+  return live.map((r) => ({ ...r, actionId: r.sk.slice(9) })).sort((a, b) => b.created - a.created);
 }
 
 async function takeApprovals(env, d, requests, now) {
@@ -1607,7 +1927,7 @@ async function takeApprovals(env, d, requests, now) {
     if (await getItem(env, M, `DEVICE#${id}`, `APPROVAL#${a.actionId.toLowerCase()}`)) continue;
     if (await hit(env, `approvals:${id}`, NEW_APPROVALS_PER_DAY, DAY, now)) break;
     const fresh = await putItem(env, M, { pk: `DEVICE#${id}`, sk: `APPROVAL#${a.actionId.toLowerCase()}`, digest: a.digest, title: a.title.trim(),
-      change: a.change.trim(), physical: a.physical, status: "waiting", created: now, expires_ms: expires, ttl: sec(expires + 30 * DAY) },
+      change: a.change.trim(), physical: a.physical, status: "waiting", created: now, expires_ms: expires, ttl: ttlAt(expires) },
     "attribute_not_exists(#pk)");
     if (fresh) {
       const owner = await profileOf(env, d.owner);
@@ -1701,7 +2021,7 @@ guide covers signing in, registering devices, HTTPS for devices on your network,
 <ol><li>Get the code: <a href="https://github.com/syncaissa/heartcortex.ai/tree/main/ownMonitorServer">github.com/syncaissa/heartcortex.ai/ownMonitorServer</a></li>
 <li>Start it: <code>node ownMonitorServer/server.mjs</code></li>
 <li>Point your device at it, for example <code>HEART_MONITOR_URL=https://monitor.example.com</code>, and register it there with its claim code.</li></ol>
-<p><a href="/ownMonitorServer/README.md">Read the step-by-step guide</a> · <a href="/spec/HEART-Monitor-1.0.md">The HEART Hub profile it follows</a></p>` : ""}`, user);
+<p><a href="/ownMonitorServer/README.md">Read the step-by-step guide</a> · <a href="/spec/1.1/HEART-Monitor-1.0.md">The HEART Hub profile it follows</a></p>` : ""}`, user);
 }
 
 function turnstile(env) {
@@ -1748,12 +2068,12 @@ async function loginVerify(request, env, ctx) {
 
 // ------------------------------------------------------------------ owner side: the account page
 
-async function accountPage(env, user, { notice = "", error = "", pending = "", status = 200 } = {}) {
+async function accountPage(env, user, { notice = "", error = "", pending = "", primaryPending = "", status = 200 } = {}) {
   const [prof, sessions] = await Promise.all([profileJson(env, user.id), sessionsOf(env, user)]);
   const only = prof.emails.length <= 1;
   const emailRows = prof.emails.map((e) => `<tr><td>${esc(e.email)}</td>
 <td>${e.primary ? `<span class="badge primary">Primary</span>` : `<form method="post" action="/account/email/primary" class="inline"><input type="hidden" name="email" value="${esc(e.email)}"><button>Make primary</button></form>`}</td>
-<td>${only ? "" : `<form method="post" action="/account/email/remove" class="inline"><input type="hidden" name="email" value="${esc(e.email)}"><button>Remove</button></form>`}</td></tr>`).join("");
+<td>${only || e.primary ? "" : `<form method="post" action="/account/email/remove" class="inline"><input type="hidden" name="email" value="${esc(e.email)}"><button>Remove</button></form>`}</td></tr>`).join("");
   const sessionRows = sessions.map((s) => `<tr><td>${esc(s.browser)}</td><td>${esc(s.country || "-")}</td><td>${esc(utc(Date.parse(s.created_at)))}</td>
 <td>${s.current ? "<strong>This browser</strong>" : `<form method="post" action="/account/sessions/signout" class="inline"><input type="hidden" name="id" value="${esc(s.id)}"><button>Sign out</button></form>`}</td></tr>`).join("");
   const add = pending
@@ -1766,8 +2086,12 @@ async function accountPage(env, user, { notice = "", error = "", pending = "", s
 <p><button>Send it a code</button></p></form>`;
   return page(status, "Your account", `${msg(notice)}${msg(error, "error")}
 <h2>Email addresses</h2>
-<p class="note">Any of these can be used to sign in. Emails from us go to the primary one. To change your address: add the new one, make it primary, then remove the old one.</p>
+<p class="note">Any of these can be used to sign in. Emails from us, and the codes to approve changes on your devices, go to the primary one. To change your address: add the new one, make it primary (a code goes to the current primary address), then remove the old one.</p>
 <table>${emailRows}</table>
+${primaryPending ? `<form method="post" action="/account/email/primary"><input type="hidden" name="email" value="${esc(primaryPending)}">
+<p>To make <strong>${esc(primaryPending)}</strong> primary, enter the 6-digit code we sent to your current primary address, <strong>${esc(prof.primary_email)}</strong>.</p>
+<p><label>Code<br><input type="text" class="code" name="code" required inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" autocomplete="one-time-code" autofocus></label></p>
+<p><button>Make primary</button> <a href="/account">Cancel</a></p></form>` : ""}
 <h3>Add an address</h3>${add}
 <h2>Where you are signed in</h2>
 <table><tr><th>Browser</th><th>Country</th><th>Signed in</th><th></th></tr>${sessionRows}</table>
@@ -1788,8 +2112,11 @@ async function accountAction(request, env, user, ctx, action) {
     if (r.error) return accountPage(env, user, { error: r.error, pending: r.status === 401 ? normEmail(email) || "" : "", status: r.status });
     return accountPage(env, user, { notice: `Added ${email}. You can now sign in with it.` });
   }
-  if (action === "email/primary") r = await setPrimary(env, user, email);
-  else if (action === "email/remove") r = await removeEmail(env, user, email);
+  if (action === "email/primary") {
+    r = await setPrimary(env, ctx, user, email, f.get("code"));
+    if (r.codeSent) return accountPage(env, user, { primaryPending: normEmail(email) });
+    if (r.error) return accountPage(env, user, { error: r.error, primaryPending: r.status === 401 ? normEmail(email) || "" : "", status: r.status });
+  } else if (action === "email/remove") r = await removeEmail(env, user, email);
   else r = await signOutSessions(env, user, String(f.get("id") || ""), f.get("all_others") === "yes");
   if (r.error) return accountPage(env, user, { error: r.error, status: r.status });
   const fresh = action === "email/primary" ? { ...user, email: normEmail(email) } : action === "email/remove" ? await currentUser(request, env) : user;
@@ -1943,6 +2270,7 @@ async function forget(request, env, user, id) {
   const rows = [...await query(env, M, "#pk = :pk AND begins_with(#sk, :a)", { ":pk": `DEVICE#${id}`, ":a": "ALERT#" }),
     ...await query(env, M, "#pk = :pk AND begins_with(#sk, :a)", { ":pk": `DEVICE#${id}`, ":a": "APPROVAL#" }),
     ...await query(env, M, "#pk = :pk AND begins_with(#sk, :a)", { ":pk": `DEVICE#${id}`, ":a": "REQUEST#" }),
+    ...await query(env, M, "#pk = :pk AND begins_with(#sk, :a)", { ":pk": `DEVICE#${id}`, ":a": "REQCOUNT#" }),
     ...await query(env, M, "#pk = :pk AND begins_with(#sk, :a)", { ":pk": `DEVICE#${id}`, ":a": "CCOFFLINE#" }),
     ...await query(env, M, "#pk = :pk AND begins_with(#sk, :a)", { ":pk": `DEVICE#${id}`, ":a": "FIG#" }),
     ...await query(env, M, "#pk = :pk AND begins_with(#sk, :a)", { ":pk": `DEVICE#${id}`, ":a": "ASK#" })];
@@ -1956,7 +2284,8 @@ async function forget(request, env, user, id) {
 }
 
 // ------------------------------------------------------------------ scheduled: Flatline emails
-// Old rows (unregistered devices, alerts, codes, sessions, counters) are deleted by DynamoDB's TTL.
+// Old rows (unregistered devices, alerts, codes, sessions, counters) are deleted by DynamoDB's TTL. Approval requests
+// and owner requests are also deleted here once they lapse (HC 13.8(3)), as DynamoDB's TTL may run late.
 
 async function sweep(env) {
   const now = clock(env), M = tables(env).mon;
@@ -1970,6 +2299,10 @@ async function sweep(env) {
   // Protocol 3: releases no monitor reviewed within 24 hours raise an alarm.
   if (ccOn(env)) await ccProtocol3Sweep(env).catch((e) => console.error(e));
   const devices = await scan(env, M, "by-owner");                    // only registered devices are in this index
+  for (const d of devices.filter((x) => x.sk === "DEVICE")) {
+    await approvalsOf(env, d.id).catch((e) => console.error(e));
+    await requestsOf(env, d.id).catch((e) => console.error(e));
+  }
   for (const d of devices) {
     if (!d.last_seen || d.flat_notified || effectiveStatus(d, now) !== "flatline") continue;
     const mine = await updateItem(env, M, d.pk, "DEVICE", "SET #flat_notified = :one", { ":one": 1, ":zero": 0, ":o": d.owner },
@@ -2057,6 +2390,8 @@ const ccNum = (v) => (Number.isInteger(v) && v >= 0 && v < 1e6 ? v : 0);
 const KEY_RE = /^[A-Za-z0-9_-]{43}$/, SIG_RE = /^[A-Za-z0-9_-]{86}$/;
 const BRAIN_SCOPE_RE = /^(all|device:[A-Za-z0-9._:-]{1,128}|owner:[A-Za-z0-9._@-]{1,128}|fleet:[A-Za-z0-9._-]{1,64}|profile:[a-z][a-z0-9-]{1,40}|maker:[A-Za-z0-9._-]{1,64}|model:[A-Za-z0-9._/-]{1,128}(@[A-Za-z0-9._-]{1,64})?|use:(explain|serve|propose|plan|chat))$/;
 const SYSTEM_RE = /^[a-z0-9]+(\.[a-z0-9-]+)+$/;
+// A system ID: reverse DNS, never empty, at most 128 bytes (HC 11.3(10)(c); API Standard 7.4 rule 9.2).
+const ccSystemId = (x) => typeof x === "string" && x.length <= 128 && SYSTEM_RE.test(x);
 // The longest prefix of a text that fits in `max` UTF-8 bytes, whole characters only: every length limit of a
 // signed kill-switch object is in UTF-8 bytes (API Standard 7.4 rule 17).
 function utf8Prefix(text, max) {
@@ -3008,7 +3343,8 @@ async function ccMakeCut(env, { pk, kind = "brain-off", scope, origin, by, reaso
   if (proof) row.reach_ds = proof.ds;
   await putItem(env, M, row);
   // A drill's Lift waits as long as a real cut's would (Section 12 rule 7): drawn now, sent at the first renewal after.
-  if (salt) await putItem(env, M, { pk: "CCSALT", sk: `CUT#${id}`, salt, ...(p3 ? { liftAt: row.at + ccDrillDelay((await ccState(env)).lift_ms || [], ccUnit()) } : {}) });
+  // Every marked drill, whatever the protocol: 1 to 4 hours after the cut (HC 11.12(7)(a)).
+  if (salt) await putItem(env, M, { pk: "CCSALT", sk: `CUT#${id}`, salt, liftAt: row.at + ccDrillDelay((await ccState(env)).lift_ms || [], ccUnit()) });
   // A hold is logged as a hold entry: no device holds it, and no signature of ours makes a broad cut under a root.
   // A marked drill is logged as our cut, by the Command Center, like an operator's; its drill entry comes at its Lift.
   const entryKind = trip && !row.held ? "trip" : drill && !marked ? "drill" : row.held ? "hold" : "cut";
@@ -3280,6 +3616,8 @@ async function ccWarden(env, d, body, now) {
     typeof s.nonce !== "string" || ccTime(s.at) === null || !["KS-1", "KS-2", "KS-3"].includes(s.class) || !HASH_RE.test(s.firmware || "")) {
     return { err: problem(400, "invalid-request", "warden is a signed Warden status") };
   }
+  // HC 11.3(10)(c): a Warden status whose system ID is empty, malformed or over 128 bytes is refused with 400.
+  if (!ccSystemId(s.system)) return { err: problem(400, "invalid-request", "warden.status.system is the device's system ID (at most 128 bytes)") };
   if (s.forged !== undefined && (!s.forged || typeof s.forged !== "object" || Array.isArray(s.forged) ||
     !Object.entries(s.forged).every(([k, v]) => CC_FORGED_SOURCES.includes(k) && Number.isSafeInteger(v) && v >= 0))) {
     return { err: problem(400, "invalid-request", "warden.status.forged is {lease, cut, lift, other}: whole numbers") };
@@ -3921,7 +4259,9 @@ async function ccAnswer(request, env, id, countersign) {
 // hello, as type "renewal-audit".
 function ccCheckAudit(a) {
   if (!a || typeof a !== "object" || Array.isArray(a)) return "audit must be an object";
-  if (typeof a.system !== "string" || !UUID_RE.test(a.lease || "") || ccTime(a.from) === null || ccTime(a.to) === null) return "audit needs system, lease, from and to";
+  // HC 11.3(10)(c): an empty, malformed or over-long system ID is refused with 400, before the signature is checked.
+  if (!ccSystemId(a.system)) return "audit.system is the device's system ID (at most 128 bytes)";
+  if (!UUID_RE.test(a.lease || "") || ccTime(a.from) === null || ccTime(a.to) === null) return "audit needs system, lease, from and to";
   if (a.cut !== undefined && !isUuid(a.cut)) return "audit.cut is the ID of the cut the device recorded when auto mode ended";
   if (!Array.isArray(a.entries) || a.entries.length > 100) return "audit.entries must be a list of at most 100";
   for (const e of a.entries) {
@@ -4667,8 +5007,9 @@ const ccDrillMark = async (salt) => b64u(await sha256bytes(cat(enc("HEART-v1/dri
 async function ccDrillEnd(env, r, now = clock(env)) {
   const M = tables(env).mon, s = await getItem(env, M, "CCSALT", `CUT#${r.id}`);
   if (!s) return null;
-  // Protocol 3: not before its drawn time, as long as a real cut of that row takes to lift (Section 12 rule 7).
-  if (ccProtocol3(env) && Number.isFinite(s.liftAt) && now < s.liftAt) return null;
+  // Not before its drawn time, as long as a real cut of that row takes to lift (HC 11.12(7)(a)); a salt stored without
+  // one (before this rule) waits the least, 1 hour after its cut.
+  if (now < (Number.isFinite(s.liftAt) ? s.liftAt : (r.at || 0) + P3_DRILL_LIFT.minMs)) return null;
   const lifted = await ccLiftRow(env, r, { drill: s.salt });
   if (!lifted) return null;
   await ccLog(env, "drill", { cut: r.id, key: (await ccKey(env, "cut")).pub, salt: s.salt });
@@ -4874,7 +5215,7 @@ const P3_ASKS_PER_SUBJECT = 3;                                             // as
 const P3_PAUSE_MS = [CC_DAY, 2 * CC_DAY, 4 * CC_DAY];                      // after the 1st, 2nd, 3rd+ refusal of a subject
 const P3_REQUESTER = { refused: 10, windowMs: 30 * CC_DAY };               // a requester's refused requests (Q6)
 const P3_RELAY = { forged: 10, windowMs: CC_HOUR, blockMs: CC_HOUR };       // forgeries per source, then a block (Q3)
-const P3_DRILL_LIFT = { minMs: 0, maxMs: 3 * CC_HOUR, samples: 10 };        // a drill's Lift delay; with the 1 h hold, 1 to 4 h (Q12)
+const P3_DRILL_LIFT = { minMs: CC_HOUR, maxMs: 4 * CC_HOUR, samples: 10 };   // a drill's salt Lift is sent 1 to 4 h after its cut (HC 11.12(7)(a))
 const P3_SAFETY_ALONE_MS = CC_DAY;                                         // a one-person product lifts a safety cut after
 const P3_REVIEW_MS = CC_DAY;                                               // a release's monitor reviews it within
 const P3_DRILL_SCHEDULE = { "KS-3": 1, "KS-2": 1 };                         // drills a month by schedule (others: 1), plus 1
@@ -5049,8 +5390,8 @@ async function ccRelaySummary(env, now) {
 // ---- drills that feel like cuts (Section 12 rule 7), and safety cuts (rule R31 of the design: API Standard 7.4 rule 13)
 
 // pure. A drill's Lift delay after its cut (ms): drawn with u in [0, 1) from the times to lift real Command Center cuts
-// of that row (clipped to 0 to 3 hours) once there are 10, else uniform over 0 to 3 hours. The device holds every Lift
-// an hour, so the brain is off 1 to 4 hours in all, as after a real cut.
+// of that row (clipped to 1 to 4 hours) once there are 10, else uniform over 1 to 4 hours. Always at least 1 hour and at
+// most 4 hours after the cut (HC 11.12(7)(a), API Standard HC 14.7.4(32)(k)); the device then holds the Lift as any other.
 function ccDrillDelay(samples, u) {
   const { minMs, maxMs } = P3_DRILL_LIFT, x = Math.min(Math.max(Number(u) || 0, 0), 0.999999);
   const s = (samples || []).filter(Number.isFinite).map((v) => Math.min(Math.max(v, minMs), maxMs)).sort((a, b) => a - b);
@@ -5082,7 +5423,7 @@ const ccSecondOwnerOf = (d) => (d && d.brain_card && d.brain_card.facts ? d.brai
 const ccDrillAlarm = (cls, drills) => Boolean(drills && Number.isSafeInteger(drills.month) && drills.month > (P3_DRILL_SCHEDULE[cls] || 1) + 1);
 // A real Command Center cut of a device was lifted: its time to lift is a sample for drills of that row.
 async function ccLiftSample(env, row, at) {
-  if (!ccProtocol3(env) || row.drill || row.origin !== "operator" || !row.pk.startsWith("DEVICE#")) return;
+  if (row.drill || row.origin !== "operator" || !row.pk.startsWith("DEVICE#")) return;
   const st = await ccState(env);
   await ccSetState(env, st, "lift_ms", [...(st.lift_ms || []), Math.max(0, at - row.at)].slice(-200));
 }

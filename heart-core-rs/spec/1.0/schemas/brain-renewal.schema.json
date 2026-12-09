@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/brain-renewal.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain-renewal.schema.json",
   "title": "brain renewal",
   "description": "The body of POST /cc/v1/devices/{id}/lease (HEART Command Center 1.0, Section 3): a device asks its Command Center for a lease, and tells it which cuts it holds. The lease that answers it names its nonce and cut epoch (API Standard 7.4 rule 3). Everything here is written by the host, except the Warden's signed status, the signed Card and the signed move record: the Command Center takes the host's word only for what only lowers risk, and decides who must approve a Lift from signed evidence alone (HEART Command Center 1.0, Section 4.4 rule 7).",
   "type": "object",
@@ -123,8 +123,11 @@
       "description": "The ID of the last lease the device accepted, or null."
     },
     "protocol": {
-      "const": 2,
-      "description": "The system judges by Core 0.11 rules (protocol 2): the per-system cap, one unlogged wide cut whoever signs, broad cuts in steps, two parties and the cooling-off, drills by mark, policy in leases. Absent: the 0.10.1 rules, and the Command Center sends the 0.10.1 forms (HEART Command Center 1.0, Section 3)."
+      "enum": [
+        2,
+        3
+      ],
+      "description": "The rules the system judges by. 2: Core 0.11 (the per-system cap, one unlogged wide cut whoever signs, broad cuts in steps, two parties and the cooling-off, drills by mark, policy in leases). 3: Core 0.12, which adds fresh proofs, reach, liftLog, signed approvals, policyProof, safety cuts, fresh leases and every drill refunded; once a system has accepted a lease with policyProof it refuses a new policy id without one. Absent: the 0.10.1 rules, and the Command Center sends the 0.10.1 forms (HEART Command Center 1.0, Section 3)."
     },
     "caps": {
       "type": "object",

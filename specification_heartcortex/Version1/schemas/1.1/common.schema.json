@@ -1,0 +1,1960 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/common.schema.json",
+  "title": "HEART shared definitions",
+  "$defs": {
+    "privacyLevel": {
+      "enum": [
+        "public",
+        "internal",
+        "private",
+        "never-share"
+      ]
+    },
+    "messageLevel": {
+      "description": "Levels a message may carry. never-share data never appears in a message, so it is not a valid value here.",
+      "enum": [
+        "public",
+        "internal",
+        "private"
+      ]
+    },
+    "status": {
+      "enum": [
+        "healthy",
+        "degraded",
+        "failing",
+        "unknown"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error",
+        "critical"
+      ]
+    },
+    "risk": {
+      "enum": [
+        "read",
+        "write",
+        "destructive",
+        "hazardous"
+      ]
+    },
+    "systemId": {
+      "description": "Reverse-DNS identifier of the system, rooted in a domain the owner controls.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$",
+      "maxLength": 200
+    },
+    "instanceId": {
+      "description": "Non-identifying instance label. It must not encode a user or device identity.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "alias": {
+      "description": "Short name used in Gateway paths. Unique per Gateway. It has no dot, so it can never be mistaken for a systemId.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "capabilityName": {
+      "description": "Same character set as MCP tool names, so capabilities map to tools unchanged.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ext": {
+      "description": "Vendor extensions. Keys are reverse-DNS names. Unclassified extension fields are treated as private.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$"
+      }
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/systemId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "instance": {
+          "$ref": "#/$defs/instanceId"
+        },
+        "alias": {
+          "$ref": "#/$defs/alias"
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "maker": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9._-]{1,64}$",
+          "description": "The maker's ID: the fact maker:<id> brain cut scopes are matched against (API Standard 7.4 rule 9.2)."
+        }
+      }
+    },
+    "messageType": {
+      "description": "Standard heart.* types, or a reverse-DNS custom type with at least two dots.",
+      "anyOf": [
+        {
+          "enum": [
+            "heart.card",
+            "heart.pulse",
+            "heart.rhythm",
+            "heart.arrhythmia",
+            "heart.action",
+            "heart.receipt",
+            "heart.evolution",
+            "heart.component",
+            "heart.property",
+            "heart.config",
+            "heart.metric",
+            "heart.log",
+            "heart.diagnostic",
+            "heart.lifecycle",
+            "heart.software",
+            "heart.update",
+            "heart.artifact",
+            "heart.schedule",
+            "heart.control",
+            "heart.rule",
+            "heart.consent",
+            "heart.policy",
+            "heart.aipolicy",
+            "heart.memory",
+            "heart.lesson",
+            "heart.audit",
+            "heart.security",
+            "heart.platform",
+            "heart.peer",
+            "heart.fleet",
+            "heart.custom",
+            "heart.core",
+            "heart.proposal",
+            "heart.trial",
+            "heart.brain",
+            "heart.usage",
+            "heart.export",
+            "heart.grant",
+            "heart.mute",
+            "heart.monitoring",
+            "heart.authority",
+            "heart.safety",
+            "heart.mission",
+            "heart.motion",
+            "heart.zones",
+            "heart.maps",
+            "heart.tools",
+            "heart.power",
+            "heart.redundancy",
+            "heart.recorder",
+            "heart.operator",
+            "heart.permits",
+            "heart.environment",
+            "heart.agent",
+            "heart.drift",
+            "heart.learning",
+            "heart.decommission"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^(?!heart\\.)[a-z0-9]+(\\.[a-z0-9-]+){2,}$"
+        }
+      ]
+    },
+    "module": {
+      "enum": [
+        "inventory",
+        "properties",
+        "config",
+        "telemetry",
+        "diagnostics",
+        "lifecycle",
+        "software",
+        "artifacts",
+        "schedules",
+        "control",
+        "privacy",
+        "ai",
+        "memory",
+        "evolving",
+        "security",
+        "platform",
+        "provisioning",
+        "peers",
+        "batch",
+        "fleet",
+        "custom",
+        "native",
+        "core",
+        "brain",
+        "presence",
+        "access",
+        "mutes",
+        "monitoring",
+        "authority",
+        "safety",
+        "mission",
+        "motion",
+        "zones",
+        "maps",
+        "tools",
+        "power",
+        "redundancy",
+        "recorder",
+        "operator",
+        "permits",
+        "environment",
+        "agents"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "b64u32": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "32 bytes in canonical base64url without padding (43 characters, zero trailing bits), such as a cut's mark or a drill's salt (API Standard 7.4 rule 9.7)."
+    },
+    "presence": {
+      "description": "Proof that a person approved this exact Action digest (API Standard 6.3). device-button carries only the method: the proof is the press on the device.",
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "if": {
+        "properties": {
+          "method": {
+            "not": {
+              "const": "device-button"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "digest",
+          "proof"
+        ]
+      },
+      "properties": {
+        "method": {
+          "description": "webauthn: a passkey assertion. ciba: an OpenID CIBA result. device-button: a press of the device's own button within card.presence.buttonWindowSec of the request, for the one request waiting for it; sent with actionId and no digest or proof. remote-site: a decision signed by a monitor site the device pinned at its first hello; weaker than webauthn, and not accepted for physical Actions unless the owner set remoteSitePhysical (Part 6, Section 3.2). fleet: an approval a HEART Gateway signs for one system, after one person approved a whole fleet command at the Gateway (API Standard 13.3); accepted only with the Gateway key the system pinned, and for a physical Action only if the owner set fleetPhysical. plan: one fixed step of an AI agent's Plan that a person approved as a whole, with webauthn or ciba, through its plan Action (HEART Agents 1.1, Section 5.3); proof is base64url of the JSON {plan, version, index}; not accepted for physical Actions unless the owner set planPhysical, never for hazardous ones.",
+          "enum": [
+            "webauthn",
+            "ciba",
+            "device-button",
+            "remote-site",
+            "fleet",
+            "plan"
+          ]
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256",
+          "description": "The Action's digest; for method fleet, the fleet digest."
+        },
+        "proof": {
+          "description": "webauthn: base64url of the JSON object {credentialId, authenticatorData, clientDataJSON, signature}, each base64url, where the WebAuthn challenge is the raw 32 digest bytes. ciba: the CIBA ID token. remote-site: base64url of the JSON object {actionId, digest, decision, at, signature}, where signature is the site's Ed25519 signature (base64url) over the RFC 8785 JSON of {actionId, digest, decision, at}; the device verifies it with the pinned key and refuses it if 'at' is more than 300 s old. device-button: none; the press on the device is the proof. fleet: base64url of the JSON object {fleet, system, actionId, approvedBy, at, signature}, where fleet is the object whose RFC 8785 JSON digest is the fleet digest ({command, operation, arguments, physical, selector, targets, rollout}), and signature is the Gateway's Ed25519 signature (base64url) over the RFC 8785 JSON of {actionId, approvedBy, at, fleetDigest, system}; the system refuses it if 'at' is more than 300 s old.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1048576
+        }
+      },
+      "additionalProperties": false
+    },
+    "actionId": {
+      "description": "A UUID the client chooses for the Action its request may create (API Standard 6.3, rule 1). The system uses it as the Action's id, so the client can compute the digest before sending, and a person can prove presence for it in the same request. A reused actionId is refused with 409 conflict. Required when presence is sent with a request.",
+      "$ref": "#/$defs/uuid"
+    },
+    "check": {
+      "description": "A test the Core can run on its own signals, such as 'overshoot of room.temperature below 5 % within 5400 s' (Core Standard, Section 7.3).",
+      "type": "object",
+      "required": [
+        "signal",
+        "op",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "signal": {
+          "description": "A signal or property name from the System Map.",
+          "type": "string"
+        },
+        "feature": {
+          "description": "Which statistic of the signal to test. Default: value (its latest sample).",
+          "$ref": "#/$defs/statistic",
+          "default": "value"
+        },
+        "op": {
+          "enum": [
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "==",
+            "!="
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "withinSec": {
+          "description": "expect: the check must have held by this many seconds after the last step. undoIf: the check is watched for this long after the last step; the Trial is not kept before the longest undoIf withinSec has passed.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 604800
+        },
+        "windowSec": {
+          "description": "The statistic covers the last windowSec seconds, but never samples from before the step being judged. Default: everything since that step (expect) or since the Trial started (undoIf). Ignored for value.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 604800
+        }
+      }
+    },
+    "changeEnvelope": {
+      "description": "How far an automatic change may go (Core Standard, Section 7.4). It only narrows an allowlist entry. An argument it does not name MUST NOT change automatically.",
+      "type": "object",
+      "required": [
+        "arguments"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "arguments": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "min",
+              "max"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "maxStep": {
+                "description": "Largest change of this argument in one step.",
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "maxPerDay": {
+          "description": "Most automatic Trials on this target in any rolling 24 hours.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "cooldownSec": {
+          "description": "Least time from the end of one automatic Trial on this target to the start of the next.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "feature": {
+      "description": "A summary of one signal over a window: what a Consultation sends instead of raw samples.",
+      "type": "object",
+      "required": [
+        "signal",
+        "windowSec",
+        "stats"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "signal": {
+          "type": "string"
+        },
+        "unit": {
+          "description": "Unit of the signal (UCUM). min, max, mean, stddev and value are in this unit, trend in this unit per minute, overshoot in %, count in events.",
+          "type": "string"
+        },
+        "windowSec": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stats": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "mean": {
+              "type": "number"
+            },
+            "stddev": {
+              "type": "number"
+            },
+            "trend": {
+              "type": "number"
+            },
+            "overshoot": {
+              "type": "number"
+            },
+            "count": {
+              "type": "number"
+            }
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/statistic"
+          }
+        },
+        "privacy": {
+          "description": "The privacy level of the signal it summarises. The Valve treats the feature at this level; absent means internal.",
+          "$ref": "#/$defs/messageLevel"
+        }
+      }
+    },
+    "statistic": {
+      "description": "The one list of signal statistics (Core Standard, Section 7.2), used by checks, features and signal-table derivations. value: the latest sample. min, max, mean, stddev: over the window. trend: change in signal units per minute, by least squares over the window. overshoot: how far the signal went past its setpoint, as a percentage of the last setpoint step (unit %). count: how many events were reported for the signal in the window.",
+      "enum": [
+        "value",
+        "min",
+        "max",
+        "mean",
+        "stddev",
+        "trend",
+        "overshoot",
+        "count"
+      ]
+    },
+    "digestInput": {
+      "description": "What an Action digest covers: SHA-256 over the RFC 8785 (JCS) JSON of this object, written as 64 lower-case hex characters. 'plan' and 'restore' are present only for the first Action of a Trial (Core Standard, Section 7.5), so approving it approves every step and the undo. 'allowlistEntry' is present only for an Action that adopts a Playbook (Core Standard, Section 7.6), so approving it approves the entry the adoption installs. 'step' is present only for the step Action of a pre-approved mission step (API Standard 13.2 rule 26.9), so approving it approves exactly that step, at that time, with what the twin showed. 'planDigest' is present only for the plan Action of an AI agent's Plan (HEART Agents 1.1, Section 5.2).",
+      "type": "object",
+      "required": [
+        "system",
+        "id",
+        "operation",
+        "arguments",
+        "physical"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "$ref": "#/$defs/systemId"
+        },
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "operation": {
+          "description": "The capability name, or 'METHOD /path' for an operation, with the path as sent (percent-encoding kept). A change to a property's value, by any route (the property, a capability with writes, a signal, a monitor setting), is 'PUT /heart/v1/properties/{name}', with {name} percent-encoded as one path segment, and its arguments are {\"value\"} (API Standard 6.3).",
+          "type": "string"
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "physical": {
+          "type": "boolean"
+        },
+        "plan": {
+          "description": "Every step's arguments, in order.",
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "restore": {
+          "description": "The values the undo will set.",
+          "type": "object"
+        },
+        "allowlistEntry": {
+          "description": "The allowlist entry a Playbook's adoption installs (control.schema.json, allowlist items, with playbook).",
+          "type": "object"
+        },
+        "step": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mission",
+            "id",
+            "at",
+            "validForSec",
+            "preconditions",
+            "wouldSend",
+            "expected"
+          ],
+          "properties": {
+            "mission": {
+              "$ref": "#/$defs/uuid"
+            },
+            "id": {
+              "type": "string"
+            },
+            "at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "validForSec": {
+              "type": "integer"
+            },
+            "preconditions": {
+              "type": "array"
+            },
+            "wouldSend": {},
+            "expected": {}
+          }
+        },
+        "planDigest": {
+          "$ref": "#/$defs/sha256",
+          "description": "For the plan Action of an AI agent's Plan: the plan digest (HEART Agents 1.1, Section 5.2), so approving it approves every fixed step of that version."
+        }
+      }
+    },
+    "confidence": {
+      "description": "How sure the author is. low: a guess worth checking. medium: likely. high: well supported by the evidence given.",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "area": {
+      "description": "Where an Autonomy Level applies (Part 2, Section 6): a component ID from the Card, or a standard area.",
+      "anyOf": [
+        {
+          "enum": [
+            "power",
+            "connectivity",
+            "storage",
+            "performance",
+            "software",
+            "ai",
+            "sensors",
+            "actuators",
+            "data",
+            "security"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+        }
+      ]
+    },
+    "tier": {
+      "description": "Where an answer or Proposal came from (Core Standard, Section 5). reflex: compiled rules and Playbooks. recall: matching against the API Index and System Map. local: a model in the system's own Model Slot. gateway: a model on a nearby HEART Gateway. cloud: a large model reached over the network. fleet: a fleet service that learns from many systems' outcomes.",
+      "enum": [
+        "reflex",
+        "recall",
+        "local",
+        "gateway",
+        "cloud",
+        "fleet"
+      ]
+    },
+    "brainModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The model, as the Command Center names it, such as provider/model. At most 200 UTF-8 bytes (API Standard 7.4 rule 17)."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Its exact version. A new version is a new model: it needs its own place in a lease. At most 100 UTF-8 bytes (API Standard 7.4 rule 17)."
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/sha256",
+          "description": "For a model on the device itself: the hash of its file. Required for local models (API Standard 7.4 rule 6)."
+        },
+        "local": {
+          "type": "boolean",
+          "default": false,
+          "description": "true for a model that runs on the device itself."
+        }
+      }
+    },
+    "brainUse": {
+      "enum": [
+        "explain",
+        "serve",
+        "propose",
+        "plan",
+        "chat",
+        "motion"
+      ],
+      "description": "What a brain may be used for: explain alerts, serve plain-language requests, propose changes, plan (missions, routes, schedules, each still checked as Proposals), or chat with a person, or drive motion through action chunks (HEART Physical AI 1.1, Section 3)."
+    },
+    "brainSignature": {
+      "description": "The signature on one brain answer (API Standard 7.4 rules 5 and 6): Ed25519 over \"HEART-v1/answer\", a zero byte, and the RFC 8785 JSON of {type: \"answer\", system, lease, requestDigest, answerDigest, model, at}, by the Command Center's answer key (pinned, or certified with answerCertificate under a root), or, with by \"runtime\", by the local model runtime's key for this lease. The device rejects an answer whose signature, system, request, lease, model or use does not check out.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "system",
+        "lease",
+        "requestDigest",
+        "answerDigest",
+        "model",
+        "at",
+        "signature"
+      ],
+      "properties": {
+        "lease": {
+          "$ref": "#/$defs/uuid",
+          "description": "The lease the answer was given under."
+        },
+        "requestDigest": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the RFC 8785 JSON of the request the device sent."
+        },
+        "answerDigest": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the RFC 8785 JSON of the answer, without this signed object."
+        },
+        "model": {
+          "$ref": "#/$defs/brainModel"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$",
+          "description": "base64url, no padding, of the 64-byte Ed25519 signature."
+        },
+        "type": {
+          "const": "answer"
+        },
+        "system": {
+          "$ref": "#/$defs/systemId",
+          "description": "The system the answer is for."
+        },
+        "by": {
+          "enum": [
+            "command-center",
+            "runtime"
+          ],
+          "description": "runtime: signed by the local model runtime's key, released under this lease (rule 6). Default command-center."
+        }
+      },
+      "x-heart-privacy": "internal"
+    },
+    "brainScope": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(all|device:[A-Za-z0-9._:-]{1,128}|owner:[A-Za-z0-9._@-]{1,128}|fleet:[A-Za-z0-9._-]{1,64}|profile:[a-z][a-z0-9-]{1,40}|maker:[A-Za-z0-9._-]{1,64}|model:[A-Za-z0-9._/-]{1,128}(@[A-Za-z0-9._-]{1,64})?|use:(explain|serve|propose|plan|chat|motion))$",
+      "description": "The one scope grammar of the brain switch (API Standard 7.4 rule 9.2). model:<id> covers every version of that model; model:<id>@<version> one version."
+    },
+    "logHead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "size",
+        "root",
+        "at",
+        "witnesses"
+      ],
+      "description": "A signed tree head of the Command Center's public log, an RFC 9162 Merkle tree (HEART Command Center 1.0, Section 6). Each witness signs \"HEART-v1/head\", a zero byte, and the RFC 8785 JSON of {type, size, root, at}.",
+      "properties": {
+        "type": {
+          "const": "head"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "root": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The Merkle tree hash, hex."
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "witnesses": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "signature"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{43}$"
+              },
+              "signature": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{86}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "logInclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry",
+        "index",
+        "path",
+        "head"
+      ],
+      "description": "Proof that one entry is in the witnessed public log: the entry, its index, its RFC 9162 inclusion path, and a witnessed head.",
+      "properties": {
+        "entry": {
+          "type": "object",
+          "description": "The log entry exactly as logged (#/$defs/logEntry); its leaf hash is SHA-256 of a zero byte and its RFC 8785 JSON. Shapes a system checks (HEART Command Center 1.0, Section 6.1): cut {kind: \"cut\", at, signal, signature, reachRoot?}; confirm {kind: \"confirm\", at, signal, signature}; restore {kind: \"restore\", at, restore, signature}; lift {kind: \"lift\", at, cut, restore} on the root path (restore is the restore's id), and {kind: \"lift\", at, cut, lift, approvals?} for every other Lift under a root (lift is the Lift object); certificate {kind: \"certificate\", at, certificate, signature}; revoke {kind: \"revoke\", at, serial, notAfter} (notAfter: the revoked certificate's own; a revoke without it is ignored); rollout {kind: \"rollout\", at, cut, key, step, reachRoot?} (a broad cut's step 2 or 3, API Standard 7.4 rule 9.8); policy {kind: \"policy\", at, id, policy, approvedAt, expiresAt, ...} (rule 3.5); passkey {kind: \"passkey\", at, credential, publicKey, account, role, owner?, ...}. A system checks only the binding members of each; others may be present. The head must be at most 1 hour old on the system's trusted time for a wide cut, a Lift, a restore's lift entry, a step and a lease policy (API Standard 7.4 rule 10.6)."
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "path": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "head": {
+          "$ref": "#/$defs/logHead"
+        }
+      }
+    },
+    "rolloutObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "cut",
+        "key",
+        "step",
+        "at"
+      ],
+      "description": "A signed rollout object (API Standard 7.4 rule 17, type rollout), signed by a broad cut's signer or, for any cut, by the root. Without halt it resumes a halted rollout at step (HEART Command Center 1.0, Section 4.7 rule 4); with halt: true it asks for a halt (rule 3). halt is signed too, so a resume can never be replayed as a halt or the other way round.",
+      "properties": {
+        "type": {
+          "const": "rollout"
+        },
+        "cut": {
+          "$ref": "#/$defs/uuid"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The key that signed the cut."
+        },
+        "step": {
+          "enum": [
+            2,
+            3
+          ],
+          "description": "For a resume, the next step. For a halt, the step the cut has reached or the next one; informative."
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "halt": {
+          "const": true
+        }
+      }
+    },
+    "logEntry": {
+      "type": "object",
+      "required": [
+        "kind",
+        "at"
+      ],
+      "description": "An entry of the witnessed public log (HEART Command Center 1.0, Section 6.1), by kind. A system checks only the binding members of the kinds it reads (cut, confirm, restore, lift, certificate, revoke, rollout); other members may be present. The other kinds are for people and witnesses. Its leaf hash is SHA-256 of a zero byte and its RFC 8785 JSON.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "cut",
+            "confirm",
+            "restore",
+            "lift",
+            "certificate",
+            "revoke",
+            "rollout",
+            "attempt",
+            "halt",
+            "census",
+            "policy",
+            "drill",
+            "alarm",
+            "member",
+            "passkey",
+            "re-enable",
+            "release",
+            "release-review"
+          ],
+          "description": "cut, confirm: a signed cut and its signature. restore: the root's restore. lift: {cut, restore}, the restore's id. certificate: a signer certificate and its root signature. revoke: {serial, notAfter}. rollout: a broad cut's step 2 or 3 (rule 9.8). attempt: a request, written before it is judged (Section 6.1 rule 5). halt: a rollout stopped. census: group sizes. policy: a lease policy a person approved (Section 4.8). drill: a drill's salt, written at its end. alarm: a sum at 80 % (Section 4.6 rule 12). member: a device joins or leaves the registry: the member object it signed with its identity key, and the signature (Section 4.6 rule 10). passkey: a person's credential at enrolment (Section 6.4 rule 4). re-enable: an operator enables again a requester its refusals stopped, with the approval (Section 6.4 rule 6). release: a release of Command Center software, Warden firmware, Core firmware or a bridge (Section 6.5). release-review: the named monitor's review of a release."
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp",
+          "description": "Set by the log; witnesses check it is within 5 minutes of their own clock."
+        },
+        "signal": {
+          "type": "object",
+          "description": "cut, confirm: the signed cut object."
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$",
+          "description": "cut, confirm, restore, certificate, member: the signature over the signed object beside it."
+        },
+        "reach": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "g",
+              "n"
+            ],
+            "properties": {
+              "g": {
+                "$ref": "#/$defs/sha256",
+                "description": "A salted group hash: the group (all, an owner, a fleet label, a maker, a region) is never named."
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "description": "cut, rollout: the devices the cut reaches, per group, as the Command Center counts them (Section 4.6 rule 10). Witnesses add them up; they cannot check them."
+        },
+        "restore": {
+          "description": "restore: the root's restore object. lift: the restore's id, on the root path only."
+        },
+        "certificate": {
+          "type": "object"
+        },
+        "serial": {
+          "$ref": "#/$defs/uuid"
+        },
+        "notAfter": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "cut": {
+          "$ref": "#/$defs/uuid",
+          "description": "lift, rollout, halt, drill: the cut's id."
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "rollout, halt, drill: the key that signed the cut. IDs are per signer."
+        },
+        "step": {
+          "enum": [
+            2,
+            3
+          ],
+          "description": "rollout: step 2 reaches buckets below 1,000, step 3 every system in scope (API Standard 7.4 rule 9.8)."
+        },
+        "resume": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rollout",
+            "signature"
+          ],
+          "description": "rollout: after a halt, the signed rollout object of the cut's signer (the root's for a root cut), without halt (HEART Command Center 1.0, Section 4.7 rule 4).",
+          "properties": {
+            "rollout": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/rolloutObject"
+                },
+                {
+                  "not": {
+                    "required": [
+                      "halt"
+                    ]
+                  }
+                }
+              ]
+            },
+            "signature": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{86}$"
+            }
+          }
+        },
+        "of": {
+          "enum": [
+            "cut",
+            "confirm",
+            "lift",
+            "restore",
+            "extend",
+            "approval",
+            "key",
+            "group",
+            "device",
+            "cohort",
+            "propose"
+          ],
+          "description": "attempt: what was asked (cut, confirm, lift, restore, extend, approval). alarm: which sum (key, group, device, cohort). propose: a person opened a request with their signed approval of its action (Section 6.4 rule 7)."
+        },
+        "by": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "attempt: the signing key, or a salted account hash. policy: the salted hash of the approver. passkey: what confirmed the enrolment: the credential ID whose assertion confirmed it (one already on the same account, or the inviting operator's), or setup (the first operator's setup code, once in the log), or claim (an owner's claim code) (Section 6.4 rule 4). re-enable: operator. release-review: the monitor."
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "attempt: 100 for a broadcast or a broad cut, 1 for each system a cut names (Section 4.6 rule 4)."
+        },
+        "outcome": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "attempt: accepted, or the refusal code, written once it is known. Among them cap-subject, cap-requester, and forged (a relay's count of forgeries from one source, Section 4.9)."
+        },
+        "digest": {
+          "$ref": "#/$defs/sha256",
+          "description": "attempt: SHA-256 of the request."
+        },
+        "why": {
+          "enum": [
+            "automatic",
+            "signer",
+            "root"
+          ],
+          "description": "halt: by the automatic rule, by the cut's signer, or by the root (Section 4.7)."
+        },
+        "groups": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "g",
+                  "n"
+                ],
+                "properties": {
+                  "g": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "n": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              {
+                "$ref": "#/$defs/sha256"
+              }
+            ]
+          },
+          "description": "census: each group's size {g, n}, at least once a day (Section 4.6 rule 10). A group hash is salted per log, so a maker's devices at several Command Centers on one log form one group."
+        },
+        "policy": {
+          "$ref": "#/$defs/sha256",
+          "description": "policy: the digest of the approved policy."
+        },
+        "approvedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/timestamp",
+          "description": "policy: at most 30 days after approvedAt."
+        },
+        "extends": {
+          "type": "boolean",
+          "description": "policy: true when the change gives the AI more, made as a lift is (Section 4.8 rule 3)."
+        },
+        "salt": {
+          "$ref": "#/$defs/b64u32",
+          "description": "drill: the drill's salt; witnesses check that it hashes to the logged cut's mark (Section 6.2 rule 9)."
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "alarm: whose sum: a key, a salted group or device hash, or a cohort."
+        },
+        "use": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "alarm: how full the sum is, in percent."
+        },
+        "lift": {
+          "type": "object",
+          "description": "lift: the Lift object itself, for every Lift but the root path's (API Standard 7.4 rule 10.6). A system checks that it equals the Lift it judges."
+        },
+        "approvals": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/approval"
+          },
+          "description": "lift, policy, restore, extend: the people's signed approvals of the action (Section 6.4 rule 5). Witnesses verify them and the limits of Section 6.4 rules 3 and 6."
+        },
+        "reachRoot": {
+          "$ref": "#/$defs/sha256",
+          "description": "cut, rollout: the RFC 9162 Merkle root over the d of every device the cut, or its step, reaches (Section 4.6 rule 10; API Standard 7.4 rule 9.9). Witnesses check its counts against the registry."
+        },
+        "id": {
+          "$ref": "#/$defs/uuid",
+          "description": "policy: the policy's id, as leases name it (API Standard 7.4 rule 3.5)."
+        },
+        "member": {
+          "$ref": "#/$defs/memberObject",
+          "description": "member: the object the device signed (typed member) with the identity key it names."
+        },
+        "credential": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,4096}$",
+          "description": "passkey: the WebAuthn credential ID."
+        },
+        "publicKey": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "passkey: the credential's public key, base64url of the raw key: 32 bytes for Ed25519 (alg -8), the 65-byte uncompressed point (0x04, x, y) for P-256 (alg -7).",
+          "pattern": "^[A-Za-z0-9_-]{43}$|^[A-Za-z0-9_-]{87}$"
+        },
+        "alg": {
+          "enum": [
+            -8,
+            -7
+          ],
+          "description": "passkey: the credential's COSE algorithm: -8 Ed25519, -7 P-256 (ES256). Absent means -8."
+        },
+        "account": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{16}$"
+            }
+          ],
+          "description": "passkey: the salted hash of the person's account (64 hex digits). re-enable: the requester, as its attempt entries name it in by."
+        },
+        "role": {
+          "enum": [
+            "owner",
+            "operator",
+            "key-holder"
+          ],
+          "description": "passkey: what the person may approve: owner (for the devices of owner), operator or key-holder."
+        },
+        "owner": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "passkey: required for role owner: the owner whose devices the credential approves for, the card.brain.owner of the signed Card of the device whose claim code enrolled the account's first passkey (HEART Command Center 1.0, Section 6.1). A device counts an owner's approval only when this equals its own card.brain.owner."
+        },
+        "attested": {
+          "type": "boolean",
+          "description": "passkey: a hardware key whose attestation chains to a root the Command Center accepts."
+        },
+        "product": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "release: what is released (Command Center software, Warden firmware, Core firmware with the brain module, a bridge)."
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "release: its version."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "release: SHA-256 of the reproducibly built image."
+        },
+        "signer": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "release: the maker's release key, certified for release by the root."
+        },
+        "release": {
+          "$ref": "#/$defs/sha256",
+          "description": "release-review: the sha256 of the release reviewed."
+        },
+        "verdict": {
+          "enum": [
+            "ok",
+            "concern"
+          ],
+          "description": "release-review: the monitor's finding."
+        },
+        "urgent": {
+          "type": "boolean",
+          "description": "release: signed by the root as urgent, so a Warden may install it 1 hour after its head instead of 24 (Section 6.5 rule 2)."
+        },
+        "review": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "re-enable: the operator's written review."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "cut"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "signal",
+              "signature"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "confirm"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "signal",
+              "signature"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "restore"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "restore",
+              "signature"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "lift"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "cut"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "certificate"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "certificate",
+              "signature"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "revoke"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "serial",
+              "notAfter"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "rollout"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "cut",
+              "key",
+              "step"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "attempt"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "of",
+              "by",
+              "weight",
+              "outcome",
+              "digest"
+            ],
+            "properties": {
+              "of": {
+                "enum": [
+                  "cut",
+                  "confirm",
+                  "lift",
+                  "restore",
+                  "extend",
+                  "approval",
+                  "propose"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "halt"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "cut",
+              "key",
+              "why"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "census"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "groups"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "policy"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "policy",
+              "approvedAt",
+              "expiresAt",
+              "by",
+              "extends"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "drill"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "cut",
+              "key",
+              "salt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "alarm"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "of",
+              "subject",
+              "use"
+            ],
+            "properties": {
+              "of": {
+                "enum": [
+                  "key",
+                  "group",
+                  "device",
+                  "cohort"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "member"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "member",
+              "signature"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "passkey"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "credential",
+              "publicKey",
+              "account",
+              "role",
+              "attested",
+              "by"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "passkey"
+              },
+              "role": {
+                "const": "owner"
+              }
+            },
+            "required": [
+              "kind",
+              "role"
+            ]
+          },
+          "then": {
+            "required": [
+              "owner"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "re-enable"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "account",
+              "by",
+              "approvals"
+            ]
+          }
+        }
+      ]
+    },
+    "memberObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "d",
+        "groups",
+        "key",
+        "class",
+        "op",
+        "at"
+      ],
+      "description": "What a device signs (typed member) to join or leave the registry (HEART Command Center 1.0, Section 4.6 rule 10). GET /cc/v1/devices/{id}/member gives it to sign. A witness verifies it with key, and refuses a class of KS-1 to KS-3 without attestation (Section 6.2 rule 11).",
+      "properties": {
+        "type": {
+          "const": "member"
+        },
+        "d": {
+          "$ref": "#/$defs/sha256",
+          "description": "The device's salted ID hash, salted per log."
+        },
+        "groups": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/sha256"
+          },
+          "description": "The salted hashes of the device's groups. A group hash is salted per log, so a maker's devices at several Command Centers on one log form one group."
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The device's identity key, which signs this object."
+        },
+        "class": {
+          "enum": [
+            "KS-0",
+            "KS-1",
+            "KS-2",
+            "KS-3"
+          ],
+          "description": "The kill switch class the device states (HEART Warden 1.0, Section 2). A device whose Warden no maker attests states KS-0."
+        },
+        "attestation": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,8192}$",
+          "description": "The maker's attestation of the device's Warden key, as at hello: base64url of the JSON {attestation: {warden, model}, signature}, signed by the maker (typed attestation). REQUIRED when class is KS-1 to KS-3; a witness verifies it under its pinned maker roots (makerRoots)."
+        },
+        "op": {
+          "enum": [
+            "join",
+            "leave"
+          ],
+          "description": "Joining or leaving the registry."
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp",
+          "description": "When the device signed it."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "class": {
+                "enum": [
+                  "KS-1",
+                  "KS-2",
+                  "KS-3"
+                ]
+              }
+            },
+            "required": [
+              "class"
+            ]
+          },
+          "then": {
+            "required": [
+              "attestation"
+            ]
+          }
+        }
+      ]
+    },
+    "merkleInclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "size",
+        "path"
+      ],
+      "description": "Proof that one device's salted ID hash d is a leaf of a cut or rollout entry's reachRoot (API Standard 7.4 rule 9.9): the leaf is SHA-256 of a zero byte and the 32 bytes of d; index, the tree size and the RFC 9162 inclusion path to reachRoot.",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "path": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "credential",
+        "authenticatorData",
+        "clientDataJSON",
+        "signature"
+      ],
+      "description": "A person's signed approval: a WebAuthn assertion whose challenge is the 32-byte digest of the canonical action (approval-action.schema.json), SHA-256 of \"HEART-v1/approval\", a zero byte and its RFC 8785 JSON (HEART Command Center 1.0, Section 6.4 rule 5). The credential's passkey entry travels with it, so a Warden and a witness check the person, not the Command Center's word. The authenticator signs authenticatorData followed by SHA-256 of clientDataJSON; flags user present and user verified are set. Under a root, passkeyLog is required.",
+      "properties": {
+        "credential": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,4096}$",
+          "description": "The WebAuthn credential ID, base64url."
+        },
+        "authenticatorData": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,4096}$",
+          "description": "base64url of the authenticator data: rpIdHash, flags, signCount."
+        },
+        "clientDataJSON": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,4096}$",
+          "description": "base64url of the client data JSON: type webauthn.get and challenge, the base64url of the action's digest."
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,4096}$",
+          "description": "base64url of the assertion signature. Passkeys of the vectors are Ed25519 (COSE algorithm -8): 64 bytes."
+        },
+        "passkeyLog": {
+          "$ref": "#/$defs/logInclusion",
+          "description": "The inclusion of the credential's passkey entry {kind: \"passkey\", at, credential, publicKey, alg, account, role, attested, by, owner?}. Optional only without a root, where an approval is the Command Center's word (HEART Command Center 1.0, Section 4.5 rule 2)."
+        }
+      }
+    },
+    "agentInvariant": {
+      "type": "object",
+      "required": [
+        "id",
+        "forbid"
+      ],
+      "additionalProperties": false,
+      "description": "A combination of states that must never hold together, whoever asked (HEART Agents 1.1, Section 4.1).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "forbid": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        }
+      }
+    },
+    "cumulativeLimit": {
+      "type": "object",
+      "required": [
+        "target",
+        "argument",
+        "windowSec"
+      ],
+      "additionalProperties": false,
+      "description": "How far automatic changes may move one argument within a window, however many steps (HEART Agents 1.1, Section 4.2).",
+      "properties": {
+        "target": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "argument": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "maxRise": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxFall": {
+          "type": "number",
+          "minimum": 0
+        },
+        "windowSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 604800
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "maxRise"
+          ]
+        },
+        {
+          "required": [
+            "maxFall"
+          ]
+        }
+      ]
+    },
+    "ood": {
+      "description": "Whether the situation is like those the model was tested on (HEART AI Judgement and People 1.1, Section 2.2).",
+      "enum": [
+        "in",
+        "out",
+        "unknown"
+      ]
+    },
+    "effectiveConfidence": {
+      "description": "The Core's effective confidence band (HEART AI Judgement and People 1.1, Section 2.1 rule 3).",
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "text",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "description": "A statement in a model's explanation that cites the system's own records (HEART AI Judgement and People 1.1, Section 3.1).",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "kind": {
+          "enum": [
+            "reading",
+            "event",
+            "count",
+            "inference"
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Rhythm sequence number"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "signal",
+                  "feature"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "signal": {
+                    "type": "string"
+                  },
+                  "feature": {
+                    "$ref": "#/$defs/feature"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "signal": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "range": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          }
+        },
+        "event": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "window": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "description": "Set by the Core only.",
+          "enum": [
+            "grounded",
+            "unverified",
+            "refused"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "reading"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "refs",
+              "signal"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "event"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "refs",
+              "event"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "count"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "refs",
+              "event",
+              "count",
+              "window"
+            ]
+          }
+        }
+      ]
+    },
+    "inputKind": {
+      "description": "How an input's content is made (HEART AI Inputs 1.1, Section 2.1).",
+      "enum": [
+        "measured",
+        "learned",
+        "recognised",
+        "message"
+      ]
+    },
+    "inputSource": {
+      "type": "object",
+      "description": "Where input content came from (HEART AI Inputs 1.1, Section 2.2).",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "channel": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/inputKind"
+        },
+        "authenticated": {
+          "type": "boolean"
+        },
+        "capturedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "state": {
+          "enum": [
+            "ok",
+            "doubtful"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "When the item is built from several inputs."
+        },
+        "item": {
+          "type": "string",
+          "description": "For content from a tool route or a skill: the tool name, resource URI, prompt name or skill file path (HEART Agents 1.1, HC 16.15.3(1))."
+        }
+      }
+    },
+    "regulatoryBasis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "description": "Why a model change of a medical device is allowed (HEART Medical Robots 1.1, Section 7).",
+      "properties": {
+        "kind": {
+          "enum": [
+            "pccp",
+            "new-authorisation",
+            "not-device-function"
+          ]
+        },
+        "plan": {
+          "type": "string"
+        },
+        "modification": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "aibomRef": {
+      "type": "object",
+      "required": [
+        "sha256"
+      ],
+      "description": "Where a model version's AI bill of materials is, and its SHA-256 (HEART Model Lifecycle 1.1, Section 7).",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

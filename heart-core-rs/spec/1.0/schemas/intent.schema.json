@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/intent.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/intent.schema.json",
   "title": "Intent",
   "description": "What the Core understood. It must resolve to one entry in the API Index or System Map.",
   "type": "object",

@@ -130,7 +130,10 @@ fn a_lockout_stops_everything_physical_until_its_placer_removes_it() {
     assert_eq!(r.json()["data"]["status"], "armed");
     let mut sup = person("supervisor");
     sup.presence = Some(digest);
-    let r = done(c.api(Request::json("POST", &format!("/heart/v1/actions/{aid}/execute"), &json!({}), sup), T0));
+    let r = done(c.api(
+        Request::json("POST", &format!("/heart/v1/actions/{aid}/execute"), &json!({}), sup).with_key(&fresh_key()),
+        T0,
+    ));
     assert!(r.status < 300, "{}", String::from_utf8_lossy(&r.body));
     assert_eq!(done(c.api(Request::get("/heart/v1/permits", person("v")), T0)).json()["data"]["lockedOut"], false);
 }
@@ -250,4 +253,10 @@ fn nothing_moves_on_link_loss_while_locked_out() {
     ));
     assert_eq!(r.status, 200);
     assert_eq!(on(&mut c), "hold", "a lockout turns a moving link-loss policy into hold");
+}
+
+/// A fresh Idempotency-Key: `/serve` and firing need one (HC 4.4.3(3)).
+fn fresh_key() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    format!("fresh-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
 }

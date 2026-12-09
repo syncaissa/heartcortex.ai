@@ -180,6 +180,11 @@ pub struct Approval {
     pub decision: Option<Value>,
     #[serde(default)]
     pub physical: bool,
+    /// For a pushed system's subscription change held for approval
+    /// (purpose `subscription`): `{system, op, sub, body, key, caller, newId}`.
+    /// Never shown.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pending: Option<Value>,
 }
 
 impl Approval {

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/mute.schema.json",
+  "title": "mute",
+  "description": "A mute for a work period (API Standard 13.2 rule 22; module mutes). While it lasts, alerts it matches are still detected, raised, listed and shown, each with silencedUntil, but are not notified. A mute changes no guard, mode, allowlist or gate. POST /heart/v1/mutes sends until and at least one of codes and components, and may send reason; the system fills in the rest.",
+  "type": "object",
+  "required": [
+    "until"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "codes"
+      ]
+    },
+    {
+      "required": [
+        "components"
+      ]
+    }
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid",
+      "readOnly": true,
+      "x-heart-privacy": "public"
+    },
+    "codes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "x-heart-privacy": "public",
+      "description": "Alert codes or code prefixes. An entry matches a code equal to it, or one that starts with it followed by a dot: sensors matches sensors.no-reading. A critical alert is muted only by an entry equal to its code.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)*$",
+        "maxLength": 128
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "x-heart-privacy": "public",
+      "description": "Component IDs. With codes too, an alert must match both.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "until": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "x-heart-privacy": "public",
+      "description": "When the mute ends by itself: 60 seconds to 30 days after it is made."
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 2000,
+      "x-heart-privacy": "internal"
+    },
+    "createdBy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200,
+      "readOnly": true,
+      "x-heart-privacy": "private"
+    },
+    "createdAt": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "readOnly": true,
+      "x-heart-privacy": "internal"
+    },
+    "actionId": {
+      "$ref": "common.schema.json#/$defs/actionId",
+      "writeOnly": true
+    },
+    "presence": {
+      "$ref": "common.schema.json#/$defs/presence",
+      "writeOnly": true
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    }
+  }
+}

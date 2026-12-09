@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/safety-stop-request.schema.json",
+  "title": "safety-stop-request",
+  "description": "Body of POST /heart/v1/safety/stop (API Standard 13.2 rule 25.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "default": 1
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

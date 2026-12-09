@@ -1833,20 +1833,73 @@ fn a_future_dated_lease_never_locks_the_warden_out() {
     assert!(w.power());
 }
 
-/// A Core whose clock is synchronised refuses a lease dated more than
-/// 5 minutes ahead before the Warden sees it: it never powers the AI.
+/// A Core whose clock is synchronised still passes a lease dated more than
+/// 5 minutes ahead to the Warden first and unchanged (HC 14.7.4(51)(a);
+/// P6-WARDEN-ISSUED), then refuses it by its own rule 3.3: the Core never
+/// takes it. A Warden with no trusted time (no root) does not check
+/// `issuedAt` (HEART Warden 1.0, Section 5 rule 6(d)), so it takes it.
 /// Rules: W-5.6
 #[test]
-fn a_lease_the_synchronised_core_refuses_never_powers_the_ai() {
+fn a_lease_the_synchronised_core_refuses_still_reaches_the_warden_first() {
     let cc = Cc::default();
     let mut c = wcore(&cc);
     let future = wlease(&mut c, &cc, 1, T0 + HOUR, 120);
     assert!(c.brain_lease(&future, T0).unwrap_err().contains("future"));
-    assert_eq!(c.warden_power(), Some(false));
-    assert!(status(&mut c)["lease"].is_null(), "the Warden never took it");
+    assert_eq!(status(&mut c)["lease"], uid(1, 1), "the Warden saw it first, whatever the Core decided");
+    assert_ne!(c.brain_state(), "leased", "the Core refused it");
     let ok = wlease(&mut c, &cc, 2, T0, 120);
     c.brain_lease(&ok, T0).unwrap();
     assert_eq!(c.warden_power(), Some(true));
+    assert_eq!(c.brain_state(), "leased");
+}
+
+/// P6-WARDEN-ISSUED (HC 14.7.4(51)(a), HC 12.5(6)(d), (e), (g), HC
+/// 14.7.4(22)(a)): with the Warden's trusted time known, a lease 5 min 1 s
+/// ahead is refused by the Warden (counted as its error, so it saw it), one
+/// 4 min 59 s ahead is accepted, one an hour ahead is refused by the Warden
+/// and never powers the AI, and the honest lease after them is accepted;
+/// the Warden's last accepted `issuedAt` moves only on accepted leases.
+/// Run with the host's clock unsynchronised, then synchronised: a
+/// synchronised Core no longer refuses the leases dated ahead before the
+/// Warden sees them.
+#[test]
+fn p6_warden_issued_every_lease_reaches_the_warden_first_synchronised_or_not() {
+    for synced in [false, true] {
+        let mut cc = Cc::default();
+        let mut c = wcore_with(&cc, json!({"root": cc.root_pins(1, 2)}));
+        if !synced {
+            c.host_report(&json!({"platform": {"clock": {"synced": false}}}), T0).unwrap();
+        }
+        let lease_key = cc.lease.clone();
+        let cert = cc.certificate(&lease_key, &["lease"], &["all"], T0, T0 + 2 * HOUR);
+        let offer = |c: &mut Core, n: u64, issued: u64| {
+            let r = c.brain_renewal();
+            let mut l = cc.lease(&r, &uid(1, n), issued, 120, &["explain"], json!({"warden": wkey(), "scope": "all"}));
+            l["certificate"] = cert.clone();
+            c.brain_lease(&l, T0)
+        };
+        // The honest first lease: its witnessed head is the Warden's trusted time.
+        offer(&mut c, 1, T0).unwrap();
+        let last = |c: &mut Core| c.warden_store().unwrap()["store"]["lastIssued"].as_u64().unwrap_or(0);
+        let errors = |c: &mut Core| status(c)["errors"].as_u64().unwrap();
+        let (e0, l0) = (errors(&mut c), last(&mut c));
+        assert!(l0 > 0, "synced {synced}: the honest lease's issuedAt is kept");
+        let e = offer(&mut c, 2, T0 + 301 * SEC).unwrap_err();
+        assert!(e.contains("Warden") || e.contains("ahead"), "synced {synced}: 5 min 1 s ahead: {e}");
+        assert_eq!(errors(&mut c), e0 + 1, "synced {synced}: the Warden saw it first and refused it");
+        assert_eq!(last(&mut c), l0, "synced {synced}: a refused lease never moves the last issuedAt");
+        offer(&mut c, 3, T0 + 299 * SEC).unwrap();
+        assert_eq!(c.warden_power(), Some(true), "synced {synced}: 4 min 59 s ahead is within the allowance");
+        assert_eq!(status(&mut c)["lease"], uid(1, 3));
+        let l1 = last(&mut c);
+        assert!(offer(&mut c, 4, T0 + HOUR).is_err(), "synced {synced}: an hour ahead");
+        assert_eq!(errors(&mut c), e0 + 2, "synced {synced}: the Warden saw the hour-ahead lease first");
+        assert_eq!(status(&mut c)["lease"], uid(1, 3), "synced {synced}: it never powers the AI");
+        assert_eq!(last(&mut c), l1, "synced {synced}: the last issuedAt moves only on accepted leases");
+        offer(&mut c, 5, T0 + SEC).unwrap();
+        assert_eq!(status(&mut c)["lease"], uid(1, 5), "synced {synced}: no lockout");
+        assert_eq!(c.brain_state(), "leased");
+    }
 }
 
 /// The Warden's own cuts (a confinement trap, a failed output) are kept

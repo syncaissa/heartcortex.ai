@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/authority.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/authority.schema.json",
   "title": "authority",
   "description": "GET /heart/v1/authority (module authority, API Standard 13.2 rule 24; Part 6, Section 9.2): who controls this machine, by lease or not, and what it does when a lease runs out.",
   "type": "object",

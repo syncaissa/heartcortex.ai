@@ -1,6 +1,6 @@
 # Conformance statement
 
-`heartd` 0.12.0 against HEART API Standard 1.0 (draft) and HEART Core Standard 1.0 (draft).
+`heartd` 0.13.0 (HEART-CORTEX 1.1) against HEART API Standard 1.0 (draft) and HEART Core Standard 1.0 (draft).
 
 **Claimed:** HEART Full, class Core-M, with modules `control`, `properties`, `custom` and `core`; `presence` when `[presence]` (passkey settings) is configured; and `lifecycle`, `brain`, `inventory`, `config`, `telemetry`, `diagnostics`, `software`, `artifacts`, `schedules`, `privacy`, `ai`, `memory`, `evolving`, `security`, `platform`, `provisioning`, `peers`, `access`, `mutes`, `monitoring`, `authority`, `safety`, `mission`, the ten machine modules, `batch` and `native` when their sections are configured; the Reasoning Gateway role (`POST /heart/v1/reason`) with `[reasoning_gateway]`. A module that is not configured returns `501`.
 

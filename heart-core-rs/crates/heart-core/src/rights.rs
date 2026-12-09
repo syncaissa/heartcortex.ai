@@ -225,8 +225,13 @@ impl Core {
                     if !ok || path.len() > 500 {
                         return bad("A classification path is <message>:<JSON Pointer>, such as rhythm:/summary");
                     }
-                    if c["level"].as_str().and_then(Level::parse).is_none() {
+                    let Some(level) = c["level"].as_str().and_then(Level::parse) else {
                         return bad("A classification level is public, internal, private or never-share");
+                    };
+                    // Redaction Validity (Part 5, next to HC 5.4.3(4)).
+                    let required: Value = serde_json::from_str(crate::privacy::REQUIRED_FIELDS).unwrap_or(Value::Null);
+                    if let Err(e) = crate::privacy::classification_check(&self.table, &required, path, level) {
+                        return bad(&e);
                     }
                     list.push(json!({"path": path, "level": c["level"]}));
                 }

@@ -6,7 +6,7 @@
 **Next track:** [Track 3](HEART-Track-3.md).
 
 > **Status:** HEART-CORTEX 1.0 Candidate. Informative: this reading guide adds no requirements. The rules are in the normative documents it points to ([Start Here](HEART-Start-Here.md), "The normative document set"). A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
-> **Conformance language:** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Sections marked *(informative)* contain no requirements.
+> **Conformance language:** "shall" and "shall not" state requirements, "should" and "should not" recommendations, and "may" permissions, as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause (`HC ...`). Notes and sections marked *(informative)* contain no requirements.
 
 ---
 
@@ -51,10 +51,12 @@ Read [Track 1](HEART-Track-1.md), Section 3, first. Then:
 | 11 | [Part 4: Connections](HEART-Part-4-Connections-1.0.md) | **Only the ones you use:** Section 9 (the Gateway, 6 min), 10 (Unix sockets, 1 min), 11 (MQTT, 3 min) | up to 10 min | How many systems share one address, and how commands travel safely on a broker |
 | 12 | [Signal Tables](HEART-Signal-Tables-1.0.md) | "In one minute", Sections 1 to 4, **only if you serve many signals** (Modbus, CAN, firmware variables) | 8 min | Declare every signal once, with its privacy level, and have a person check it |
 | 12a | [Part 8: Product Fit](HEART-Part-8-Product-Fit-1.0.md) | "In one minute" and Section 3, **only if a Part 8 profile covers your kind of product** | 3 min | How to claim a profile in `card.profiles`, and what claiming it commits you to |
+| 12b | [AI Judgement and People](HEART-AI-Judgement-and-People-1.1.md) | Section 6, **only if your product is used by children, by people who decide with support, or by people who approve with assistive technology** | 8 min | Care status on a login, who may approve for a child or an assisted person, and approval that is accessible and never weaker |
+| 12c | [Model Lifecycle](HEART-Model-Lifecycle-1.1.md) | "In one minute" and Section 8, **only if your product has an AI model** | 9 min | What resale, a new owner and the end of life do to the AI, and the decommissioning record |
 | 13 | [Part 9: Testing and Certification](HEART-Part-9-Testing-and-Certification-1.0.md) | Sections 6.3, 6.4, 6.7 and 10 | 8 min | The connection, privacy and security tests, and when to test again |
 | 14 | One guide close to your product | All | 25 min | [Dog tracking collar](../../guides/Dog-Tracking-Collar.md) (private location, changes that run at once and changes that wait) or [smart thermostat](../../guides/Thermostat.md) (every change is physical and waits for a person) |
 
-**Total:** about 1 hour 30 minutes on top of Track 1 without the optional items (8, 11, 12 and 12a) and the guide; about 2 hours with them.
+**Total:** about 1 hour 30 minutes on top of Track 1 without the optional items (8, 11, 12 and 12a) and the guide; about 2 hours with them. Items 12b and 12c are only for the products they name.
 
 ### If your product calls an AI model only to explain its alerts
 
@@ -64,8 +66,9 @@ An AI that only **explains** is allowed below A3, with no Command Center (Part 2
 |---|---|---|---|
 | 15 | [API Standard](HEART-API-Standard-1.0.md) | Sections 4.4, 7.2 and 7.3 | 3 min |
 | 16 | [Part 6: Human Control and Safety](HEART-Part-6-Human-Control-and-Safety-1.0.md) | Sections 5.1 to 5.4 | 3 min |
+| 17 | [AI Inputs](HEART-AI-Inputs-1.1.md) | "In one minute" and Sections 2, 3 and 5, **only if the model is shown camera, microphone or radio content** | 14 min |
 
-Then the tests `P5-AI` and `P6-INJECT` in Section 6 below apply to you. An AI that **proposes fixes** is Track 3.
+Then the tests `P5-AI` and `P6-INJECT` in Section 6 below apply to you, and with item 17 the `SEC-INPUT-` tests for model inputs. An AI that **proposes fixes** is Track 3.
 
 ---
 
@@ -118,6 +121,7 @@ All the Track 1 tests in [Track 1, Section 6](HEART-Track-1.md), plus these. Wei
 | `P4-AUTH-REQUIRED`, `P4-TOKEN-ACCEPTED` | must | Connected |
 | `P4-STREAM`, `P4-GAP`, `P4-WEBHOOK` | must | Connected |
 | `P4-ACTION-STAGES` | must | It creates Actions (any module that changes something) |
+| `P4-VERSION-CLIENT` | must | It acts as a client (a Gateway, a peer, a Hub link, an app or an agent) and relies on a behaviour introduced in 1.1 (Part 4, HC 4.4.1(3)) |
 | `P5-RECEIPT` | must | Connected |
 | `SEC-01-HEADER-FORGERY`, `SEC-02-TOKEN-AUDIENCE`, `SEC-03-TOKEN-EXPIRED`, `SEC-08-SIGNED-CARD` | **critical** | Connected |
 | `SEC-04-TOKEN-BINDING` | **critical** | Connected, over a network |
@@ -126,12 +130,13 @@ All the Track 1 tests in [Track 1, Section 6](HEART-Track-1.md), plus these. Wei
 | `P4-GATEWAY-HEADER-AGE` | **critical** | It is routed behind a Gateway over a network link |
 | `P4-GATEWAY-CHANNEL` | **critical** | It is pushed and keeps a command channel to its Gateway |
 | `P4-ACCESS-GRANT` | **critical** | It has the `access` module |
-| `P6-OWNERSHIP`, `P4-CLAIM-PAKE` | **critical** | It has the `provisioning` module |
+| `P6-OWNERSHIP`, `P4-CLAIM-PAKE`, `P3-CLAIM-OWNED` | **critical** | It has the `provisioning` module |
 | `SEC-10-MQTT-COMMANDS` | **critical** | It uses the MQTT binding |
 | `SEC-11-SOCKET-PEER` | must | It uses the Unix-socket binding |
 | `P4-LIFE-REACH`, `P6-MAINT-EXPIRY`, `P6-MAINT-QUIET` | must | It has the `lifecycle` module |
 | `P6-MUTE` | must | It has the `mutes` module |
-| `P6-UPDATE-POLICY` | **critical** | It has the `software` module |
+| `P6-UPDATE-POLICY`, `P3-UPDATE-SIGNED` | **critical** | It has the `software` module |
+| `P3-AUDIT-CHAIN` | must | It has the `security` module |
 | `P6-MOVE-HUB` | **critical** | It has the `monitoring` module |
 | `P3-SERVICE-RECORD` | must | It has the `inventory` module and keeps calibration dates |
 | `P6-START-AGAIN` | must | It has the `control` module, even the small one below Full |
@@ -144,6 +149,15 @@ All the Track 1 tests in [Track 1, Section 6](HEART-Track-1.md), plus these. Wei
 | `P8-SIGNAL-DECLARED`, `P8-SIGNAL-REVIEWED`, `P8-SIGNAL-PERSONAL`, `P8-SIGNAL-BUDGET` | must | It loads a signal table ([Signal Tables](HEART-Signal-Tables-1.0.md)) |
 | `P8-SIGNAL-SAFETY` | **critical** | It loads a signal table |
 | `P8-SIGNAL-QUIET` | must | It loads a signal table and reads a controller's bus or memory |
+| `P6-JUDGE-CHILD` | **critical** | It serves people whose login has `heart_care: child`, or its Card lists `children` |
+| `P6-JUDGE-ASSISTED` | must | It serves people whose login has `heart_care: assisted` |
+| `P6-JUDGE-ACCESSIBLE` | must | You claim AI Judgement and People, or it has care statuses |
+| `SEC-INPUT-PROVENANCE`, `SEC-INPUT-WORLD-TEXT` | **critical** | It sends content from an input to an AI model (AI Inputs class "Model inputs") |
+| `SEC-INPUT-NOT-PRESENCE` | **critical** | It sends content from an input to an AI model, or it has any voice or face feature |
+| `SEC-INPUT-AMBIENT-AUDIO` | **critical** | It takes spoken requests, or sends microphone content to an AI model |
+| `SEC-INPUT-DECLARED`, `SEC-INPUT-EVIDENCE` | must | It sends content from an input to an AI model |
+| `P9-LIFE-TRANSFER` | **critical** | It has the `provisioning` module and an AI model |
+| `P9-LIFE-DECOM-RECORD` | must | It has the `lifecycle` module and offers `decommission` |
 
 `P4-TLS-CLIENT` from Track 1 now almost always applies: a Gateway link, a webhook sender and a monitor link all open connections.
 
@@ -154,10 +168,10 @@ All the Track 1 tests in [Track 1, Section 6](HEART-Track-1.md), plus these. Wei
 - [ ] Everything on the [Track 1](HEART-Track-1.md) finish line is still true.
 - [ ] Without a token, `GET /heart/v1/rhythm` is refused. With a correct, key-bound token for **this** system it answers. An expired token, a token for another system and a copied token without its key are all refused.
 - [ ] Every Card you serve carries a valid signature by the product's own identity key, and the private key never leaves the product.
-- [ ] A live Rhythm stream that drops and reconnects with `Last-Event-ID` loses and repeats nothing; webhooks are signed, and private addresses are refused as sinks.
-- [ ] Every non-public transfer has a Receipt, and its salted commitment matches what was sent.
-- [ ] Every change you offer has a risk. A person's `write` runs. A person's `destructive` or `physical` change without proof of presence gets `403 presence-required`.
-- [ ] If you claim A2: the right cause for at least 8 of 10 faults, never a wrong cause with `high` confidence, and evidence that points to real Rhythm events.
-- [ ] Every test in Section 6 that applies passes. You have a HEART-Rating and a Declaration.
+- [ ] A live Rhythm stream that drops and reconnects with `Last-Event-ID` loses and repeats nothing; webhooks are signed, and private addresses are refused as sinks unless the owner allows them (see HC 4.8.2(5)).
+- [ ] Every transfer that needs a Receipt has one (see HC 5.4.5(4)), and its salted commitment matches what was sent.
+- [ ] Every change you offer has a risk. A person's `write` runs. A person's `destructive` or `physical` change without proof of presence waits for another person's approval, or is refused (see HC 6.3.6(3)(a)).
+- [ ] If you claim A2: the right cause often enough (see HC 2.4(7)(a): at least 46 of 50 faults), never a wrong cause with `high` confidence, and evidence that points to real Rhythm events.
+- [ ] Every test in Section 6 that applies passes (see HC 9.8(3) and HC 9.8.1(3) for what a claim needs). You have a HEART-Rating and a Declaration.
 
 You can now say, for example: **HEART Connected · A2 · self-tested**. Stop here, unless a rule, another system or an AI should start changes on your product, or it moves in the physical world. Then go on to [Track 3](HEART-Track-3.md).

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/redundancy.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/redundancy.schema.json",
   "title": "redundancy",
   "description": "GET /heart/v1/redundancy (Module redundancy: spare units, which is prime, and their health (FDIR). API Standard 13.2 rule 27).",
   "type": "object",

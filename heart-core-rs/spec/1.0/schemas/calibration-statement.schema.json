@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/calibration-statement.schema.json",
+  "title": "Calibration statement",
+  "description": "What a model's confidence bands mean, measured, published with the Declaration (HEART AI Judgement and People 1.1, Section 2.5).",
+  "type": "object",
+  "required": [
+    "id",
+    "date",
+    "by",
+    "model",
+    "predicts",
+    "judgedBy",
+    "dataset",
+    "bands",
+    "domain"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "by": {
+      "type": "string"
+    },
+    "declaration": {
+      "type": "string"
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "provider",
+        "model"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "modelDigest": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        }
+      }
+    },
+    "predicts": {
+      "enum": [
+        "kept",
+        "correct"
+      ]
+    },
+    "judgedBy": {
+      "type": "string"
+    },
+    "dataset": {
+      "type": "object",
+      "required": [
+        "description",
+        "n",
+        "source"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": {
+          "enum": [
+            "held-out",
+            "bench",
+            "field"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "format": "date"
+        },
+        "to": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "bands": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "low": {
+          "type": "object",
+          "required": [
+            "n",
+            "successes",
+            "floor"
+          ],
+          "properties": {
+            "scoreMin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "scoreMax": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "successes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "medium": {
+          "type": "object",
+          "required": [
+            "n",
+            "successes",
+            "floor"
+          ],
+          "properties": {
+            "scoreMin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "scoreMax": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "successes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "high": {
+          "type": "object",
+          "required": [
+            "n",
+            "successes",
+            "floor"
+          ],
+          "properties": {
+            "scoreMin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "scoreMax": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "successes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "properties": {
+        "areas": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/area"
+          }
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "signals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "ece": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bins": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "binning": {
+          "enum": [
+            "equal-width",
+            "equal-mass"
+          ]
+        },
+        "brier": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

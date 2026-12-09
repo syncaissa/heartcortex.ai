@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/control.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/control.schema.json",
   "title": "control",
   "type": "object",
   "required": [
@@ -112,6 +112,167 @@
       "type": "boolean",
       "default": false,
       "x-heart-privacy": "internal"
+    },
+    "planPhysical": {
+      "description": "True if the owner, on the device, allowed plan approvals (presence method plan) for physical steps of an AI agent's Plan. Default false (HEART Agents 1.1, Section 5.3).",
+      "type": "boolean",
+      "default": false,
+      "x-heart-privacy": "internal"
+    },
+    "agents": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "The owner's settings for AI agents (HEART Agents 1.1).",
+      "properties": {
+        "invariants": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/agentInvariant"
+          }
+        },
+        "cumulative": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/cumulativeLimit"
+          }
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "description": "The agent definitions in force."
+        }
+      }
+    },
+    "judgement": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "Confidence settings (HEART AI Judgement and People 1.1).",
+      "properties": {
+        "minAutoConfidence": {
+          "enum": [
+            "medium",
+            "high"
+          ],
+          "default": "high"
+        },
+        "calibration": {
+          "type": "object",
+          "required": [
+            "id",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "sha256": {
+              "$ref": "common.schema.json#/$defs/sha256"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "askLimits": {
+          "type": "object",
+          "properties": {
+            "perApproverPerDay": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            },
+            "reaskCooldownSec": {
+              "type": "integer",
+              "minimum": 86400,
+              "maximum": 2592000,
+              "default": 86400
+            }
+          }
+        },
+        "inService": {
+          "type": "object",
+          "description": "Read-only, set by the Core.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "kept": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "notKept": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "demoted": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "minReviewSec": {
+          "type": "object",
+          "description": "Minimum review time per risk, in seconds (HEART AI Judgement and People 1.1, Section 12). Lowering a value is destructive.",
+          "additionalProperties": false,
+          "properties": {
+            "write": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 5
+            },
+            "destructive": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 15
+            },
+            "hazardous": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 15
+            }
+          }
+        }
+      }
+    },
+    "people": {
+      "type": "object",
+      "x-heart-privacy": "private",
+      "description": "Guardians, supporters and co-approval for people with a care status (HEART AI Judgement and People 1.1, Section 6).",
+      "properties": {
+        "guardians": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supporters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "coApprove": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ai",
+              "destructive",
+              "physical",
+              "hazardous"
+            ]
+          }
+        }
+      }
     }
   }
 }

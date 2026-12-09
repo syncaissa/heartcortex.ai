@@ -283,7 +283,10 @@ fn a_hazardous_step_waits_for_its_own_arm_and_fire() {
     assert_eq!(r.json()["data"]["status"], "armed");
     let mut me = person("alice");
     me.presence = action(&mut c, &aid, T0 + 2)["digest"].as_str().map(ToString::to_string);
-    let step = c.api(Request::json("POST", &format!("/heart/v1/actions/{aid}/execute"), &json!({}), me), T0 + 2);
+    let step = c.api(
+        Request::json("POST", &format!("/heart/v1/actions/{aid}/execute"), &json!({}), me).with_key(&fresh_key()),
+        T0 + 2,
+    );
     let Step::Effect { token, effect: Effect::Native { native } } = step else { panic!("{step:?}") };
     assert_eq!(native["request"]["register"], 3);
     c.resume(token, Ok(json!({})), T0 + 2);
@@ -349,4 +352,10 @@ fn a_mission_ends_by_its_time_and_stop_pauses_it() {
     control(&mut c, &mid, "start", T0);
     done(c.api(post("/heart/v1/tending/stop", json!({}), person("anyone")), T0 + 10));
     assert_eq!(mission(&mut c, &mid, T0 + 10)["status"], "paused");
+}
+
+/// A fresh Idempotency-Key: `/serve` and firing need one (HC 4.4.3(3)).
+fn fresh_key() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    format!("fresh-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
 }

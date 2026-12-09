@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/safety.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/safety.schema.json",
   "title": "safety",
   "description": "GET /heart/v1/safety (module safety, API Standard 13.2 rule 25; Part 6, Section 9.4): the state of the machine's own safety system, as the machine reports it, and HEART's stop request. HEART's stop request is not a safety function.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/decision-request.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/decision-request.schema.json",
   "title": "Action decision",
   "type": "object",
   "required": [
@@ -20,6 +20,10 @@
     },
     "presence": {
       "$ref": "common.schema.json#/$defs/presence"
+    },
+    "briefDigest": {
+      "$ref": "common.schema.json#/$defs/sha256",
+      "description": "The brief the person approved; required for an Action with a brief (HEART AI Judgement and People 1.1, Section 4.3)."
     }
   },
   "allOf": [

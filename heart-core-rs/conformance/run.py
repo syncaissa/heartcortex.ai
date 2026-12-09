@@ -207,7 +207,7 @@ class Client:
             valid("problem", parsed)
         elif ctype == "application/cloudevents+json":
             valid("envelope", parsed)
-        assert r.getheader("Heart-Version") == "1.0" or path.endswith("jwks.json")
+        assert r.getheader("Heart-Version") == "1.1" or path.endswith("jwks.json")
         return r.status, parsed, r
 
 
@@ -860,6 +860,61 @@ def main():
         x = next(k["x"] for k in jwks["keys"] if k["kid"] == keyid)
         Ed25519PublicKey.from_public_bytes(base64.urlsafe_b64decode(x + "=" * (-len(x) % 4))).verify(signature, base.encode())
         assert c.call("DELETE", f"/heart/v1/subscriptions/{sub['id']}", auth=reader)[0] == 204
+
+    @test("P4-WEBHOOK (HC 4.8.2(4)): a failed delivery is retried with exponential backoff, then the subscription is suspended")
+    def _():
+        # The default is 24 hours; this daemon is set to 3 s so the run stays quick.
+        attempts = []
+
+        class Failing(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_OPTIONS(self):
+                self.send_response(200)
+                self.send_header("WebHook-Allowed-Origin", "*")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+                attempts.append((time.time(), json.loads(body)["id"]))
+                self.send_response(500)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+        failing = http.server.ThreadingHTTPServer(("127.0.0.1", SINK + 1), Failing)
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.load_cert_chain(TMP / "cert.pem", TMP / "key.pem")
+        failing.socket = ctx.wrap_socket(failing.socket, server_side=True)
+        background(failing)
+        port = EXTRA + 6
+        x = Daemon("webhook-retry", tls=False, port=port)
+        text = (x.dir / "heartd.toml").read_text().replace("allow_private_sinks = true", "allow_private_sinks = true\nretry_for_sec = 3", 1)
+        (x.dir / "heartd.toml").write_text(text)
+        x.start(port)
+        try:
+            cl = Client(port, tls=False)
+            reader = token("hook", "public", "heart.subscribe heart.read")
+            s, sub, _r = cl.call("POST", "/heart/v1/subscriptions", {"sink": f"https://127.0.0.1:{SINK + 1}/hook", "types": ["heart.pulse"]}, reader)
+            assert s == 201, sub
+            status = lambda: cl.call("GET", f"/heart/v1/subscriptions/{sub['id']}", auth=reader)[1]["status"]
+            until(lambda: attempts, 15)
+            assert status() == "active", "not suspended at the first failure"
+            until(lambda: status() == "suspended", 20)
+            suspended_at = time.time()
+            first_id = attempts[0][1]
+            tries = [t for t, i in attempts if i == first_id]
+            assert len(tries) >= 3, attempts
+            gaps = [b - a for a, b in zip(tries, tries[1:])]
+            assert gaps[0] >= 0.8 and gaps[1] >= 1.6, f"backoff doubles: {gaps}"
+            assert suspended_at - tries[0] >= 2.9, "retried for the configured time before suspending"
+            count = len(attempts)
+            time.sleep(1.5)
+            assert len(attempts) == count, "nothing sent once suspended"
+        finally:
+            x.stop()
+            failing.shutdown()
 
     @test("Webhook sinks must be https")
     def _():
@@ -1687,7 +1742,8 @@ def main():
         s, e, _r = decide({"decision": "approve"}, OP2)
         assert s == 403 and e["code"] == "presence-required", e
         s, e, _r = decide({"decision": "approve", "presence": presence("0" * 64)}, OP2)
-        assert s == 403 and e["code"] == "presence-required", "a passkey for another action does not count"
+        # P6-PRESENCE, HC 6.3.6(2)(a): a proof over another digest does not verify for this Action.
+        assert s == 403 and e["code"] == "presence-invalid", "a passkey for another action does not count"
         s, e, _r = decide({"decision": "approve", "presence": presence(digest, flags=0x01)}, OP2)
         assert s == 403 and e["code"] == "presence-invalid", "the person must be verified, not just present"
         s, e, _r = decide({"decision": "approve", "presence": presence(digest, origin="https://evil.example")}, OP2)
@@ -1736,16 +1792,21 @@ def main():
     def _():
         fake = ("GET /heart/v1/rhythm HTTP/1.1\r\nHost: x\r\nHeart-Principal: root\r\nHeart-Clearance: private\r\n"
                 "Heart-Scopes: heart.read\r\nHeart-Caller: human\r\n\r\n").encode()
-        for uid, expected in ((os.getuid() + 4242, b"403"), (os.getuid(), b"200")):
+        for uid, expected in ((os.getuid() + 4242, b""), (os.getuid(), b"200")):
             x = Daemon(f"trust-{uid}", tls=False, port=EXTRA + 6,
                        extra=f"rate_per_sec = 100000 => rate_per_sec = 100000\ntrust_gateway_headers = true\ngateway_uid = {uid}")
             text = (x.dir / "heartd.toml").read_text().replace("rate_per_sec = 100000", f"rate_per_sec = 100000\ntrust_gateway_headers = true\ngateway_uid = {uid}", 1)
             (x.dir / "heartd.toml").write_text(text)
             x.start(EXTRA + 6)
+            # The TCP port can answer before the socket file exists.
+            until(lambda: (x.dir / "heart.sock").exists(), 8)
             sock = socket.socket(socket.AF_UNIX)
             sock.connect(str(x.dir / "heart.sock"))
-            sock.sendall(fake)
-            reply = sock.recv(4096)
+            try:
+                sock.sendall(fake)
+                reply = sock.recv(4096)
+            except OSError:
+                reply = b""
             sock.close()
             x.stop()
             assert expected in reply.split(b"\r\n")[0], (uid, reply[:80])

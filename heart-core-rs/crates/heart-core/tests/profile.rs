@@ -368,7 +368,10 @@ fn a_profile_hazardous_operation_is_armed_then_fired() {
         T,
     ));
     assert_eq!(r.json()["data"]["status"], "armed");
-    match c.api(Request::json("POST", &format!("/heart/v1/actions/{aid}/execute"), &json!({}), sup), T) {
+    match c.api(
+        Request::json("POST", &format!("/heart/v1/actions/{aid}/execute"), &json!({}), sup).with_key(&fresh_key()),
+        T,
+    ) {
         Step::Effect { effect: Effect::Machine { operation, .. }, .. } => {
             assert_eq!(operation, "postLocalizationReset")
         }
@@ -502,4 +505,10 @@ fn a_brain_system_id_over_128_bytes_refuses_the_start() {
     let mut ok = with_brain(robot_config(), &cc, json!({}));
     ok.card["system"]["id"] = json!(id(128));
     start(ok);
+}
+
+/// A fresh Idempotency-Key: `/serve` and firing need one (HC 4.4.3(3)).
+fn fresh_key() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    format!("fresh-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
 }

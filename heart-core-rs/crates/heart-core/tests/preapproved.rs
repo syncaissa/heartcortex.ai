@@ -420,8 +420,10 @@ fn a_changed_step_needs_new_approvals() {
         409
     );
     assert_eq!(
+        // A proof over another digest does not verify for this Action: presence-invalid
+        // (HC 6.3.6(2)(a), test P6-PRESENCE; was presence-required before 9 Dec 2026).
         status_of(&decide_as(&mut c, &new, q, &old_digest, json!({"decision": "approve"}), T0 + 5000)),
-        (403, "presence-required".to_string())
+        (403, "presence-invalid".to_string())
     );
     // Started now, the new step waits for its approvals and its window closes.
     done(c.api(post(&format!("/heart/v1/missions/{mid}/start"), json!({}), person("director")), T0 + 6000));

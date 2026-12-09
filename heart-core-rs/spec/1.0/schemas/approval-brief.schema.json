@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/approval-brief.schema.json",
+  "title": "Approval brief",
+  "description": "What a person sees before approving an AI's Action, built by the Core from a fixed template (HEART AI Judgement and People 1.1, Section 4.1). Every line is template text.",
+  "type": "object",
+  "required": [
+    "template",
+    "digest",
+    "what",
+    "undo",
+    "who",
+    "why",
+    "judgement",
+    "alternatives",
+    "aiText"
+  ],
+  "properties": {
+    "template": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$",
+      "description": "<name>/<version>"
+    },
+    "digest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "what": {
+      "type": "object",
+      "required": [
+        "target",
+        "risk"
+      ],
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "from": {},
+              "to": {},
+              "unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "physical": {
+          "type": "boolean"
+        },
+        "risk": {
+          "$ref": "common.schema.json#/$defs/risk"
+        },
+        "allowlistEntry": {
+          "type": "object"
+        }
+      }
+    },
+    "undo": {
+      "type": "object",
+      "properties": {
+        "restores": {
+          "type": "object"
+        },
+        "cannotUndo": {
+          "type": "boolean"
+        },
+        "undoIf": {
+          "type": "object"
+        }
+      }
+    },
+    "who": {
+      "type": "object",
+      "properties": {
+        "initiator": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "onBehalfOf": {
+          "type": "string",
+          "x-heart-privacy": "private"
+        }
+      }
+    },
+    "why": {
+      "type": "object",
+      "properties": {
+        "arrhythmiaId": {
+          "$ref": "common.schema.json#/$defs/uuid"
+        },
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "common.schema.json#/$defs/severity"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/claim"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {}
+        }
+      }
+    },
+    "judgement": {
+      "type": "object",
+      "properties": {
+        "confidence": {
+          "$ref": "common.schema.json#/$defs/effectiveConfidence"
+        },
+        "confidenceScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ood": {
+          "$ref": "common.schema.json#/$defs/ood"
+        },
+        "floor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "calibration": {
+          "type": "string"
+        },
+        "loweredLine": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "expect": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "$ref": "common.schema.json#/$defs/check"
+          },
+          "line": {
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "line"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "do-nothing",
+              "deny",
+              "other-proposal",
+              "refused-before"
+            ]
+          },
+          "line": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "proposalId": {
+            "$ref": "common.schema.json#/$defs/uuid"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "kind": {
+                "const": "do-nothing"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "kind": {
+                "const": "deny"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "aiText": {
+      "type": "object",
+      "required": [
+        "withheld"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "withheld": {
+          "type": "boolean"
+        },
+        "line": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "briefDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    }
+  }
+}

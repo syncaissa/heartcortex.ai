@@ -491,8 +491,19 @@ test("more than one address: add with a code, sign in with either, change the pr
   assert.deepEqual((await me(h)).emails.map((e) => [e.email, e.primary]), [["hana@example.com", true], [work, false]]);
   const h2 = await loginAs(work);
   assert.equal((await me(h2)).user_id, id, "either address opens the same account");
-  await call("POST", "/account/email/primary", { cookie: h.cookie, form: { email: work } });
+  offset += 31e3;
+  globalThis.__heartOutbox = [];
+  const ask = await call("POST", "/account/email/primary", { cookie: h.cookie, form: { email: work } });
+  assert.match(ask.text, /enter the 6-digit code we sent to your current primary address/);
+  assert.equal((await me(h)).primary_email, "hana@example.com", "asking alone changes nothing");
+  assert.equal(codeFor(work), null, "the code goes to the current primary address, not the new one");
+  const pcode = codeFor("hana@example.com");
+  assert.match(outbox().at(-1).body, /make another address the primary address/);
+  const wrongP = await call("POST", "/account/email/primary", { cookie: h.cookie, form: { email: work, code: other(pcode) } });
+  assert.equal(wrongP.status, 401);
+  await call("POST", "/account/email/primary", { cookie: h.cookie, form: { email: work, code: pcode } });
   assert.equal((await me(h)).primary_email, work);
+  assert.ok(outbox().some((x) => x.to === "hana@example.com" && /primary address changed/.test(x.subject)), "the old address is told");
   assert.match((await call("GET", "/", { cookie: h.cookie })).text, /Signed in as<br><strong>hana\.work@example\.org/);
   await call("POST", "/account/email/remove", { cookie: h.cookie, form: { email: "hana@example.com" } });
   assert.deepEqual((await me(h)).emails.map((e) => e.email), [work]);
@@ -503,6 +514,29 @@ test("more than one address: add with a code, sign in with either, change the pr
   assert.equal((await startLogin("hana@example.com")).status, 409, "a removed first address cannot start a second account");
   const mine = await call("POST", "/account/email/primary", { cookie: h.cookie, form: { email: "bob@example.com" } });
   assert.equal(mine.status, 404);
+});
+
+test("a stolen session cannot move approval codes to its own address", async () => {
+  const v = await loginAs("vera@example.com");
+  offset += 31e3;
+  globalThis.__heartOutbox = [];
+  const thief = "thief@example.net";
+  await call("POST", "/account/email/add", { cookie: v.cookie, form: { email: thief } });
+  const ok = await call("POST", "/account/email/verify", { cookie: v.cookie, form: { email: thief, code: codeFor(thief) } });
+  assert.match(ok.text, /Added thief@example\.net/, "adding an address the thief controls still works");
+  assert.ok(outbox().some((x) => x.to === "vera@example.com" && /was added to your HEART Hub account/.test(x.subject)), "the owner is told");
+  offset += 31e3;
+  globalThis.__heartOutbox = [];
+  await call("POST", "/account/email/primary", { cookie: v.cookie, form: { email: thief } });
+  assert.equal(codeFor(thief), null, "no code reaches the thief");
+  const guess = await call("POST", "/account/email/primary", { cookie: v.cookie, form: { email: thief, code: "123456" } });
+  assert.equal(guess.status, 401);
+  offset += 31e3;
+  const api = await call("POST", "/api/me/emails/primary", { cookie: v.cookie, body: { email: thief } });
+  assert.equal(api.status, 202, "the API also only sends a code");
+  const rm = await call("POST", "/account/email/remove", { cookie: v.cookie, form: { email: "vera@example.com" } });
+  assert.equal(rm.status, 400); assert.match(rm.text, /cannot remove your primary address/);
+  assert.equal((await me(v)).primary_email, "vera@example.com", "approval codes still go to the owner");
 });
 
 test("an address on another account is refused, but only after its code proves it is yours", async () => {
@@ -1293,4 +1327,77 @@ test("with SITE_PASSWORD set, every page asks for it on a one-field page (a cook
   assert.ok(await isGate(await get("/downloads/heart-core-rs-0.9.0.zip")), "no other download");
   assert.ok(await isGate(await get("/downloads/heart-python-v1.2611.6.zip")), "no template");
   assert.ok(!(await isGate(await worker.fetch(new Request(SITE + "/"), env))), "no SITE_PASSWORD: open");
+});
+
+// P4-HUB-APPROVAL, P4-HUB-REQUEST, P4-HUB-PAGES: HC 13.8(3) (owner decision Q2, 9 Dec 2026). Approval requests and owner
+// requests, with their decisions and results, are deleted when they lapse (an approval request at its expiresAt, at most
+// 7 days after it arrived, HC 13.7.1(9); an owner request 10 minutes after it was confirmed, HC 13.7.2(3)), not 30 days
+// later. Until then a decision still reaches the device (HC 13.7.1(6)), and the 30-a-day limit (HC 13.7.2(3)) still counts.
+test("P4-HUB-APPROVAL, P4-HUB-REQUEST, P4-HUB-PAGES (HC 13.8(3)): approval requests and owner requests, with their decisions and results, are deleted when they lapse", async () => {
+  const owner = await loginAs("zed.lapse@example.net");
+  const d = await owned(owner);
+  const rowsOf = (p) => dynamo.rows("monitor").filter((x) => x.pk === `DEVICE#${d.id}` && x.sk.startsWith(p));
+  await call("POST", `/device/${d.id}/approvals`, { cookie: owner.cookie, form: { mode: "on" } });
+  offset += 11e3;
+  const soon = approvalReq({ expiresAt: new Date(clockNow() + 3600e3).toISOString() });
+  const far = approvalReq({ expiresAt: new Date(clockNow() + 30 * 86400e3).toISOString() });
+  await report(d, { pulse: pulse(), approvals: [soon, far] });
+  const [rs] = rowsOf(`APPROVAL#${soon.actionId}`), [rf] = rowsOf(`APPROVAL#${far.actionId}`);
+  assert.equal(rs.expires_ms, Date.parse(soon.expiresAt)); assert.equal(rs.ttl, Math.ceil(rs.expires_ms / 1000), "its TTL is its lapse, not 30 days after");
+  assert.equal(rf.expires_ms - rf.created, 7 * 86400e3, "decided for at most 7 days after it arrived");
+  assert.equal(rf.ttl, Math.ceil(rf.expires_ms / 1000));
+  // Decided before it lapses: the decision is kept, and sent, until the request lapses.
+  assert.match((await call("POST", `/device/${d.id}/deny`, { cookie: owner.cookie, form: { action: soon.actionId } })).text, /Denied: Ramp rate/);
+  offset += 11e3;
+  assert.deepEqual((await report(d, { pulse: pulse() })).json.decisions.map((x) => [x.actionId, x.decision]), [[soon.actionId, "deny"]]);
+  offset += 30 * 60e3;
+  assert.equal((await report(d, { pulse: pulse() })).json.decisions.length, 1, "decisions of the last 24 hours, while the request has not lapsed");
+  offset += Date.parse(soon.expiresAt) - clockNow() + 1e3;
+  assert.deepEqual((await report(d, { pulse: pulse() })).json.decisions, [], "lapsed: the decision is gone with it");
+  assert.equal(rowsOf(`APPROVAL#${soon.actionId}`).length, 0, "the lapsed request and its decision are deleted");
+  assert.equal(rowsOf(`APPROVAL#${far.actionId}`).length, 1);
+  assert.doesNotMatch((await call("GET", `/device/${d.id}`, { cookie: owner.cookie })).text, /Earlier/, "a lapsed request is not shown");
+  // Not decided, never read again: the scheduled clean-up deletes it when it lapses, with no report or page view.
+  offset += rf.expires_ms - clockNow() + 1e3;
+  await worker.scheduled({}, env);
+  assert.equal(rowsOf("APPROVAL#").length, 0, "the undecided request is deleted when it lapses, 7 days after it arrived");
+
+  // Owner requests: deleted with their result 10 minutes after confirmation.
+  offset += 11e3;
+  await report(d, { pulse: pulse(), figures: FIGURES, settings: SETTINGS });
+  await call("POST", `/device/${d.id}/requests`, { cookie: owner.cookie, form: { mode: "on" } });
+  const change = async (value) => {
+    offset += 31e3; globalThis.__heartOutbox = [];
+    await call("POST", `/device/${d.id}/request`, { cookie: owner.cookie, form: { setting: "web.cpus", value: String(value) } });
+    return call("POST", `/device/${d.id}/request/verify`, { cookie: owner.cookie, form: { setting: "web.cpus", value: String(value), code: codeFor("zed.lapse@example.net") } });
+  };
+  assert.match((await change(2)).text, /Sent: CPUs for web to 2 CPUs/);
+  const [q] = rowsOf("REQUEST#");
+  assert.equal(q.ttl, Math.ceil((q.created + 10 * 60e3) / 1000), "its TTL is its expiry, 10 minutes after confirmation");
+  offset += 11e3;
+  const sent = (await report(d, { pulse: pulse(), figures: FIGURES, settings: SETTINGS })).json.requests;
+  assert.equal(sent.length, 1);
+  offset += 11e3;
+  await report(d, { pulse: pulse(), figures: FIGURES, settings: SETTINGS, results: [{ requestId: sent[0].requestId, status: "applied", detail: "2 CPUs" }] });
+  assert.match((await call("GET", `/device/${d.id}`, { cookie: owner.cookie })).text, /Applied: 2 CPUs/, "the result is shown until the request lapses");
+  assert.match((await change(3)).text, /Sent: CPUs for web to 3 CPUs/);
+  offset += 10 * 60e3 + 1e3;
+  assert.equal((await report(d, { pulse: pulse(), figures: FIGURES, settings: SETTINGS })).json.requests, undefined, "not sent after 10 minutes");
+  assert.equal(rowsOf("REQUEST#").length, 0, "both requests, and the first one's result, are deleted when they lapse");
+  assert.doesNotMatch((await call("GET", `/device/${d.id}`, { cookie: owner.cookie })).text, /Applied: 2 CPUs/);
+  // The 24-hour limit counts without them: each confirmed request leaves only its time, for 24 hours.
+  const counts = rowsOf("REQCOUNT#");
+  assert.equal(counts.length, 2);
+  for (const c of counts) { assert.deepEqual(Object.keys(c).sort(), ["at", "pk", "sk", "ttl"]); assert.equal(c.ttl, Math.ceil((c.at + 86400e3) / 1000)); }
+  const snap = dynamo.snapshot();
+  for (let i = 0; i < 28; i++) {
+    const sk = `REQCOUNT#${String(clockNow() - i).padStart(15, "0")}#${randomUUID()}`;
+    snap["heartaispec-monitor"].push([`DEVICE#${d.id}\u0000${sk}`, { pk: `DEVICE#${d.id}`, sk, at: clockNow() - i, ttl: Math.ceil((clockNow() + 86400e3) / 1000) }]);
+  }
+  dynamo.restore(snap);
+  assert.match((await change(1.5)).text, /Too many changes today/, "the 31st in 24 hours is refused");
+  assert.equal(rowsOf("REQUEST#").length, 0);
+  // Forgetting the device removes the counters too (HC 13.8(4)).
+  await call("POST", `/device/${d.id}/forget`, { cookie: owner.cookie, form: { confirm: "yes" } });
+  assert.equal(rowsOf("REQCOUNT#").length + rowsOf("REQUEST#").length + rowsOf("APPROVAL#").length, 0);
 });

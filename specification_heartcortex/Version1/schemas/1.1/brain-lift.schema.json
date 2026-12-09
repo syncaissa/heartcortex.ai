@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/brain-lift.schema.json",
+  "title": "brain lift",
+  "description": "A Lift (API Standard 7.4 rules 13 to 15): removes one cut, named by its ID, and nothing else. Body of POST /heart/v1/brain/lift, or carried in a renewal's reply. The system checks it against the who-may-lift table for the cut's recorded signer. Every row beyond the owner's own cut names two parties, and a complete Lift is held for 1 hour on the system's monotonic clock before it acts: the system answers 202 with coolingSec, the seconds left, and keeps at most 16 held Lifts (rule 13.1). Signed as \"HEART-v1/lift\", a zero byte, and the RFC 8785 JSON of lift.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lift"
+  ],
+  "properties": {
+    "lift": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "cut",
+        "scope",
+        "epoch",
+        "by",
+        "at"
+      ],
+      "properties": {
+        "type": {
+          "const": "lift"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/uuid",
+          "description": "Used once."
+        },
+        "cut": {
+          "$ref": "common.schema.json#/$defs/uuid",
+          "description": "The ID of the one cut this Lift removes."
+        },
+        "system": {
+          "$ref": "common.schema.json#/$defs/systemId"
+        },
+        "scope": {
+          "$ref": "common.schema.json#/$defs/brainScope",
+          "description": "Exactly the cut's scope; for the system's own cuts, device:<system id>."
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The cut's veto epoch, on every row: how many confirmations of the cut the system has counted. A confirmation after this Lift was made voids it."
+        },
+        "by": {
+          "enum": [
+            "owner",
+            "command-center",
+            "cut-authority",
+            "key-holders",
+            "root"
+          ],
+          "description": "Who lifts, as API Standard 7.4 rule 13 names. cut-authority: the authority's own retraction of its cut, signed by the same key, which also needs the owner's part: with no root pinned, under a root for its unconfirmed lasting wide cut whose scope is device: or owner:, and for its cut from before a root (no message lifts a provisional wide cut; a confirmed cut is lifted only by the root path). With root, the wrapper's signature is ignored and restore decides."
+        },
+        "holders": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": "For by key-holders: at least 3 distinct key holders who approved, as recorded in the log. The system checks the count, not the people: it cannot verify them. Each name is at most 200 UTF-8 bytes (API Standard 7.4 rule 17).",
+          "minItems": 3,
+          "uniqueItems": true
+        },
+        "review": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the published review, where the table asks for one, in lower-case hex. With reviewText, the SHA-256 of reviewText's UTF-8 bytes; otherwise the Lift is malformed."
+        },
+        "reviewText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "The written review itself, required when the new Command Center's lift key lifts a cut from before a move (API Standard 7.4 rule 18): at least 200 and at most 4,000 UTF-8 bytes, naming the cut's ID. review is then its SHA-256. The Command Center keeps it and logs its digest."
+        },
+        "drill": {
+          "$ref": "common.schema.json#/$defs/b64u32",
+          "description": "The drill's 32-byte salt. Only with by: command-center, for the Command Center's cut whose mark is its SHA-256 (API Standard 7.4 rule 9.7): the Lift then needs no owner's part; under a root it carries its liftLog like any other Lift, and is held for the cooling-off like any other Lift. Every drill ended by its salt leaves the count of rule 10.5; the first 2 in any 30 days also leave the per-system cap. A salt that does not match is refused."
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "By the Command Center's lift key (pinned or certified), or the owner's key. Not needed for a lift through the root (by root), which the root's restore and the log prove."
+    },
+    "restore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "restore",
+        "signature",
+        "log"
+      ],
+      "description": "For a wide cut: the root's restore and its place in the log (API Standard 7.4 rule 14).",
+      "properties": {
+        "restore": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "cut",
+            "scope",
+            "at",
+            "notBefore",
+            "notAfter",
+            "epoch",
+            "review"
+          ],
+          "properties": {
+            "type": {
+              "const": "restore"
+            },
+            "id": {
+              "$ref": "common.schema.json#/$defs/uuid"
+            },
+            "cut": {
+              "$ref": "common.schema.json#/$defs/uuid"
+            },
+            "scope": {
+              "$ref": "common.schema.json#/$defs/brainScope"
+            },
+            "at": {
+              "$ref": "common.schema.json#/$defs/timestamp"
+            },
+            "notBefore": {
+              "$ref": "common.schema.json#/$defs/timestamp"
+            },
+            "notAfter": {
+              "$ref": "common.schema.json#/$defs/timestamp"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "review": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{86}$",
+          "description": "The root's FROST group signature over \"HEART-v1/restore\", a zero byte, and the RFC 8785 JSON of restore."
+        },
+        "log": {
+          "$ref": "common.schema.json#/$defs/logInclusion",
+          "description": "The restore's place in the log, as the entry {kind: \"restore\", at, restore, signature}. The system checks the entry's at too: the restore's own at lies at most 10 minutes before and 5 minutes after it. The head this proof is under gives the restore's witnessed time, from which a wait counts (API Standard 7.4 rule 14)."
+        },
+        "liftLog": {
+          "$ref": "common.schema.json#/$defs/logInclusion",
+          "description": "The lift entry's place in the log: logged at or after notBefore, and, when the cut's wait is not zero, at least that wait after the at of the head that log is proven under; under a head newer than the cut."
+        }
+      }
+    },
+    "actionId": {
+      "$ref": "common.schema.json#/$defs/actionId",
+      "description": "For a lift the owner approves: the Action, as in API Standard 6.3 rule 3. Its digest covers the Lift."
+    },
+    "presence": {
+      "$ref": "common.schema.json#/$defs/presence",
+      "description": "The owner's proof of presence over that Action's digest."
+    },
+    "ownerSignature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "The owner's part of a lift: the owner's cut key (pinned in card.brain.cutAuthorities with by owner) signing the same lift (type lift). It is the second party of every row that names the owner's part (API Standard 7.4 rule 13.1). A Warden checks this itself."
+    },
+    "certificate": {
+      "$ref": "signer-certificate.schema.json",
+      "description": "With a root pinned: the signer certificate of the key that signed this object, for that key's one purpose. Its window must contain this object's at (API Standard 7.4 rule 16)."
+    },
+    "liftLog": {
+      "$ref": "common.schema.json#/$defs/logInclusion",
+      "description": "Under a root, required for every Lift but the owner's own cut, the system's offline-ended and moving cuts and the root path (whose liftLog is in restore); a drill's salt Lift carries it too: the inclusion of {kind: \"lift\", at, cut, lift, approvals?} under a head at most 1 hour old on the system's trusted time (rule 10.6). Without it, or under an older head, the Lift waits (202, proof: \"stale\")."
+    },
+    "approvals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "common.schema.json#/$defs/approval"
+      },
+      "description": "The people's signed approvals of this Lift's action (HEART Command Center 1.0, Section 6.4 rule 5): each challenge is action's digest; no two from one account, none from the proposer. Under a root the system checks each one against its passkey entry; an owner's approval is the owner's part, and an operator's is the person at the Command Center for a safety cut (rule 13.2)."
+    },
+    "action": {
+      "$ref": "approval-action.schema.json",
+      "description": "The canonical action the approvals sign: type lift, subject the cut's id, scope the cut's scope."
+    }
+  },
+  "dependentRequired": {
+    "presence": [
+      "actionId"
+    ],
+    "approvals": [
+      "action"
+    ],
+    "action": [
+      "approvals"
+    ]
+  }
+}

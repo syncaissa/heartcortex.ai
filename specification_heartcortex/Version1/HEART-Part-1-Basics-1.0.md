@@ -6,8 +6,8 @@
 **Version:** 1.0 (candidate)
 **Track:** Track 1: "In one minute", Sections 1, 2, 4 to 7 and 10. Track 2 adds Section 8. Track 3 adds Section 9. Sections 3 and 11 to 13 are background.
 
-> **Status:** HEART-CORTEX 1.0 Candidate. Normative, except "In one minute" and Sections 1 to 3, 6 to 9 and 11 to 13 (informative). A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
-> **Conformance language:** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Sections marked *(informative)* contain no requirements.
+> **Status:** HEART-CORTEX 1.0 Candidate. Normative, except "In one minute" and Sections 1 to 4, 6 to 9 and 11 to 13 (informative). A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
+> **Conformance language:** "shall" and "shall not" state requirements, "should" and "should not" recommendations, and "may" permissions, as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause (`HC ...`). Notes and sections marked *(informative)* contain no requirements.
 
 ---
 
@@ -82,13 +82,13 @@ HEART is an acronym: **H**olistic (sees the whole system), **E**volving (learned
 
 ---
 
-## 4. What HEART is not
+## 4. What HEART is not *(informative)*
 
 Being clear about limits avoids confusion later.
 
 | HEART is **not** | Because |
 |---|---|
-| **A safety system** | It MUST stay out of emergency stops, overheat cut-outs and similar protection. Those must work even if the HEART is broken or hacked. |
+| **A safety system** | It stays out of emergency stops, overheat cut-outs and similar protection, which keep working even if the HEART is broken or hacked. The rules are Part 2, HC 2.5(11) and HC 2.5(12), and Part 6, Section 9. |
 | **A control system** | It does not run motors or keep temperatures steady. The product's own controller does that. HEART watches, advises and acts through the product's normal commands. |
 | **An AI model** | It can *use* AI models, but it works without one. |
 | **A cloud service** | It runs inside the product. A cloud is optional. |
@@ -137,18 +137,22 @@ A HEART tells the outside world about itself through a small set of message type
 | **Action** | One request to carry out a capability, tracked from start to finish. | *"Recalibrate the room sensor, requested at 10:15, approved at 10:16, succeeded."* |
 | **Tending** | Remediation: everything the HEART does to look after its system. | Noticing a fault, fixing it, reporting it |
 | **Playbook** | An event-condition-action rule a person adopts in advance: *"when this happens, do that."* | *"If the disk is over 95% full, clear the cache."* |
-| **Approval gate** | The policy enforcement point every action passes before it runs. It decides whether a person must say yes (Part 6). | |
+| **Approval gate** | The policy enforcement point every action passes before it runs. It decides whether a person has to say yes (Part 6). | |
 | **Initiator** | Who or what started an Action: `human` (a person), `ai` (an AI model, an AI agent, or anything interpreted from plain language), `peer` (another system) or `rule` (an adopted Playbook). It comes from the caller's login token, never from the caller's own say-so (Parts 4 and 6). | |
 | **Proof of presence** | Evidence, bound to one Action's **digest** (a SHA-256 fingerprint of exactly what it will do), that a real person approved that exact Action. A login alone is not proof of presence (Part 6). | A passkey confirmation on a phone |
-| **Autonomy ceiling** (`max`) | The highest level a person allows on a Full system. Defined in Part 2, Section 7. | `max: 2` after Stop |
-| **Mode** | `observe`, `suggest` or `act`, derived from the current level and never set. Defined in Part 2, Section 7. | |
+| **Autonomy ceiling** (`max`) | The highest current level a person allows on a Full system (or a system with the `control` module): a whole number from 0 to 5, set with `PUT /heart/v1/tending/autonomy` (Part 2, Section 7). | `max: 2` after Stop |
+| **Mode** | What a Full system may do on its own at its current level, derived from that level and never set: `observe` (0 to 2), `suggest` (3) or `act` (4 and 5) (Part 2, HC 2.7(5)). | |
 | **Guard** | An interlock: a condition the system checks just before it sends a command, whoever asked, such as "only when idle". A guard that cannot be checked counts as failed (Part 6). | `maxPerHour: 60` |
 | **Envelope** | The operating limits an allowlist entry or a Playbook puts on automatic changes: the lowest and highest value of each argument, the largest step, and how often (Part 6, HEART Core). | Set-point between 20 and 26 °C, at most 1 °C per step |
 | **Proposal** | A candidate change from an untrusted proposer, an AI model ("brain"). It changes nothing until it becomes an Action and passes the gate (HEART Core). | |
 | **Trial** | A supervised change with automatic rollback: a Proposal carried out in small, watched steps, with the undo agreed in advance (HEART Core). | |
 | **Allowlist** | The owner's list of `write` actions that may run without asking each time. Each entry names one target, the initiator kinds it applies to (`rule`, `ai`, `peer`) and, for a target with input values, an envelope. It never holds a `destructive` action (Part 6). | `clear_cache` for `rule`; `factory_reset` can never be on it. |
-| **Stop** | An inhibit of all automatic action, not of the machine. Defined in Part 2, Rule 1. | |
+| **Stop** | An inhibit of all automatic action, not of the machine: it sets `max` to 2 or below and sets `stoppedAt` (Part 2, Rule 1). | |
+| **Start again** | The end of a Stop: a person raises `max` again and `stoppedAt` is cleared (Part 2, HC 2.7(8)). | |
 | **Escalate** | Hand a problem to a person, because the HEART cannot or may not fix it. | A notification to the installer |
+| **Judgement** | The confidence and out-of-domain flag on an AI's proposal, and what the Core makes of them. Confidence only ever makes an AI ask a person ([HEART AI Judgement and People 1.1](HEART-AI-Judgement-and-People-1.1.md)). | *"Confidence high, in domain: kept 91 times in 100 in testing."* |
+| **Brief** | What a person sees before approving an AI's proposal, built by the HEART from a fixed template, not by the AI (HEART AI Judgement and People 1.1). | *"What will happen, can it be undone, why, evidence, how sure, expected effect, alternatives."* |
+| **Care status** | A mark on a person's login, `child` or `assisted`, that changes who may approve, never how strong the proof is (HEART AI Judgement and People 1.1). | |
 
 ### 5.4 How risky an action is
 
@@ -161,7 +165,7 @@ Every action has a **risk**, so the approval gate knows how careful to be.
 | `destructive` | Hard or impossible to undo. | Delete data, reset to factory settings |
 | `hazardous` | Could hurt a person, or damage the machine or its surroundings beyond repair. Always physical, and never carried out in one step (Part 6, Sections 2.1 and 9.3). | Start moving near people, lift a load, open a valve under pressure, fire a thruster |
 
-These four values are the `risk` values of the schemas (`schemas/1.0/common.schema.json`) and of the OpenAPI file (`x-heart-risk`).
+These four values are the `risk` values of the schemas (`schemas/1.1/common.schema.json`) and of the OpenAPI file (`x-heart-risk`).
 
 An action that affects the real world, by moving, heating, powering or switching something, is marked **physical**. When an AI or another system asks for a physical action, it is always treated as `destructive` (or `hazardous`, if it is).
 
@@ -179,10 +183,19 @@ An action that affects the real world, by moving, heating, powering or switching
 | Word | Meaning |
 |---|---|
 | **Autonomy Level** | How much a system does on its own, from **A0** (nothing) to **A5** (fixes new problems within limits). See Part 2. |
-| **Promised level** and **current level** | The level a system is built and tested for (in its Card), and the level it can deliver right now (in its Pulse) (Part 2). |
+| **Promised level** and **current level** | The level a system is built and tested for (in its Card: `card.autonomy.level`, and per area `card.autonomy.higher`), and the level it delivers right now (in its Pulse: `autonomy.current`, the lowest of `max`, the promised level and what it can deliver now) (Part 2, Section 7). |
+| **Headline level** | The promised level a system reaches everywhere, its main job included: `card.autonomy.level`, from A1 to A5 (Part 2, Section 6). |
+| **`limitedBy`** | The reason the current level is below the promised level: `stopped`, `no-model`, `no-network`, `budget`, `degraded` or `brain-cut` (Part 2, HC 2.7(1)(a)). |
+| **Minimum Tending** | Autonomy Level A1: notice a fault of the main job, change the status, raise an alert, explain it and tell a person, with no AI model and no internet (Part 2, A1). |
+| **Main job** | What the product is for, as its test sheet names it, such as cooling for an air conditioner (Part 2, A1; Part 9, Section 5.1). |
+| **Time to notice** | The longest time, stated on the test sheet, from the start of a fault to its alert (Part 2, A1; Part 9, Section 5.1). |
+| **Owner's route** | The notification route the owner chose for alerts, such as an app notification, an email or a building dashboard, named on the test sheet (Part 2, A1 point 5). |
+| **Test sheet** | The maker's statement, before testing, of what is tested: main job, time to notice, fixable faults, owner's route, target rates and test setup (Part 9, Section 5.1). |
+| **Fault set** | The list of faults a tester causes, generic rows and the rows of each claimed profile (Part 9, Section 5.4). |
+| **Safety function** | A function that keeps people or the machine from harm, such as an emergency stop, an overheat cut-out, a pressure trip or a safety PLC. A HEART is never part of one (Part 2, Rule 4). |
 | **Area** | Where an Autonomy Level applies: a standard area such as `connectivity`, or a named component. For example, *"A4 for connectivity and storage"* (Part 2). |
 | **Scope (permission)** | A named right carried in a login token, such as `heart.read` or `heart.approve`. It says what a caller may *do*; clearance says what it may *see* (Part 4). Not to be confused with **Area**. |
-| **Feature Set** | How much of the HEART API a system offers: **Basic**, **Connected** or **Full** (Part 3). The Card states it in `featureSet`. |
+| **Feature Set** | How much of the HEART API a system offers: **Basic**, **Connected** or **Full** (Part 3). The Card states it in `featureSet` (`basic`, `connected` or `full`). A Card that carries only `level` is read as if it said `featureSet` (`card.schema.json`); the word "level" alone always means the Autonomy Level. |
 | **Module** | An optional group of features a system may add, such as `inventory` or `software` updates. |
 | **Profile** | A ready-made set of names, alerts and limits for one kind of product, such as air conditioners or medical devices (Part 8). |
 | **Custom definition** | A product's own description of a special command, and how to carry it out with the device's own protocol (Part 8). |
@@ -203,15 +216,15 @@ An action that affects the real world, by moving, heating, powering or switching
 
 ### 5.7 The requirement words
 
-All HEART parts use these words as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals:
+All HEART parts use these words as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause. A numbered clause starts with its permanent number, `HC <document>.<section>(<n>)`, and its tier, Basic or Advanced; [HC-RULES.md](HC-RULES.md) lists every clause.
 
 | Word | Meaning |
 |---|---|
-| **MUST** / **MUST NOT** | Required. No exceptions. |
-| **SHOULD** / **SHOULD NOT** | Do this unless you have a good reason, and know what you lose. |
-| **MAY** | Allowed, but optional. |
+| "shall" / "shall not" | Required. No exceptions. |
+| "should" / "should not" | Do this unless you have a good reason, and know what you lose. |
+| "may" | Allowed, but optional. |
 
-Part 1 sets no requirements beyond these definitions, Section 4 and the conformance rules of Section 14.
+Part 1 sets no requirements beyond the conformance rules of Section 14.
 
 ### 5.8 HEART terms and standard engineering terms
 
@@ -246,6 +259,26 @@ HEART names some ordinary engineering ideas in its own words. The HEART words st
 | **Stop** | Inhibit of automatic action (not a machine stop or an emergency stop) | Part 2, Rule 1 |
 | **Autonomy Level**, **Area** | Level of automation (Sheridan and Verplank, 1978; SAE J3016), and its operational design domain | Part 2 |
 | **Autonomy ceiling** (`max`), **Mode** | A person's limit on the level of automation; the operating mode derived from the current level | Part 2, Section 7 |
+| **Promised level**, **headline level** | The rated (declared) level of automation, per operational design domain; its minimum over all domains | Section 5.6; Part 2, Sections 6 and 7 |
+| **Current level**, **`limitedBy`** | The level of automation available now (degraded mode), and the reason code for the degradation | Section 5.6; Part 2, Section 7 |
+| **Start again** | Reset of the automation inhibit (restart permissive given by a person) | Section 5.3; Part 2, Section 7 |
+| **Main job** | Primary (essential) function of the product | Section 5.6; Part 9, Section 5.1 |
+| **Time to notice** | Fault detection time (detection latency bound) | Section 5.6; Part 9, Section 5.1 |
+| **Owner's route**, **Escalate** | Notification channel; escalation to a person (alarm annunciation to an operator) | Sections 5.3 and 5.6; Part 2, A1 |
+| **Test sheet** | Implementation conformance statement (ICS) and test configuration | Section 5.6; Part 9, Section 5.1 |
+| **Fault set** | Fault-injection catalogue | Section 5.6; Part 9, Section 5.4 |
+| **Safety function** | Safety function in the IEC 61508 sense (safety-related system) | Section 5.6; Part 2, Rule 4; Part 6, Section 9 |
+| **System**, **Component** | The equipment under control (device or software product) carrying a HEART; a subsystem or part of it | Section 5.1 |
+| **Owner**, **Consumer**, **Peer** | Asset owner (operator); API client; peer system in machine-to-machine messaging | Section 5.1 |
+| **Status** | Health state (`healthy`, `degraded`, `failing`, `unknown`) | Section 5.2; Part 3, Section 3.2 |
+| **Capability**, **Action** | Device function exposed as an operation; a tracked command (job) with a life cycle | Section 5.3; Part 3, Section 3.6 |
+| **Initiator** | Request originator (principal type), taken from the access token | Section 5.3; Part 6, Section 2 |
+| **Risk** (`read`, `write`, `destructive`, `hazardous`), **physical** | Action criticality class; an action with a real-world effect (actuation) | Section 5.4; Part 6, Section 2.1 |
+| **Privacy level**, **Clearance** | Data classification label; the highest classification a caller is authorised to receive | Section 5.5; Part 5 |
+| **Fail closed** | Fail-secure (default deny) | Section 5.5 |
+| **Scope** | OAuth 2.0 scope | Section 5.6; Part 4 |
+| **Module** | Optional feature module (conformance option) | Section 5.6; Section 14.1 |
+| **Conform** | Conformance to a claim, shown by passing its tests | Section 5.6; Section 14; Part 9 |
 | **Playbook** | Rule set or runbook: an event-condition-action rule a person adopts | Section 5.3; Part 7, Section 4.3 |
 | **Reflex** (tier) | Rule engine: compiled rules and thresholds | Part 7, Section 5 |
 | **Recall** (tier) | Keyword and phrase lookup in an operation index | Part 7, Section 5 |
@@ -273,6 +306,46 @@ HEART names some ordinary engineering ideas in its own words. The HEART words st
 | **Fire drill** | Proof test | Kill Switch 1.0, Section 1.2 |
 | **Cut epoch** | Fencing token | Kill Switch 1.0, Section 1.2 |
 | **Sannata** | Mass silencing: cutting many systems at once by misuse of the switch | Kill Switch 1.0, Section 7 |
+| **Agent** | Autonomous software agent; an untrusted proposer acting in a loop | HEART Agents 1.1, Section 1.2 |
+| **Agent instance**, **Lineage** | A process with a parent; a process tree and delegation chain | HEART Agents 1.1, Section 2 |
+| **Agent lease** | A permissive with a deadline, as in a dead-man's switch, for one agent instance | HEART Agents 1.1, Section 2.4 |
+| **Plan**, **Plan approval** | A workflow held as an object; transaction confirmation over a batch of steps | HEART Agents 1.1, Sections 3 and 5 |
+| **Invariant** | Forbidden state combination; a cross-interlock | HEART Agents 1.1, Section 4.1 |
+| **Cumulative limit** | Rate-of-change limit over a window | HEART Agents 1.1, Section 4.2 |
+| **Runaway** | A tripped circuit breaker | HEART Agents 1.1, Section 9.2 |
+| **Tool route** | Tool-calling interface: MCP, UTCP, OpenAPI-described tools, a provider's function calling | HEART Agents 1.1, Section 15.1 |
+| **Tool definition digest**, **skill digest** | Pinned tool definition; pinned plug-in bundle (defence against a tool or skill changed after approval) | HEART Agents 1.1, Section 15.1 |
+| **Payment mandate** | The terms an agent payment commits to (payee, amount, currency, limits, expiry), as an AP2 mandate | HEART Agents 1.1, Section 15.6 |
+| **Input** (`inputs` in the Card) | Sensor input; external data source, with its declared kind, common-cause group and exposure | HEART AI Inputs 1.1, Sections 1.3 and 2.1 |
+| **Input state** (`ok`, `doubtful`, `failed`) | Data quality flag, as OPC UA Good, Uncertain and Bad | HEART AI Inputs 1.1, Section 4.1 |
+| **Input basis**, **confirmed basis** | The evidence an automatic action rests on; independent corroboration | HEART AI Inputs 1.1, Section 4.3 |
+| **Voice principal** | Device service account for spoken requests (an AI agent registration) | HEART AI Inputs 1.1, Section 6.3 |
+| **Motion policy** | Learned visuomotor policy; vision-language-action (VLA) model; robot foundation model | HEART Physical AI 1.1, Section 2.1 |
+| **Skill Action** | Task-level command with bounds | HEART Physical AI 1.1, Section 2.2 |
+| **Action chunk** | Short trajectory segment; receding-horizon setpoint sequence | HEART Physical AI 1.1, Section 3 |
+| **Motion envelope** | Operating envelope for motion (workspace, speed, force, power, separation) | HEART Physical AI 1.1, Section 2.3 |
+| **Safety limits** | Safety-rated limits; the safety configuration | HEART Physical AI 1.1, Section 2.4 |
+| **Envelope guard** | Runtime assurance monitor; safety filter (ASTM F3269) | HEART Physical AI 1.1, Section 2.4 |
+| **Fallback controller** | The simple controller of a Simplex architecture: the non-AI controller that gives the brainless service for motion | HEART Physical AI 1.1, Section 4 |
+| **Dynamically stable machine** | Machine with actively controlled stability | HEART Physical AI 1.1, Section 1.2 |
+| **Model artefact** | The deployed binary of a model (after quantisation, pruning or compilation); each has its own model fingerprint | HEART Physical AI 1.1, Section 6.1 |
+| **Judgement** | Uncertainty estimate with an applicability (out-of-distribution) check | HEART AI Judgement and People 1.1, Section 2 |
+| **Calibration statement** | Calibration report (reliability diagram data) | HEART AI Judgement and People 1.1, Section 2.5 |
+| **Lowering** | Graceful degradation of authority | HEART AI Judgement and People 1.1, Section 2.3 |
+| **Brief** | Pre-approval disclosure; transaction display | HEART AI Judgement and People 1.1, Section 4 |
+| **Care status** | Protected-user designation | HEART AI Judgement and People 1.1, Section 6.1 |
+| **Model fingerprint** (`modelDigest`) | Content-addressed identifier: SHA-256 over a model's weights and the runtime settings that shape its answers; a new fingerprint is a new model | HEART Model Lifecycle 1.1, Section 2 |
+| **Factory model** | The model version a purpose had when the unit left the factory, or the newest the maker shipped since; never a learned state | HEART Model Lifecycle 1.1, Section 6.5 |
+| **Learned state** | Weights or adapters changed by on-device learning; a new model version | HEART Model Lifecycle 1.1, Section 6.1 |
+| **Learning envelope** | A change-control bound on learning: what it may change, from which data, how much and how often | HEART Model Lifecycle 1.1, Section 6.2 |
+| **Drift** | A lasting change in a model's behaviour in the field, against its declared baseline (model monitoring) | HEART Model Lifecycle 1.1, Section 5 |
+| **AIBOM** | AI bill of materials: a signed SPDX 3.0 or CycloneDX document saying what a model version is and where it came from | HEART Model Lifecycle 1.1, Section 7 |
+| **Decommissioning record** | Sanitisation certificate: the signed record of what a system erased when it was taken out of service | HEART Model Lifecycle 1.1, Section 8.3 |
+| **Clinical function** | Basic safety and essential performance (IEC 60601-1), therapy and the alarm system | HEART Medical Robots 1.1, Section 1.2 |
+| **Clinical capability**, **clinical request** | A user-initiated device function, and a command to it | HEART Medical Robots 1.1, Sections 1.2 and 3.2 |
+| **Patient phase** | Patient connected: a state of use in which a cut, a drill or a model change could change what the device does to a patient | HEART Medical Robots 1.1, Section 1.2 |
+| **Medical minimal risk condition** | The safe state the risk analysis (ISO 14971) names for a phase | HEART Medical Robots 1.1, Section 6.1 |
+| **LoA** | Level of autonomy of a medical robot (Yang et al., 2017); degree of autonomy (IEC TR 60601-4-1) | HEART Medical Robots 1.1, Section 4 |
 
 ---
 
@@ -442,14 +515,14 @@ These do related jobs. HEART does not replace any of them. A system can support 
 ## 14. Conformance
 
 1. **What applies.** The requirements that apply to a product are those of the normative documents ([Start Here](HEART-Start-Here.md), "The normative document set") for each piece it claims (Part 9, Section 2): its Feature Set and every Feature Set below it; each module it lists in `card.modules`; its Autonomy Level and every level below it (Part 2, Section 8); each profile it lists in `card.profiles` (Part 8); Part 5 always; and Part 7 if it claims a Core class.
-2. **What conforms.** A product conforms to a claim when it meets every MUST and MUST NOT that applies, and passes every Part 9 test that applies with the result the test requires (Part 9, Sections 6 and 8). A failed SHOULD test does not stop conformance; it is listed under *Known gaps* in the Declaration (Part 9, Sections 7.1 and 8).
+2. **What conforms.** A product conforms to a claim when it meets every requirement (every "shall" and "shall not" clause) that applies, and passes every Part 9 test that applies with the result the test requires (Part 9, Sections 6 and 8). A failed `should` test does not stop conformance; it is listed under *Known gaps* in the Declaration (Part 9, Sections 7.1 and 8).
 3. **How it is claimed.** The rules for a claim, and the minimum claim, are in Part 9, Section 2. A reading track is never a claim.
 
 ### 14.1 Feature Sets and modules
 
 These rules keep the numbers of API Standard 2 and 2.1, whose sections point here. Part 3, Sections 7 and 8, explain them.
 
-1. **Three Feature Sets.** Each includes the ones below it. A system declares its Feature Set in `card.featureSet` (test `P3-FEATURE-SET`). It MUST pass all requirements of that Feature Set to claim it (test `P3-CARD`). A reader that finds only `level` in a Card reads it as `featureSet`. The word "level" in HEART means the Autonomy Level (Part 2), never the Feature Set.
+1. **HC 1.14.1(1)** *[Basic]* **Three Feature Sets.** A system shall state its Feature Set in `card.featureSet`, as `basic`, `connected` or `full` (test `P3-FEATURE-SET`). **HC 1.14.1(1)(a)** *[Basic]* A system shall meet every requirement of the Feature Set it states and of each Feature Set below it (test `P3-CARD`).
 
    | Feature Set | Adds | Who it suits |
    |---|---|---|
@@ -457,8 +530,13 @@ These rules keep the numbers of API Standard 2 and 2.1, whose sections point her
    | **HEART Connected** | Rhythm (event log), Ask, Inbox, Subscriptions, Valve receipts (egress audit records), full Card | Most applications and services |
    | **HEART Full** | Capability invocation, Actions with approval, Evolution (model registry), reasoning in the Reason format | Systems that heal themselves or act on request |
 
-2. **Tending in every Feature Set.** Even a Basic system MUST meet minimum Tending: Autonomy Level A1 (Part 2, Section 4, "A1: Aware"; tests `P2-A1-1` to `P2-A1-4`). A system that only reports its state is monitored, not tended, and MUST NOT claim conformance.
-3. **Above the Feature Set.** An operation above the system's Feature Set, or of a module it does not list, MUST return `501` with code `not-implemented` (test `P3-501`).
-4. **The Action operations follow the Actions.** Any operation that changes something can create an Action (Part 6, Section 2.4), in any Feature Set. So a system that offers any such operation MUST also offer `GET /heart/v1/actions`, `GET /heart/v1/actions/{id}` and `POST /heart/v1/actions/{id}/decision`, whatever its Feature Set. Every Connected system does, and so does a Basic system with a module that changes anything. A system that can create no Action answers them with `501 not-implemented`.
-5. **Modules.** Everything beyond the Feature Sets is an optional module, listed in `card.modules` (API Standard 13). A system implements a module completely or not at all, except where API Standard 13 says otherwise (test `P3-CARD`).
-6. **Modules that go together.** HEART Full requires the `control` module, because any system able to act on its own must be stoppable. The `core` module requires HEART Full, because serving plain-language requests creates Actions that need the approval operations of Full.
+   > *Note (informative).* Each Feature Set includes the ones below it. A Card that carries only `level` is read as if it said `featureSet` (Section 5.6). The word "level" in HEART means the Autonomy Level (Part 2), never the Feature Set.
+2. **HC 1.14.1(2)** *[Basic]* **Tending in every Feature Set.** Every system that claims conformance, in any Feature Set, shall meet Autonomy Level A1, "Minimum Tending" (Part 2, HC 2.4(1) to HC 2.4(6); tests `P2-A1-1`, `P2-A1-2`, `P2-A1-3`, `P2-A1-4`).
+   > *Note (informative).* A system that only reports its state is monitored, not tended, and has no claim to make.
+3. **HC 1.14.1(3)** *[Basic]* **Above the Feature Set.** A system shall answer a request for an operation above the Feature Set it states, or for an operation of a module it does not list in `card.modules`, with HTTP status `501` and problem code `not-implemented` (test `P3-501`). Exception: the three Action operations of HC 1.14.1(4).
+4. **HC 1.14.1(4)** *[Advanced; upgrades HC 1.14.1(1)]* **The Action operations follow the Actions.** A system that offers any operation that changes something (so can create an Action, Part 6, Section 2.4), in any Feature Set, shall also offer `GET /heart/v1/actions`, `GET /heart/v1/actions/{id}` and `POST /heart/v1/actions/{id}/decision` (no test yet).
+   > *Note (informative).* Every Connected system offers such an operation, and so does a Basic system with a module that changes anything. A system that can create no Action answers the three with `501 not-implemented` (HC 1.14.1(3)).
+5. **HC 1.14.1(5)** *[Advanced; upgrades HC 1.14.1(1)]* **Modules.** A system that lists a module in `card.modules` shall offer every operation of that module (API Standard 13) (test `P3-CARD`). Exception: an operation that the module's own rule in Part 3, Section 14 (API Standard 13.2), makes optional.
+   > *Note (informative).* Everything beyond the Feature Sets is an optional module, listed in `card.modules`. The `agents` module, for AI agents that act through plans, with lineage and budgets, is defined in [HEART Agents 1.1](HEART-Agents-1.1.md).
+6. **HC 1.14.1(6)** *[Advanced; upgrades HC 1.14.1(1)]* **Modules that go together.** A system whose `card.featureSet` is `full` shall list the `control` module in `card.modules` (test `P3-CARD`). **HC 1.14.1(6)(a)** *[Advanced; upgrades HC 1.14.1(1)]* A system that lists the `core` module in `card.modules` shall state `card.featureSet` `full` (test `P3-CARD`).
+   > *Note (informative).* Any system able to act on its own has to be stoppable, so Full brings `control`. Serving plain-language requests creates Actions that need the approval operations of Full, so `core` needs Full.

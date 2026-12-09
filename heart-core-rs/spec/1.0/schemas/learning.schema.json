@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/learning.schema.json",
+  "title": "Learning envelope",
+  "description": "What on-device learning may change, from which data, how much and how often (HEART Model Lifecycle 1.1, Section 6.2), message type heart.learning and body of PUT /heart/v1/evolution/learning. Never public.",
+  "type": "object",
+  "x-heart-privacy": "internal",
+  "required": [
+    "purpose",
+    "enabled"
+  ],
+  "properties": {
+    "purpose": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "trainable": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxDeltaNorm": {
+      "type": "object",
+      "properties": {
+        "norm": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "own-reading",
+          "outcome",
+          "human-feedback",
+          "reviewed"
+        ]
+      }
+    },
+    "floor": {
+      "type": "object",
+      "properties": {
+        "regression": {
+          "type": "boolean"
+        },
+        "metrics": {
+          "type": "object"
+        }
+      }
+    },
+    "minIntervalSec": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "digest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "federated": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "aggregator": {
+          "type": "string"
+        },
+        "protection": {
+          "type": "object",
+          "properties": {
+            "secureAggregation": {
+              "type": "boolean"
+            },
+            "epsilon": {
+              "type": "number",
+              "minimum": 0
+            },
+            "delta": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

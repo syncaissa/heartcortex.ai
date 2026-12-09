@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/zones.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/zones.schema.json",
   "title": "zones",
   "description": "GET /heart/v1/zones (Module zones: geofences, no-go areas, speed zones, work cells, people-present zones. API Standard 13.2 rule 27).",
   "type": "object",

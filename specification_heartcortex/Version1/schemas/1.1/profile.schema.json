@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/profile.schema.json",
+  "title": "profile",
+  "description": "A product profile (Part 8, Section 2): what HEART means for one kind of machine. A profile only tightens HEART: it never loosens a rule of the API Standard or of Parts 1 to 6, and never puts HEART in a safety chain. It may select a mechanism the API Standard defines for long-delay operation (missions.hazardousSteps), never invent or loosen one. The maxima below are the standard's own, so a profile file cannot ask for more.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "version",
+    "title",
+    "kinds",
+    "requiredModules",
+    "limits",
+    "expiringCommands",
+    "hazardous",
+    "onLinkLoss",
+    "stopCategory",
+    "mappings",
+    "tests"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$",
+      "description": "The name a system lists in card.profiles. A standard profile name has no dots."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "major.minor. A minor version may only tighten; loosening needs a new major version (Part 8, Section 2, rule 5)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "kinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "description": "The kinds of machine it is for, in words."
+    },
+    "requiredModules": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/module"
+      },
+      "description": "Modules a system claiming the profile MUST list in card.modules."
+    },
+    "recommendedModules": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/module"
+      },
+      "description": "Modules a system claiming the profile SHOULD offer."
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxLeaseSec",
+        "maxValidSec",
+        "armWindowSec"
+      ],
+      "description": "The loosest values a system claiming the profile may set in card.limits. A Card may set smaller values, never larger. Where the Card is silent, the smaller of the profile's value and the standard's default applies.",
+      "properties": {
+        "maxLeaseSec": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Longest control lease (card.limits.maxLeaseSec; API Standard 13.2 rule 24)."
+        },
+        "maxValidSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600,
+          "description": "Longest Heart-Valid-Until (card.limits.maxValidSec; API Standard 6.3 rule 7.3)."
+        },
+        "armWindowSec": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300,
+          "description": "Longest arm window of a hazardous Action (card.limits.armWindowSec; API Standard 6.3 rule 6.2)."
+        }
+      }
+    },
+    "expiringCommands": {
+      "enum": [
+        "control",
+        "physical"
+      ],
+      "description": "control: requests that need control carry Heart-Valid-Until (the API Standard's own rule 6.3.7.3). physical: every physical request does, and every physical step of a mission states validForSec, except requests that only lower risk (rule 6.3.7.5)."
+    },
+    "hazardous": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][A-Za-z0-9]+$"
+      },
+      "description": "Operation ids (OpenAPI operationId; API Standard 13.1) that are always hazardous for this kind of machine, whatever their usual risk."
+    },
+    "missions": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Optional. How a hazardous step of a mission is approved (Part 8, Section 2).",
+      "properties": {
+        "hazardousSteps": {
+          "enum": [
+            "live",
+            "preapproved"
+          ],
+          "default": "live",
+          "description": "live: a hazardous step waits for its own approval, arming and firing by a present person (API Standard 13.2 rule 26.3). preapproved: two people approve one hazardous step on the ground, after the twin's simulation, and the machine fires it at its time, inside its window, only if its preconditions still hold (API Standard 13.2 rule 26.9). Selecting preapproved adds no condition and removes none: every condition is the API Standard's own."
+        }
+      }
+    },
+    "onLinkLoss": {
+      "$ref": "authority.schema.json#/$defs/linkLoss",
+      "description": "The link-loss policy for each leased kind when card.authority.onLinkLoss is silent (API Standard 13.2 rule 24)."
+    },
+    "stopCategory": {
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "The IEC 60204-1 stop category a stop request asks for when it names none (API Standard 13.2 rule 25.2)."
+    },
+    "maxAutonomy": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "description": "Optional ceiling on the Autonomy Level (Part 2, Section 6, \"Profiles may set a ceiling\"): key 'system' for the whole system, or an area name."
+    },
+    "brain": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Optional kill-switch fit (Part 8, Section 2): limits on the brain switch for a system claiming the profile. Each only tightens API Standard 7.4 and HEART Warden 1.0.",
+      "properties": {
+        "minWardenClass": {
+          "enum": [
+            "KS-0",
+            "KS-1",
+            "KS-2",
+            "KS-3"
+          ],
+          "description": "The lowest kill switch class (card.brain.class; HEART Warden 1.0, Section 2) a system claiming the profile may state when it runs a model on the device. A system of class KS-0 claiming a profile whose minimum is above KS-0 accepts no lease that names a local model."
+        },
+        "maxLeaseSec": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 3600,
+          "description": "Longest brain lease (card.brain.maxLeaseSec). Never above API Standard 7.4 rule 3: 300 on a system with any physical capability or of class KS-2 or KS-3, 3600 otherwise."
+        },
+        "offlineMaxSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400,
+          "description": "The profile's offline ceiling for auto mode (API Standard 7.4 rule 19.2): card.brain.offline.maxSec may not be above it. 0: no auto mode."
+        },
+        "minimalRiskCondition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "The state the machine's own controller reaches, without the AI and without HEART, before a controlled cut removes the AI's power (HEART Warden 1.0, Section 7)."
+        },
+        "brainlessService": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "The essential job this kind of machine keeps doing without its AI (HEART Command Center 1.0, Section 4.6 rule 1). A product states its own in card.brain.brainlessService."
+        },
+        "deviceCap": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "description": "Lower numbers for the per-system cap of cuts from others (API Standard 7.4 rule 11.1): never higher than the standard's 4 in 24 hours, 10 in 30 days and 40 in 365 days.",
+          "properties": {
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "month": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "year": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 40
+            }
+          }
+        },
+        "regionCodes": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "description": "Region codes the profile defines from ISO 3166's user-assigned range, for places outside every country, such as XS for off Earth (HEART Command Center 1.0, Section 2). A system claiming the profile may name them in card.brain.region.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "meaning"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^(AA|Q[M-Z]|X[A-Z]|ZZ)(-[A-Z0-9]{1,3})?$",
+                "description": "A user-assigned ISO 3166-1 alpha-2 code: AA, QM to QZ, XA to XZ, or ZZ."
+              },
+              "meaning": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        "ccCutCategory": {
+          "enum": [
+            "soft",
+            "controlled"
+          ],
+          "description": "The one category of every cut the Command Center sends a system claiming the profile, drills and tripwires included (HEART Command Center 1.0, Section 12 rule 7). Default controlled. A Command Center cut is never hard."
+        },
+        "lapseEraseSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600,
+          "description": "A lapse of the lease longer than this erases the brain's store (API Standard 7.4 rule 24). Only lowers the standard's 1 hour."
+        }
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "standard",
+          "item",
+          "heart"
+        ],
+        "properties": {
+          "standard": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "heart": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "How HEART maps onto the domain's own standards. A mapping never redefines them."
+    },
+    "tests": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^(P[2-9]|SEC)-[A-Z0-9-]+$"
+      },
+      "description": "Part 9 tests a system claiming the profile MUST pass, where they apply to it."
+    },
+    "physicalAI": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Optional physical AI fit (Part 8, Section 2; HEART Physical AI 1.1). Every member only tightens.",
+      "properties": {
+        "maxChunkMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "maxTakeoverMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "offlineMotion": {
+          "type": "boolean"
+        },
+        "people": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "absent",
+              "ssm",
+              "pfl",
+              "ssm-pfl"
+            ]
+          }
+        },
+        "phases": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,31}$"
+          }
+        }
+      }
+    }
+  }
+}

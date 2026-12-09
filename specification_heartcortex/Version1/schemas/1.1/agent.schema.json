@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/agent.schema.json",
+  "title": "Agent instance",
+  "description": "The record of one AI agent instance (HEART Agents 1.1, Section 2.2), message type heart.agent. Never public.",
+  "type": "object",
+  "x-heart-privacy": "internal",
+  "required": [
+    "id",
+    "definition",
+    "lineage",
+    "principal",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "definition": {
+      "type": "string"
+    },
+    "definitionDigest": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "parent": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "root": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "lineage": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/uuid"
+      },
+      "minItems": 1,
+      "maxItems": 5
+    },
+    "principal": {
+      "type": "string",
+      "description": "Its onBehalfOf: the person or adopted Playbook it serves."
+    },
+    "delegation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "principal": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "use": {
+          "$ref": "common.schema.json#/$defs/brainUse"
+        }
+      }
+    },
+    "granted": {
+      "type": "object"
+    },
+    "used": {
+      "type": "object",
+      "properties": {
+        "payments": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Payments made by the instance and its descendants within its lease, in the AI policy's currency (HEART Agents 1.1, HC 16.15.6(1)(c))."
+        }
+      }
+    },
+    "leaseUntil": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "status": {
+      "enum": [
+        "running",
+        "paused",
+        "ended"
+      ]
+    },
+    "endedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "endReason": {
+      "enum": [
+        "done",
+        "agent-stop",
+        "parent-ended",
+        "lease-ended",
+        "stopped",
+        "cut",
+        "lapse",
+        "restart",
+        "budget",
+        "runaway",
+        "cancelled"
+      ]
+    }
+  }
+}

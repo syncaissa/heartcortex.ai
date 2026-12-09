@@ -1,0 +1,23 @@
+{
+  "name": "low-flow-helper",
+  "instructions": "Find why the outlet flow is low and propose a fix. Never silence an alarm.",
+  "tools": [
+    "GET /heart/v1/properties",
+    "com.acme.pump.set_target"
+  ],
+  "scopes": [
+    "heart.read",
+    "heart.operate"
+  ],
+  "clearance": "internal",
+  "autonomyMax": 3,
+  "budget": {
+    "maxSteps": 5,
+    "maxToolCalls": 50,
+    "maxWallSec": 1800
+  },
+  "leaseSec": 1800,
+  "children": [],
+  "delegateTo": [],
+  "acceptFrom": []
+}

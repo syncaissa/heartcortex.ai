@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/presence-method.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/presence-method.schema.json",
   "title": "Presence method",
   "description": "A way one person proves presence (API Standard 6.3 and 13.2 rule 13; Part 6, Section 3.5): a WebAuthn passkey or a CIBA device. POST /heart/v1/presence/methods sends method and its fields, and may send actionId and presence; GET /heart/v1/presence/methods lists methods without key material.",
   "type": "object",

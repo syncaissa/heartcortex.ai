@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/decommission.schema.json",
+  "title": "Decommissioning record",
+  "description": "The signed record of what a system erased when it was taken out of service (HEART Model Lifecycle 1.1, Section 8.3), message type heart.decommission and the result of the decommission Action. Never public.",
+  "type": "object",
+  "x-heart-privacy": "internal",
+  "required": [
+    "system",
+    "identityKey",
+    "at",
+    "erased",
+    "signature"
+  ],
+  "properties": {
+    "system": {
+      "$ref": "common.schema.json#/$defs/systemId"
+    },
+    "identityKey": {
+      "type": "string",
+      "description": "Fingerprint of the identity key."
+    },
+    "at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "actionId": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "approvedBy": {
+      "type": "string",
+      "x-heart-privacy": "private"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string"
+          },
+          "modelDigest": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          },
+          "aibomSha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "erased": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "how"
+        ],
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "how": {
+            "enum": [
+              "key-destroyed",
+              "overwritten",
+              "not-held"
+            ]
+          }
+        }
+      }
+    },
+    "lastSequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "auditHead": {
+      "type": "string"
+    },
+    "wardenStatus": {
+      "type": "object"
+    },
+    "signature": {
+      "type": "string"
+    }
+  }
+}

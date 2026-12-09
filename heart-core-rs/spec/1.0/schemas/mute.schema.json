@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/mute.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/mute.schema.json",
   "title": "mute",
   "description": "A mute for a work period (API Standard 13.2 rule 22; module mutes). While it lasts, alerts it matches are still detected, raised, listed and shown, each with silencedUntil, but are not notified. A mute changes no guard, mode, allowlist or gate. POST /heart/v1/mutes sends until and at least one of codes and components, and may send reason; the system fills in the rest.",
   "type": "object",

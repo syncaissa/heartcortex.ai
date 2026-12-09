@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/receipt.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/receipt.schema.json",
   "title": "Valve receipt",
   "description": "Proof of what crossed the boundary. Holds paths and hashes, never values.",
   "type": "object",

@@ -72,6 +72,9 @@ pub struct Config {
     /// `[machine]`: the machine modules (API Standard 13.2 rule 27).
     #[serde(default)]
     pub machine: Option<MachineSettings>,
+    /// `[mcp]`: the MCP server at `/heart/v1/mcp` (HEART Agents 1.1, Section 15).
+    #[serde(default)]
+    pub mcp: McpSettings,
     /// `[inventory]`: the system's parts and the outside services it relies
     /// on (module `inventory`). Offered only when set.
     #[serde(default)]
@@ -1356,6 +1359,10 @@ pub struct GatewaySettings {
     /// subscriptions. Off unless the owner chooses it (API Standard 8.1).
     #[serde(default)]
     pub allow_private_sinks: bool,
+    /// How long a failing delivery to such a sink is retried before the
+    /// subscription is suspended (Part 4, HC 4.8.2(4)): at least 24 hours.
+    #[serde(default = "default_webhook_retry")]
+    pub webhook_retry_for_sec: u64,
     /// The Gateway's identity key, which signs caller headers. Defaults to
     /// `identity.key` beside the state file.
     #[serde(default)]
@@ -1471,6 +1478,24 @@ pub struct Auth {
     pub owner_key_file: Option<PathBuf>,
 }
 
+/// `[mcp]`: the system's capabilities as MCP tools (revision 2026-07-28),
+/// on the API's own listeners at `/heart/v1/mcp`, published as `endpoints.mcp`.
+#[derive(Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct McpSettings {
+    /// Serve MCP. On by default: every call passes the same gate as `invoke`.
+    pub enabled: bool,
+    /// Browser origins allowed to call it, besides the system's own. A
+    /// request with any other `Origin` gets `403` (DNS rebinding).
+    pub allowed_origins: Vec<String>,
+}
+
+impl Default for McpSettings {
+    fn default() -> Self {
+        Self { enabled: true, allowed_origins: Vec::new() }
+    }
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Storage {
@@ -1553,7 +1578,7 @@ pub struct Pin {
     pub pinned_at: String,
 }
 
-#[derive(Debug, Default, Deserialize)]
+#[derive(Debug, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Webhooks {
     /// File holding the base64 of a 32-byte Ed25519 signing seed.
@@ -1562,6 +1587,24 @@ pub struct Webhooks {
     pub extra_ca: Option<PathBuf>,
     /// Allow sinks on private addresses. Off unless the owner chooses it.
     pub allow_private_sinks: bool,
+    /// How long a failing delivery is retried, with exponential backoff,
+    /// before the subscription is suspended (Part 4, HC 4.8.2(4)): at least
+    /// 24 hours. A shorter time is for tests only and does not meet the rule.
+    pub retry_for_sec: u64,
+    /// The longest wait between two retries.
+    pub retry_max_wait_sec: u64,
+}
+
+impl Default for Webhooks {
+    fn default() -> Self {
+        Self {
+            signing_key_file: None,
+            extra_ca: None,
+            allow_private_sinks: false,
+            retry_for_sec: crate::webhooks::RETRY_FOR_SEC,
+            retry_max_wait_sec: crate::webhooks::RETRY_MAX_WAIT_SEC,
+        }
+    }
 }
 
 #[derive(Debug, Deserialize)]
@@ -1577,6 +1620,10 @@ impl Default for Supervisor {
     fn default() -> Self {
         Self { heartbeat_file: None, hung_after_sec: 15, max_restarts: 5, window_sec: 300 }
     }
+}
+
+fn default_webhook_retry() -> u64 {
+    crate::webhooks::RETRY_FOR_SEC
 }
 
 pub fn load(path: &Path) -> Result<Config, String> {

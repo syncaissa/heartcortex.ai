@@ -6,7 +6,7 @@
 **Track:** Track 2: "In one minute", "How to read this", S3, S4, S5 and S6. Track 3 adds S1 and S2. Section 7 is background.
 
 > **Status:** HEART-CORTEX 1.0 Candidate. Informative: this document adds no requirements. The rules are in the [API Standard](HEART-API-Standard-1.0.md), [Part 4](HEART-Part-4-Connections-1.0.md), [Part 5](HEART-Part-5-Privacy-1.0.md) and [Part 6](HEART-Part-6-Human-Control-and-Safety-1.0.md); where this explanation and a rule differ, the explanation is wrong and is to be reported. A part becomes 1.0 final only when two independent implementations pass its Part 9 tests (Part 9, "Path to 1.0 final").
-> **Conformance language:** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. Sections marked *(informative)* contain no requirements.
+> **Conformance language:** "shall" and "shall not" state requirements, "should" and "should not" recommendations, and "may" permissions, as in the ISO/IEC Directives, Part 2, when, and only when, they appear in a numbered clause (`HC ...`). Notes and sections marked *(informative)* contain no requirements.
 
 ---
 
@@ -19,9 +19,11 @@ Six attacks need no bug in anyone's code, only a rule with a gap. HEART's rules 
 | **S1** | An AI agent uses a person's login to approve | The AI approves its own risky actions | Approvals prove a person; AI agents are never people |
 | **S2** | Power is gained through "standing orders" | A rule set up today switches machines on later with nobody asked | Changes to authority are destructive; deferred actions keep their author |
 | **S3** | A login token is captured and reused | One bad device uses everyone's logins on every other device | Tokens name one system and are bound to their holder; the Gateway never forwards them |
-| **S4** | An impostor pretends to be a device | It collects logins and commands meant for the real device | Every device has its own key; Cards are signed; claiming is a key exchange |
+| **S4** | An impostor pretends to be a device | It collects logins and commands meant for the real device | Every Connected and Full device has its own key and signs its Card (see HC 4.7.2(1), HC 4.7.2(5)); claiming is a key exchange |
 | **S5** | MQTT commands are sent or replayed by anyone who may publish | A recorded command is played back at the worst moment | Every MQTT command is signed, fresh and checked like HTTP |
 | **S6** | Receipts or hashed fields reveal private values | A reader guesses heart rates or email addresses from their hashes | Salted commitments and keyed hashes |
+
+Attacks on what the AI sees and hears (text in view, spoofed sensors, cloned voices) are in [HEART AI Inputs 1.1](HEART-AI-Inputs-1.1.md).
 
 ---
 
@@ -65,7 +67,7 @@ Each attack has one box: **the gap**, **the attack**, and **why the rule closes 
 
 > **The gap.** TLS protects nothing if a client cannot tell whether `192.168.1.40` really is the boiler, and local devices have no public name, so makers switch checks off. An unsigned Card or a guessable claim code does the same.
 > **The attack.** A computer plugged into a factory network serves a copy of a real machine's Card and waits for engineers' tokens.
-> **Why the rule closes it.** Every device has its own key and signs its Card; claiming is a key exchange (CPace), so the code is never sent; certificates are always checked against a known authority or the key recorded at claim, never trusted on first use.
+> **Why the rule closes it.** Every Connected and Full device has its own key and signs its Card (see HC 4.7.2(1) and HC 4.7.2(5) for Basic); claiming is a key exchange (CPace), so the code is not sent over the network (see HC 4.7.2(3) for the local exception); certificates are checked against a known authority or the key recorded at claim, never trusted on first use outside the claim step (see HC 4.7.2(4)).
 
 **Rule:** Part 4, Sections 7.2 and 7.3; Part 3, Section 14 rule 8 (claiming). **Test:** `SEC-08-SIGNED-CARD`, `P4-TLS-SERVER`, `P4-TLS-CLIENT`, `P4-CLAIM-PAKE`.
 

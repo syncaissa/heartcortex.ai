@@ -106,7 +106,7 @@ fn done(step: Step) -> heart_core::Response {
 }
 
 fn serve(core: &mut Core, text: &str, caller: Caller) -> Step {
-    core.api(Request::json("POST", "/heart/v1/serve", &json!({"text": text}), caller), T0)
+    core.api(Request::json("POST", "/heart/v1/serve", &json!({"text": text}), caller).with_key(&fresh_key()), T0)
 }
 
 fn invoke(name: &str, args: Value, key: &str, caller: Caller) -> Request {
@@ -216,7 +216,8 @@ fn serve_reaches_no_further_than_the_callers_scopes() {
 fn a_dry_run_says_what_it_would_do_and_changes_nothing() {
     let mut core = core_with(false);
     let body = json!({"text": "Set the pump flow to 40 litres per minute", "dryRun": true});
-    let r = done(core.api(Request::json("POST", "/heart/v1/serve", &body, operator()), T0)).json();
+    let r =
+        done(core.api(Request::json("POST", "/heart/v1/serve", &body, operator()).with_key(&fresh_key()), T0)).json();
     assert_eq!(r["outcome"], "done", "{r}");
     assert_eq!(r["intent"]["target"], "com.acme.pump.set_flow");
     assert_eq!(r["intent"]["arguments"]["litresPerMin"], 40);
@@ -961,4 +962,10 @@ fn a_model_at_a3_or_above_needs_the_brain_switch() {
     let k = "A".repeat(43);
     cfg.card["brain"] = json!({"commandCenter": {"url": "https://cc.example.com", "keys": {"lease": k, "cut": k, "lift": k, "answer": k}}});
     assert!(Core::new(cfg, [1; 32], T0).is_ok(), "with the brain switch");
+}
+
+/// A fresh Idempotency-Key: `/serve` and firing need one (HC 4.4.3(3)).
+fn fresh_key() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    format!("fresh-key-{:08}", N.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
 }

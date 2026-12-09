@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/environment.schema.json",
+  "title": "environment",
+  "description": "GET /heart/v1/environment (Module environment: conditions around the machine, usable in preconditions. API Standard 13.2 rule 27).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]{0,63}$"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          }
+        }
+      },
+      "x-heart-privacy": "internal"
+    }
+  }
+}

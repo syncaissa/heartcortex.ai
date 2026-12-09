@@ -109,16 +109,43 @@ pub fn serve_tcp<S: Service>(listener: TcpListener, tls: Option<Arc<rustls::Serv
     }
 }
 
-/// Serves a Unix socket. With `trusted_uid`, Gateway caller headers count
-/// only on connections whose peer is that operating-system user (API
-/// Standard 9.4). File permissions alone are not enough.
-pub fn serve_unix<S: Service>(listener: UnixListener, rt: Arc<S>, limit: usize, trusted_uid: Option<u32>) {
+/// Who may connect to a Unix socket, and whose caller headers count.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SocketPeers {
+    /// Only processes of this operating-system user may connect (Part 4,
+    /// HC 4.10(2)); others are refused at accept. `None`: any user, as on
+    /// a Gateway's own socket that systems of other users join through.
+    pub only_uid: Option<u32>,
+    /// Gateway caller headers count on accepted connections (HC 4.9.4(3)).
+    pub trust_headers: bool,
+}
+
+impl SocketPeers {
+    /// Whether a connection whose peer credentials are `peer_uid` (`None`:
+    /// unavailable) is accepted, and if so whether its headers are trusted.
+    pub fn admit(&self, peer_uid: Option<u32>) -> Option<bool> {
+        match self.only_uid {
+            Some(uid) if peer_uid != Some(uid) => None,
+            Some(_) => Some(self.trust_headers),
+            None => Some(false),
+        }
+    }
+}
+
+/// Serves a Unix socket. A peer is checked through its operating-system
+/// credentials (`SO_PEERCRED`) at accept; file permissions alone are not
+/// enough (Part 4, HC 4.10(2)).
+pub fn serve_unix<S: Service>(listener: UnixListener, rt: Arc<S>, limit: usize, peers: SocketPeers) {
     let active = Arc::new(AtomicUsize::new(0));
     for stream in listener.incoming().flatten() {
+        let peer_uid = rustix::net::sockopt::socket_peercred(&stream).ok().map(|c| c.uid.as_raw());
+        let Some(trusted) = peers.admit(peer_uid) else {
+            // Another user's process, or no credentials: closed unread.
+            drop(stream);
+            continue;
+        };
         let _ = stream.set_read_timeout(Some(IO_TIMEOUT));
         let _ = stream.set_write_timeout(Some(IO_TIMEOUT));
-        let peer_uid = rustix::net::sockopt::socket_peercred(&stream).ok().map(|c| c.uid.as_raw());
-        let trusted = trusted_uid.is_some() && peer_uid == trusted_uid;
         let (rt, active) = (rt.clone(), active.clone());
         spawn_bounded(active, limit, move || rt.handle(Box::new(stream), "unix", trusted));
     }
@@ -144,6 +171,8 @@ pub fn spawn_bounded(active: Arc<AtomicUsize>, limit: usize, work: impl FnOnce()
 pub struct Head {
     pub method: String,
     pub path: String,
+    /// The request target exactly as sent: path and query.
+    pub target: String,
     pub query: Vec<(String, String)>,
     pub headers: HashMap<String, String>,
     pub body: Vec<u8>,
@@ -180,6 +209,7 @@ pub fn read_request(stream: &mut dyn Stream, max_body: usize) -> Result<Option<H
         .map(|h| (h.name.to_ascii_lowercase(), String::from_utf8_lossy(h.value).into_owned()))
         .collect();
     let target = parsed.path.ok_or(400u16)?;
+    let raw_target = target.to_string();
     let (path, query) = target.split_once('?').unwrap_or((target, ""));
     let query = query
         .split('&')
@@ -210,7 +240,7 @@ pub fn read_request(stream: &mut dyn Stream, max_body: usize) -> Result<Option<H
         }
     }
     body.truncate(length);
-    Ok(Some(Head { method, path, query, headers: map, body }))
+    Ok(Some(Head { method, path, target: raw_target, query, headers: map, body }))
 }
 
 pub fn decode(s: &str) -> String {
@@ -275,7 +305,7 @@ pub fn problem(status: u16, code: &str, detail: &str) -> Response {
     Response {
         status,
         content_type: "application/problem+json".to_string(),
-        headers: vec![("Heart-Version".to_string(), "1.0".to_string())],
+        headers: vec![("Heart-Version".to_string(), "1.1".to_string())],
         body: body.to_string().into_bytes(),
     }
 }
@@ -352,6 +382,14 @@ pub fn verify_presence(
     Ok(())
 }
 
+/// The request's full target URI (RFC 9110 7.1), as a Gateway signs it:
+/// scheme, the `Host` header, and the request target as sent.
+pub fn target_uri(tls: bool, head: &Head) -> String {
+    let scheme = if tls { "https" } else { "http" };
+    let host = head.headers.get("host").map_or("", |h| h.trim());
+    format!("{scheme}://{host}{}", head.target)
+}
+
 fn handle(mut stream: Box<dyn Stream>, peer: &str, rt: &Arc<Runtime>, trusted: bool) {
     let head = match read_request(&mut *stream, rt.cfg.server.max_body_bytes) {
         Ok(Some(h)) => h,
@@ -363,11 +401,47 @@ fn handle(mut stream: Box<dyn Stream>, peer: &str, rt: &Arc<Runtime>, trusted: b
     // Gateway headers count only from the verified Gateway process on the
     // socket, or when signed by the Gateway's key. Anywhere else they are
     // ignored, so nobody can claim a caller they are not.
-    let signed = !trusted
-        && rt
-            .gateway_key
-            .as_ref()
-            .is_some_and(|k| crate::crypto::verify_caller_headers(k, &head.method, &head.path, &head.headers, now));
+    // A signed set that fails (stale, or not verified) is refused, not
+    // served as anonymous (Part 4, HC 4.9.4(1)).
+    let signed = match (&rt.gateway_header_key, trusted) {
+        (Some(key), false) => {
+            let uri = target_uri(rt.cfg.server.tls_cert.is_some(), &head);
+            match crate::crypto::verify_caller_headers(key, &head.method, &uri, &head.headers, now) {
+                crate::crypto::CallerSignature::Valid => true,
+                crate::crypto::CallerSignature::Absent => false,
+                crate::crypto::CallerSignature::Invalid(why) => {
+                    return write_response(&mut *stream, &problem(401, "unauthenticated", why))
+                }
+            }
+        }
+        _ => false,
+    };
+    let mcp = rt.cfg.mcp.enabled && head.path == heart_core::mcp::MCP_PATH;
+    let base = format!(
+        "{}://{}",
+        if rt.cfg.server.tls_cert.is_some() { "https" } else { "http" },
+        head.headers.get("host").map_or("", |h| h.trim())
+    );
+    // OAuth 2.0 Protected Resource Metadata of the MCP endpoint (RFC 9728;
+    // HC 16.15.2(3)(a)), at the well-known path and with the endpoint's path.
+    if rt.cfg.mcp.enabled
+        && head.method == "GET"
+        && matches!(
+            head.path.as_str(),
+            "/.well-known/oauth-protected-resource" | "/.well-known/oauth-protected-resource/heart/v1/mcp"
+        )
+    {
+        let body = rt.mcp_resource_metadata(&format!("{base}{}", heart_core::mcp::MCP_PATH)).to_string().into_bytes();
+        let headers = vec![("Heart-Version".to_string(), heart_core::version::HEART_VERSION.to_string())];
+        let r = Response { status: 200, content_type: "application/json".to_string(), headers, body };
+        return write_response(&mut *stream, &r);
+    }
+    let challenge = |mut r: Response| -> Response {
+        if mcp {
+            r.headers.push(("WWW-Authenticate".to_string(), mcp_challenge(&base, r.status, None)));
+        }
+        r
+    };
     let forwarded = if trusted || signed { forwarded_caller(&head.headers) } else { None };
     let local = peer == "unix" || is_loopback(peer);
     let via_gateway = forwarded.is_some();
@@ -378,11 +452,16 @@ fn handle(mut stream: Box<dyn Stream>, peer: &str, rt: &Arc<Runtime>, trusted: b
             Some(v) if v.caller.principal.is_some() && !v.bound && !local => {
                 return write_response(
                     &mut *stream,
-                    &problem(401, "token-not-bound", "Over a network, tokens must be bound with DPoP"),
+                    &challenge(problem(401, "token-not-bound", "Over a network, tokens must be bound with DPoP")),
                 )
             }
             Some(v) => v.caller,
-            None => return write_response(&mut *stream, &problem(401, "unauthenticated", "Credentials are invalid")),
+            None => {
+                return write_response(
+                    &mut *stream,
+                    &challenge(problem(401, "unauthenticated", "Credentials are invalid")),
+                )
+            }
         },
     };
     // A request through the local interface, and not one a Gateway passed
@@ -413,6 +492,9 @@ fn handle(mut stream: Box<dyn Stream>, peer: &str, rt: &Arc<Runtime>, trusted: b
         let r = Response { status: 200, content_type: "application/json".to_string(), headers: Vec::new(), body };
         return write_response(&mut *stream, &r);
     }
+    if mcp {
+        return write_response(&mut *stream, &serve_mcp(rt, head, caller, &base));
+    }
     let wants_stream = head.headers.get("accept").is_some_and(|a| a.contains("text/event-stream"));
     if wants_stream && head.method == "GET" && head.path == "/heart/v1/rhythm" {
         return stream_rhythm(stream, caller, head.headers.get("last-event-id").cloned(), rt);
@@ -442,6 +524,64 @@ fn handle(mut stream: Box<dyn Stream>, peer: &str, rt: &Arc<Runtime>, trusted: b
         response.headers.push(("Heart-Card-Signature".to_string(), rt.identity().detached(&response.body)));
     }
     write_response(&mut *stream, &response);
+}
+
+/// The `WWW-Authenticate` challenge of the MCP endpoint (MCP 2026-07-28,
+/// Authorization; RFC 9728 Section 5.1; RFC 6750 Section 3).
+fn mcp_challenge(base: &str, status: u16, scope: Option<&str>) -> String {
+    let metadata = format!("{base}/.well-known/oauth-protected-resource/heart/v1/mcp");
+    match (status, scope) {
+        (403, s) => format!(
+            "Bearer error=\"insufficient_scope\", scope=\"{}\", resource_metadata=\"{metadata}\"",
+            s.unwrap_or("heart.invoke")
+        ),
+        _ => format!("Bearer resource_metadata=\"{metadata}\", scope=\"heart.read heart.invoke\""),
+    }
+}
+
+/// The MCP endpoint over Streamable HTTP (MCP 2026-07-28): one JSON-RPC
+/// message per `POST`, answered with one JSON object. There is no session
+/// and no `GET` stream. The caller is the one the API's own token checks
+/// found above: nothing else is accepted, and no token goes any further.
+fn serve_mcp(rt: &Arc<Runtime>, head: Head, caller: Caller, base: &str) -> Response {
+    let json_rpc = |status: u16, code: i64, message: &str| Response {
+        status,
+        content_type: "application/json".to_string(),
+        headers: vec![("Heart-Version".to_string(), heart_core::version::HEART_VERSION.to_string())],
+        body: serde_json::json!({"jsonrpc": "2.0", "error": {"code": code, "message": message}})
+            .to_string()
+            .into_bytes(),
+    };
+    // A browser page from another origin may not drive it (DNS rebinding).
+    if let Some(origin) = head.headers.get("origin") {
+        let own = origin.trim_end_matches('/') == base;
+        if !own && !rt.cfg.mcp.allowed_origins.iter().any(|o| o == origin) {
+            return json_rpc(403, -32600, "Origin not allowed");
+        }
+    }
+    if head.method != "POST" {
+        let mut r = json_rpc(405, -32600, "The MCP endpoint takes POST only (MCP 2026-07-28)");
+        r.headers.push(("Allow".to_string(), "POST".to_string()));
+        return r;
+    }
+    let request = heart_core::mcp::McpRequest {
+        body: head.body,
+        caller,
+        http: Some(heart_core::mcp::McpHeaders {
+            protocol_version: head.headers.get("mcp-protocol-version").cloned(),
+            method: head.headers.get("mcp-method").cloned(),
+            name: head.headers.get("mcp-name").cloned(),
+        }),
+        agent: head.headers.get("heart-agent").cloned(),
+        idempotency_key: head.headers.get("idempotency-key").cloned(),
+        valid_until: head.headers.get("heart-valid-until").cloned(),
+        not_before: head.headers.get("heart-not-before").cloned(),
+    };
+    let mut r = rt.mcp(request);
+    if matches!(r.status, 401 | 403) && r.json()["error"]["data"].is_object() {
+        r.headers.push(("WWW-Authenticate".to_string(), mcp_challenge(base, r.status, Some("heart.invoke"))));
+    }
+    r
 }
 
 /// Applies one `Range: bytes=a-b` to a full answer that accepts ranges
@@ -505,7 +645,7 @@ fn stream_rhythm(mut stream: Box<dyn Stream>, caller: Caller, last_id: Option<St
             &problem(403, "insufficient-clearance", "Reading rhythm requires internal clearance"),
         );
     }
-    let head = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\nHeart-Version: 1.0\r\nConnection: close\r\n\r\n";
+    let head = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\nHeart-Version: 1.1\r\nConnection: close\r\n\r\n";
     if stream.write_all(head.as_bytes()).is_err() {
         return;
     }
@@ -559,7 +699,7 @@ fn stream_logs(
     if page.status != 200 {
         return write_response(&mut *stream, &page);
     }
-    let head = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\nHeart-Version: 1.0\r\nConnection: close\r\n\r\n";
+    let head = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\nHeart-Version: 1.1\r\nConnection: close\r\n\r\n";
     if stream.write_all(head.as_bytes()).is_err() {
         return;
     }
@@ -605,4 +745,55 @@ fn send_event(stream: &mut dyn Stream, msg: &serde_json::Value) -> std::io::Resu
 /// True if an address is loopback, the only place plain HTTP may be used.
 pub fn is_loopback(address: &str) -> bool {
     address == "localhost" || address.parse::<IpAddr>().is_ok_and(|a| a.is_loopback())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::MetadataExt;
+    use std::os::unix::net::UnixStream;
+
+    struct Echo;
+
+    impl Service for Echo {
+        fn handle(self: &Arc<Self>, mut stream: Box<dyn Stream>, _peer: &str, trusted: bool) {
+            let _ = stream.write_all(if trusted { b"trusted" } else { b"served" });
+        }
+    }
+
+    fn reply(peers: SocketPeers, name: &str) -> Vec<u8> {
+        let dir = std::env::temp_dir().join(format!("heartd-sec11-{}-{name}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join("s.sock");
+        let _ = std::fs::remove_file(&path);
+        let listener = UnixListener::bind(&path).unwrap();
+        std::thread::spawn(move || serve_unix(listener, Arc::new(Echo), 4, peers));
+        let mut client = UnixStream::connect(&path).unwrap();
+        client.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+        let mut out = Vec::new();
+        let _ = client.read_to_end(&mut out);
+        let _ = std::fs::remove_dir_all(&dir);
+        out
+    }
+
+    /// SEC-11-SOCKET-PEER (Part 4, HC 4.10(2)): only processes of the
+    /// Gateway's user are accepted on a system's socket; a process of any
+    /// other user is refused at accept, before a byte is read or written.
+    #[test]
+    fn sec_11_socket_peer_only_the_gateways_user_is_accepted() {
+        // This process's user, as the owner of a file it makes.
+        let probe = std::env::temp_dir().join(format!("heartd-sec11-uid-{}", std::process::id()));
+        std::fs::write(&probe, b"").unwrap();
+        let me = std::fs::metadata(&probe).unwrap().uid();
+        let _ = std::fs::remove_file(&probe);
+        // This process is the Gateway's user: accepted, headers as configured.
+        assert_eq!(reply(SocketPeers { only_uid: Some(me), trust_headers: true }, "gw"), b"trusted");
+        assert_eq!(reply(SocketPeers { only_uid: Some(me), trust_headers: false }, "gw-plain"), b"served");
+        // The Gateway is another user: this process is refused, closed unanswered.
+        assert_eq!(reply(SocketPeers { only_uid: Some(me + 4242), trust_headers: true }, "other"), b"");
+        // Peer credentials unavailable: refused.
+        assert_eq!(SocketPeers { only_uid: Some(me), trust_headers: true }.admit(None), None);
+        // A Gateway's own join socket admits any user, never trusting headers.
+        assert_eq!(SocketPeers { only_uid: None, trust_headers: true }.admit(Some(me + 1)), Some(false));
+    }
 }

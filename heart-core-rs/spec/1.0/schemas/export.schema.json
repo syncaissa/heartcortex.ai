@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/export.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/export.schema.json",
   "title": "export",
   "description": "What the system holds about one person, from POST /data/export (API Standard 13.2 rule 6).",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/artifact.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/artifact.schema.json",
   "title": "artifact",
   "type": "object",
   "required": [

@@ -1,0 +1,5 @@
+# cargo test -p heartd --test problem_codes, 2026-12-09, HEART Core 0.12.0
+test the_table_is_the_api_standard_table ... ok
+test the_table_is_the_problem_schema_enum ... ok
+test every_emitted_error_code_is_in_the_api_table_with_an_allowed_status ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s

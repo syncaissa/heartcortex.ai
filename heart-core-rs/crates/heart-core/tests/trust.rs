@@ -1177,3 +1177,59 @@ fn a_planned_silence_and_an_unsynced_clock_are_in_every_pulse() {
     core.host_report(&json!({"platform": {"clock": {"synced": true}}}), T0).unwrap();
     assert!(pulse(&mut core, T0).get("hearttimesynced").is_none());
 }
+
+/// The audit chain as a client checks it: each entry names the SHA-256 of
+/// the RFC 8785 JSON of the entry before. Returns the first entry that breaks it.
+fn first_break(entries: &[Value]) -> Option<usize> {
+    entries.windows(2).position(|w| w[1]["previousHash"] != sha_hex(&heart_core::jcs::to_string(&w[0]))).map(|i| i + 1)
+}
+
+/// Part 9 P3-AUDIT-CHAIN (HC 3.14(7); audit.schema.json `previousHash`): an
+/// entry for every native request and every Action that ends denied,
+/// refused or expired, chained so that a removed or altered entry is found.
+#[test]
+fn p3_audit_chain_records_native_and_unfinished_actions_and_shows_tampering() {
+    let mut core = new_core();
+    let path = "/heart/v1/native/modbus-tcp";
+    // A native request refused, and one that waits for a person.
+    call(&mut core, "POST", path, &native_body(3, 40001), agent(), Some("al-1"));
+    call(&mut core, "POST", path, &native_body(3, 40001), operator(), Some("al-2"));
+    // An AI's Action that nobody decides expires.
+    let r = call(
+        &mut core,
+        "POST",
+        "/heart/v1/capabilities/com.acme.pump.set_flow/invoke",
+        &json!({"arguments": {"litresPerMin": 5}}),
+        agent(),
+        Some("al-3"),
+    );
+    assert_eq!(r.status, 202, "{}", r.json());
+    let expiring = data(&r)["id"].as_str().unwrap().to_string();
+    let later = T0 + 86_400_000 + 60_000;
+    core.tick(later);
+    let all = done(get_q(&mut core, "/heart/v1/audit", &[("limit", "100")], operator(), later)).json();
+    let entries: Vec<Value> = all["items"].as_array().unwrap().iter().map(|m| m["data"].clone()).collect();
+    let natives = entries.iter().filter(|e| e["category"] == "native").count();
+    assert!(natives >= 2, "every native request is audited: {entries:?}");
+    assert!(
+        entries.iter().any(|e| e["target"] == expiring.as_str() && e["detail"]["actionStatus"] == "expired"),
+        "an expired Action is audited: {entries:?}"
+    );
+    assert_eq!(first_break(&entries), None, "the chain is whole");
+    // Tampering shows: an altered entry, and a removed one.
+    let mut altered = entries.clone();
+    altered[1]["outcome"] = json!("allowed");
+    altered[1]["actor"] = json!("someone-else");
+    assert_eq!(first_break(&altered), Some(2));
+    let mut removed = entries.clone();
+    removed.remove(1);
+    assert_eq!(first_break(&removed), Some(1));
+    let mut reordered = entries.clone();
+    reordered.swap(1, 2);
+    assert_eq!(first_break(&reordered), Some(1));
+    // A native entry holds a digest of the request, never its body.
+    for e in entries.iter().filter(|e| e["category"] == "native") {
+        let text = e.to_string();
+        assert!(!text.contains("40001") && !text.contains("\"register\""), "the body is not logged: {e}");
+    }
+}

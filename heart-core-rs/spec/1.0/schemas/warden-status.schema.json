@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/warden-status.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/warden-status.schema.json",
   "title": "warden status",
   "description": "A Warden's own signed report (HEART Warden 1.0, Section 11), relayed by the host, which cannot change it. Tripwires, dashboards and fire drills use only this, never the host's word. It also carries the fresh nonce the next lease must include.",
   "type": "object",
@@ -322,7 +322,31 @@
         "scratch": {
           "type": "integer",
           "minimum": 0,
-          "description": "The cut epoch the released scratch key belongs to, or absent when none is released (API Standard 7.4 rule 24; HEART Warden 1.0, Section 8 rule 4)."
+          "description": "The cut epoch the released scratch key belongs to (with scratchEpoch, the scratch epoch), or absent when none is released (API Standard 7.4 rule 24; HEART Warden 1.0, Section 8 rule 4)."
+        },
+        "drills": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "day",
+            "month"
+          ],
+          "description": "Drills ended by their salt in the last 24 hours and 30 days, on the Warden's own counter (API Standard 7.4 rule 9.7). The Command Center alarms when month passes the drill schedule plus one.",
+          "properties": {
+            "day": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "month": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "scratchEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The scratch epoch kept beside the cut epoch: raised by a lease with fresh and by a lapse longer than an hour, so the brain's store is erased with no cut recorded (API Standard 7.4 rule 24; HEART Warden 1.0, Section 8 rule 4)."
         }
       }
     },
@@ -339,6 +363,29 @@
         "memory-full"
       ],
       "description": "Unsigned, written by the host beside the signed status: its own label for a cut the Warden recorded as by: host. Never evidence: the Command Center decides who must approve a Lift only from signed evidence (HEART Command Center 1.0, Section 4.4 rule 7)."
+    },
+    "forgedTop": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "count"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "description": "Unsigned, written by the host beside the signed status: the forgery counts of the 8 sources that sent the most, highest first. A source is an address, account or upstream relay, which only the host sees; the Warden counts forgeries per kind in status.forged and never sees a source (API Standard 7.4 rule 15)."
     }
   }
 }

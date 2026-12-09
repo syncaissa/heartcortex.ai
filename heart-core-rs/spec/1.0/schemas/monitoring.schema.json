@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://heartcortex.ai/schemas/1.0/monitoring.schema.json",
+  "$id": "https://heartcortex.ai/schemas/1.1/monitoring.schema.json",
   "title": "monitoring",
   "description": "The HEART Hub this system reports to, and the site key it pinned (API Standard 13.2 rule 23; module monitoring; HEART Hub 1.0, Section 3). PUT /heart/v1/monitoring sends url, and may send siteKey and reason.",
   "type": "object",

@@ -247,6 +247,12 @@ impl Core {
         let proved =
             req.caller.presence.as_deref().is_some_and(|p| p.split(',').any(|d| Some(d) == action["digest"].as_str()));
         if !proved {
+            // A verified proof over another digest is `presence-invalid`, as
+            // for an approval (HC 6.3.6(2)(a), (3)(c)); none at all is
+            // `presence-required`.
+            if req.caller.presence.is_some() {
+                return fail(403, "presence-invalid", "The proof of presence is for a different Action");
+            }
             return fail(403, "presence-required", "Firing needs fresh proof of presence for this action's digest");
         }
         if let Some(cap) = self.cap_of(&action) {

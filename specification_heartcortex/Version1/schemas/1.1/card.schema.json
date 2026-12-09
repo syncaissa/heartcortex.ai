@@ -1,0 +1,1616 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heartcortex.ai/schemas/1.1/card.schema.json",
+  "title": "HEART Card",
+  "type": "object",
+  "required": [
+    "system",
+    "bindings",
+    "pulse"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "featureSet"
+      ]
+    },
+    {
+      "required": [
+        "level"
+      ]
+    }
+  ],
+  "properties": {
+    "system": {
+      "$ref": "common.schema.json#/$defs/system",
+      "x-heart-privacy": "public"
+    },
+    "featureSet": {
+      "description": "The Feature Set: how much of the HEART API the system offers (API Standard 2).",
+      "enum": [
+        "basic",
+        "connected",
+        "full"
+      ],
+      "x-heart-privacy": "public"
+    },
+    "level": {
+      "description": "Read alias of featureSet: a Card that carries only level is read as if it said featureSet. A producer writes featureSet.",
+      "enum": [
+        "basic",
+        "connected",
+        "full"
+      ],
+      "x-heart-privacy": "public"
+    },
+    "heartVersion": {
+      "type": "string",
+      "x-heart-privacy": "public"
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "http-server",
+          "http-push",
+          "unix-socket",
+          "mqtt",
+          "in-process"
+        ]
+      },
+      "x-heart-privacy": "public"
+    },
+    "endpoints": {
+      "type": "object",
+      "x-heart-privacy": "public",
+      "properties": {
+        "api": {
+          "description": "Base URL of the HEART API, with its real port. A system that cannot bind 43278 gives the port it listens on here.",
+          "type": "string",
+          "format": "uri"
+        },
+        "gateway": {
+          "description": "heart:// or https address of the system at its HEART Gateway.",
+          "type": "string",
+          "format": "uri"
+        },
+        "socket": {
+          "description": "Local Unix socket path.",
+          "type": "string",
+          "pattern": "^/",
+          "x-heart-privacy": "internal"
+        },
+        "mqtt": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mcp": {
+          "type": "string",
+          "format": "uri"
+        },
+        "a2a": {
+          "type": "string",
+          "format": "uri"
+        },
+        "otlp": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "pulse": {
+      "type": "object",
+      "required": [
+        "intervalSec"
+      ],
+      "x-heart-privacy": "public",
+      "properties": {
+        "intervalSec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "capabilities": {
+      "description": "Filtered per element: a caller sees a capability only if its clearance covers the capability's privacy level.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      },
+      "x-heart-privacy": "public"
+    },
+    "shares": {
+      "description": "Minimum clearance needed to read each stream. Keys are message types without their heart. prefix, such as pulse or rhythm. never-share is not a valid value: no clearance reaches it, so such a stream is simply not offered. A stream at public still returns only the public view of each message.",
+      "type": "object",
+      "x-heart-privacy": "public",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/messageLevel"
+      },
+      "propertyNames": {
+        "enum": [
+          "card",
+          "pulse",
+          "rhythm",
+          "arrhythmia",
+          "action",
+          "receipt",
+          "evolution",
+          "component",
+          "property",
+          "config",
+          "metric",
+          "log",
+          "diagnostic",
+          "lifecycle",
+          "software",
+          "update",
+          "artifact",
+          "schedule",
+          "control",
+          "rule",
+          "consent",
+          "policy",
+          "aipolicy",
+          "memory",
+          "lesson",
+          "audit",
+          "security",
+          "platform",
+          "peer",
+          "fleet",
+          "custom",
+          "core",
+          "proposal",
+          "trial",
+          "authority",
+          "safety",
+          "mission",
+          "motion",
+          "zones",
+          "maps",
+          "tools",
+          "power",
+          "redundancy",
+          "recorder",
+          "operator",
+          "permits",
+          "environment"
+        ]
+      }
+    },
+    "valve": {
+      "type": "object",
+      "x-heart-privacy": "public",
+      "properties": {
+        "llmCeiling": {
+          "description": "Highest level that may reach any model provider.",
+          "$ref": "common.schema.json#/$defs/messageLevel"
+        },
+        "classifications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/classification"
+          }
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "x-heart-privacy": "public",
+      "properties": {
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "byok",
+              "org-proxy"
+            ]
+          }
+        },
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "offline": {
+          "enum": [
+            "rules-only",
+            "local-model"
+          ]
+        },
+        "models": {
+          "type": "array",
+          "description": "Each pinned model version's fingerprint and AI bill of materials (HEART Model Lifecycle 1.1, Sections 4.2 and 7.2).",
+          "items": {
+            "type": "object",
+            "required": [
+              "purpose",
+              "modelDigest"
+            ],
+            "properties": {
+              "purpose": {
+                "type": "string"
+              },
+              "modelDigest": {
+                "$ref": "common.schema.json#/$defs/sha256"
+              },
+              "aibom": {
+                "$ref": "common.schema.json#/$defs/aibomRef"
+              },
+              "declared": {
+                "type": "boolean"
+              },
+              "inherited": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "x-heart-privacy": "public",
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "format": "uri"
+        },
+        "jwksUri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "identity": {
+      "description": "The system's identity key, which signs the Card (Heart-Card-Signature header) and its TLS certificate (API Standard 10.1).",
+      "type": "object",
+      "x-heart-privacy": "public",
+      "required": [
+        "kid",
+        "thumbprint"
+      ],
+      "properties": {
+        "kid": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "thumbprint": {
+          "description": "JWK SHA-256 thumbprint (RFC 7638), base64url.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "certificates": {
+          "description": "Where to fetch the certificate chain.",
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "modules": {
+      "description": "Optional modules this system implements.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/module"
+      },
+      "x-heart-privacy": "public"
+    },
+    "profiles": {
+      "description": "Product profiles this system claims (Part 8, Section 3): standard names without dots, such as mobile-robot, or a vendor's own reverse-DNS names, such as com.acme.forklift. A claimed standard profile applies in full and only tightens. The facts profile:<name> cut scopes are matched against (API Standard 7.4 rule 9.2); a profile may set the ceiling of auto mode (rule 19.2).",
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "maxLength": 100,
+        "pattern": "^([a-z][a-z0-9-]+|[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+)$"
+      },
+      "x-heart-privacy": "public"
+    },
+    "autonomy": {
+      "description": "Promised Autonomy Level and scope (Part 2).",
+      "type": "object",
+      "x-heart-privacy": "public",
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "description": "Headline level, reached everywhere.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "higher": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "level",
+              "areas"
+            ],
+            "properties": {
+              "level": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 5
+              },
+              "areas": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/area"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "template": {
+      "description": "The HEART template this system was built from, such as heart/embeddedstandard/rust/v1.2611.",
+      "type": "string",
+      "pattern": "^heart/embeddedstandard/[a-z0-9-]+/v[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+      "x-heart-privacy": "public"
+    },
+    "labels": {
+      "description": "Used by fleet selectors. Their values are the system's fleets, the facts fleet:<label> cut scopes are matched against (API Standard 7.4 rule 9.2).",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "x-heart-privacy": "internal"
+    },
+    "events": {
+      "description": "Rhythm event names this system can emit beyond the standard ones.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "common.schema.json#/$defs/severity"
+          }
+        }
+      },
+      "x-heart-privacy": "public"
+    },
+    "limits": {
+      "description": "For constrained systems.",
+      "type": "object",
+      "properties": {
+        "maxBodyBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxBatch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxPageSize": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxMaintenanceSec": {
+          "type": "integer",
+          "minimum": 60,
+          "description": "Longest maintenance-on this system accepts. Default 86400."
+        },
+        "brainRefusalsPerHour": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Proposals the gate may refuse in one hour before the Core cuts its own brain (API Standard 7.4 rule 12). Default 10."
+        },
+        "minLeaseSec": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Shortest control lease (module authority). Default 0.5."
+        },
+        "maxLeaseSec": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Longest control lease (module authority). Default 60."
+        },
+        "armWindowSec": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300,
+          "description": "How long an approved hazardous Action stays armed, waiting to be fired. Default 30 (API Standard 6.3 rule 6.2)."
+        },
+        "maxValidSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600,
+          "description": "Longest Heart-Valid-Until accepted on a request that needs control (API Standard 6.3 rule 7). Default 10."
+        }
+      },
+      "x-heart-privacy": "public"
+    },
+    "core": {
+      "type": "object",
+      "required": [
+        "class"
+      ],
+      "x-heart-privacy": "public",
+      "properties": {
+        "class": {
+          "enum": [
+            "core-s",
+            "core-m",
+            "core-l"
+          ]
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/tier"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "Module lifecycle (API Standard 13.2 rule 3).",
+      "properties": {
+        "operations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "restart",
+                  "shutdown",
+                  "sleep",
+                  "wake",
+                  "drain",
+                  "reload",
+                  "power-cycle",
+                  "safe-mode",
+                  "maintenance-on",
+                  "maintenance-off",
+                  "reset-config",
+                  "reset-network",
+                  "clear-data",
+                  "factory-reset",
+                  "decommission"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^x-[a-z0-9][a-z0-9-]*$"
+              }
+            ]
+          },
+          "description": "The lifecycle operations this system offers. Others answer 501 not-implemented."
+        },
+        "wakeSources": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "timer",
+              "button",
+              "local",
+              "wake-on-lan",
+              "mqtt",
+              "radio-pass",
+              "none"
+            ]
+          },
+          "description": "What can wake this system from sleep or shutdown. wake is offered only if one of these can reach a sleeping system. With none or only local, a remote shutdown is destructive."
+        }
+      }
+    },
+    "brain": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "description": "Module brain (API Standard 7.4). Required at Autonomy Level 3 and above for a system with a brain. The system's facts (system.id, brain.owner, the values of labels, profiles, system.maker, brain.models, brain.uses) are what cut scopes are matched against, on the system (rule 9.2) and at its Command Center, which reads them from the Card the system signs with its identity key and sends at hello and whenever it changes (HEART Command Center 1.0, Section 2).",
+      "additionalProperties": false,
+      "required": [
+        "commandCenter"
+      ],
+      "properties": {
+        "commandCenter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "keys"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^(https://|http://127\\.0\\.0\\.1(:[0-9]+)?(/|$))",
+              "description": "The one Command Center this system trusts, pinned at registration. https only; plain http only to 127.0.0.1, for local tests."
+            },
+            "keys": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lease",
+                "cut",
+                "lift",
+                "answer"
+              ],
+              "description": "The Command Center's Ed25519 public keys, base64url, one per job (API Standard 7.4 rule 17).",
+              "properties": {
+                "lease": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{43}$"
+                },
+                "cut": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{43}$"
+                },
+                "lift": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{43}$"
+                },
+                "answer": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{43}$"
+                },
+                "decision": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{43}$"
+                }
+              }
+            }
+          }
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9._@-]{1,128}$",
+          "description": "The owner's ID at the Command Center, written at claim: the fact owner:<id> cut scopes are matched against (API Standard 7.4 rule 9.2). Without it, no owner: scope matches this system."
+        },
+        "models": {
+          "type": "array",
+          "maxItems": 64,
+          "description": "The models this system may be leased, from its configuration: the facts model:<id> and model:<id>@<version> scopes are matched against, and a lease naming any other model is refused (API Standard 7.4 rules 3.4 and 9.2). An item without version stands for every version of that model. Without this list no model: scope matches and every lease naming a model is refused. Adding a model is destructive.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9._/-]{1,128}$"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^[A-Za-z0-9._-]{1,64}$"
+              }
+            }
+          }
+        },
+        "uses": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/brainUse"
+          },
+          "description": "The uses this system may be leased, from its configuration: the facts use:<name> scopes are matched against, and a lease naming any other use is refused (API Standard 7.4 rules 3.4 and 9.2). Without this list no use: scope matches and every lease is refused. Adding a use is destructive."
+        },
+        "restoreNeedsOwner": {
+          "type": "boolean",
+          "description": "true: a Lift of the system's own cuts (self-cut, auto mode ended, a move) also needs its owner's approval of POST /heart/v1/brain/lift, with proof of presence over that Lift's digest (API Standard 7.4 rule 13). Always true, and refused as false, on a system with any physical capability. A Lift of the system's own state-rollback or memory-full cut needs the owner's part whatever this says."
+        },
+        "maxLeaseSec": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 3600,
+          "description": "Longest lease it accepts, counted on its monotonic clock. Default 300. At most 300 on a system with any physical capability or of class KS-2 or KS-3, and at most 3600 otherwise; no setting raises these ceilings (API Standard 7.4 rule 3), and a Part 8 profile the system claims may set a lower one. Auto mode (offline) is how a machine out of reach keeps a local model."
+        },
+        "offline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxSec"
+          ],
+          "description": "Auto mode limits. Without this, or with maxSec 0, the system has no auto mode.",
+          "properties": {
+            "maxSec": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400,
+              "description": "Longest time a local model may be used with the link lost. At most what the system's Part 8 profile allows, such as minutes for a road vehicle, a shift for a mine truck, a day for a rover between contacts, and never more than 24 hours (API Standard 7.4 rule 19). 0 for a profile that states no cap."
+            },
+            "envelopes": {
+              "type": "object",
+              "maxProperties": 16,
+              "propertyNames": {
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "maxLength": 64
+              },
+              "description": "The named offline envelopes a lease's offline.envelope names (API Standard 7.4 rule 19.4): name -> target -> change envelope. In auto mode under a lease naming one, an allowlisted Proposal runs by itself only when every step is inside both the allowlist's envelope and this envelope's entry for its target; a name not defined here, or a target with no entry, waits for a person. A malformed entry stops the system at start-up.",
+              "additionalProperties": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 64,
+                "description": "Target (as the allowlist names it) -> the tighter change envelope used offline.",
+                "additionalProperties": {
+                  "$ref": "common.schema.json#/$defs/changeEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "class": {
+          "enum": [
+            "KS-0",
+            "KS-1",
+            "KS-2",
+            "KS-3"
+          ],
+          "description": "Kill switch class (HEART Warden 1.0, Section 2). KS-0: the brain is only in the cloud. KS-1: a local model, A2 or below, nothing physical. KS-2: a local model at A3 or above, or any physical system with a local model. KS-3: hazardous, mobile, or long out of reach. A Part 8 profile the system claims may require a higher class (brain.minWardenClass). Default KS-0. KS-1 to KS-3 need a Warden."
+        },
+        "warden": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "firmware"
+          ],
+          "description": "The system's Warden (HEART Warden 1.0). Required for class KS-1 to KS-3.",
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "firmware": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "SHA-256 of the published, reproducibly built Warden firmware it runs."
+            },
+            "receiver": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "lora",
+                  "satellite",
+                  "cellular-sms",
+                  "broadcast",
+                  "other"
+                ]
+              },
+              "description": "Its cut-only receivers (required for KS-3)."
+            },
+            "button": {
+              "type": "boolean",
+              "description": "true: it has the physical AI-off control (required for KS-2 and KS-3)."
+            }
+          }
+        },
+        "root": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "k",
+            "n"
+          ],
+          "description": "The threshold root of authority the system pinned (API Standard 7.4 rule 16). With it, lease, cut, lift and answer keys must be certified by the root, and wide cuts and their Lifts must be in the witnessed log.",
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$",
+              "description": "The root's group public key (FROST, RFC 9591)."
+            },
+            "k": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 15
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 21
+            },
+            "witnesses": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 16,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{43}$"
+              },
+              "description": "Pinned witness keys of the public log. A witness signature counts only from a key with a valid certificate in witnessCertificates (API Standard 7.4 rule 16)."
+            },
+            "witnessCertificates": {
+              "type": "array",
+              "maxItems": 64,
+              "items": {
+                "$ref": "signer-certificate.schema.json"
+              },
+              "description": "Root-signed certificates for witness (for: [witness], at most one year), one or more per pinned witness key, kept with the root. Newer ones arrive in renewal replies, each with its log proof, and the system takes one only when the root signed it, it is logged, and it ends later than the one it holds (API Standard 7.4 rule 16). A head counts only signatures by pinned witness keys whose certificate's window contains the head's at and is not revoked."
+            },
+            "minWitnesses": {
+              "type": "integer",
+              "minimum": 2,
+              "default": 2
+            },
+            "maxDishonest": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "default": 1,
+              "description": "How many witnesses may be dishonest. A head counts only with signatures from more than (witnesses + maxDishonest) / 2 of them (API Standard 7.4 rule 16)."
+            },
+            "d": {
+              "$ref": "common.schema.json#/$defs/sha256",
+              "description": "The system's salted ID hash, as in its own member entry in the registry (HEART Command Center 1.0, Section 4.6 rule 10). With it, the system obeys a wide cut as lasting only with its reach (API Standard 7.4 rule 9.9)."
+            }
+          }
+        },
+        "cutAuthorities": {
+          "type": "array",
+          "maxItems": 16,
+          "description": "Keys that may cut this system's brain, besides its Command Center (API Standard 7.4 rule 8): any one is enough. Each is pinned at registration or added later with proof of presence; removing one is destructive.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "key",
+              "by"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{43}$"
+              },
+              "by": {
+                "enum": [
+                  "cut-authority",
+                  "owner"
+                ]
+              },
+              "scopes": {
+                "type": "array",
+                "maxItems": 32,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/brainScope"
+                },
+                "description": "Where this key may cut, in the brainScope grammar. A key pinned with no scopes member may cut only device:<this system>; a key pinned with scopes: [] has no scope and cannot cut anything. An owner key may cut this system with any scope that matches it, and its cuts are never wide (API Standard 7.4 rule 9.2)."
+              },
+              "since": {
+                "$ref": "common.schema.json#/$defs/timestamp",
+                "description": "Optional, for a cut authority: when its 90-day probation starts (HEART Command Center 1.0, Section 4.6 rule 4). The Command Center reads it; a system ignores it."
+              }
+            }
+          }
+        },
+        "brainlessService": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "The essential job this system keeps doing without its AI (HEART Command Center 1.0, Section 4.6 rule 1), for example \"keeps the room between 19 and 23 °C by its rules\". Required for classes KS-1 to KS-3 and for any physical system with the brain module."
+        },
+        "region": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$",
+          "x-heart-privacy": "internal",
+          "description": "The region the system is registered to operate in, not where it is now: an ISO 3166-1 alpha-2 code, or an ISO 3166-2 subdivision where its Part 8 profile asks; a user-assigned code a profile defines (brain.regionCodes); ZZ when unknown. A fact for the group caps, not a scope kind; a change waits for the owner's passkey (HEART Command Center 1.0, Section 2)."
+        },
+        "scratch": {
+          "enum": [
+            "none",
+            "sealed",
+            "wiped"
+          ],
+          "default": "none",
+          "description": "How the brain's own store is quarantined at a lapse and erased at a cut (API Standard 7.4 rule 24). none: the brain has no store. sealed: encrypted under a key the Warden derives from its secret, the cut epoch and the models of the lease. wiped: the host erases it before the brain is powered after a cut, KS-0 and KS-1 only."
+        },
+        "secondOwner": {
+          "type": "boolean",
+          "description": "Whether a second owner credential is enrolled (another person of the household or organisation). false: the owner alone may lift their own safety cut, after 24 hours (API Standard 7.4 rule 13.2). Absent: not stated, so a safety cut always needs two parties."
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-heart-privacy": "internal",
+      "description": "Module authority (API Standard 13.2 rule 24; Part 6, Section 9.2): who may hold control of this machine, and what it does when a lease runs out.",
+      "properties": {
+        "kinds": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "local",
+              "remote",
+              "fleet",
+              "autonomy"
+            ]
+          },
+          "description": "Holder kinds this system accepts. Default: local and remote."
+        },
+        "onLinkLoss": {
+          "$ref": "authority.schema.json#/$defs/linkLoss"
+        }
+      }
+    },
+    "presence": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "additionalProperties": false,
+      "description": "Module presence (API Standard 13.2, rule 13): how people prove presence to this system.",
+      "properties": {
+        "methods": {
+          "description": "The methods this system verifies. Enrolling any other answers 501 not-implemented.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "webauthn",
+              "ciba",
+              "remote-site",
+              "device-button"
+            ]
+          }
+        },
+        "rpId": {
+          "description": "The WebAuthn relying party ID passkeys are registered for, such as ac-unit.example.com.",
+          "type": "string",
+          "maxLength": 253
+        },
+        "buttonWindowSec": {
+          "description": "With device-button among the methods: how long a request waits for a press of the device's button, 10 to 300 seconds. Default 60 (API Standard 6.3).",
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 300,
+          "default": 60
+        },
+        "requireMethod": {
+          "description": "true if this system has no other way for a person to prove presence (no button, no local interface), so its last enrolled method cannot be removed. Default false.",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/ext",
+      "x-heart-privacy": "private"
+    },
+    "agents": {
+      "type": "object",
+      "x-heart-privacy": "internal",
+      "additionalProperties": false,
+      "description": "The product's declarations for AI agents (HEART Agents 1.1, Sections 1.3, 4 and 9).",
+      "properties": {
+        "invariants": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/agentInvariant"
+          }
+        },
+        "cumulative": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/cumulativeLimit"
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxDepth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "default": 3
+            },
+            "maxLive": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32,
+              "default": 8
+            },
+            "maxAgentLeaseSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400,
+              "default": 3600
+            },
+            "maxPlanSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400,
+              "default": 3600
+            },
+            "maxPlanSteps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "maxStepsWithoutPlanApproval": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20,
+              "default": 5
+            },
+            "maxVersions": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 5
+            },
+            "maxDelegationHops": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3,
+              "default": 2
+            },
+            "maxDelegationSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300,
+              "default": 300
+            },
+            "maxFailedSteps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 3
+            },
+            "maxRepeats": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 3
+            }
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "x-heart-privacy": "internal",
+      "description": "Every input that can reach a model, /serve or a check (HEART AI Inputs 1.1, Section 2.1).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "channel",
+          "kind",
+          "group",
+          "exposed",
+          "authenticated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "description": "camera, microphone, gnss, lidar, radar, imu, ultrasonic, radio, wheel-encoder, temperature, or a product channel"
+          },
+          "kind": {
+            "$ref": "common.schema.json#/$defs/inputKind"
+          },
+          "from": {
+            "type": "string",
+            "description": "For learned and recognised inputs: the input it is made from."
+          },
+          "group": {
+            "type": "string"
+          },
+          "exposed": {
+            "type": "boolean"
+          },
+          "authenticated": {
+            "type": "boolean"
+          },
+          "authentication": {
+            "type": "string",
+            "description": "The verification method, such as galileo-osnma or autosar-secoc. Required when authenticated is true."
+          },
+          "range": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            }
+          },
+          "maxRatePerSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maxAgeMs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "crossChecks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "with",
+                "tolerance"
+              ],
+              "properties": {
+                "with": {
+                  "type": "string"
+                },
+                "tolerance": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "settleSec": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 10
+          }
+        },
+        "if": {
+          "properties": {
+            "authenticated": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "authentication"
+          ]
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "x-heart-privacy": "public",
+      "required": [
+        "processing"
+      ],
+      "description": "A voice interface (HEART AI Inputs 1.1, Section 6).",
+      "properties": {
+        "processing": {
+          "enum": [
+            "on-device",
+            "cloud",
+            "hybrid"
+          ]
+        },
+        "preRollSec": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "activeMaxSec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "principal": {
+          "type": "string",
+          "x-heart-privacy": "internal",
+          "description": "The voice principal's subject."
+        }
+      }
+    },
+    "physicalAI": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-heart-privacy": "internal",
+      "description": "HEART Physical AI 1.1: learned components that produce motion setpoints, the fallback controller, and deadlines.",
+      "required": [
+        "policies"
+      ],
+      "properties": {
+        "policies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "model",
+              "sha256",
+              "role"
+            ],
+            "properties": {
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "The file hash of the model artefact (Kill Switch 1.0, KSR-7)."
+              },
+              "modelDigest": {
+                "$ref": "common.schema.json#/$defs/sha256",
+                "description": "The model fingerprint (HEART Model Lifecycle 1.1, Section 2)."
+              },
+              "role": {
+                "enum": [
+                  "brain",
+                  "controller"
+                ]
+              },
+              "chipClass": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          }
+        },
+        "fallback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "takeoverMs",
+            "phases"
+          ],
+          "properties": {
+            "takeoverMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "phases": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "phase",
+                  "mrc",
+                  "mrcSec"
+                ],
+                "properties": {
+                  "phase": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,31}$"
+                  },
+                  "mrc": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "mrcSec": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deadlineMs": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "A chunk is due this long after the guard tick it names in basedOn."
+        },
+        "lateLimitPerMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxJumpMm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxJumpRad": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "people": {
+      "type": "object",
+      "x-heart-privacy": "public",
+      "additionalProperties": false,
+      "description": "Who the product is made for (HEART AI Judgement and People 1.1, Section 6.5).",
+      "properties": {
+        "audience": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "children",
+              "older-adults",
+              "disability"
+            ]
+          }
+        }
+      }
+    },
+    "medical": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-heart-privacy": "internal",
+      "description": "A medical device or medical robot (HEART Medical Robots 1.1, Section 3.3).",
+      "properties": {
+        "lifeSustaining": {
+          "type": "boolean",
+          "default": false
+        },
+        "implantable": {
+          "type": "boolean",
+          "default": false
+        },
+        "loa": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Level of autonomy of a medical robot (Yang et al., 2017). Required with medical-robot; 4 and 5 refused."
+        },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "patient",
+              "mrc",
+              "mrcSec"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "patient": {
+                "type": "boolean"
+              },
+              "mrc": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "mrcSec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "pccp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "authority",
+            "modifications"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "authority": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "modifications": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "inputSchema",
+        "risk",
+        "privacy"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "common.schema.json#/$defs/capabilityName"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "risk": {
+          "$ref": "common.schema.json#/$defs/risk"
+        },
+        "privacy": {
+          "description": "Level of the capability's results. Callers need this clearance to see or invoke it.",
+          "$ref": "common.schema.json#/$defs/messageLevel"
+        },
+        "idempotent": {
+          "type": "boolean"
+        },
+        "reversible": {
+          "type": "boolean"
+        },
+        "callers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "human",
+              "peer",
+              "ai",
+              "rule"
+            ]
+          }
+        },
+        "kind": {
+          "enum": [
+            "standard",
+            "product",
+            "custom"
+          ],
+          "default": "product"
+        },
+        "physical": {
+          "description": "True if this can move, heat, power or otherwise affect the physical world.",
+          "type": "boolean"
+        },
+        "needsAuthority": {
+          "description": "True if invoking this, or writing the property it writes, needs control of the machine (module authority, API Standard 13.2 rule 24): only the control holder may.",
+          "type": "boolean"
+        },
+        "writes": {
+          "description": "The writable property this capability sets, and nothing else (API Standard 6.3, \"One value, one target\"). Its one argument is value, the property's new value, and its risk is write. Invoking it is gated, digested and allowlisted as PUT /heart/v1/properties/{name}: the allowlist target is property:<name>.",
+          "type": "string",
+          "minLength": 1
+        },
+        "guards": {
+          "type": "object",
+          "properties": {
+            "whenStates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "whenStatus": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/status"
+              }
+            },
+            "requiresMaintenance": {
+              "type": "boolean"
+            },
+            "minIntervalSec": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxPerHour": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "interlocks": {
+              "description": "Conditions that must hold immediately before sending, each a check (common check shape) read from the device at that moment. signal names a Signal Table signal or a property (properties module) of this system; nothing else may be named. A boolean reads as 1 (true) or 0 (false); an enum compares by its index in values. feature defaults to value; withinSec is not used here. An interlock that cannot be read or evaluated counts as failed (409 guard-failed).",
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/check"
+              }
+            }
+          },
+          "x-heart-privacy": "internal"
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/check"
+          },
+          "description": "Checks that must hold when a hazardous Action is armed and when it is fired, each time on values read at that moment. One that cannot be read counts as failed: 409 precondition-failed (API Standard 6.3 rule 6.4)."
+        },
+        "riskWhen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "when",
+              "risk"
+            ],
+            "properties": {
+              "when": {
+                "$ref": "common.schema.json#/$defs/check"
+              },
+              "risk": {
+                "$ref": "common.schema.json#/$defs/risk"
+              }
+            }
+          },
+          "description": "While a check holds, the risk is at least this. One that cannot be read counts as holding. Only raises (6.3 rule 6.5)."
+        },
+        "approvalsRequired": {
+          "type": "integer",
+          "enum": [
+            1,
+            2
+          ],
+          "default": 1,
+          "description": "2: two different people approve with proof of presence, neither the initiator; the second fires (6.3 rule 6.6)."
+        },
+        "requiresQualification": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "maxLength": 64
+          },
+          "description": "Names every person who asks for, approves or fires it must hold in their token's heart_qual claim (6.3 rule 6.7)."
+        },
+        "affects": {
+          "type": "array",
+          "description": "The state this capability is predicted to reach, for invariant checks (HEART Agents 1.1, Section 4.1 rule 2).",
+          "items": {
+            "type": "object",
+            "required": [
+              "signal"
+            ],
+            "properties": {
+              "signal": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        },
+        "inputBasis": {
+          "type": "object",
+          "required": [
+            "inputs"
+          ],
+          "description": "The inputs a run of this capability depends on (HEART AI Inputs 1.1, Section 4.3).",
+          "properties": {
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "minIndependent": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
+        },
+        "motion": {
+          "enum": [
+            "policy"
+          ],
+          "description": "A skill run by a motion policy (HEART Physical AI 1.1, Section 2.2 rule 1)."
+        },
+        "clinical": {
+          "type": "boolean",
+          "default": false,
+          "description": "A clinical capability of a medical robot (HEART Medical Robots 1.1, Section 3.2)."
+        }
+      },
+      "dependentSchemas": {
+        "writes": {
+          "properties": {
+            "risk": {
+              "const": "write"
+            },
+            "inputSchema": {
+              "properties": {
+                "required": {
+                  "const": [
+                    "value"
+                  ]
+                },
+                "additionalProperties": {
+                  "const": false
+                }
+              },
+              "required": [
+                "required"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "required": [
+        "path",
+        "level"
+      ],
+      "properties": {
+        "path": {
+          "description": "<message>:<JSON Pointer into data>, where <message> is the message type without its heart. prefix, such as rhythm:/attributes/recordingPath.",
+          "type": "string",
+          "pattern": "^(card|pulse|rhythm|arrhythmia|action|receipt|evolution|component|property|config|metric|log|diagnostic|lifecycle|software|update|artifact|schedule|control|rule|consent|policy|aipolicy|memory|lesson|audit|security|platform|peer|fleet|custom|core|proposal|trial|brain|usage|export):(/.*)?$"
+        },
+        "level": {
+          "$ref": "common.schema.json#/$defs/privacyLevel",
+          "description": "The level the field gets. It may raise a field's level, never lower it (API Standard 4.2)."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

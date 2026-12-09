@@ -2,6 +2,49 @@
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.13.0] - 2026-12-09
+
+The Core for HEART-CORTEX 1.1: it says `Heart-Version: 1.1`, names the 1.1 schemas, serves its capabilities as MCP tools, and measures human oversight (HEART Agents 1.1, Section 15; HEART AI Judgement and People 1.1, Section 12; Part 4, HC 4.4.1).
+
+### Added
+
+- **The MCP server** (MCP revision 2026-07-28), at `/heart/v1/mcp` on every listener, published as `endpoints.mcp` (`[mcp]`, on by default; `heart_core::mcp`).
+  - The protocol: `server/discover`; `tools/list` and `tools/call`; `resources/list` and `resources/read`.
+  - Requests: per-request `_meta`, the mirrored headers checked (`-32020`), and the MCP error codes. A legacy `initialize` gets `-32022`. `GET` gets `405`, and a foreign `Origin` gets `403`.
+  - One gate: each `tools/call` is the same `invoke` request (same Action, initiator, gate, approval and audit entry). A waiting Action comes back as `structuredContent.actionId`, never as an elicitation.
+  - Tools: hints follow risk, and each publishes its definition digest. `_meta["ai.heartcortex/autonomy"]` gives the autonomy state.
+  - Records: one `ai.tool.call` Rhythm event per call (the JSON-RPC `id`, `Heart-Agent`, the Action, and a salted argument commitment), hidden below `internal`.
+  - Auth: the API's token checks, and RFC 9728 metadata at `/.well-known/oauth-protected-resource[/heart/v1/mcp]` with `WWW-Authenticate` challenges.
+  - No tool, resource or method reaches the kill switch.
+- `heart-mcp-stdio`: an MCP stdio server that relays to the endpoint with `HEART_TOKEN` and nothing else.
+- `aipolicy.tools` (external tools pinned by definition digest) and `Core::external_tool_check`.
+  - A changed, removed or unapproved definition, or a list older than 300 s, is refused with `403 capability-not-allowed`.
+  - One `ai.tool.changed` event is recorded per new digest.
+- **Oversight figures** (`heart_core::oversight`).
+  - Each decision on a waiting Action records `decisionMs` and `fast`, against `judgement.minReviewSec` (5 s for `write`, 15 s for `destructive`).
+  - A daily `tending.oversight.summary` is recorded per approver and presence method.
+  - `ai.oversight-weak` is raised on 5 fast decisions, or on 20 AI approvals with no override, in 7 days.
+  - All of it is private, never sent to a model, and changes nothing in the gate.
+- `heart_core::version`: `Heart-Version: 1.1` on every answer (the API, the Gateway, SSE heads and MCP). As a client of the Reasoning Gateway, a request that relies on a 1.1 behaviour uses only an answer that says 1.1 or later (HC 4.4.1(3), (3)(a)).
+- Gateway caller headers signed with `ecdsa-p256-sha256`. A pinned P-256 `gateway_public_key` (65 bytes) verifies them (HC 4.9.4(1)).
+- Tests:
+  - `tests/mcp.rs` (P6-MCP-GATE, P6-NO-AGENT-PATH, P6-TOOL-*, P4-TOOL-AUTH, P6-MCP-ELICIT, P3-VERSION-HEADER) and `tests/oversight.rs`.
+  - In heartd: the token cases, ECDSA headers and the stdio relay.
+  - `conformance/mcp.py`, and a gated-subscription test in `conformance/gateway.py`.
+
+### Changed
+
+- Messages name `https://heartcortex.ai/schemas/1.1/...` in `dataschema`. `scripts/sync-spec.sh` copies `schemas/1.1/` (and `approval-action.txt`) into `spec/1.0/`, which keeps its name so that no include path changes. `spec/1.0/` now holds the 1.1 data.
+- The Pulse's `reconnaissance.lastEvent` names only an event anyone may see.
+
+- **Redaction Validity** (Part 5, next to HC 5.4.3(4)): a Card or Valve-policy classification that raises a field its parent requires above the parent's level is refused: `400 invalid-request` at run time, and the Core does not start with one. Required fields come from `privacy::REQUIRED_FIELDS`, generated from the 1.1 schemas (`tests/redaction_validity.rs`, `HEART_REGEN=1`).
+
+### Fixed
+
+- **The Valve honours a message type's root level.** `heart.agent`, `heart.drift`, `heart.learning` and `heart.decommission` (root `internal`) are no longer passed whole at `public`. A message hidden whole says its root level in `heartprivacy`. All 1.1 Valve vectors pass.
+- A request body nested more than 100 levels deep is refused `400 invalid-request` by every operation, `config/validate` included, and by the MCP endpoint (the JSON parser alone stopped only at 128). Found by `prop_robust`.
+- **The Gateway gates subscription changes for pushed systems** (HC 6.2.4(2), HC 14.5.1(2)). A create, patch or delete by an AI or a peer is a Gateway Action that runs as the asker once a person approves it with presence. One that could never run is refused before anyone is asked.
+
 ## [0.12.0] - 2026-11-30
 
 The Core 0.12 rules (protocol 3) on the device and its Warden: the Warden enforces the log, people sign what they see, and the AI learns nothing from its switch (API Standard 7.4 rules 3, 3.5, 8, 9.7, 9.9, 10.6, 11.1, 13, 13.1.3, 13.2, 15, 20, 23 and 24; HEART Warden 1.0; HEART Command Center 1.0, Sections 4.9 and 6.4).
