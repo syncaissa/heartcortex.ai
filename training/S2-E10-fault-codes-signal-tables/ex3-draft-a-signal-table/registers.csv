@@ -1,0 +1,6 @@
+name,title,table,register,type,scale,unit,min,max,writable,description
+sump_level,Sump level (LT-101),input,0,number,0.001,m,0,4,,
+p1_winding_temp,Pump 1 winding temperature,input,6,number,0.1,degC,-20,200,,
+low_level_float,Low-level float switch,discrete,2,bool,,,,,,The PLC's own dry-run input
+high_pressure_trip,High discharge pressure trip,discrete,5,bool,,,,,,
+reservoir_start_level,Reservoir level that starts a pump,holding,20,number,0.001,m,0,5,rw,A PLC setpoint
