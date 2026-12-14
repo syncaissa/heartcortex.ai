@@ -1,0 +1,18 @@
+{
+ "id": "9e8d7c6b-5a49-4382-a716-05f4e3d2c1b0",
+ "version": 1,
+ "agent": "0a7e3c1b-9d2f-4e6a-8b5c-4f1d2e3a4b5c",
+ "onBehalfOf": "owner",
+ "goal": "The north tank's pressure alarm keeps going off; sort it out.",
+ "approval": "plan",
+ "expiresAt": "2026-12-14T11:00:00Z",
+ "steps": [
+  {"index": 1, "actionId": "55555555-5555-4555-8555-555555555555", "target": "property:outlet.open", "arguments": {"value": 1}},
+  {"index": 2, "actionId": "66666666-6666-4666-8666-666666666666", "target": "property:pump.setpoint", "arguments": {"value": 62}},
+  {"index": 3, "actionId": "77777777-7777-4777-8777-777777777777", "target": "property:outlet.open", "arguments": {"value": 0}},
+  {"index": 4, "target": "property:alarm.silenced", "reason": "Re-enable the alarm once the pressure is below 4 bar",
+   "bounds": {"value": {"min": 0, "max": 0}},
+   "requires": [{"signal": "outlet.pressure", "op": "<", "value": 4}]}
+ ],
+ "budget": {"maxSteps": 4, "maxToolCalls": 20, "maxWallSec": 1800}
+}

@@ -1,0 +1,30 @@
+{
+ "_about": "The pump station owner's agent definitions (agent-definition.schema.json, HEART Agents 1.1, Section 2.1), and the limits of card.agents.limits that agents.py uses (defaults of Section 1.3). Only the owner writes these, never an agent.",
+ "limits": {"maxDepth": 3, "maxLive": 8, "maxAgentLeaseSec": 3600},
+ "definitions": {
+  "pressure-helper": {
+   "name": "pressure-helper",
+   "instructions": "Find why the north tank's pressure alarm keeps going off, and propose a fix.",
+   "tools": ["GET /heart/v1/properties", "property:outlet.open", "property:alarm.silenced", "property:pump.setpoint"],
+   "scopes": ["heart.read", "heart.operate"], "clearance": "internal", "autonomyMax": 3,
+   "budget": {"maxSteps": 10, "maxToolCalls": 100, "maxWallSec": 3600},
+   "leaseSec": 3600, "children": ["valve-checker"], "delegateTo": [], "acceptFrom": []
+  },
+  "valve-checker": {
+   "name": "valve-checker",
+   "instructions": "Check that the outlet valve opens and closes as commanded.",
+   "tools": ["GET /heart/v1/properties", "property:outlet.open"],
+   "scopes": ["heart.read", "heart.operate", "heart.tend"], "clearance": "internal", "autonomyMax": 3,
+   "budget": {"maxSteps": 4, "maxToolCalls": 40, "maxWallSec": 1800},
+   "leaseSec": 1800, "children": ["log-reader"], "delegateTo": [], "acceptFrom": []
+  },
+  "log-reader": {
+   "name": "log-reader",
+   "instructions": "Read the valve's recent values and summarise them.",
+   "tools": ["GET /heart/v1/properties"],
+   "scopes": ["heart.read"], "clearance": "internal", "autonomyMax": 2,
+   "budget": {"maxSteps": 0, "maxToolCalls": 20, "maxWallSec": 600},
+   "leaseSec": 600, "children": ["log-reader"], "delegateTo": [], "acceptFrom": []
+  }
+ }
+}

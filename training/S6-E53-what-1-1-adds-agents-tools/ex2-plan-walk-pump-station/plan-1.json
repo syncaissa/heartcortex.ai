@@ -1,0 +1,16 @@
+{
+ "id": "5d1f7a2e-3b4c-4d5e-8f60-71829a0b1c2d",
+ "version": 1,
+ "agent": "0a7e3c1b-9d2f-4e6a-8b5c-4f1d2e3a4b5c",
+ "onBehalfOf": "owner",
+ "goal": "The north tank's pressure alarm keeps going off; sort it out.",
+ "approval": "plan",
+ "expiresAt": "2026-12-14T11:00:00Z",
+ "steps": [
+  {"index": 1, "actionId": "11111111-1111-4111-8111-111111111111", "target": "property:outlet.open", "arguments": {"value": 1}},
+  {"index": 2, "actionId": "22222222-2222-4222-8222-222222222222", "target": "property:alarm.silenced", "arguments": {"value": 1}},
+  {"index": 3, "actionId": "33333333-3333-4333-8333-333333333333", "target": "property:pump.setpoint", "arguments": {"value": 65}},
+  {"index": 4, "actionId": "44444444-4444-4444-8444-444444444444", "target": "property:outlet.open", "arguments": {"value": 0}}
+ ],
+ "budget": {"maxSteps": 4, "maxToolCalls": 20, "maxWallSec": 1800}
+}

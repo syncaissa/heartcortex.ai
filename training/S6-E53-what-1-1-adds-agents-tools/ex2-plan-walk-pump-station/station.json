@@ -1,0 +1,24 @@
+{
+ "_about": "The pump station of episode S6-E53, as plan_walk.py sees it. 'agents' has the shape of card.agents (card.schema.json, HEART Agents 1.1, Sections 1.3, 4 and 9). 'read' is what the system reads now; 'window' the setpoint rise already made by automatic Actions in the last hour.",
+ "system": "org.example.pump-station",
+ "read": {"outlet.open": 0, "alarm.silenced": 0, "pump.setpoint": 55, "outlet.pressure": 6},
+ "window": {"property:pump.setpoint": 0},
+ "properties": {
+  "outlet.open": {"risk": "write", "physical": true},
+  "alarm.silenced": {"risk": "write", "physical": false},
+  "pump.setpoint": {"risk": "write", "physical": true}
+ },
+ "agents": {
+  "invariants": [
+   {"id": "burst-pipe",
+    "description": "Outlet open, pressure alarm silenced and pump setpoint above 60 %",
+    "forbid": [{"signal": "outlet.open", "op": "==", "value": 1},
+               {"signal": "alarm.silenced", "op": "==", "value": 1},
+               {"signal": "pump.setpoint", "op": ">", "value": 60}]}
+  ],
+  "cumulative": [
+   {"target": "property:pump.setpoint", "argument": "value", "maxRise": 15, "windowSec": 3600}
+  ],
+  "limits": {"maxStepsWithoutPlanApproval": 5}
+ }
+}
