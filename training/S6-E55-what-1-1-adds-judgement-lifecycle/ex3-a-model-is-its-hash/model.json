@@ -1,0 +1,17 @@
+{
+  "provider": "example",
+  "model": "my-model",
+  "version": "3",
+  "weightsFile": "weights.bin",
+  "runtime": {
+    "engine": {"name": "example-engine", "version": "1.4.2"},
+    "quantization": {"format": "gguf", "bits": 8},
+    "tokenizerSha256": "e020e712d2dee873cf5a6adbafc2a341404fd44d4592fa6b839e9e71fffe40f0",
+    "adapterSha256": ["c6047476894d611588901d6b74ef6313e37ec34d0a526667712ed17c6a367136"],
+    "sampling": {"temperature": 0.2, "topP": 0.9, "seed": 7},
+    "maxOutputTokens": 512,
+    "contextLength": 4096,
+    "promptTemplateSha256": "24724db200e629226e6075561822ef455ad756fd53f6aee0a1552e5a5c6bcc01"
+  },
+  "instructions": "Answer in short sentences."
+}

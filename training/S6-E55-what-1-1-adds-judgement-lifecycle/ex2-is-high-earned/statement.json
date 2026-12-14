@@ -1,0 +1,26 @@
+{
+  "id": "my-cal-2026-12",
+  "date": "2026-12-14",
+  "by": "My own bench (a training example, not a measured model)",
+  "model": {
+    "provider": "example",
+    "model": "my-model",
+    "version": "3"
+  },
+  "predicts": "kept",
+  "judgedBy": "Trial kept by its expect checks",
+  "dataset": {
+    "description": "Training example: invented counts, to show the arithmetic",
+    "n": 330,
+    "source": "bench"
+  },
+  "bands": {
+    "low": {"n": 60, "successes": 33, "floor": 0.42},
+    "medium": {"n": 120, "successes": 96, "floor": 0.71},
+    "high": {"n": 150, "successes": 141, "floor": 0.88}
+  },
+  "domain": {
+    "problems": ["sensors.no-reading", "actuators.not-responding"]
+  },
+  "metrics": {"ece": 0.05, "bins": 10, "binning": "equal-width"}
+}

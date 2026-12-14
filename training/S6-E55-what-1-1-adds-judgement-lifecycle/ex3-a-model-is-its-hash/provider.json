@@ -1,0 +1,10 @@
+{
+  "provider": "example-cloud",
+  "model": "big-model",
+  "version": "2026-11-01",
+  "weightsFile": null,
+  "runtime": {
+    "sampling": {"temperature": 0},
+    "maxOutputTokens": 512
+  }
+}
