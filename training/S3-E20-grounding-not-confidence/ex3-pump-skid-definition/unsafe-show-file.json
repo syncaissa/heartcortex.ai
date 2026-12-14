@@ -1,0 +1,14 @@
+{
+  "name": "org.example.edge.show_file",
+  "kind": "command",
+  "title": "Show a file",
+  "description": "A deliberately unsafe definition: a free-text string pasted into a shell command.",
+  "inputSchema": {
+    "type": "object",
+    "required": ["filename"],
+    "properties": { "filename": { "type": "string" } }
+  },
+  "risk": "read",
+  "privacy": "internal",
+  "native": { "protocol": "process", "request": "cat {{arguments.filename}}", "timeoutMs": 2000 }
+}
