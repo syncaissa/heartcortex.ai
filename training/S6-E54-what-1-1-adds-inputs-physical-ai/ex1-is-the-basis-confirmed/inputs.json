@@ -1,0 +1,27 @@
+{
+  "_note": "Input declarations as a Card's inputs member would hold them (HEART AI Inputs 1.1, Section 2.1). The robot (the delivery robot) and the greenhouse follow the book's examples; bad-robot breaks two rules on purpose.",
+  "robot": [
+    {"id": "front-camera", "channel": "camera", "kind": "measured", "group": "vision",
+     "exposed": true, "authenticated": false},
+    {"id": "front-camera.text", "channel": "camera", "kind": "recognised", "from": "front-camera",
+     "group": "vision", "exposed": true, "authenticated": false},
+    {"id": "front-camera.person", "channel": "camera", "kind": "learned", "from": "front-camera",
+     "group": "vision", "exposed": true, "authenticated": false},
+    {"id": "gnss", "channel": "gnss", "kind": "measured", "group": "sky", "exposed": true,
+     "authenticated": false, "maxAgeMs": 1500, "crossChecks": [{"with": "odometry", "tolerance": 15}]},
+    {"id": "odometry", "channel": "wheel-encoder", "kind": "measured", "group": "wheels",
+     "exposed": false, "authenticated": false, "maxAgeMs": 200},
+    {"id": "microphone", "channel": "microphone", "kind": "measured", "group": "audio",
+     "exposed": true, "authenticated": false}
+  ],
+  "greenhouse": [
+    {"id": "air-temp", "channel": "temperature", "kind": "measured", "group": "wired",
+     "exposed": false, "authenticated": false}
+  ],
+  "bad-robot": [
+    {"id": "front-camera", "channel": "camera", "kind": "measured", "group": "vision",
+     "exposed": false, "authenticated": false},
+    {"id": "gnss", "channel": "gnss", "kind": "measured", "group": "sky",
+     "exposed": true, "authenticated": true}
+  ]
+}
